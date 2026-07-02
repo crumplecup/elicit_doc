@@ -23,7 +23,7 @@ use crate::error::ElicitDocResult;
 use crate::impl_coverage::{ImplCoverageEntry, ImplCoverageReport, ImplStatus};
 use crate::inventory::ItemKind;
 use crate::shadow::{ShadowReport, ShadowStatus};
-use crate::trenchcoat::WrapperCoverage;
+use crate::trenchcoat::{WrapperCoverage, lookup_wrapper_coverage};
 
 // ── Impl gaps ────────────────────────────────────────────────────────────────
 
@@ -164,7 +164,8 @@ pub fn build_impl_gaps(
             let feature_probe = type_feature_probes
                 .get(*source_crate)
                 .and_then(|m| m.get(&entry.type_path));
-            let wrappers = wrapper_coverage.get(&entry.type_path).map(Vec::as_slice);
+            let wrappers =
+                lookup_wrapper_coverage(wrapper_coverage, &entry.type_path).map(Vec::as_slice);
             if let Some(gap_entry) = classify_impl_gap(source_crate, entry, feature_probe, wrappers)
             {
                 entries.push(gap_entry);
@@ -312,28 +313,34 @@ pub fn assess_impl_entry(
         (ImplRowKind::ExternallyBlocked, None)
     };
 
-    let blocked_reason = build_impl_blocked_reason(
+    let blocked_reason = build_impl_blocked_reason(&ImplGapMessaging {
         entry,
-        &missing_external,
-        &direct_missing_our,
-        &missing_our,
-        feature_gated_external,
-        blocked_by_orphan_rule,
-        &feature_owner_crate,
-        candidate_unlock_features,
-        wrappers,
-    );
-    let action = build_impl_action(
-        entry,
-        &row_kind,
-        &missing_our,
-        &direct_missing_our,
-        &missing_external,
+        missing_our: &missing_our,
+        direct_missing_our: &direct_missing_our,
+        effective_missing_our: &missing_our,
+        missing_external: &missing_external,
         can_be_direct,
         feature_gated_external,
-        &feature_owner_crate,
+        blocked_by_orphan_rule,
+        feature_owner_crate: &feature_owner_crate,
         candidate_unlock_features,
         wrappers,
+    });
+    let action = build_impl_action(
+        &row_kind,
+        &ImplGapMessaging {
+            entry,
+            missing_our: &missing_our,
+            direct_missing_our: &direct_missing_our,
+            effective_missing_our: &missing_our,
+            missing_external: &missing_external,
+            can_be_direct,
+            feature_gated_external,
+            blocked_by_orphan_rule,
+            feature_owner_crate: &feature_owner_crate,
+            candidate_unlock_features,
+            wrappers,
+        },
     );
 
     ImplRowAssessment {
@@ -452,17 +459,31 @@ fn missing_external_traits(prereqs: &TraitPrereqs) -> Vec<String> {
     .collect()
 }
 
-fn build_missing_our_traits_action(
-    type_path: &str,
-    missing_our: &[&str],
-    direct_missing_our: &[&str],
-    missing_external: &[String],
+/// Shared gap-analysis inputs for action and blocked-reason strings.
+struct ImplGapMessaging<'a> {
+    entry: &'a ImplCoverageEntry,
+    missing_our: &'a [&'a str],
+    direct_missing_our: &'a [&'a str],
+    effective_missing_our: &'a [&'a str],
+    missing_external: &'a [String],
     can_be_direct: bool,
     feature_gated_external: bool,
-    feature_owner_crate: &str,
-    candidate_unlock_features: &[String],
-    wrappers: Option<&[WrapperCoverage]>,
-) -> String {
+    blocked_by_orphan_rule: bool,
+    feature_owner_crate: &'a str,
+    candidate_unlock_features: &'a [String],
+    wrappers: Option<&'a [WrapperCoverage]>,
+}
+
+fn build_missing_our_traits_action(msg: &ImplGapMessaging<'_>) -> String {
+    let type_path = &msg.entry.type_path;
+    let missing_our = msg.missing_our;
+    let direct_missing_our = msg.direct_missing_our;
+    let missing_external = msg.missing_external;
+    let can_be_direct = msg.can_be_direct;
+    let feature_gated_external = msg.feature_gated_external;
+    let feature_owner_crate = msg.feature_owner_crate;
+    let candidate_unlock_features = msg.candidate_unlock_features;
+    let wrappers = msg.wrappers;
     let wrapper_paths = wrappers
         .unwrap_or(&[])
         .iter()
@@ -511,60 +532,39 @@ fn build_missing_our_traits_action(
     }
 }
 
-fn build_impl_action(
-    entry: &ImplCoverageEntry,
-    row_kind: &ImplRowKind,
-    missing_our: &[&str],
-    direct_missing_our: &[&str],
-    missing_external: &[String],
-    can_be_direct: bool,
-    feature_gated_external: bool,
-    feature_owner_crate: &str,
-    candidate_unlock_features: &[String],
-    wrappers: Option<&[WrapperCoverage]>,
-) -> String {
+fn build_impl_action(row_kind: &ImplRowKind, msg: &ImplGapMessaging<'_>) -> String {
     match row_kind {
         ImplRowKind::Covered => String::new(),
-        ImplRowKind::MissingOurTraits => build_missing_our_traits_action(
-            &entry.type_path,
-            missing_our,
-            direct_missing_our,
-            missing_external,
-            can_be_direct,
-            feature_gated_external,
-            feature_owner_crate,
-            candidate_unlock_features,
-            wrappers,
-        ),
+        ImplRowKind::MissingOurTraits => build_missing_our_traits_action(msg),
         ImplRowKind::ReadyForElicitComplete => format!(
             "Add `impl ElicitComplete for {} {{}}` in elicitation crate",
-            entry.type_path
+            msg.entry.type_path
         ),
         ImplRowKind::FeatureGatedExternal => format!(
             "Enable additional `{feature_owner_crate}` features in the workspace: {}; \
              then re-check whether `ElicitComplete` becomes legal for `{}`",
-            candidate_unlock_features.join(", "),
-            entry.type_path
+            msg.candidate_unlock_features.join(", "),
+            msg.entry.type_path,
+            feature_owner_crate = msg.feature_owner_crate
         ),
         ImplRowKind::ExternallyBlocked => format!(
             "`{}` is everything-but complete. Do not flag missing `ElicitComplete`; direct impl is blocked by upstream traits: {}",
-            entry.type_path,
-            missing_external.join(", ")
+            msg.entry.type_path,
+            msg.missing_external.join(", ")
         ),
     }
 }
 
-fn build_impl_blocked_reason(
-    entry: &ImplCoverageEntry,
-    missing_external: &[String],
-    direct_missing_our: &[&str],
-    effective_missing_our: &[&str],
-    feature_gated_external: bool,
-    blocked_by_orphan_rule: bool,
-    feature_owner_crate: &str,
-    candidate_unlock_features: &[String],
-    wrappers: Option<&[WrapperCoverage]>,
-) -> String {
+fn build_impl_blocked_reason(msg: &ImplGapMessaging<'_>) -> String {
+    let entry = msg.entry;
+    let missing_external = msg.missing_external;
+    let direct_missing_our = msg.direct_missing_our;
+    let effective_missing_our = msg.effective_missing_our;
+    let feature_gated_external = msg.feature_gated_external;
+    let blocked_by_orphan_rule = msg.blocked_by_orphan_rule;
+    let feature_owner_crate = msg.feature_owner_crate;
+    let candidate_unlock_features = msg.candidate_unlock_features;
+    let wrappers = msg.wrappers;
     if !direct_missing_our.is_empty() && effective_missing_our.len() < direct_missing_our.len() {
         let wrapper_paths = wrappers
             .unwrap_or(&[])
@@ -678,6 +678,10 @@ const INFRA_SUFFIXES: &[&str] = &[
 /// Returns `true` when the bare name of an "extra" shadow item matches a known
 /// infrastructure naming convention — i.e., it's one of our own additions, not
 /// a misnamed shadow of an upstream type.
+pub fn is_shadow_infrastructure_name(bare_name: &str) -> bool {
+    is_infrastructure_name(bare_name)
+}
+
 fn is_infrastructure_name(bare_name: &str) -> bool {
     INFRA_SUFFIXES.iter().any(|sfx| bare_name.ends_with(sfx))
 }

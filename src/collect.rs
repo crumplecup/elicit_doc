@@ -11,7 +11,6 @@ use crate::error::{ElicitDocError, ElicitDocResult};
 use crate::impl_coverage::ProofHarness;
 use crate::inventory::{Inventory, Item, ItemKind};
 
-/// Short names of all 8 `ElicitComplete` supertraits, as they appear in rustdoc JSON.
 const ELICIT_COMPLETE_SUPERTRAITS: &[&str] = &[
     "Serialize",
     "Deserialize",
@@ -23,7 +22,50 @@ const ELICIT_COMPLETE_SUPERTRAITS: &[&str] = &[
     "ToCodeLiteral",
 ];
 
-/// Which of the 8 [`ElicitComplete`] supertraits a type already implements.
+/// `cargo` from the nightly toolchain (rustdoc JSON output requires nightly).
+fn nightly_cargo() -> Command {
+    if let Some(cargo) = resolve_nightly_cargo_binary() {
+        let mut cmd = Command::new(&cargo);
+        if let Some(bin_dir) = cargo.parent() {
+            let path = std::env::var_os("PATH").map_or_else(
+                || bin_dir.as_os_str().to_owned(),
+                |existing| {
+                    let mut combined = bin_dir.as_os_str().to_owned();
+                    combined.push(":");
+                    combined.push(existing);
+                    combined
+                },
+            );
+            cmd.env("PATH", path);
+        }
+        cmd
+    } else {
+        let mut cmd = Command::new("cargo");
+        cmd.env("RUSTUP_TOOLCHAIN", "nightly");
+        cmd
+    }
+}
+
+fn resolve_nightly_cargo_binary() -> Option<PathBuf> {
+    let rustup_home = std::env::var_os("RUSTUP_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".rustup")))?;
+    let toolchains = rustup_home.join("toolchains");
+    let entries = std::fs::read_dir(&toolchains).ok()?;
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let name = name.to_string_lossy();
+        if name.starts_with("nightly-") {
+            let cargo = entry.path().join("bin/cargo");
+            if cargo.is_file() {
+                return Some(cargo);
+            }
+        }
+    }
+    None
+}
+
+/// Which of the 8 `ElicitComplete` supertraits a type already implements.
 ///
 /// The three external traits (`Serialize`, `Deserialize`, `JsonSchema`) are the
 /// critical ones: the orphan rule prevents us from adding them for external types,
@@ -122,7 +164,7 @@ impl TraitPrereqs {
 }
 
 /// How the reference workspace currently depends on an upstream crate.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct DepBuildConfig {
     /// Exact upstream features enabled by the workspace dependency declaration.
     pub activated_features: Vec<String>,
@@ -167,27 +209,64 @@ pub fn collect_trait_prereqs(
 
 /// Scan a rustdoc JSON file and collect trait prereqs for the concrete type paths
 /// tracked in `inventory`, including foreign types pulled in from public signatures.
+///
+/// Many crates define types in private sub-modules and re-export them at a
+/// shorter public path (e.g. `chrono::naive::date::NaiveDate` →
+/// `chrono::NaiveDate`).  The inventory records the public re-export path, but
+/// rustdoc JSON records the canonical private-module path in `krate.paths`.
+/// This function builds a normalisation map so that trait impls found at the
+/// private-module path are recorded under the public inventory path.
 #[instrument(skip(json_path, inventory), fields(path = %json_path.display(), crate_name = %inventory.crate_name))]
 pub fn collect_trait_prereqs_for_inventory(
     json_path: &Path,
     inventory: &Inventory,
 ) -> ElicitDocResult<HashMap<String, TraitPrereqs>> {
-    let tracked_paths = inventory_trait_match_paths(inventory);
-    collect_trait_prereqs_matching(json_path, |path| tracked_paths.contains(&path.join("::")))
-}
-
-fn collect_trait_prereqs_matching<F>(
-    json_path: &Path,
-    mut include_path: F,
-) -> ElicitDocResult<HashMap<String, TraitPrereqs>>
-where
-    F: FnMut(&[String]) -> bool,
-{
     let content =
         std::fs::read_to_string(json_path).map_err(|e| ElicitDocError::io(e.to_string()))?;
     let krate: rustdoc_types::Crate =
         serde_json::from_str(&content).map_err(|e| ElicitDocError::rustdoc_parse(e.to_string()))?;
 
+    let tracked_paths = inventory_trait_match_paths(inventory);
+    let canonical_map = build_canonical_to_inventory_map(&krate, inventory);
+
+    // Accept both the inventory's public paths and their private-module canonical
+    // equivalents so that impls recorded at either path are captured.
+    let extended: HashSet<String> = tracked_paths
+        .iter()
+        .cloned()
+        .chain(canonical_map.keys().cloned())
+        .collect();
+
+    tracing::debug!(
+        tracked = tracked_paths.len(),
+        canonical_aliases = canonical_map.len(),
+        "built path sets for prereq scan"
+    );
+
+    Ok(scan_krate_for_prereqs(
+        &krate,
+        |path| extended.contains(&path.join("::")),
+        |p| canonical_map.get(&p).cloned().unwrap_or(p),
+    ))
+}
+
+/// Scan a pre-parsed rustdoc [`Crate`] and return a map from (normalised) type
+/// path to [`TraitPrereqs`].
+///
+/// `include_path` decides whether a type's canonical path (from `krate.paths`)
+/// should be recorded at all.  `normalize_path` then maps that canonical path
+/// to the key used in the result — callers use this to coerce private-module
+/// paths (e.g. `chrono::naive::date::NaiveDate`) back to the public path the
+/// inventory tracks (`chrono::NaiveDate`).
+fn scan_krate_for_prereqs<F, N>(
+    krate: &rustdoc_types::Crate,
+    mut include_path: F,
+    mut normalize_path: N,
+) -> HashMap<String, TraitPrereqs>
+where
+    F: FnMut(&[String]) -> bool,
+    N: FnMut(String) -> String,
+{
     let mut map: HashMap<String, TraitPrereqs> = HashMap::new();
 
     for item in krate.index.values() {
@@ -215,7 +294,7 @@ where
             continue;
         }
 
-        let type_path = summary.path.join("::");
+        let type_path = normalize_path(summary.path.join("::"));
         let prereqs = map.entry(type_path).or_default();
         match trait_short {
             "Serialize" => prereqs.serialize = true,
@@ -235,7 +314,76 @@ where
         "collected trait prereqs from JSON"
     );
 
-    Ok(map)
+    map
+}
+
+fn collect_trait_prereqs_matching<F>(
+    json_path: &Path,
+    include_path: F,
+) -> ElicitDocResult<HashMap<String, TraitPrereqs>>
+where
+    F: FnMut(&[String]) -> bool,
+{
+    let content =
+        std::fs::read_to_string(json_path).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    let krate: rustdoc_types::Crate =
+        serde_json::from_str(&content).map_err(|e| ElicitDocError::rustdoc_parse(e.to_string()))?;
+    Ok(scan_krate_for_prereqs(&krate, include_path, |p| p))
+}
+
+/// Build a map from canonical (potentially private-module) paths to the
+/// corresponding public paths recorded in the inventory.
+///
+/// Crates like chrono define types in private sub-modules
+/// (e.g. `chrono::naive::date::NaiveDate`) and re-export them at a shorter
+/// public path (`chrono::NaiveDate`).  Rustdoc JSON records the canonical
+/// private path, so this map lets the prereq scanner coerce those paths back
+/// to the public form the inventory tracks.
+///
+/// Matching is done by `(crate_prefix, bare_name)`.  Pairs where the bare
+/// name is not unique within the crate are excluded to avoid false positives.
+fn build_canonical_to_inventory_map(
+    krate: &rustdoc_types::Crate,
+    inventory: &Inventory,
+) -> HashMap<String, String> {
+    let inv_crate = inventory.crate_name.replace('-', "_");
+
+    // Count how many inventory items share each (crate_prefix, bare_name) key.
+    let mut name_counts: HashMap<(String, String), usize> = HashMap::new();
+    for item in inventory.type_items() {
+        let prefix = item.path.first().cloned().unwrap_or_default();
+        *name_counts.entry((prefix, item.name.clone())).or_insert(0) += 1;
+    }
+
+    // Build index of unique (crate_prefix, bare_name) → inventory public path.
+    let mut by_key: HashMap<(String, String), String> = HashMap::new();
+    for item in inventory.type_items() {
+        let prefix = item.path.first().cloned().unwrap_or_default();
+        let key = (prefix, item.name.clone());
+        if name_counts.get(&key).copied() == Some(1) {
+            by_key.insert(key, item.path_str());
+        }
+    }
+
+    // For each type in krate.paths whose first segment matches the inventory
+    // crate, check whether its canonical path differs from the inventory path.
+    let mut map = HashMap::new();
+    for summary in krate.paths.values() {
+        let prefix = summary.path.first().cloned().unwrap_or_default();
+        if prefix != inv_crate && !prefix.starts_with(&inv_crate) {
+            continue;
+        }
+        let bare_name = summary.path.last().cloned().unwrap_or_default();
+        let key = (prefix, bare_name);
+        if let Some(inv_path) = by_key.get(&key) {
+            let canonical = summary.path.join("::");
+            if &canonical != inv_path {
+                map.insert(canonical, inv_path.clone());
+            }
+        }
+    }
+
+    map
 }
 
 fn inventory_trait_match_paths(inventory: &Inventory) -> HashSet<String> {
@@ -262,7 +410,7 @@ fn inventory_trait_match_paths(inventory: &Inventory) -> HashSet<String> {
 
 /// The set of types that have `impl ElicitComplete for T` in a local crate,
 /// extracted directly from its rustdoc JSON (not from the inventory heuristic).
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct ElicitCompleteSet {
     /// Full paths of concrete `ElicitComplete` impls, e.g.:
     /// - `"std::sync::atomic::AtomicBool"` (external type, direct impl)
@@ -386,7 +534,8 @@ pub fn collect_inventory_with_json_path(
 
 /// Collect the [`Inventory`] for an **external dependency** (not a workspace
 /// member) by locating it via `cargo metadata` in `reference_workspace` and
-/// running `cargo rustdoc` directly against its manifest.
+/// running `cargo rustdoc` from a lockfile-seeded probe crate so transitive
+/// versions match the reference workspace.
 ///
 /// `activated_features` are the exact features our workspace has declared for
 /// this dep (e.g. `&["json", "cookies", "stream"]` for reqwest).  The build
@@ -457,12 +606,18 @@ pub fn collect_member_dep_inventory_with_json_path(
     activated_features: &[&str],
     uses_default_features: bool,
 ) -> ElicitDocResult<(Inventory, PathBuf)> {
+    let dep_config = DepBuildConfig {
+        activated_features: activated_features
+            .iter()
+            .map(|feature| (*feature).to_string())
+            .collect(),
+        uses_default_features,
+    };
     let json_path = run_dep_cargo_rustdoc(
         reference_workspace,
         member_crate_name,
         crate_name,
-        activated_features,
-        uses_default_features,
+        &dep_config,
     )?;
     let inventory = parse_rustdoc_json(&json_path, crate_name, true)?;
     Ok((inventory, json_path))
@@ -472,29 +627,32 @@ fn run_dep_cargo_rustdoc(
     reference_workspace: &Path,
     member_crate_name: &str,
     crate_name: &str,
-    activated_features: &[&str],
-    uses_default_features: bool,
+    dep_config: &DepBuildConfig,
 ) -> ElicitDocResult<PathBuf> {
-    let manifest = find_dep_manifest(reference_workspace, member_crate_name, crate_name)?;
-    let crate_dir = manifest.parent().ok_or_else(|| {
-        ElicitDocError::cargo_invocation(format!("no parent dir for {manifest:?}"))
-    })?;
+    let package =
+        resolve_resolved_dependency_package(reference_workspace, member_crate_name, crate_name)?;
+    let probe_dir = dep_probe_dir(reference_workspace, member_crate_name, crate_name);
+    materialize_dep_probe_workspace(
+        reference_workspace,
+        member_crate_name,
+        crate_name,
+        &package.version,
+        dep_config,
+        &probe_dir,
+    )?;
 
-    // Use a shared target dir under elicit_doc so we don't write into the
-    // registry cache, and reuse build artefacts across multiple dep runs.
     let own_target = std::env::current_dir()
         .unwrap_or_else(|_| PathBuf::from("."))
         .join("target");
 
-    let mut cmd = Command::new("cargo");
-    cmd.current_dir(crate_dir).arg("+nightly").arg("rustdoc");
-    if !uses_default_features {
-        cmd.arg("--no-default-features");
-    }
-    if !activated_features.is_empty() {
-        cmd.arg("--features").arg(activated_features.join(","));
-    }
-    cmd.arg("--target-dir")
+    let package_spec = resolve_probe_package_spec(&probe_dir, crate_name)?;
+    let mut cmd = nightly_cargo();
+    cmd.current_dir(&probe_dir)
+        .arg("rustdoc")
+        .arg("-p")
+        .arg(&package_spec)
+        .arg("--lib")
+        .arg("--target-dir")
         .arg(&own_target)
         .arg("--")
         .arg("--output-format")
@@ -503,9 +661,10 @@ fn run_dep_cargo_rustdoc(
         .arg("unstable-options");
 
     tracing::debug!(
-        manifest = %manifest.display(),
-        features = ?activated_features,
-        "running cargo rustdoc on dep"
+        probe_dir = %probe_dir.display(),
+        package_spec,
+        features = ?dep_config.activated_features,
+        "running cargo rustdoc on dep via lockfile-seeded probe"
     );
     let status = cmd
         .status()
@@ -528,6 +687,199 @@ fn run_dep_cargo_rustdoc(
 
     tracing::debug!(path = %json_path.display(), "dep rustdoc JSON produced");
     Ok(json_path)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ResolvedDependencyPackage {
+    name: String,
+    version: String,
+}
+
+fn resolve_resolved_dependency_package(
+    reference_workspace: &Path,
+    member_crate_name: &str,
+    crate_name: &str,
+) -> ElicitDocResult<ResolvedDependencyPackage> {
+    let manifest = find_dep_manifest(reference_workspace, member_crate_name, crate_name)?;
+    let meta = cargo_metadata::MetadataCommand::new()
+        .manifest_path(reference_workspace.join("Cargo.toml"))
+        .exec()
+        .map_err(|e| ElicitDocError::cargo_metadata(e.to_string()))?;
+
+    let package = meta
+        .packages
+        .iter()
+        .find(|pkg| pkg.manifest_path.as_std_path() == manifest)
+        .ok_or_else(|| {
+            ElicitDocError::cargo_invocation(format!(
+                "resolved package metadata missing for dependency `{crate_name}` from `{member_crate_name}`"
+            ))
+        })?;
+
+    Ok(ResolvedDependencyPackage {
+        name: package.name.to_string(),
+        version: package.version.to_string(),
+    })
+}
+
+fn dep_probe_dir(reference_workspace: &Path, member_crate_name: &str, crate_name: &str) -> PathBuf {
+    std::env::current_dir()
+        .unwrap_or_else(|_| PathBuf::from("."))
+        .join("target")
+        .join("dep-probes")
+        .join(format!(
+            "{}-{}-{}",
+            reference_workspace
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or("workspace"),
+            member_crate_name,
+            crate_name
+        ))
+}
+
+fn materialize_dep_probe_workspace(
+    reference_workspace: &Path,
+    member_crate_name: &str,
+    crate_name: &str,
+    package_version: &str,
+    dep_config: &DepBuildConfig,
+    probe_dir: &Path,
+) -> ElicitDocResult<()> {
+    let stamp_path = probe_dir.join(".probe-inputs");
+    let manifest = render_dep_probe_manifest(crate_name, package_version, dep_config);
+    let stamp = probe_inputs_stamp(
+        reference_workspace,
+        member_crate_name,
+        crate_name,
+        &manifest,
+    );
+    if stamp_path.is_file()
+        && std::fs::read_to_string(&stamp_path).ok().as_deref() == Some(stamp.as_str())
+        && probe_dir.join("Cargo.toml").is_file()
+        && probe_dir.join("Cargo.lock").is_file()
+        && std::fs::read_to_string(probe_dir.join("Cargo.toml"))
+            .ok()
+            .as_deref()
+            == Some(manifest.as_str())
+    {
+        return Ok(());
+    }
+
+    std::fs::create_dir_all(probe_dir.join("src"))
+        .map_err(|e| ElicitDocError::io(e.to_string()))?;
+    std::fs::write(probe_dir.join("Cargo.toml"), &manifest)
+        .map_err(|e| ElicitDocError::io(e.to_string()))?;
+    std::fs::write(
+        probe_dir.join("src/lib.rs"),
+        "// Lockfile-seeded probe for upstream rustdoc.\npub fn probe() {}\n",
+    )
+    .map_err(|e| ElicitDocError::io(e.to_string()))?;
+
+    let workspace_lock = reference_workspace.join("Cargo.lock");
+    if workspace_lock.is_file() {
+        std::fs::copy(&workspace_lock, probe_dir.join("Cargo.lock"))
+            .map_err(|e| ElicitDocError::io(e.to_string()))?;
+    }
+
+    let mut update_cmd = nightly_cargo();
+    update_cmd.current_dir(probe_dir).arg("update");
+    let update_status = update_cmd
+        .status()
+        .map_err(|e| ElicitDocError::cargo_invocation(e.to_string()))?;
+    if !update_status.success() {
+        return Err(ElicitDocError::cargo_invocation(format!(
+            "cargo update for dep probe `{member_crate_name}/{crate_name}` exited with {update_status}"
+        )));
+    }
+
+    std::fs::write(&stamp_path, stamp).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    Ok(())
+}
+
+fn probe_inputs_stamp(
+    reference_workspace: &Path,
+    member_crate_name: &str,
+    crate_name: &str,
+    manifest: &str,
+) -> String {
+    use std::collections::hash_map::DefaultHasher;
+    use std::hash::{Hash, Hasher};
+
+    let mut hasher = DefaultHasher::new();
+    reference_workspace.hash(&mut hasher);
+    member_crate_name.hash(&mut hasher);
+    crate_name.hash(&mut hasher);
+    manifest.hash(&mut hasher);
+    if let Ok(lock) = std::fs::read(reference_workspace.join("Cargo.lock")) {
+        lock.hash(&mut hasher);
+    }
+    format!("{:016x}", hasher.finish())
+}
+
+fn render_dep_probe_manifest(
+    crate_name: &str,
+    package_version: &str,
+    dep_config: &DepBuildConfig,
+) -> String {
+    let dependency = format_dep_probe_dependency(crate_name, package_version, dep_config);
+    // The empty [workspace] table prevents Cargo from walking up to the
+    // elicitation workspace root and complaining that this probe package
+    // isn't listed as a workspace member.
+    format!(
+        "[workspace]\n\n\
+         [package]\n\
+         name = \"elicit-doc-dep-probe\"\n\
+         version = \"0.0.0\"\n\
+         edition = \"2021\"\n\
+         publish = false\n\n\
+         [lib]\n\
+         path = \"src/lib.rs\"\n\
+         doc = false\n\n\
+         [dependencies]\n\
+         {dependency}\n"
+    )
+}
+
+fn format_dep_probe_dependency(
+    crate_name: &str,
+    package_version: &str,
+    dep_config: &DepBuildConfig,
+) -> String {
+    let features: Vec<String> = dep_config
+        .activated_features
+        .iter()
+        .map(|feature| format!("\"{feature}\""))
+        .collect();
+    let mut line = format!("{crate_name} = {{ version = \"={package_version}\"");
+    if !dep_config.uses_default_features {
+        line.push_str(", default-features = false");
+    }
+    if !features.is_empty() {
+        line.push_str(&format!(", features = [{}]", features.join(", ")));
+    }
+    line.push('}');
+    line
+}
+
+fn resolve_probe_package_spec(probe_dir: &Path, crate_name: &str) -> ElicitDocResult<String> {
+    let meta = cargo_metadata::MetadataCommand::new()
+        .manifest_path(probe_dir.join("Cargo.toml"))
+        .exec()
+        .map_err(|e| ElicitDocError::cargo_metadata(e.to_string()))?;
+
+    let package = meta
+        .packages
+        .iter()
+        .find(|pkg| package_matches_crate_name(&pkg.name, crate_name))
+        .ok_or_else(|| {
+            ElicitDocError::cargo_invocation(format!(
+                "dependency `{crate_name}` not found in dep probe metadata at {}",
+                probe_dir.display()
+            ))
+        })?;
+
+    Ok(format!("{}@{}", package.name, package.version))
 }
 
 /// Resolve the dependency features and `default-features` setting the `elicitation`
@@ -1042,10 +1394,7 @@ fn feature_reaches_external_support(
             }
 
             // dep:serde / foo?/serde / foo/serde_with kinds of edges.
-            let normalized = edge
-                .trim_start_matches("dep:")
-                .replace('?', "/")
-                .replace(':', "/");
+            let normalized = edge.trim_start_matches("dep:").replace(['?', ':'], "/");
             if normalized.split('/').any(|segment| {
                 keywords
                     .iter()
@@ -1062,7 +1411,7 @@ fn feature_reaches_external_support(
 /// Find the `Cargo.toml` path for a dependency named `crate_name` as seen from
 /// the workspace at `reference_workspace`.
 #[instrument(skip(reference_workspace), fields(crate_name))]
-fn find_dep_manifest(
+pub fn find_dep_manifest(
     reference_workspace: &Path,
     member_crate_name: &str,
     crate_name: &str,
@@ -1110,6 +1459,15 @@ fn find_dep_manifest(
         .iter()
         .find(|dep| dep.name == edge_name)
         .map(|dep| &dep.pkg)
+        .or_else(|| {
+            member_node.deps.iter().find_map(|dep| {
+                meta.packages
+                    .iter()
+                    .find(|pkg| pkg.id == dep.pkg)
+                    .filter(|pkg| package_matches_crate_name(&pkg.name, crate_name))
+                    .map(|_| &dep.pkg)
+            })
+        })
         .ok_or_else(|| {
             ElicitDocError::cargo_invocation(format!(
                 "resolved dependency edge `{edge_name}` for `{member_crate_name}` not found while locating `{crate_name}`"
@@ -1131,13 +1489,15 @@ fn dependency_matches_requested_crate(
     dependency: &cargo_metadata::Dependency,
     crate_name: &str,
 ) -> bool {
-    let normalized = crate_name.replace('-', "_");
-    dependency.name == crate_name
-        || dependency.name.replace('-', "_") == normalized
+    package_matches_crate_name(&dependency.name, crate_name)
         || dependency
             .rename
             .as_deref()
-            .is_some_and(|rename| rename == crate_name || rename.replace('-', "_") == normalized)
+            .is_some_and(|rename| package_matches_crate_name(rename, crate_name))
+}
+
+fn package_matches_crate_name(package_name: &str, crate_name: &str) -> bool {
+    package_name == crate_name || package_name.replace('-', "_") == crate_name.replace('-', "_")
 }
 
 fn dependency_edge_name(dependency: &cargo_metadata::Dependency) -> String {
@@ -1161,9 +1521,8 @@ fn run_cargo_rustdoc(
         .unwrap_or_else(|_| PathBuf::from("."))
         .join("target");
 
-    let mut cmd = Command::new("cargo");
+    let mut cmd = nightly_cargo();
     cmd.current_dir(workspace_root)
-        .arg("+nightly")
         .arg("rustdoc")
         .arg("-p")
         .arg(crate_name);
@@ -1207,7 +1566,7 @@ fn run_cargo_rustdoc(
 
 /// Parse a rustdoc JSON file into an [`Inventory`].
 #[instrument(skip(json_path), fields(path = %json_path.display()))]
-fn parse_rustdoc_json(
+pub fn parse_rustdoc_json(
     json_path: &Path,
     crate_name: &str,
     prefix_match: bool,
@@ -1312,12 +1671,36 @@ fn extract_items(krate: &rustdoc_types::Crate, own_crate: &str, prefix_match: bo
     items
 }
 
+/// Build a map from every item ID to the path of its direct parent module.
+///
+/// Rustdoc JSON `Use` items for `pub use` re-exports are often absent from
+/// `krate.paths`.  Walking the module tree gives us an alternative way to
+/// infer the re-export path: `parent_module_path + use_item.name`.
+fn build_parent_module_paths(
+    krate: &rustdoc_types::Crate,
+) -> HashMap<rustdoc_types::Id, Vec<String>> {
+    let mut parent_paths: HashMap<rustdoc_types::Id, Vec<String>> = HashMap::new();
+    for (mod_id, item) in &krate.index {
+        let rustdoc_types::ItemEnum::Module(module) = &item.inner else {
+            continue;
+        };
+        let Some(summary) = krate.paths.get(mod_id) else {
+            continue;
+        };
+        for child_id in &module.items {
+            parent_paths.insert(*child_id, summary.path.clone());
+        }
+    }
+    parent_paths
+}
+
 #[instrument(skip(krate), fields(own_crate_key, prefix_match))]
 fn collect_public_same_crate_reexport_aliases(
     krate: &rustdoc_types::Crate,
     own_crate_key: &str,
     prefix_match: bool,
 ) -> HashMap<rustdoc_types::Id, Item> {
+    let parent_module_paths = build_parent_module_paths(krate);
     let mut aliases: HashMap<rustdoc_types::Id, Item> = HashMap::new();
 
     for (id, item) in &krate.index {
@@ -1328,10 +1711,25 @@ fn collect_public_same_crate_reexport_aliases(
             continue;
         }
 
-        let Some(use_summary) = krate.paths.get(id) else {
-            continue;
+        // Prefer the path recorded in krate.paths; fall back to inferring from
+        // the parent module when the Use item itself has no paths entry (common
+        // for `pub use` re-exports in crates like chrono that restructure their
+        // public API through private intermediate modules).
+        let use_path: Vec<String> = if let Some(summary) = krate.paths.get(id) {
+            summary.path.clone()
+        } else {
+            let Some(parent_path) = parent_module_paths.get(id) else {
+                continue;
+            };
+            if !path_matches_scope(parent_path, own_crate_key, prefix_match) {
+                continue;
+            }
+            let mut path = parent_path.clone();
+            path.push(use_item.name.clone());
+            path
         };
-        if !path_matches_scope(&use_summary.path, own_crate_key, prefix_match) {
+
+        if !path_matches_scope(&use_path, own_crate_key, prefix_match) {
             continue;
         }
 
@@ -1345,12 +1743,9 @@ fn collect_public_same_crate_reexport_aliases(
             continue;
         }
 
-        let Some(alias_item) = build_inventory_item_with_path(
-            krate,
-            target_id,
-            target_summary.kind,
-            use_summary.path.clone(),
-        ) else {
+        let Some(alias_item) =
+            build_inventory_item_with_path(krate, target_id, target_summary.kind, use_path)
+        else {
             continue;
         };
 
@@ -1419,10 +1814,10 @@ fn collect_public_reexport_dependency_items(
             continue;
         }
 
-        if seen.insert(target_path) {
-            if let Some(item) = build_inventory_item(krate, target_id, target_summary) {
-                discovered.push(item);
-            }
+        if seen.insert(target_path)
+            && let Some(item) = build_inventory_item(krate, target_id, target_summary)
+        {
+            discovered.push(item);
         }
     }
 
@@ -1472,14 +1867,28 @@ fn build_inventory_item_with_path(
         return None;
     }
 
-    let (is_generic, lifetime_params, type_params) = krate
-        .index
-        .get(id)
+    let index_item = krate.index.get(id);
+
+    let (is_generic, lifetime_params, type_params) = index_item
         .map(|item| {
             let (_, g, lp, tp) = classify_item(item);
             (g, lp, tp)
         })
         .unwrap_or((false, vec![], vec![]));
+
+    // For type aliases, extract the path of the aliased type so the coverage
+    // checker can fall back to the underlying type's impl status.
+    let alias_target = if kind == ItemKind::TypeAlias {
+        index_item.and_then(|item| {
+            if let rustdoc_types::ItemEnum::TypeAlias(ta) = &item.inner {
+                alias_target_path(&ta.type_)
+            } else {
+                None
+            }
+        })
+    } else {
+        None
+    };
 
     Some(Item {
         path,
@@ -1488,7 +1897,18 @@ fn build_inventory_item_with_path(
         is_generic,
         lifetime_params,
         type_params,
+        alias_target,
     })
+}
+
+/// Extract a human-readable path string from a rustdoc `Type`, used to record
+/// what a type alias resolves to. Only handles the common `ResolvedPath` case;
+/// returns `None` for function pointers, tuples, and other complex types.
+fn alias_target_path(ty: &rustdoc_types::Type) -> Option<String> {
+    match ty {
+        rustdoc_types::Type::ResolvedPath(p) => Some(p.path.clone()),
+        _ => None,
+    }
 }
 
 #[instrument(skip(krate), fields(own_crate_key, prefix_match))]
@@ -1899,16 +2319,15 @@ fn collect_items_from_generic_args(
     match args {
         rustdoc_types::GenericArgs::AngleBracketed { args, constraints } => {
             for arg in args {
-                match arg {
-                    rustdoc_types::GenericArg::Type(ty) => collect_items_from_type(
+                if let rustdoc_types::GenericArg::Type(ty) = arg {
+                    collect_items_from_type(
                         krate,
                         ty,
                         own_crate_key,
                         prefix_match,
                         seen,
                         discovered,
-                    ),
-                    _ => {}
+                    );
                 }
             }
             for constraint in constraints {
@@ -2689,6 +3108,19 @@ mod tests {
                 "elicitation::ReqwestProxy".to_string(),
             )]
         );
+    }
+
+    #[test]
+    fn dep_probe_manifest_records_member_dependency_features() {
+        use super::{DepBuildConfig, format_dep_probe_dependency};
+
+        let config = DepBuildConfig {
+            activated_features: vec!["full".to_string()],
+            uses_default_features: true,
+        };
+        let line = format_dep_probe_dependency("tower", "0.5.3", &config);
+        assert!(line.contains("features = [\"full\"]"));
+        assert!(line.contains("version = \"=0.5.3\""));
     }
 }
 

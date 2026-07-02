@@ -14,7 +14,7 @@ use crate::collect::{ElicitCompleteSet, TraitPrereqs};
 use crate::inventory::{Inventory, Item, ItemKind};
 
 /// Scanned contents of the proof harness test files.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ProofHarness {
     /// Type name strings found in `assert_proofs_non_empty::<T>()` calls.
     pub non_empty_types: HashSet<String>,
@@ -118,7 +118,7 @@ impl ImplCoverageEntry {
 }
 
 /// Full impl coverage report for one source crate.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ImplCoverageReport {
     pub source_crate: String,
     pub source_version: String,
@@ -131,6 +131,7 @@ pub struct ImplCoverageReport {
 
 impl ImplCoverageReport {
     /// Count entries whose implementable elicitation-owned traits are all present.
+    #[instrument(skip(self), fields(source_crate = %self.source_crate))]
     pub fn coverage_complete_count(&self) -> usize {
         self.entries
             .iter()
@@ -139,6 +140,7 @@ impl ImplCoverageReport {
     }
 
     /// Coverage percentage based on implementable traits, not only direct `ElicitComplete`.
+    #[instrument(skip(self), fields(source_crate = %self.source_crate))]
     pub fn coverage_pct(&self) -> f32 {
         let total = self.entries.len();
         if total == 0 {
@@ -149,8 +151,14 @@ impl ImplCoverageReport {
     }
 
     /// Summary line for CLI output.
-    pub fn summary(&self) -> String {
-        let coverage_complete = self.coverage_complete_count();
+    ///
+    /// `wrapper_aware_count` overrides the coverage-complete count with one
+    /// computed by the caller using full wrapper/trenchcoat data. When `None`,
+    /// falls back to the direct-only `effective_our_traits_complete()` count.
+    #[instrument(skip(self), fields(source_crate = %self.source_crate))]
+    pub fn summary(&self, wrapper_aware_count: Option<usize>) -> String {
+        let coverage_complete =
+            wrapper_aware_count.unwrap_or_else(|| self.coverage_complete_count());
         format!(
             "{} {} ({} coverage-complete, {} direct ElicitComplete, {} missing impl, {} missing test, {} flagged concrete)",
             self.source_crate,
@@ -168,11 +176,11 @@ impl ImplCoverageReport {
 /// against the real `ElicitComplete` impl set and scanned proof harnesses.
 ///
 /// `source` is the crate being checked (std, uuid, chrono, elicitation internal…).
-/// `complete` is the set extracted from elicitation's rustdoc JSON — use
-/// [`crate::collect::collect_elicit_complete_paths`] to build it.
+/// `complete` is the set extracted from elicitation's rustdoc JSON via
+/// `collect_elicit_complete_paths`.
 /// `harness` is the scanned `proof_non_empty_test.rs` + `proof_composition_test.rs`.
 /// `prereqs_map` maps canonical type paths to their existing trait impls; built by
-/// [`crate::collect::collect_trait_prereqs`] from the dep's and elicitation's JSON.
+/// `collect_trait_prereqs` from the dep's and elicitation's JSON.
 /// `all_features_build` should be `true` when the dep was documented with
 /// `--all-features`; when `false`, missing traits may be feature-gated.
 #[instrument(skip(source, complete, harness, prereqs_map), fields(source_crate = %source.crate_name))]
@@ -279,6 +287,24 @@ fn lookup_trait_prereqs<'a>(
         return Some(prereqs);
     }
 
+    // For type aliases, fall back to the prereqs of the aliased type.
+    if let Some(target) = &item.alias_target {
+        if let Some(prereqs) = prereqs_map.get(target) {
+            return Some(prereqs);
+        }
+        // Target may itself use an internal module path — try bare-name suffix match.
+        if let Some(bare) = target.split("::").last().filter(|b| !b.is_empty()) {
+            let suffix = format!("::{bare}");
+            if let Some(entry) = prereqs_map
+                .iter()
+                .find(|(k, _)| k.ends_with(&suffix))
+                .map(|(_, v)| v)
+            {
+                return Some(entry);
+            }
+        }
+    }
+
     let root_alias = root_reexport_alias(item, source, unique_type_names)?;
     prereqs_map.get(&root_alias)
 }
@@ -304,17 +330,63 @@ fn root_reexport_alias(
 /// Determine the [`ImplStatus`] for a source type by checking the exact
 /// `ElicitComplete` impl paths extracted from elicitation's rustdoc JSON.
 ///
-/// Matching is by full qualified path (e.g. `"uuid::Uuid"`, `"elicitation::AlignSelect"`).
+/// Matching tries the full qualified path first (e.g. `"uuid::Uuid"`), then falls
+/// back to a (crate-prefix, bare-name) match to handle cases where rustdoc records
+/// an internal module path (`chrono::naive::time::NaiveTime`) that differs from the
+/// public inventory path (`chrono::NaiveTime`).  For `TypeAlias` items, also tries
+/// the aliased type's path (e.g. `chrono::Duration` → `chrono::TimeDelta`).
 fn determine_impl_status(item: &Item, complete: &ElicitCompleteSet) -> ImplStatus {
     let full_path = item.path_str();
 
     if complete.factory.contains(&full_path) {
-        ImplStatus::CompleteFactory
-    } else if complete.concrete.contains(&full_path) {
-        ImplStatus::Complete
-    } else {
-        ImplStatus::Missing
+        return ImplStatus::CompleteFactory;
     }
+    if complete.concrete.contains(&full_path) {
+        return ImplStatus::Complete;
+    }
+
+    // Fallback: same crate prefix + same bare type name, handles internal module paths.
+    let item_crate = item.path.first().map(String::as_str).unwrap_or("");
+    let item_name = item.name.as_str();
+    if !item_crate.is_empty() && !item_name.is_empty() {
+        let suffix = format!("::{item_name}");
+        if complete
+            .factory
+            .iter()
+            .any(|p| p.ends_with(&suffix) && p.split("::").next() == Some(item_crate))
+        {
+            return ImplStatus::CompleteFactory;
+        }
+        if complete
+            .concrete
+            .iter()
+            .any(|p| p.ends_with(&suffix) && p.split("::").next() == Some(item_crate))
+        {
+            return ImplStatus::Complete;
+        }
+    }
+
+    // For type aliases, check the underlying type's coverage.
+    if let Some(target) = &item.alias_target {
+        if complete.factory.contains(target) {
+            return ImplStatus::CompleteFactory;
+        }
+        if complete.concrete.contains(target) {
+            return ImplStatus::Complete;
+        }
+        // Target may use a short/internal path — try bare-name suffix match.
+        if let Some(bare) = target.split("::").last().filter(|b| !b.is_empty()) {
+            let suffix = format!("::{bare}");
+            if complete.factory.iter().any(|p| p.ends_with(&suffix)) {
+                return ImplStatus::CompleteFactory;
+            }
+            if complete.concrete.iter().any(|p| p.ends_with(&suffix)) {
+                return ImplStatus::Complete;
+            }
+        }
+    }
+
+    ImplStatus::Missing
 }
 
 /// Determine [`TestStatus`] by scanning the harness for this type's name.
@@ -386,6 +458,7 @@ mod tests {
             is_generic: false,
             lifetime_params: Vec::new(),
             type_params: Vec::new(),
+            alias_target: None,
         }
     }
 

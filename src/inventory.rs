@@ -38,6 +38,11 @@ pub struct Item {
     pub lifetime_params: Vec<String>,
     /// Type parameter names if generic, e.g. `["T", "K", "V"]`.
     pub type_params: Vec<String>,
+    /// For `TypeAlias` items: the path string of the underlying type as recorded
+    /// in rustdoc JSON (e.g. `"chrono::TimeDelta"` for `type Duration = TimeDelta`).
+    /// `None` for all non-alias items.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alias_target: Option<String>,
 }
 
 impl Item {
@@ -66,6 +71,18 @@ impl ItemKind {
     /// True for Struct, Enum, TypeAlias — the "type" items.
     pub fn is_type(self) -> bool {
         matches!(self, Self::Struct | Self::Enum | Self::TypeAlias)
+    }
+
+    /// True when this item counts toward shadow/API surface coverage (modules excluded).
+    pub fn counts_toward_api_surface(self) -> bool {
+        !matches!(self, Self::Module)
+    }
+}
+
+impl Item {
+    /// Whether this item is part of the assessable public API surface.
+    pub fn counts_toward_api_surface(&self) -> bool {
+        self.kind.counts_toward_api_surface()
     }
 }
 
