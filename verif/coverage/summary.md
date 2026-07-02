@@ -1,6 +1,6 @@
 # elicitation Coverage Summary
 
-_Generated: 2026-06-26_
+_Generated: 2026-07-02_
 
 ---
 
@@ -8,27 +8,38 @@ _Generated: 2026-06-26_
 
 | Crate | Version | Types | OurTraitsDone | MissingOurTraits | ElicitComplete | ElicitCompleteGap | ExternallyBlocked | Coverage |
 |-------|---------|------:|--------------:|-----------------:|---------------:|------------------:|------------------:|---------:|
-| `accesskit` | 0.24.0 | 30 | 27 | 3 | 27 | 0 | 0 | 90.0% |
-| `chrono` | 0.4.41 | 20 | 0 | 20 | 0 | 0 | 0 | 0.0% |
-| `csv` | 1.4.0 | 5 | 3 | 2 | 0 | 0 | 0 | 60.0% |
-| `elicitation` | 0.11.1 | 295 | 142 | 153 | 7 | 0 | 0 | 48.1% |
-| `geo` | 0.33.1 | 47 | 0 | 47 | 0 | 0 | 0 | 0.0% |
-| `geojson` | 1.0.0 | 12 | 3 | 9 | 0 | 0 | 2 | 25.0% |
+| `accesskit` | 0.24.1 | 35 | 32 | 3 | 32 | 0 | 0 | 91.4% |
+| `bevy` | 0.19.0 | 16 | 1 | 15 | 0 | 0 | 0 | 6.2% |
+| `chrono` | 0.4.41 | 42 | 36 | 6 | 6 | 0 | 0 | 85.7% |
+| `clap` | 4.6.1 | 4 | 0 | 4 | 0 | 0 | 0 | 0.0% |
+| `csv` | 1.4.0 | 28 | 5 | 23 | 0 | 0 | 0 | 17.9% |
+| `egui` | 0.35.0 | 234 | 25 | 209 | 5 | 0 | 0 | 10.7% |
+| `elicitation` | 0.11.1 | 1104 | 640 | 464 | 474 | 0 | 0 | 58.0% |
+| `geo` | 0.33.1 | 74 | 0 | 74 | 0 | 0 | 0 | 0.0% |
+| `geo-types` | 0.7.19 | 16 | 12 | 4 | 0 | 0 | 0 | 75.0% |
+| `geojson` | 1.0.0 | 20 | 7 | 13 | 0 | 0 | 6 | 35.0% |
 | `georaster` | 0.2.0 | 7 | 5 | 2 | 0 | 0 | 4 | 71.4% |
-| `jiff` | 0.2.28 | 16 | 0 | 16 | 0 | 0 | 0 | 0.0% |
-| `proj` | 0.31.0 | 37 | 0 | 37 | 0 | 0 | 0 | 0.0% |
-| `redb` | 4.1.0 | 1 | 0 | 1 | 0 | 0 | 0 | 0.0% |
-| `regex` | 1.12.3 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% |
-| `reqwest` | 0.13.4 | 22 | 13 | 9 | 1 | 0 | 9 | 59.1% |
-| `rstar` | 0.13.0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% |
-| `serde_json` | 1.0.150 | 21 | 1 | 20 | 1 | 0 | 0 | 4.8% |
-| `time` | 0.3.47 | 35 | 0 | 35 | 0 | 0 | 0 | 0.0% |
-| `toml` | 1.1.2+spec-1.1.0 | 12 | 1 | 11 | 0 | 0 | 0 | 8.3% |
-| `url` | 2.5.8 | 6 | 1 | 5 | 1 | 0 | 0 | 16.7% |
-| `uuid` | 1.23.2 | 10 | 1 | 9 | 1 | 0 | 0 | 10.0% |
-| `wkb` | 0.9.2 | 4 | 0 | 4 | 0 | 0 | 0 | 0.0% |
-| `wkt` | 0.14.0 | 5 | 3 | 2 | 0 | 0 | 0 | 60.0% |
-| **Total** | | **585** | **200** | **385** | **38** | **0** | **15** | **34.2%** |
+| `jiff` | 0.2.28 | 90 | 3 | 87 | 3 | 0 | 0 | 3.3% |
+| `proj` | 0.31.0 | 48 | 1 | 47 | 0 | 0 | 0 | 2.1% |
+| `ratatui` | 0.30.0 | 65 | 0 | 65 | 0 | 0 | 0 | 0.0% |
+| `redb` | 4.1.0 | 41 | 5 | 36 | 0 | 0 | 0 | 12.2% |
+| `regex` | 1.12.3 | 1 | 0 | 1 | 0 | 0 | 0 | 0.0% |
+| `reqwest` | 0.13.4 | 36 | 25 | 11 | 1 | 0 | 15 | 69.4% |
+| `rstar` | 0.13.0 | 17 | 3 | 14 | 0 | 0 | 0 | 17.6% |
+| `serde` | 1.0.228 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% |
+| `serde_json` | 1.0.150 | 26 | 1 | 25 | 1 | 0 | 0 | 3.8% |
+| `sqlx` | 0.8.6 | 36 | 0 | 36 | 0 | 0 | 0 | 0.0% |
+| `time` | 0.3.47 | 60 | 2 | 58 | 0 | 0 | 2 | 3.3% |
+| `tokio` | 1.52.3 | 147 | 0 | 147 | 0 | 0 | 0 | 0.0% |
+| `toml` | 1.1.2+spec-1.1.0 | 31 | 3 | 28 | 0 | 0 | 0 | 9.7% |
+| `tower` | 0.5.3 | 108 | 0 | 108 | 0 | 0 | 0 | 0.0% |
+| `url` | 2.5.8 | 13 | 2 | 11 | 1 | 0 | 0 | 15.4% |
+| `uuid` | 1.23.2 | 13 | 1 | 12 | 1 | 0 | 0 | 7.7% |
+| `wgpu` | 29.0.3 | 207 | 0 | 207 | 0 | 0 | 0 | 0.0% |
+| `winit` | 0.30.13 | 74 | 8 | 66 | 0 | 0 | 0 | 10.8% |
+| `wkb` | 0.9.2 | 17 | 3 | 14 | 0 | 0 | 0 | 17.6% |
+| `wkt` | 0.14.0 | 15 | 11 | 4 | 0 | 0 | 0 | 73.3% |
+| **Total** | | **2625** | **831** | **1794** | **524** | **0** | **27** | **31.7%** |
 
 `OurTraitsDone` counts effective trait coverage. A trait counts when it is satisfied either directly on the target type or indirectly via a wrapper that deductively covers that target. Lifetime-bound types such as `Pixels<'a, R>` are still not expected to implement `Elicitation` or `ElicitIntrospect` directly because `Elicitation` requires `'static`.
 
@@ -40,10 +51,10 @@ _Generated: 2026-06-26_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| MissingOurTraits | 385 | Missing one or more elicitation-owned support traits |
+| MissingOurTraits | 1794 | Missing one or more elicitation-owned support traits |
 | ReadyForElicitComplete | 0 | All prerequisites present; only `impl ElicitComplete` is missing |
 | FeatureGatedExternal | 0 | Missing external serde/schemars traits may be unlockable with more features |
-| **Total** | **385** | |
+| **Total** | **1794** | |
 
 ---
 
@@ -51,55 +62,108 @@ _Generated: 2026-06-26_
 
 | Upstream | Version | Shadow Crate | Covered | Drifted | Total | VerificationGaps | Coverage |
 |----------|---------|-------------|--------:|--------:|------:|-----------------:|---------:|
-| `accesskit` | 0.24.0 | `elicit_accesskit` | 1 | 0 | 33 | 1 | 3.0% |
-| `axum` | 0.8.9 | `elicit_axum` | 0 | 0 | 123 | 0 | 0.0% |
-| `bevy` | 0.19.0 | `elicit_bevy` | 10 | 1 | 137 | 0 | 8.0% |
-| `chrono` | 0.4.41 | `elicit_chrono` | 0 | 0 | 26 | 0 | 0.0% |
-| `csv` | 1.4.0 | `elicit_csv` | 2 | 2 | 10 | 0 | 40.0% |
-| `egui` | 0.34.3 | `elicit_egui` | 4 | 1 | 244 | 5 | 2.0% |
-| `geo` | 0.33.1 | `elicit_geo` | 0 | 0 | 149 | 0 | 0.0% |
-| `geojson` | 1.0.0 | `elicit_geojson` | 4 | 0 | 35 | 4 | 11.4% |
-| `georaster` | 0.2.0 | `elicit_georaster` | 0 | 0 | 7 | 0 | 0.0% |
-| `jiff` | 0.2.28 | `elicit_jiff` | 0 | 0 | 60 | 0 | 0.0% |
-| `proj` | 0.31.0 | `elicit_proj` | 0 | 0 | 76 | 0 | 0.0% |
-| `ratatui` | 0.30.0 | `elicit_ratatui` | 0 | 0 | 2 | 0 | 0.0% |
-| `redb` | 4.1.0 | `elicit_redb` | 0 | 0 | 1 | 0 | 0.0% |
-| `regex` | 1.12.3 | `elicit_regex` | 0 | 0 | 1 | 0 | 0.0% |
-| `reqwest` | 0.13.4 | `elicit_reqwest` | 1 | 0 | 33 | 1 | 3.0% |
-| `rstar` | 0.13.0 | `elicit_rstar` | 0 | 0 | 0 | 0 | 100.0% |
-| `serde` | 1.0.228 | `elicit_serde` | 0 | 0 | 1 | 0 | 0.0% |
-| `serde_json` | 1.0.150 | `elicit_serde_json` | 1 | 0 | 37 | 1 | 2.7% |
-| `sqlx` | 0.8.6 | `elicit_sqlx` | 0 | 0 | 23 | 0 | 0.0% |
-| `time` | 0.3.47 | `elicit_time` | 0 | 0 | 78 | 0 | 0.0% |
-| `tokio` | 1.52.3 | `elicit_tokio` | 0 | 0 | 52 | 0 | 0.0% |
-| `toml` | 1.1.2+spec-1.1.0 | `elicit_toml` | 0 | 0 | 20 | 0 | 0.0% |
+| `accesskit` | 0.24.1 | `elicit_accesskit` | 31 | 0 | 38 | 31 | 81.6% |
+| `axum` | 0.8.9 | `elicit_axum` | 0 | 0 | 190 | 0 | 0.0% |
+| `bevy` | 0.19.0 | `elicit_bevy` | 10 | 3 | 172 | 12 | 7.6% |
+| `chrono` | 0.4.41 | `elicit_chrono` | 3 | 0 | 62 | 3 | 4.8% |
+| `clap` | 4.6.1 | `elicit_clap` | 0 | 0 | 4 | 0 | 0.0% |
+| `csv` | 1.4.0 | `elicit_csv` | 2 | 2 | 33 | 0 | 12.1% |
+| `egui` | 0.35.0 | `elicit_egui` | 5 | 1 | 310 | 6 | 1.9% |
+| `geo` | 0.33.1 | `elicit_geo` | 0 | 0 | 199 | 0 | 0.0% |
+| `geo-types` | 0.7.19 | `elicit_geo_types` | 12 | 0 | 24 | 12 | 50.0% |
+| `geojson` | 1.0.0 | `elicit_geojson` | 10 | 0 | 44 | 10 | 22.7% |
+| `georaster` | 0.2.0 | `elicit_georaster` | 5 | 0 | 7 | 5 | 71.4% |
+| `jiff` | 0.2.28 | `elicit_jiff` | 2 | 1 | 136 | 3 | 2.2% |
+| `proj` | 0.31.0 | `elicit_proj` | 0 | 0 | 89 | 0 | 0.0% |
+| `ratatui` | 0.30.0 | `elicit_ratatui` | 28 | 2 | 74 | 30 | 40.5% |
+| `redb` | 4.1.0 | `elicit_redb` | 15 | 0 | 51 | 15 | 29.4% |
+| `regex` | 1.12.3 | `elicit_regex` | 0 | 0 | 2 | 0 | 0.0% |
+| `reqwest` | 0.13.4 | `elicit_reqwest` | 29 | 1 | 50 | 25 | 60.0% |
+| `rstar` | 0.13.0 | `elicit_rstar` | 3 | 0 | 25 | 1 | 12.0% |
+| `serde` | 1.0.228 | `elicit_serde` | 1 | 3 | 5 | 0 | 80.0% |
+| `serde_json` | 1.0.150 | `elicit_serde_json` | 1 | 0 | 44 | 1 | 2.3% |
+| `sqlx` | 0.8.6 | `elicit_sqlx` | 5 | 2 | 81 | 6 | 8.6% |
+| `time` | 0.3.47 | `elicit_time` | 2 | 0 | 117 | 2 | 1.7% |
+| `tokio` | 1.52.3 | `elicit_tokio` | 6 | 2 | 225 | 6 | 3.6% |
+| `toml` | 1.1.2+spec-1.1.0 | `elicit_toml` | 0 | 0 | 39 | 0 | 0.0% |
+| `tower` | 0.5.3 | `elicit_tower` | 0 | 0 | 130 | 0 | 0.0% |
 | `uom` | 0.38.0 | `elicit_uom` | 0 | 0 | 3888 | 0 | 0.0% |
-| `url` | 2.5.8 | `elicit_url` | 0 | 0 | 8 | 0 | 0.0% |
-| `uuid` | 1.23.2 | `elicit_uuid` | 0 | 0 | 15 | 0 | 0.0% |
-| `wgpu` | 29.0.3 | `elicit_wgpu` | 0 | 0 | 119 | 0 | 0.0% |
-| `winit` | 0.30.13 | `elicit_winit` | 1 | 0 | 91 | 1 | 1.1% |
-| `wkb` | 0.9.2 | `elicit_wkb` | 0 | 0 | 16 | 0 | 0.0% |
-| `wkt` | 0.14.0 | `elicit_wkt` | 0 | 1 | 27 | 0 | 3.7% |
+| `url` | 2.5.8 | `elicit_url` | 1 | 0 | 15 | 1 | 6.7% |
+| `uuid` | 1.23.2 | `elicit_uuid` | 1 | 0 | 18 | 1 | 5.6% |
+| `wgpu` | 29.0.3 | `elicit_wgpu` | 0 | 0 | 238 | 0 | 0.0% |
+| `winit` | 0.30.13 | `elicit_winit` | 2 | 0 | 98 | 2 | 2.0% |
+| `wkb` | 0.9.2 | `elicit_wkb` | 30 | 4 | 51 | 11 | 66.7% |
+| `wkt` | 0.14.0 | `elicit_wkt` | 9 | 2 | 50 | 9 | 22.0% |
 
 ### Shadow Gaps
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| Missing | 5283 | Upstream public item not yet shadowed |
-| Drifted | 5 | Probable rename or naming drift in the shadow crate |
-| PossiblyStale | 801 | Shadow item with no matching upstream — needs audit |
-| InfrastructureExtra | 458 | Shadow-only infrastructure item — expected |
-| ShadowVerificationGap | 13 | Matched shadow type exists but is not yet `ElicitComplete`-ready |
-| **Total** | **6560** | |
+| Missing | 6273 | Upstream public item not yet shadowed |
+| Drifted | 23 | Probable rename or naming drift in the shadow crate |
+| PossiblyStale | 1151 | Shadow item with no matching upstream — needs audit |
+| InfrastructureExtra | 1096 | Shadow-only infrastructure item — expected |
+| ShadowVerificationGap | 192 | Matched shadow type exists but is not yet `ElicitComplete`-ready |
+| **Total** | **8735** | |
 
 ### Skipped Shadow Crates
 
 | Upstream | Shadow Crate | Error |
 |----------|--------------|-------|
-| `clap` | `elicit_clap` | elicit_doc: cargo invocation failed: cargo rustdoc for dep clap exited with exit status: 101 at src/collect.rs:515 |
-| `geo-types` | `elicit_geo_types` | elicit_doc: cargo invocation failed: resolved dependency edge `geo-types` for `elicit_geo_types` not found while locating `geo-types` at src/collect.rs:1114 |
-| `leptos` | `elicit_leptos` | elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect.rs:1103 |
-| `polars` | `elicit_polars` | elicit_doc: cargo invocation failed: cargo rustdoc for dep polars exited with exit status: 101 at src/collect.rs:515 |
-| `surrealdb-types` | `elicit_surrealdb` | elicit_doc: cargo invocation failed: workspace package `elicit_surrealdb` not found in cargo metadata at src/collect.rs:1080 |
-| `tower` | `elicit_tower` | elicit_doc: cargo invocation failed: cargo rustdoc for dep tower exited with exit status: 101 at src/collect.rs:515 |
+| `leptos` | `elicit_leptos` | elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect.rs:1452 |
+| `polars` | `elicit_polars` | elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect.rs:1548 |
+| `surrealdb-types` | `elicit_surrealdb` | elicit_doc: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:299 |
+
+## Target Support (core + shadow)
+
+Each row is one upstream crate from `TRACKED_TARGETS`: core impl coverage and the matching `elicit_*` shadow mirror share the same target version.
+
+### Workspace members not in `TRACKED_TARGETS`
+
+`elicit_proofs`, `elicit_std`
+
+### Shadow-only targets (not wired in elicitation)
+
+- `axum` ↔ `elicit_axum` (122 types via shadow inventory)
+- `uom` ↔ `elicit_uom` (3381 types via shadow inventory)
+
+### Per upstream target
+
+| Upstream | Shadow | Core impl | Types | Status | OurTraitsDone | Wrapper-covered | Core coverage |
+|----------|--------|-----------|------:|--------|--------------:|----------------:|--------------:|
+| `accesskit` | `elicit_accesskit` | yes | 35 | CoreTracked | 32 | 0 | 91.4% |
+| `axum` | `elicit_axum` | no | 122 | ShadowOnly | — | 0 | 0.0% |
+| `bevy` | `elicit_bevy` | yes | 16 | CoreTracked | 1 | 1 | 6.2% |
+| `chrono` | `elicit_chrono` | yes | 42 | CoreTracked | 35 | 11 | 83.3% |
+| `clap` | `elicit_clap` | yes | 4 | CoreTracked | 0 | 0 | 0.0% |
+| `csv` | `elicit_csv` | yes | 28 | CoreTracked | 3 | 3 | 10.7% |
+| `egui` | `elicit_egui` | yes | 234 | CoreTracked | 19 | 14 | 8.1% |
+| `geo` | `elicit_geo` | yes | 74 | CoreTracked | 0 | 0 | 0.0% |
+| `geo-types` | `elicit_geo_types` | yes | 16 | CoreTracked | 1 | 1 | 6.2% |
+| `geojson` | `elicit_geojson` | yes | 20 | CoreTracked | 7 | 1 | 35.0% |
+| `georaster` | `elicit_georaster` | yes | 7 | CoreTracked | 5 | 0 | 71.4% |
+| `jiff` | `elicit_jiff` | yes | 90 | CoreTracked | 3 | 0 | 3.3% |
+| `leptos` | `elicit_leptos` | no | 0 | Missing | — | 0 | 0.0% |
+| `polars` | `elicit_polars` | no | 0 | Missing | — | 0 | 0.0% |
+| `proj` | `elicit_proj` | yes | 48 | CoreTracked | 0 | 0 | 0.0% |
+| `ratatui` | `elicit_ratatui` | yes | 65 | CoreTracked | 0 | 0 | 0.0% |
+| `redb` | `elicit_redb` | yes | 41 | CoreTracked | 0 | 0 | 0.0% |
+| `regex` | `elicit_regex` | yes | 1 | CoreTracked | 0 | 0 | 0.0% |
+| `reqwest` | `elicit_reqwest` | yes | 36 | CoreTracked | 21 | 6 | 58.3% |
+| `rstar` | `elicit_rstar` | yes | 17 | CoreTracked | 0 | 0 | 0.0% |
+| `serde` | `elicit_serde` | yes | 0 | CoreTracked | 0 | 0 | 0.0% |
+| `serde_json` | `elicit_serde_json` | yes | 26 | CoreTracked | 1 | 0 | 3.8% |
+| `sqlx` | `elicit_sqlx` | yes | 36 | CoreTracked | 0 | 0 | 0.0% |
+| `surrealdb-types` | `elicit_surrealdb` | no | 0 | Missing | — | 0 | 0.0% |
+| `time` | `elicit_time` | yes | 60 | CoreTracked | 2 | 0 | 3.3% |
+| `tokio` | `elicit_tokio` | yes | 147 | CoreTracked | 0 | 0 | 0.0% |
+| `toml` | `elicit_toml` | yes | 31 | CoreTracked | 0 | 0 | 0.0% |
+| `tower` | `elicit_tower` | yes | 108 | CoreTracked | 0 | 0 | 0.0% |
+| `uom` | `elicit_uom` | no | 3381 | ShadowOnly | — | 0 | 0.0% |
+| `url` | `elicit_url` | yes | 13 | CoreTracked | 2 | 1 | 15.4% |
+| `uuid` | `elicit_uuid` | yes | 13 | CoreTracked | 1 | 1 | 7.7% |
+| `wgpu` | `elicit_wgpu` | yes | 207 | CoreTracked | 0 | 0 | 0.0% |
+| `winit` | `elicit_winit` | yes | 74 | CoreTracked | 7 | 7 | 9.5% |
+| `wkb` | `elicit_wkb` | yes | 17 | CoreTracked | 0 | 0 | 0.0% |
+| `wkt` | `elicit_wkt` | yes | 15 | CoreTracked | 3 | 3 | 20.0% |
 

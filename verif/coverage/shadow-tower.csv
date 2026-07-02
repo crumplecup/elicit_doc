@@ -1,105 +1,210 @@
-item_path,item_kind,status,shadow_item,drift_confidence,shadow_elicit_impl,shadow_can_be_direct,shadow_missing_external_traits,shadow_missing_our_traits,notes
-elicit_tower,Module,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::BalanceDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::BalanceIdResult,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::LoadIdResult,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::P2cNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::PeakEwmaNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::PendingRequestsNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::TowerBalanceCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::TowerBalancePlugin,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::TowerLoadCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::_elicit_compat_TowerBalanceCreated::TowerBalanceCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::balance::_elicit_compat_TowerLoadCreated::TowerLoadCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::BuilderAddLayerParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::BuilderBuildParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::BuilderDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::BuilderIdResult,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::BuilderNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::TowerBuilderPlugin,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::TowerServiceBuilderCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::TowerServiceBuilderDone,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::TowerServiceBuilderLayerAdded,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::_elicit_compat_TowerServiceBuilderCreated::TowerServiceBuilderCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::_elicit_compat_TowerServiceBuilderDone::TowerServiceBuilderDoneStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::builder::_elicit_compat_TowerServiceBuilderLayerAdded::TowerServiceBuilderLayerAddedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::CompressionLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::CorsLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::DecompressionLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::HttpLayerDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::HttpTimeoutLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::NormalizePathLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::PropagateHeaderLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::SensitiveRequestHeadersLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::SensitiveResponseHeadersLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::SetRequestHeaderLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::SetResponseHeaderLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::SetStatusLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::TowerHttpLayerCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::TowerHttpPlugin,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::ValidateRequestHeaderLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::http::_elicit_compat_TowerHttpLayerCreated::TowerHttpLayerCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::BufferLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::ConcurrencyLimitLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::LayerDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::LayerIdResult,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::LoadShedLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::RateLimitLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::RateNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::SpawnReadyLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::TimeoutLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::TowerLayerCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::TowerLimitPlugin,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::TowerRateCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::_elicit_compat_TowerLayerCreated::TowerLayerCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::limit::_elicit_compat_TowerRateCreated::TowerRateCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::BackoffDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::BackoffNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::BudgetDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::BudgetNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::FilterLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::RetryLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::TowerBackoffCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::TowerBudgetCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::TowerRetryLayerCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::TowerRetryPlugin,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::_elicit_compat_TowerBackoffCreated::TowerBackoffCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::_elicit_compat_TowerBudgetCreated::TowerBudgetCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::retry::_elicit_compat_TowerRetryLayerCreated::TowerRetryLayerCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::steer::SteerDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::steer::SteerIdResult,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::steer::SteerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::steer::TowerSteerCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::steer::TowerSteerPlugin,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::steer::_elicit_compat_TowerSteerCreated::TowerSteerCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::AndThenLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::BoxCloneServiceNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::BoxServiceDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::BoxServiceNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::MapErrLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::MapRequestLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::MapResponseLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::MapResultLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::ServiceIdResult,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::ThenLayerNewParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::TowerBoxServiceCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::TowerUtilLayerCreated,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::TowerUtilPlugin,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::UtilLayerDescribeParams,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::UtilLayerIdResult,Struct,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::_elicit_compat_TowerBoxServiceCreated::TowerBoxServiceCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-elicit_tower::util::_elicit_compat_TowerUtilLayerCreated::TowerUtilLayerCreatedStyle,Enum,Extra,,,,,,,"in shadow, not in target"
-tower,Module,Missing,,,,,,,
-tower::BoxError,TypeAlias,Missing,,,,,,,
-tower::builder,Module,Missing,,,,,,,
-tower::builder::ServiceBuilder,Struct,Missing,,,,,,,
-tower::layer,Module,Missing,,,,,,,
-tower::layer::util,Module,Missing,,,,,,,
-tower_layer,Module,Missing,,,,,,,
-tower_layer::Layer,Trait,Missing,,,,,,,
-tower_layer::identity::Identity,Struct,Missing,,,,,,,
-tower_layer::layer_fn::LayerFn,Struct,Missing,,,,,,,
-tower_layer::layer_fn::layer_fn,Function,Missing,,,,,,,
-tower_layer::stack::Stack,Struct,Missing,,,,,,,
-tower_service,Module,Missing,,,,,,,
-tower_service::Service,Trait,Missing,,,,,,,
+item_path,item_kind,api_family,status,coverage_kind,primary_gap_kind,shadow_item,drift_confidence,shadow_elicit_impl,verification_gap,verification_ready,shadow_can_be_direct,shadow_missing_external_traits,shadow_missing_our_traits,action,notes
+equivalent::Equivalent,Trait,equivalent::Equivalent,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `equivalent::Equivalent` so the full public API surface is represented,
+tokio::sync::semaphore::Semaphore,Struct,tokio::sync::semaphore,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tokio::sync::semaphore::Semaphore` and make the new wrapper `ElicitComplete`,
+tower::BoxError,TypeAlias,tower::BoxError,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::BoxError` and make the new wrapper `ElicitComplete`,
+tower::Layer,Trait,tower::Layer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::Layer` so the full public API surface is represented,
+tower::MakeService,Trait,tower::MakeService,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::MakeService` so the full public API surface is represented,
+tower::Service,Trait,tower::Service,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::Service` so the full public API surface is represented,
+tower::ServiceBuilder,Struct,tower::ServiceBuilder,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::ServiceBuilder` and make the new wrapper `ElicitComplete`,
+tower::ServiceExt,Trait,tower::ServiceExt,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::ServiceExt` so the full public API surface is represented,
+tower::balance::error::Discover,Struct,tower::balance::error,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::balance::error::Discover` and make the new wrapper `ElicitComplete`,
+tower::balance::p2c::Balance,Struct,tower::balance::p2c,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::balance::p2c::Balance` and make the new wrapper `ElicitComplete`,
+tower::balance::p2c::MakeBalance,Struct,tower::balance::p2c,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::balance::p2c::MakeBalance` and make the new wrapper `ElicitComplete`,
+tower::balance::p2c::MakeBalanceLayer,Struct,tower::balance::p2c,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::balance::p2c::MakeBalanceLayer` and make the new wrapper `ElicitComplete`,
+tower::balance::p2c::MakeFuture,Struct,tower::balance::p2c,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::balance::p2c::MakeFuture` and make the new wrapper `ElicitComplete`,
+tower::buffer::Buffer,Struct,tower::buffer::Buffer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::buffer::Buffer` and make the new wrapper `ElicitComplete`,
+tower::buffer::BufferLayer,Struct,tower::buffer::BufferLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::buffer::BufferLayer` and make the new wrapper `ElicitComplete`,
+tower::buffer::error::Closed,Struct,tower::buffer::error,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::buffer::error::Closed` and make the new wrapper `ElicitComplete`,
+tower::buffer::error::ServiceError,Struct,tower::buffer::error,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::buffer::error::ServiceError` and make the new wrapper `ElicitComplete`,
+tower::buffer::future::ResponseFuture,Struct,tower::buffer::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::buffer::future::ResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::discover::Change,Enum,tower::discover::Change,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::discover::Change` and make the new wrapper `ElicitComplete`,
+tower::discover::Discover,Trait,tower::discover::Discover,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::discover::Discover` so the full public API surface is represented,
+tower::discover::ServiceList,Struct,tower::discover::ServiceList,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::discover::ServiceList` and make the new wrapper `ElicitComplete`,
+tower::filter::AsyncFilter,Struct,tower::filter::AsyncFilter,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::filter::AsyncFilter` and make the new wrapper `ElicitComplete`,
+tower::filter::AsyncFilterLayer,Struct,tower::filter::AsyncFilterLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::filter::AsyncFilterLayer` and make the new wrapper `ElicitComplete`,
+tower::filter::AsyncPredicate,Trait,tower::filter::AsyncPredicate,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::filter::AsyncPredicate` so the full public API surface is represented,
+tower::filter::Filter,Struct,tower::filter::Filter,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::filter::Filter` and make the new wrapper `ElicitComplete`,
+tower::filter::FilterLayer,Struct,tower::filter::FilterLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::filter::FilterLayer` and make the new wrapper `ElicitComplete`,
+tower::filter::Predicate,Trait,tower::filter::Predicate,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::filter::Predicate` so the full public API surface is represented,
+tower::filter::future::AsyncResponseFuture,Struct,tower::filter::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::filter::future::AsyncResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::filter::future::ResponseFuture,Struct,tower::filter::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::filter::future::ResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::hedge::Future,Struct,tower::hedge::Future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::hedge::Future` and make the new wrapper `ElicitComplete`,
+tower::hedge::Hedge,Struct,tower::hedge::Hedge,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::hedge::Hedge` and make the new wrapper `ElicitComplete`,
+tower::hedge::Policy,Trait,tower::hedge::Policy,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::hedge::Policy` so the full public API surface is represented,
+tower::layer::LayerFn,Struct,tower::layer::LayerFn,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::layer::LayerFn` and make the new wrapper `ElicitComplete`,
+tower::layer::layer_fn,Function,tower::layer::layer_fn,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::layer::layer_fn` so the full public API surface is represented,
+tower::layer::util::Identity,Struct,tower::layer::util,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::layer::util::Identity` and make the new wrapper `ElicitComplete`,
+tower::layer::util::Stack,Struct,tower::layer::util,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::layer::util::Stack` and make the new wrapper `ElicitComplete`,
+tower::limit::ConcurrencyLimit,Struct,tower::limit::ConcurrencyLimit,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::limit::ConcurrencyLimit` and make the new wrapper `ElicitComplete`,
+tower::limit::ConcurrencyLimitLayer,Struct,tower::limit::ConcurrencyLimitLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::limit::ConcurrencyLimitLayer` and make the new wrapper `ElicitComplete`,
+tower::limit::GlobalConcurrencyLimitLayer,Struct,tower::limit::GlobalConcurrencyLimitLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::limit::GlobalConcurrencyLimitLayer` and make the new wrapper `ElicitComplete`,
+tower::limit::RateLimit,Struct,tower::limit::RateLimit,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::limit::RateLimit` and make the new wrapper `ElicitComplete`,
+tower::limit::RateLimitLayer,Struct,tower::limit::RateLimitLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::limit::RateLimitLayer` and make the new wrapper `ElicitComplete`,
+tower::limit::concurrency::future::ResponseFuture,Struct,tower::limit::concurrency,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::limit::concurrency::future::ResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::limit::rate::Rate,Struct,tower::limit::rate,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::limit::rate::Rate` and make the new wrapper `ElicitComplete`,
+tower::load::CompleteOnResponse,Struct,tower::load::CompleteOnResponse,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::CompleteOnResponse` and make the new wrapper `ElicitComplete`,
+tower::load::Constant,Struct,tower::load::Constant,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::Constant` and make the new wrapper `ElicitComplete`,
+tower::load::Load,Trait,tower::load::Load,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::load::Load` so the full public API surface is represented,
+tower::load::PeakEwma,Struct,tower::load::PeakEwma,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::PeakEwma` and make the new wrapper `ElicitComplete`,
+tower::load::PeakEwmaDiscover,Struct,tower::load::PeakEwmaDiscover,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::PeakEwmaDiscover` and make the new wrapper `ElicitComplete`,
+tower::load::PendingRequests,Struct,tower::load::PendingRequests,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::PendingRequests` and make the new wrapper `ElicitComplete`,
+tower::load::PendingRequestsDiscover,Struct,tower::load::PendingRequestsDiscover,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::PendingRequestsDiscover` and make the new wrapper `ElicitComplete`,
+tower::load::TrackCompletion,Trait,tower::load::TrackCompletion,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::load::TrackCompletion` so the full public API surface is represented,
+tower::load::completion::TrackCompletionFuture,Struct,tower::load::completion,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::completion::TrackCompletionFuture` and make the new wrapper `ElicitComplete`,
+tower::load::peak_ewma::Cost,Struct,tower::load::peak_ewma,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::peak_ewma::Cost` and make the new wrapper `ElicitComplete`,
+tower::load::peak_ewma::Handle,Struct,tower::load::peak_ewma,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::peak_ewma::Handle` and make the new wrapper `ElicitComplete`,
+tower::load::pending_requests::Count,Struct,tower::load::pending_requests,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::pending_requests::Count` and make the new wrapper `ElicitComplete`,
+tower::load::pending_requests::Handle,Struct,tower::load::pending_requests,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load::pending_requests::Handle` and make the new wrapper `ElicitComplete`,
+tower::load_shed::LoadShed,Struct,tower::load_shed::LoadShed,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load_shed::LoadShed` and make the new wrapper `ElicitComplete`,
+tower::load_shed::LoadShedLayer,Struct,tower::load_shed::LoadShedLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load_shed::LoadShedLayer` and make the new wrapper `ElicitComplete`,
+tower::load_shed::error::Overloaded,Struct,tower::load_shed::error,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load_shed::error::Overloaded` and make the new wrapper `ElicitComplete`,
+tower::load_shed::future::ResponseFuture,Struct,tower::load_shed::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::load_shed::future::ResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::make::AsService,Struct,tower::make::AsService,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::make::AsService` and make the new wrapper `ElicitComplete`,
+tower::make::IntoService,Struct,tower::make::IntoService,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::make::IntoService` and make the new wrapper `ElicitComplete`,
+tower::make::MakeConnection,Trait,tower::make::MakeConnection,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::make::MakeConnection` so the full public API surface is represented,
+tower::make::Shared,Struct,tower::make::Shared,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::make::Shared` and make the new wrapper `ElicitComplete`,
+tower::make::future::SharedFuture,Struct,tower::make::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::make::future::SharedFuture` and make the new wrapper `ElicitComplete`,
+tower::ready_cache::ReadyCache,Struct,tower::ready_cache::ReadyCache,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::ready_cache::ReadyCache` and make the new wrapper `ElicitComplete`,
+tower::ready_cache::error::Failed,Struct,tower::ready_cache::error,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::ready_cache::error::Failed` and make the new wrapper `ElicitComplete`,
+tower::reconnect::Reconnect,Struct,tower::reconnect::Reconnect,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::reconnect::Reconnect` and make the new wrapper `ElicitComplete`,
+tower::reconnect::ResponseFuture,Struct,tower::reconnect::ResponseFuture,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::reconnect::ResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::retry::Policy,Trait,tower::retry::Policy,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::retry::Policy` so the full public API surface is represented,
+tower::retry::Retry,Struct,tower::retry::Retry,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::retry::Retry` and make the new wrapper `ElicitComplete`,
+tower::retry::RetryLayer,Struct,tower::retry::RetryLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::retry::RetryLayer` and make the new wrapper `ElicitComplete`,
+tower::retry::backoff::Backoff,Trait,tower::retry::backoff,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::retry::backoff::Backoff` so the full public API surface is represented,
+tower::retry::backoff::ExponentialBackoff,Struct,tower::retry::backoff,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::retry::backoff::ExponentialBackoff` and make the new wrapper `ElicitComplete`,
+tower::retry::backoff::ExponentialBackoffMaker,Struct,tower::retry::backoff,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::retry::backoff::ExponentialBackoffMaker` and make the new wrapper `ElicitComplete`,
+tower::retry::backoff::InvalidBackoff,Struct,tower::retry::backoff,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::retry::backoff::InvalidBackoff` and make the new wrapper `ElicitComplete`,
+tower::retry::backoff::MakeBackoff,Trait,tower::retry::backoff,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::retry::backoff::MakeBackoff` so the full public API surface is represented,
+tower::retry::budget::Budget,Trait,tower::retry::budget,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::retry::budget::Budget` so the full public API surface is represented,
+tower::retry::budget::TpsBudget,Struct,tower::retry::budget,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::retry::budget::TpsBudget` and make the new wrapper `ElicitComplete`,
+tower::retry::future::ResponseFuture,Struct,tower::retry::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::retry::future::ResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::service_fn,Function,tower::service_fn,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::service_fn` so the full public API surface is represented,
+tower::spawn_ready::SpawnReady,Struct,tower::spawn_ready::SpawnReady,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::spawn_ready::SpawnReady` and make the new wrapper `ElicitComplete`,
+tower::spawn_ready::SpawnReadyLayer,Struct,tower::spawn_ready::SpawnReadyLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::spawn_ready::SpawnReadyLayer` and make the new wrapper `ElicitComplete`,
+tower::spawn_ready::future::ResponseFuture,Struct,tower::spawn_ready::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::spawn_ready::future::ResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::steer::Picker,Trait,tower::steer::Picker,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::steer::Picker` so the full public API surface is represented,
+tower::steer::Steer,Struct,tower::steer::Steer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::steer::Steer` and make the new wrapper `ElicitComplete`,
+tower::timeout::Timeout,Struct,tower::timeout::Timeout,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::timeout::Timeout` and make the new wrapper `ElicitComplete`,
+tower::timeout::TimeoutLayer,Struct,tower::timeout::TimeoutLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::timeout::TimeoutLayer` and make the new wrapper `ElicitComplete`,
+tower::timeout::error::Elapsed,Struct,tower::timeout::error,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::timeout::error::Elapsed` and make the new wrapper `ElicitComplete`,
+tower::timeout::future::ResponseFuture,Struct,tower::timeout::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::timeout::future::ResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::util::AndThen,Struct,tower::util::AndThen,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::AndThen` and make the new wrapper `ElicitComplete`,
+tower::util::AndThenLayer,Struct,tower::util::AndThenLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::AndThenLayer` and make the new wrapper `ElicitComplete`,
+tower::util::BoxCloneService,Struct,tower::util::BoxCloneService,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::BoxCloneService` and make the new wrapper `ElicitComplete`,
+tower::util::BoxCloneServiceLayer,Struct,tower::util::BoxCloneServiceLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::BoxCloneServiceLayer` and make the new wrapper `ElicitComplete`,
+tower::util::BoxCloneSyncService,Struct,tower::util::BoxCloneSyncService,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::BoxCloneSyncService` and make the new wrapper `ElicitComplete`,
+tower::util::BoxCloneSyncServiceLayer,Struct,tower::util::BoxCloneSyncServiceLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::BoxCloneSyncServiceLayer` and make the new wrapper `ElicitComplete`,
+tower::util::BoxLayer,Struct,tower::util::BoxLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::BoxLayer` and make the new wrapper `ElicitComplete`,
+tower::util::BoxService,Struct,tower::util::BoxService,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::BoxService` and make the new wrapper `ElicitComplete`,
+tower::util::CallAll,Struct,tower::util::CallAll,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::CallAll` and make the new wrapper `ElicitComplete`,
+tower::util::CallAllUnordered,Struct,tower::util::CallAllUnordered,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::CallAllUnordered` and make the new wrapper `ElicitComplete`,
+tower::util::Either,Enum,tower::util::Either,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::Either` and make the new wrapper `ElicitComplete`,
+tower::util::FutureService,Struct,tower::util::FutureService,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::FutureService` and make the new wrapper `ElicitComplete`,
+tower::util::MapErr,Struct,tower::util::MapErr,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapErr` and make the new wrapper `ElicitComplete`,
+tower::util::MapErrLayer,Struct,tower::util::MapErrLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapErrLayer` and make the new wrapper `ElicitComplete`,
+tower::util::MapFuture,Struct,tower::util::MapFuture,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapFuture` and make the new wrapper `ElicitComplete`,
+tower::util::MapFutureLayer,Struct,tower::util::MapFutureLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapFutureLayer` and make the new wrapper `ElicitComplete`,
+tower::util::MapRequest,Struct,tower::util::MapRequest,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapRequest` and make the new wrapper `ElicitComplete`,
+tower::util::MapRequestLayer,Struct,tower::util::MapRequestLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapRequestLayer` and make the new wrapper `ElicitComplete`,
+tower::util::MapResponse,Struct,tower::util::MapResponse,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapResponse` and make the new wrapper `ElicitComplete`,
+tower::util::MapResponseLayer,Struct,tower::util::MapResponseLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapResponseLayer` and make the new wrapper `ElicitComplete`,
+tower::util::MapResult,Struct,tower::util::MapResult,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapResult` and make the new wrapper `ElicitComplete`,
+tower::util::MapResultLayer,Struct,tower::util::MapResultLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::MapResultLayer` and make the new wrapper `ElicitComplete`,
+tower::util::Oneshot,Struct,tower::util::Oneshot,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::Oneshot` and make the new wrapper `ElicitComplete`,
+tower::util::Optional,Struct,tower::util::Optional,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::Optional` and make the new wrapper `ElicitComplete`,
+tower::util::Ready,Struct,tower::util::Ready,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::Ready` and make the new wrapper `ElicitComplete`,
+tower::util::ReadyOneshot,Struct,tower::util::ReadyOneshot,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::ReadyOneshot` and make the new wrapper `ElicitComplete`,
+tower::util::ServiceFn,Struct,tower::util::ServiceFn,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::ServiceFn` and make the new wrapper `ElicitComplete`,
+tower::util::Then,Struct,tower::util::Then,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::Then` and make the new wrapper `ElicitComplete`,
+tower::util::ThenLayer,Struct,tower::util::ThenLayer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::ThenLayer` and make the new wrapper `ElicitComplete`,
+tower::util::UnsyncBoxService,Struct,tower::util::UnsyncBoxService,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::UnsyncBoxService` and make the new wrapper `ElicitComplete`,
+tower::util::future::AndThenFuture,Struct,tower::util::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::future::AndThenFuture` and make the new wrapper `ElicitComplete`,
+tower::util::future::EitherResponseFuture,Struct,tower::util::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::future::EitherResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::util::future::MapErrFuture,Struct,tower::util::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::future::MapErrFuture` and make the new wrapper `ElicitComplete`,
+tower::util::future::MapResponseFuture,Struct,tower::util::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::future::MapResponseFuture` and make the new wrapper `ElicitComplete`,
+tower::util::future::MapResultFuture,Struct,tower::util::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::future::MapResultFuture` and make the new wrapper `ElicitComplete`,
+tower::util::future::ThenFuture,Struct,tower::util::future,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::future::ThenFuture` and make the new wrapper `ElicitComplete`,
+tower::util::future_service,Function,tower::util::future_service,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::util::future_service` so the full public API surface is represented,
+tower::util::option_layer,Function,tower::util::option_layer,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::util::option_layer` so the full public API surface is represented,
+tower::util::rng::HasherRng,Struct,tower::util::rng,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `tower::util::rng::HasherRng` and make the new wrapper `ElicitComplete`,
+tower::util::rng::Rng,Trait,tower::util::rng,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `tower::util::rng::Rng` so the full public API surface is represented,
+elicit_tower::BalanceIdResult,Struct,elicit_tower::BalanceIdResult,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::BalanceIdResult`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::BuilderIdResult,Struct,elicit_tower::BuilderIdResult,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::BuilderIdResult`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::LayerIdResult,Struct,elicit_tower::LayerIdResult,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::LayerIdResult`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::LoadIdResult,Struct,elicit_tower::LoadIdResult,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::LoadIdResult`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::ServiceIdResult,Struct,elicit_tower::ServiceIdResult,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::ServiceIdResult`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::SteerIdResult,Struct,elicit_tower::SteerIdResult,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::SteerIdResult`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerBackoffCreated,Struct,elicit_tower::TowerBackoffCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerBackoffCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerBalanceCreated,Struct,elicit_tower::TowerBalanceCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerBalanceCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerBoxServiceCreated,Struct,elicit_tower::TowerBoxServiceCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerBoxServiceCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerBudgetCreated,Struct,elicit_tower::TowerBudgetCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerBudgetCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerHttpLayerCreated,Struct,elicit_tower::TowerHttpLayerCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerHttpLayerCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerLayerCreated,Struct,elicit_tower::TowerLayerCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerLayerCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerLoadCreated,Struct,elicit_tower::TowerLoadCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerLoadCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerRateCreated,Struct,elicit_tower::TowerRateCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerRateCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerRetryLayerCreated,Struct,elicit_tower::TowerRetryLayerCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerRetryLayerCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerServiceBuilderCreated,Struct,elicit_tower::TowerServiceBuilderCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerServiceBuilderCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerServiceBuilderDone,Struct,elicit_tower::TowerServiceBuilderDone,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerServiceBuilderDone`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerServiceBuilderLayerAdded,Struct,elicit_tower::TowerServiceBuilderLayerAdded,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerServiceBuilderLayerAdded`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerSteerCreated,Struct,elicit_tower::TowerSteerCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerSteerCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::TowerUtilLayerCreated,Struct,elicit_tower::TowerUtilLayerCreated,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::TowerUtilLayerCreated`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::UtilLayerIdResult,Struct,elicit_tower::UtilLayerIdResult,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicit_tower::UtilLayerIdResult`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicitation::error::ElicitError,Struct,elicitation::error::ElicitError,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `elicitation::error::ElicitError`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+rmcp::model::tool::Tool,Struct,rmcp::model::tool,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `rmcp::model::tool::Tool`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+rmcp::service::Peer,Struct,rmcp::service::Peer,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `rmcp::service::Peer`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+rmcp::service::server::RoleServer,Struct,rmcp::service::server,Extra,PossiblyStale,PossiblyStale,,,,false,false,,,,"Audit `rmcp::service::server::RoleServer`: remove it if stale, or rename/remap it to an upstream public item","in shadow, not in target"
+elicit_tower::AndThenLayerNewParams,Struct,elicit_tower::AndThenLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BackoffDescribeParams,Struct,elicit_tower::BackoffDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BackoffNewParams,Struct,elicit_tower::BackoffNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BalanceDescribeParams,Struct,elicit_tower::BalanceDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BoxCloneServiceNewParams,Struct,elicit_tower::BoxCloneServiceNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BoxServiceDescribeParams,Struct,elicit_tower::BoxServiceDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BoxServiceNewParams,Struct,elicit_tower::BoxServiceNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BudgetDescribeParams,Struct,elicit_tower::BudgetDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BudgetNewParams,Struct,elicit_tower::BudgetNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BufferLayerNewParams,Struct,elicit_tower::BufferLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BuilderAddLayerParams,Struct,elicit_tower::BuilderAddLayerParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BuilderBuildParams,Struct,elicit_tower::BuilderBuildParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BuilderDescribeParams,Struct,elicit_tower::BuilderDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::BuilderNewParams,Struct,elicit_tower::BuilderNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::CompressionLayerNewParams,Struct,elicit_tower::CompressionLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::ConcurrencyLimitLayerNewParams,Struct,elicit_tower::ConcurrencyLimitLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::CorsLayerNewParams,Struct,elicit_tower::CorsLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::DecompressionLayerNewParams,Struct,elicit_tower::DecompressionLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::FilterLayerNewParams,Struct,elicit_tower::FilterLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::HttpLayerDescribeParams,Struct,elicit_tower::HttpLayerDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::HttpTimeoutLayerNewParams,Struct,elicit_tower::HttpTimeoutLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::LayerDescribeParams,Struct,elicit_tower::LayerDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::LoadShedLayerNewParams,Struct,elicit_tower::LoadShedLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::MapErrLayerNewParams,Struct,elicit_tower::MapErrLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::MapRequestLayerNewParams,Struct,elicit_tower::MapRequestLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::MapResponseLayerNewParams,Struct,elicit_tower::MapResponseLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::MapResultLayerNewParams,Struct,elicit_tower::MapResultLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::NormalizePathLayerNewParams,Struct,elicit_tower::NormalizePathLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::P2cNewParams,Struct,elicit_tower::P2cNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::PeakEwmaNewParams,Struct,elicit_tower::PeakEwmaNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::PendingRequestsNewParams,Struct,elicit_tower::PendingRequestsNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::PropagateHeaderLayerNewParams,Struct,elicit_tower::PropagateHeaderLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::RateLimitLayerNewParams,Struct,elicit_tower::RateLimitLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::RateNewParams,Struct,elicit_tower::RateNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::RetryLayerNewParams,Struct,elicit_tower::RetryLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::SensitiveRequestHeadersLayerNewParams,Struct,elicit_tower::SensitiveRequestHeadersLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::SensitiveResponseHeadersLayerNewParams,Struct,elicit_tower::SensitiveResponseHeadersLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::SetRequestHeaderLayerNewParams,Struct,elicit_tower::SetRequestHeaderLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::SetResponseHeaderLayerNewParams,Struct,elicit_tower::SetResponseHeaderLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::SetStatusLayerNewParams,Struct,elicit_tower::SetStatusLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::SpawnReadyLayerNewParams,Struct,elicit_tower::SpawnReadyLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::SteerDescribeParams,Struct,elicit_tower::SteerDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::SteerNewParams,Struct,elicit_tower::SteerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::ThenLayerNewParams,Struct,elicit_tower::ThenLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::TimeoutLayerNewParams,Struct,elicit_tower::TimeoutLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::TowerBalancePlugin,Struct,elicit_tower::TowerBalancePlugin,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::TowerBuilderPlugin,Struct,elicit_tower::TowerBuilderPlugin,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::TowerHttpPlugin,Struct,elicit_tower::TowerHttpPlugin,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::TowerLimitPlugin,Struct,elicit_tower::TowerLimitPlugin,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::TowerRetryPlugin,Struct,elicit_tower::TowerRetryPlugin,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::TowerSteerPlugin,Struct,elicit_tower::TowerSteerPlugin,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::TowerUtilPlugin,Struct,elicit_tower::TowerUtilPlugin,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::UtilLayerDescribeParams,Struct,elicit_tower::UtilLayerDescribeParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+elicit_tower::ValidateRequestHeaderLayerNewParams,Struct,elicit_tower::ValidateRequestHeaderLayerNewParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"

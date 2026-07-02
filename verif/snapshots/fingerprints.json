@@ -1,0 +1,1447 @@
+{
+  "version": 1,
+  "generated_at": "1782679469",
+  "workspace_identity": "dc5141fc37a7e66f4b173e8c18683bf7a4486a3bea699d345204e6fdfb36adde",
+  "builds": [
+    {
+      "cache_key": "member-elicitation",
+      "crate_name": "elicitation",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [
+        "full"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "436aa45346b169b9214af8faf3e8305a6c811fbd05a0b16a1d00c9b260c2f4cc",
+        "rustdoc_sha256": "cff7e721deaf2ea58a71f821292e5d1fb974a652aae5f52c5f76b52b7e571cac",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "impl-dep-url",
+      "crate_name": "url",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "e2f44cc4b4f08364f04557bf072867ea691aa4568d4f663cb7a011ff6a7134b7",
+        "rustdoc_sha256": "e20e8d5c35c6cfabdea65412176f0f08d715a0f9fbbf130dbe812145adac660f",
+        "crate_version": "2.5.8"
+      }
+    },
+    {
+      "cache_key": "impl-dep-geo-types",
+      "crate_name": "geo-types",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "2938a7182ac0afeea5092215806ee4b4a8a557104e23b20c8b3ab9fcaaf95104",
+        "rustdoc_sha256": "70b0d6e24890d8aa33ebff0ab0ba77afa76f089e1f8a1817b724a2af3b1d465e",
+        "crate_version": "0.7.19"
+      }
+    },
+    {
+      "cache_key": "impl-dep-geo",
+      "crate_name": "geo",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "4c7a8e037b076cc97789c48f91ff9389b15fb2ac90ed9abaa9d010a12e0c6a32",
+        "rustdoc_sha256": "afcd3128ba7167079305115163dc9eb18efddf2066ec1beb1d01daf79b7c789f",
+        "crate_version": "0.33.1"
+      }
+    },
+    {
+      "cache_key": "impl-dep-geojson",
+      "crate_name": "geojson",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "geo-types"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "d5dab1d56f4622cb2cc029f7d9b7665040ae5009330e7dddaa14e6e4bd954b79",
+        "rustdoc_sha256": "302753da12b799fccd28daf1b337ff4a7a3bb405e3eba6271801b6659c244ef0",
+        "crate_version": "1.0.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-georaster",
+      "crate_name": "georaster",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": false,
+      "fingerprint": {
+        "build_inputs_hash": "93a0d7fe041a273fd882b3e264f2255027b1272fe8b91564e6704e2586359dfe",
+        "rustdoc_sha256": "f8a2c75209fc6493a611a7f75d9ac969cdd8a81e06f274c5210f1013bcca5ba5",
+        "crate_version": "0.2.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-rstar",
+      "crate_name": "rstar",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "b92b0546eadfd75772e949847af9faebb4b78b938ff5cbf1f046050ccbb95522",
+        "rustdoc_sha256": "fceabdbb5ae84fcdbf390a024eef71fa2be7e5e27b9bfea09692cb10c2a50c2e",
+        "crate_version": "0.13.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-proj",
+      "crate_name": "proj",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "cac576d7fc561f5722d1a486dbdc5cd1a51627f5b4ee080cd3d684292e670291",
+        "rustdoc_sha256": "b6d6fc6da9225154e88b7a41601242e5bfcdeaad924fd39308db1e9a8679a804",
+        "crate_version": "0.31.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-wkt",
+      "crate_name": "wkt",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "geo-types",
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "724fff6e0e24cac63769685f2cc4b1d4c92188141f19ea0a10a4c9b50d24faae",
+        "rustdoc_sha256": "04136bd145dab8060240e379743d8983af2dd05cc7d40e0834de96cc1fca2fcd",
+        "crate_version": "0.14.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-wkb",
+      "crate_name": "wkb",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "af3bba019ae2a3695baaca67ed59ac2ffe96de09b5701326f30ab8d478523a7a",
+        "rustdoc_sha256": "e6920841901abfc340077d12e8bf4da697dbd8fb7079a732b90e4993333a6b64",
+        "crate_version": "0.9.2"
+      }
+    },
+    {
+      "cache_key": "impl-dep-redb",
+      "crate_name": "redb",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "d0826b10f6f9573c372f5d9febbed1ee7241dfa78493e4a2fe3200f2cf071128",
+        "rustdoc_sha256": "b1405fe766598a065f07765c699d949817e51097dda75ff6113bba1930cd17bf",
+        "crate_version": "4.1.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-csv",
+      "crate_name": "csv",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "a27ff636be9e73e731c10461f6062e53bf3f39fb23247cb3511b4aebc877725d",
+        "rustdoc_sha256": "491126888b714feb10d4d40c4ee2b02dad027587cba2d44db9df546b2fcab953",
+        "crate_version": "1.4.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-accesskit",
+      "crate_name": "accesskit",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "schemars",
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "3414101294632848d42c11d6b1be59f7cfe5b59c36dc2aa69b7c2b307e00d203",
+        "rustdoc_sha256": "294d0b85640e2833ea56f03cc70b94640108891f643e6847ab99021e933ee05d",
+        "crate_version": "0.24.1"
+      }
+    },
+    {
+      "cache_key": "impl-dep-reqwest",
+      "crate_name": "reqwest",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "brotli",
+        "cookies",
+        "deflate",
+        "gzip",
+        "json",
+        "native-tls",
+        "stream",
+        "zstd"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "e341d1cf9d5d6fa9c65dc019b171547d92ea901fd7e54de224e27d819a48e07f",
+        "rustdoc_sha256": "c1178c6d13e5f7fad5778adfb8cbb2690262f8bd742108500eb39c76fd528dd2",
+        "crate_version": "0.13.4"
+      }
+    },
+    {
+      "cache_key": "impl-dep-chrono",
+      "crate_name": "chrono",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "02a1e8ba6acb446b89371be3b1ccd18881d2f306dd5aa777ce5e054797f094b9",
+        "rustdoc_sha256": "17da4f5bb019b8a6e3c71d3981e9dd2e410ff894655094e241a67bebf4f0cc34",
+        "crate_version": "0.4.41"
+      }
+    },
+    {
+      "cache_key": "impl-dep-time",
+      "crate_name": "time",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "formatting",
+        "macros",
+        "parsing",
+        "serde",
+        "serde-human-readable",
+        "serde-well-known"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "402db5a10d901d8fb5bd108d1fc4c0363152b877edae9cafaed183aeef74bfec",
+        "rustdoc_sha256": "27e00ae7942d7209e5ac27e970b200e2673e89a9a1632675c5bd0756eba18f13",
+        "crate_version": "0.3.47"
+      }
+    },
+    {
+      "cache_key": "impl-dep-jiff",
+      "crate_name": "jiff",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "9604a3d9503b8fd0b28464dc4aa742b9a6bcfd3ab5a283f0af8e3f6e1e336abd",
+        "rustdoc_sha256": "0d54550367aa710b59e2f6b2001a3382505b547221ea61bc4f8374e4ada46d90",
+        "crate_version": "0.2.28"
+      }
+    },
+    {
+      "cache_key": "impl-dep-uuid",
+      "crate_name": "uuid",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde",
+        "v4"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "d81988c36a3996a38e9f88efbf3af630258fba8753af5baef233fa695bd7b5bb",
+        "rustdoc_sha256": "2d06ea8b724bd9ae265d515f2e3feee01750d61237b99ea5118c0d3081a9682a",
+        "crate_version": "1.23.2"
+      }
+    },
+    {
+      "cache_key": "impl-dep-regex",
+      "crate_name": "regex",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "67a8b2afc216f42b398dab69aa52bca2e281e3d28e540aa3c860ffbd94948b93",
+        "rustdoc_sha256": "a2b90a5ad740afb3262e4e0adf5fbcc77bea7fff06fd7db7889c9a4e1512ea8c",
+        "crate_version": "1.12.3"
+      }
+    },
+    {
+      "cache_key": "impl-dep-serde_json",
+      "crate_name": "serde_json",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "129c6672634dc254b09efadb6ce64972afe30e20f0fcf8a1bdd75a220c9a4db9",
+        "rustdoc_sha256": "2242e936acbf36fa337bd4a1bb3d7f56edb536dcb7db42961d03cc0962607f00",
+        "crate_version": "1.0.150"
+      }
+    },
+    {
+      "cache_key": "impl-dep-toml",
+      "crate_name": "toml",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "0efd98f4b4d53264369aa66cbee8a8752c7dc4a4416056e51fc4365b9153a794",
+        "rustdoc_sha256": "e0befcf75ec3e4f7df9065108e5c61a4856fbb9cec4a398990c6139aae343051",
+        "crate_version": "1.1.2+spec-1.1.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_bevy",
+      "crate_name": "elicit_bevy",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "3029bd2292d61d3e5e49c3c8bfaed0180874d7da52457b06557f4386ef16818a",
+        "rustdoc_sha256": "14068b526b05bfb24050a6e14aece5d2ed9156aef3213a4f458fcaaa737bba32",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_bevy-bevy",
+      "crate_name": "bevy",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_bevy",
+      "features": [
+        "bevy_anti_alias",
+        "serialize"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "2d2d56ed410dc4ee6bd2f509108edb08434a15520e66eb5308a4609ba6f50a37",
+        "rustdoc_sha256": "a646da8cfae6f75c17278a5fc555727e555ec7c2a4c6f2ab978d24a2b6e58c0e",
+        "crate_version": "0.19.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_wgpu",
+      "crate_name": "elicit_wgpu",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "09352e53db1905b4be39681d53ae128366e3d1263c0c952650680c99ebd7bc81",
+        "rustdoc_sha256": "fbe4640a247671c3e703fbb5ca2f9d9361930aa7dcbf101a90cd2d5be8eab5dc",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_wgpu-wgpu",
+      "crate_name": "wgpu",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_wgpu",
+      "features": [
+        "serde",
+        "wgsl"
+      ],
+      "uses_default_features": false,
+      "fingerprint": {
+        "build_inputs_hash": "3a218dfd551c1ab9db799889bc4b8667ede488224b6f810b55b35e4f9428dbf0",
+        "rustdoc_sha256": "dd80e91c756422d5e6601ec5d412dd32d8a132c5b26deac4877dd343cf204edb",
+        "crate_version": "29.0.3"
+      }
+    },
+    {
+      "cache_key": "member-elicit_egui",
+      "crate_name": "elicit_egui",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "cbdef1a9e06b262d0e7c6cec10b757ced3bcafe62dad29131b05f4822fc78f7c",
+        "rustdoc_sha256": "d0fcf2913b289e07dffd689a3f68b987b9551cecf690baa9235924732419731d",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_egui-egui",
+      "crate_name": "egui",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_egui",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "46e3cb9f8ef39a6d5b473a9e68fd1f404ea94dffb4704564a462caf8b5b119c1",
+        "rustdoc_sha256": "d89078eb3aa123024547223a9d84fcf52f3bdde58e3aa0dd27f78816efe29b51",
+        "crate_version": "0.35.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_winit",
+      "crate_name": "elicit_winit",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "185607118e9177607ebcb2d6a9d0ce31bbe1f10a4354e06e7ea091639e966c7f",
+        "rustdoc_sha256": "e717c9b2f572d03b60938ea207b664fdec31e03ab6cc1077a0d5d835b81aa0fa",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_winit-winit",
+      "crate_name": "winit",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_winit",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "303e3428f748fc7eda6fd1e8c9b660651e8a0476dc6bae191092ccab60b6da23",
+        "rustdoc_sha256": "bd4c02c98ecb1dd304fba496b3c5a98dfd48154586fa6ccfbfc0a4f633c5186d",
+        "crate_version": "0.30.13"
+      }
+    },
+    {
+      "cache_key": "member-elicit_ratatui",
+      "crate_name": "elicit_ratatui",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "cb6623d1e7b80c1e3cc69236a2b55e62740f4b0252b7cd7c0437401f6ee034d1",
+        "rustdoc_sha256": "22a4b48492b3b3f1eba557999c41ea3ea4ad37dd1d88b9d731f8dae75f69f8d2",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_ratatui-ratatui",
+      "crate_name": "ratatui",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_ratatui",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": false,
+      "fingerprint": {
+        "build_inputs_hash": "b4765e000314656346534cd27b7e468825cbd6536f0ea5d6ec09b33c86097517",
+        "rustdoc_sha256": "a963658fcab4d091d81b66a99247582d649b076575227b64352a97753680da1e",
+        "crate_version": "0.30.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_tokio",
+      "crate_name": "elicit_tokio",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "0926160f2c8a7a9853b248c9599afa2e52b0ea072244f1f447ab47c78e57584b",
+        "rustdoc_sha256": "30f74e8bf696998eac3b796d1b762b4480f4a3817e74f09cefb2c01e2fd6b5ce",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_tokio-tokio",
+      "crate_name": "tokio",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_tokio",
+      "features": [
+        "fs",
+        "io-std",
+        "io-util",
+        "macros",
+        "net",
+        "process",
+        "rt",
+        "rt-multi-thread",
+        "signal",
+        "sync",
+        "time"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "7b6afa18cc453ea446604e8bded04a2c43e8c5bb332157425a89af0ff4f66543",
+        "rustdoc_sha256": "96712dfb40183f45669116f6c4a078ba58d755f8ee0aa4d3d6f3bb13d8658b9f",
+        "crate_version": "1.52.3"
+      }
+    },
+    {
+      "cache_key": "member-elicit_tower",
+      "crate_name": "elicit_tower",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "37fc6acb334ada3fbfce239b0c042d3d975ff119a0ea1ff2c1495c2516c3cb47",
+        "rustdoc_sha256": "b379d1cb00e1803e938b99a49a75ceb0ac2ae5888f0d54588dce9ec742db454e",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "member-elicit_axum",
+      "crate_name": "elicit_axum",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "9f0abe7cbb985337b98b3e554780c9ecf87e62bb27c5558fd4a71c61ae66a106",
+        "rustdoc_sha256": "65216feb77a1fecf0f267b989e5cda050d6c1a6a11b7837cfe96ac75971b022d",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_axum-axum",
+      "crate_name": "axum",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_axum",
+      "features": [
+        "form",
+        "macros",
+        "multipart",
+        "ws"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "1e779d8e1c43447b8f6c5b05b0f6227dd373efd505d21e33b47805c02835676c",
+        "rustdoc_sha256": "e0dea8b532ef05a236f0d68e6c37fd63762d9bccdefb56db0be7794f4c0dbff7",
+        "crate_version": "0.8.9"
+      }
+    },
+    {
+      "cache_key": "member-elicit_reqwest",
+      "crate_name": "elicit_reqwest",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "7f84abc1271e87852126dd6a0b6357f491bd7a9cc759ed819724fe64ce905800",
+        "rustdoc_sha256": "8ca103eb510e20cf52f160f050c37340717c17bb2811019f896ee0082f1fb35b",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_reqwest-reqwest",
+      "crate_name": "reqwest",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_reqwest",
+      "features": [
+        "brotli",
+        "cookies",
+        "deflate",
+        "gzip",
+        "json",
+        "native-tls",
+        "stream",
+        "zstd"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "fa56784cbc4a35bd3767d7dd1559befc18553de89dff406c3195921ba408c7b4",
+        "rustdoc_sha256": "c1178c6d13e5f7fad5778adfb8cbb2690262f8bd742108500eb39c76fd528dd2",
+        "crate_version": "0.13.4"
+      }
+    },
+    {
+      "cache_key": "member-elicit_clap",
+      "crate_name": "elicit_clap",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "a27c7373be12c30dc04bd741e191b70f296a8fab8f6a8600a4f3cddbe04efe5b",
+        "rustdoc_sha256": "12294606ed60984e4582d829f767b1f2996adb7adbdc10d029d255f7b9deb184",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "member-elicit_leptos",
+      "crate_name": "elicit_leptos",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "2a4377329911deac088809cdf986c0e6367f296104107edf746644118915de9d",
+        "rustdoc_sha256": "f3b6cfc04fb099aa428eba1602e0d95434c9665c48ed00cdee30b184932ebf3c",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "member-elicit_serde",
+      "crate_name": "elicit_serde",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "759952777dacf9804e507f35b987dd8032bd53f4bdadef86d046fba6fda25dc6",
+        "rustdoc_sha256": "7b1ab37db7b6b2cc12172017ae53abbba959c7fec3d7fd2bbec3df1b0d4e5eb9",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_serde-serde",
+      "crate_name": "serde",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_serde",
+      "features": [
+        "derive"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "bdac16d1c79bdeea2418291655236941d6b09eeb8e5c767c3352ea85cfc1058f",
+        "rustdoc_sha256": "66a264bbf843eee51e132e16d97706a0b658f75b1fb71e1e9ae7812b9fb756e5",
+        "crate_version": "1.0.228"
+      }
+    },
+    {
+      "cache_key": "member-elicit_serde_json",
+      "crate_name": "elicit_serde_json",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "a1de892b0b1c25558effaabcf07e1bb5e4c8b12bf6d7ed5c9fb9f5f7bf33ec39",
+        "rustdoc_sha256": "ed532e822585548d4a36e21d7e5f153a9f215a79c92bcffc6aefd73b99885178",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_serde_json-serde_json",
+      "crate_name": "serde_json",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_serde_json",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "078724ddb4c580847e7ae80a7c820e5c6ffd176ecf450c6ca3b56f374c64e349",
+        "rustdoc_sha256": "2242e936acbf36fa337bd4a1bb3d7f56edb536dcb7db42961d03cc0962607f00",
+        "crate_version": "1.0.150"
+      }
+    },
+    {
+      "cache_key": "member-elicit_toml",
+      "crate_name": "elicit_toml",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "7f181387c88d1a4571a80f30b23abb1cdd08e8f7a8046cbde14114cdb7f4fbff",
+        "rustdoc_sha256": "45e8279b7e895849d1a95ce4c4758c053f5229dbd89e29a6e52ae933f273ec44",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_toml-toml",
+      "crate_name": "toml",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_toml",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "c67d4b4f90b9be3751f085f9b4728cc356f02c05d1d9e94a1b67feb97c0feaa8",
+        "rustdoc_sha256": "e0befcf75ec3e4f7df9065108e5c61a4856fbb9cec4a398990c6139aae343051",
+        "crate_version": "1.1.2+spec-1.1.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_csv",
+      "crate_name": "elicit_csv",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "9c4f128ce6f60b634f8e92d7829aacda3a58160864b5911b939afe4ea7a7e50b",
+        "rustdoc_sha256": "2667668cb5788204b21608a98939e042b02af0ea0d5f586ce4ba8847d8b514d2",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_csv-csv",
+      "crate_name": "csv",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_csv",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "b56eda16105addfb2e44ba1782a16892ccd6e98dd4205bb462c18cb7533f0ef1",
+        "rustdoc_sha256": "491126888b714feb10d4d40c4ee2b02dad027587cba2d44db9df546b2fcab953",
+        "crate_version": "1.4.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_chrono",
+      "crate_name": "elicit_chrono",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "2d836b293ce0fdf75af6bf3d353aa94c63a05da5becb53dc23a50df628124d1c",
+        "rustdoc_sha256": "760d9183574c653301cd983c7dd14c89990badc2be4e813e944fecc2b77ade33",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_chrono-chrono",
+      "crate_name": "chrono",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_chrono",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "131bd1db897ddfede946a876b56b3616cd27e0d5851aec58ace322f1db5e38dd",
+        "rustdoc_sha256": "17da4f5bb019b8a6e3c71d3981e9dd2e410ff894655094e241a67bebf4f0cc34",
+        "crate_version": "0.4.41"
+      }
+    },
+    {
+      "cache_key": "member-elicit_time",
+      "crate_name": "elicit_time",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "5522ab0ba252f2b14a2cdbb4ef7d232c8f8f222551b230e96ee7ebe933c8e8e4",
+        "rustdoc_sha256": "54cd746c1e08953d7e3b843d48608069d4be32067ee36d058cef68f888d09b3c",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_time-time",
+      "crate_name": "time",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_time",
+      "features": [
+        "formatting",
+        "macros",
+        "parsing",
+        "serde",
+        "serde-human-readable",
+        "serde-well-known"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "cebd673151d0fcc52d4e703353d2a95c26438b84edeb9a62e0445876313bffad",
+        "rustdoc_sha256": "27e00ae7942d7209e5ac27e970b200e2673e89a9a1632675c5bd0756eba18f13",
+        "crate_version": "0.3.47"
+      }
+    },
+    {
+      "cache_key": "member-elicit_jiff",
+      "crate_name": "elicit_jiff",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "588c4d7f84e953080b9bb58c49ed5222202f2d9146fefc6c5ed4d207105b2445",
+        "rustdoc_sha256": "27b95eaef76877342bd88c8c9f393c16c9c6b3074e1f177818e82d57d3b54ebd",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_jiff-jiff",
+      "crate_name": "jiff",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_jiff",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "ec2183844513d539d1f325f3f3f3204cb5261d07f8f72ae8f9b9db5a50bf7d6f",
+        "rustdoc_sha256": "0d54550367aa710b59e2f6b2001a3382505b547221ea61bc4f8374e4ada46d90",
+        "crate_version": "0.2.28"
+      }
+    },
+    {
+      "cache_key": "member-elicit_uuid",
+      "crate_name": "elicit_uuid",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "5711a11523e3dc42f317c985698e5589a0cccd8a316f46c079ef07b5154f269a",
+        "rustdoc_sha256": "121c9b4e8f3ecf7739f3347df76411df04fdf8848cf607b75282471f669baeb5",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_uuid-uuid",
+      "crate_name": "uuid",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_uuid",
+      "features": [
+        "serde",
+        "v4"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "12ddb3a68eff553bd4b4fa868b27e72654383f7b922c6cc54633df2b53444a8b",
+        "rustdoc_sha256": "2d06ea8b724bd9ae265d515f2e3feee01750d61237b99ea5118c0d3081a9682a",
+        "crate_version": "1.23.2"
+      }
+    },
+    {
+      "cache_key": "member-elicit_url",
+      "crate_name": "elicit_url",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "323633d000da7eb35bb7a2a9b12e00cbfc274a709a496b7f61f513cae936837f",
+        "rustdoc_sha256": "c7bab00900c26e8b492ee99767326c3f1c0c97cc9ac8aa493f586991cb738492",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_url-url",
+      "crate_name": "url",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_url",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "1be7e5f0fb10365e72914f26004566bd2ed6973074746047368b7b2f46b1638c",
+        "rustdoc_sha256": "e20e8d5c35c6cfabdea65412176f0f08d715a0f9fbbf130dbe812145adac660f",
+        "crate_version": "2.5.8"
+      }
+    },
+    {
+      "cache_key": "member-elicit_regex",
+      "crate_name": "elicit_regex",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "5d46d10d9301a4dc23650fcecda698943b5d713afa5af4ac6d942d5752ccd106",
+        "rustdoc_sha256": "9986f72d46950d2c45d41d21e771b2241c3772f2d0554962459ba53769339dc2",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_regex-regex",
+      "crate_name": "regex",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_regex",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "fe6cfa4bf7d860dd28c0e3c5ee32beff0acec0cd5bf0bf677ba61ce0b937fa95",
+        "rustdoc_sha256": "a2b90a5ad740afb3262e4e0adf5fbcc77bea7fff06fd7db7889c9a4e1512ea8c",
+        "crate_version": "1.12.3"
+      }
+    },
+    {
+      "cache_key": "member-elicit_sqlx",
+      "crate_name": "elicit_sqlx",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "b6a8b854f17ace355408d67893586bcf6bef16cdbe78f486492ca80925f4c909",
+        "rustdoc_sha256": "0a2981115c862cfe39838848398bc58969a8118968f1be6f6a492a6ae2bc5cda",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_sqlx-sqlx",
+      "crate_name": "sqlx",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_sqlx",
+      "features": [
+        "any",
+        "chrono",
+        "macros",
+        "mysql",
+        "postgres",
+        "runtime-tokio",
+        "sqlite",
+        "tls-native-tls",
+        "uuid"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "52469b2abcccf1a050da0086671704d6ffba29d47b2a0ab60e4b610793c77c83",
+        "rustdoc_sha256": "8baee5a9f0a97e9440b5444e1d6eb423910538455a7e9776c782e27874649a85",
+        "crate_version": "0.8.6"
+      }
+    },
+    {
+      "cache_key": "member-elicit_redb",
+      "crate_name": "elicit_redb",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "3dfb944c4f3d65e3f882e999754451e7140def197b1d6b3369426c5d983f14d1",
+        "rustdoc_sha256": "96b967f3455fd4d641c20e899feade521771cb34c4899ec6c1e483eae18446f3",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_redb-redb",
+      "crate_name": "redb",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_redb",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "efd596b611e4470f938f0992a987f3306dc9036ce28f1f0a5b4f82875eebe4ce",
+        "rustdoc_sha256": "b1405fe766598a065f07765c699d949817e51097dda75ff6113bba1930cd17bf",
+        "crate_version": "4.1.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_geo_types",
+      "crate_name": "elicit_geo_types",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "bf682c18afe627518f5ea393b3c447545afae76bb988d62363504e43cf6e4e22",
+        "rustdoc_sha256": "2ff4a29f956c5c6fb8ef768cbb74d2d2263ac302e0b85179dfefc238a4034066",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_geo_types-geo-types",
+      "crate_name": "geo-types",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_geo_types",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "29722df74e04d88893747dad0dcc9fe8f946dfdf62aad701c59bec7732d51638",
+        "rustdoc_sha256": "70b0d6e24890d8aa33ebff0ab0ba77afa76f089e1f8a1817b724a2af3b1d465e",
+        "crate_version": "0.7.19"
+      }
+    },
+    {
+      "cache_key": "member-elicit_geo",
+      "crate_name": "elicit_geo",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "5f777e13e2bb08174bc86af0e6874c3cfd8c9cf5b90dfc2ddb24edae093effdb",
+        "rustdoc_sha256": "a905ab5e84540a035e5a7f7f469591fa8410a69bae667d1318f12f81ebcd6819",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_geo-geo",
+      "crate_name": "geo",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_geo",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "1c6e1d3b02f5ae0cbec1404175e019a1929af6a5eb72e2290719c94963619903",
+        "rustdoc_sha256": "afcd3128ba7167079305115163dc9eb18efddf2066ec1beb1d01daf79b7c789f",
+        "crate_version": "0.33.1"
+      }
+    },
+    {
+      "cache_key": "member-elicit_geojson",
+      "crate_name": "elicit_geojson",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "568a1b2055e7120be3ccffda1886c29cbade47f4498522395fb0e09f02144ee8",
+        "rustdoc_sha256": "8afc17537617af042f86930056efa70537f45f8a461c553d212896c6ecdf397d",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_geojson-geojson",
+      "crate_name": "geojson",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_geojson",
+      "features": [
+        "geo-types"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "59262a4fb3c1f596e0ded6df77271b353f5b25ba7b2724ff397692c057b21c78",
+        "rustdoc_sha256": "302753da12b799fccd28daf1b337ff4a7a3bb405e3eba6271801b6659c244ef0",
+        "crate_version": "1.0.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_georaster",
+      "crate_name": "elicit_georaster",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "a979d449f5c3bd5e1faba2f42e543bb9e516480fd60db55069f368d096701d07",
+        "rustdoc_sha256": "4246216e8d1c8e4465bbce38e0d1e6dd0d04e2b49e019d175f5e6bb8fd4bcdf9",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_georaster-georaster",
+      "crate_name": "georaster",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_georaster",
+      "features": [],
+      "uses_default_features": false,
+      "fingerprint": {
+        "build_inputs_hash": "ee61c1e9cdec822e2e6b4bc1b782d21a58abf94b52967cc5405fb62e6a391dfd",
+        "rustdoc_sha256": "f8a2c75209fc6493a611a7f75d9ac969cdd8a81e06f274c5210f1013bcca5ba5",
+        "crate_version": "0.2.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_rstar",
+      "crate_name": "elicit_rstar",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "9ebb4f0d856a00a84c6f989aaf5b372145b702500543d9f85d4a8d65f6f83d9c",
+        "rustdoc_sha256": "84e7dc14731478af389bc5910dc3438bafdcd545936f7527be8a9f9c35c90a61",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_rstar-rstar",
+      "crate_name": "rstar",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_rstar",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "1434bb53488d46c5fc0f1e4a7f9dc2302c9f3e33052fb6e6731fecb7eaea75b7",
+        "rustdoc_sha256": "fceabdbb5ae84fcdbf390a024eef71fa2be7e5e27b9bfea09692cb10c2a50c2e",
+        "crate_version": "0.13.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_proj",
+      "crate_name": "elicit_proj",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "b3c89c3dd6df6f4f91656ec256f63bc30a6da2988a346e385895eb75a2ffc75c",
+        "rustdoc_sha256": "f40b42057b789105ab11e54d7fdab5a66d322dd25c98a99d7d560ceb6a39a8ef",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_proj-proj",
+      "crate_name": "proj",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_proj",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "26fb861d614898a9a9e8703f33478cd1ead2c51ff232b84910f4e68d239aae34",
+        "rustdoc_sha256": "b6d6fc6da9225154e88b7a41601242e5bfcdeaad924fd39308db1e9a8679a804",
+        "crate_version": "0.31.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_wkt",
+      "crate_name": "elicit_wkt",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "93a40d0e7745d28ce00bfac7974898887f3f343fc7999abd44f7b0619de29466",
+        "rustdoc_sha256": "18e7df86a5c52e76213fd3dd9ff7b3357ff5d20868c7bba31a9c3bed7511c0f6",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_wkt-wkt",
+      "crate_name": "wkt",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_wkt",
+      "features": [
+        "geo-types",
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "6d3f6b6e726ef9b2c186326a2e747ca98a53fdaeb2ae65abf543d80bfbaf5107",
+        "rustdoc_sha256": "04136bd145dab8060240e379743d8983af2dd05cc7d40e0834de96cc1fca2fcd",
+        "crate_version": "0.14.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_wkb",
+      "crate_name": "elicit_wkb",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "2a4286697bd2d8cd2d6de39f8fe4759e324ff1950f9474ece713885c9b20b0db",
+        "rustdoc_sha256": "da3b069ed3a268b0cfbaf34c277af815a3cad330544066759dfb87af274e808f",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_wkb-wkb",
+      "crate_name": "wkb",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_wkb",
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "ffa3733bd3eb0bde35c6296dca5c3e767c9b9db3b886c14ae9413189e6fd2894",
+        "rustdoc_sha256": "e6920841901abfc340077d12e8bf4da697dbd8fb7079a732b90e4993333a6b64",
+        "crate_version": "0.9.2"
+      }
+    },
+    {
+      "cache_key": "member-elicit_uom",
+      "crate_name": "elicit_uom",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "cb750dad80af35c863cd1b7e3476d94c101beaed048bfabea754d1884557821a",
+        "rustdoc_sha256": "0afa7816bc2c2582b28def25cba48d59f043634ceae8b7c39882573b42846bc9",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_uom-uom",
+      "crate_name": "uom",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_uom",
+      "features": [
+        "autoconvert",
+        "f64",
+        "si"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "7e8c81662a21c020609d04a22125db4050e3f88f9b79512ed1b92f3d58cf490f",
+        "rustdoc_sha256": "3f9df993862c5d7866e3342770b73b6e4cf3dd48c12378dddbf1c469d2bc8657",
+        "crate_version": "0.38.0"
+      }
+    },
+    {
+      "cache_key": "member-elicit_accesskit",
+      "crate_name": "elicit_accesskit",
+      "build_kind": "WorkspaceMember",
+      "reference_member": null,
+      "features": [],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "8d9b8ae43e1a794510d3214a104d5579bdac4413d1812fcf787b82daf0e924bf",
+        "rustdoc_sha256": "9d8ea3be04dabe6171b0a41e2be3ab7f753638b70b14c2403b5aa428bb07009e",
+        "crate_version": "0.11.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_accesskit-accesskit",
+      "crate_name": "accesskit",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_accesskit",
+      "features": [
+        "schemars",
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "5d2b551e037820501d9b45a951b225613d719f51bcb14de9c850bfcb71879e5d",
+        "rustdoc_sha256": "294d0b85640e2833ea56f03cc70b94640108891f643e6847ab99021e933ee05d",
+        "crate_version": "0.24.1"
+      }
+    },
+    {
+      "cache_key": "impl-dep-clap",
+      "crate_name": "clap",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "derive",
+        "string"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "c87ae23ef4b3f5a3a55a7b7427db7b2696e76af9f00fb19c4db278102bfdc77a",
+        "rustdoc_sha256": "e131ed9451d1dcd53c3e289133557b3d69d298d12d21c455fea5306a32e3be6f",
+        "crate_version": "4.6.1"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_clap-clap",
+      "crate_name": "clap",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_clap",
+      "features": [
+        "derive",
+        "string"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "27dbe02e90fa72a0b2529981f2eb45f83ef2980b1807d69d224346eced0f060f",
+        "rustdoc_sha256": "e131ed9451d1dcd53c3e289133557b3d69d298d12d21c455fea5306a32e3be6f",
+        "crate_version": "4.6.1"
+      }
+    },
+    {
+      "cache_key": "impl-dep-tower",
+      "crate_name": "tower",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "full"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "f0a8d28527bc1d7201650be497951a30933a21a35d73d78b4fdbbedb80ac7593",
+        "rustdoc_sha256": "25b0eccde65991e6ca4c5097590941bb8b47be56b4bb5f2d349800762543e2f5",
+        "crate_version": "0.5.3"
+      }
+    },
+    {
+      "cache_key": "shadow-dep-elicit_tower-tower",
+      "crate_name": "tower",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicit_tower",
+      "features": [
+        "full"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "5114638870c87230a866e9c362a05886318cb715db38dffec71cabe9e30ed930",
+        "rustdoc_sha256": "25b0eccde65991e6ca4c5097590941bb8b47be56b4bb5f2d349800762543e2f5",
+        "crate_version": "0.5.3"
+      }
+    },
+    {
+      "cache_key": "impl-dep-bevy",
+      "crate_name": "bevy",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [],
+      "uses_default_features": false,
+      "fingerprint": {
+        "build_inputs_hash": "32a0e9b9c9edd2efe0a399687997b95714bce17b44b44b5a0e2b4908cee289ff",
+        "rustdoc_sha256": "5598957fa74c16bf27c4f266f983a9ae24db06a845db3c6e700493b56f0218ab",
+        "crate_version": "0.19.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-egui",
+      "crate_name": "egui",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "fe3677682cf43b2860cbab92ae39ba726c80fda55c32d0dfadd0222b63276503",
+        "rustdoc_sha256": "d89078eb3aa123024547223a9d84fcf52f3bdde58e3aa0dd27f78816efe29b51",
+        "crate_version": "0.35.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-ratatui",
+      "crate_name": "ratatui",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": false,
+      "fingerprint": {
+        "build_inputs_hash": "56aaae17b48cb8003e50fbe33d7ab438a42b37e69dcedcdfa6dd72e685cb939b",
+        "rustdoc_sha256": "a963658fcab4d091d81b66a99247582d649b076575227b64352a97753680da1e",
+        "crate_version": "0.30.0"
+      }
+    },
+    {
+      "cache_key": "impl-dep-serde",
+      "crate_name": "serde",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "derive"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "71b636d44acac692c8aa84501a4a83df07316fd3a4a783da7c7145935df878b8",
+        "rustdoc_sha256": "66a264bbf843eee51e132e16d97706a0b658f75b1fb71e1e9ae7812b9fb756e5",
+        "crate_version": "1.0.228"
+      }
+    },
+    {
+      "cache_key": "impl-dep-sqlx",
+      "crate_name": "sqlx",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "any",
+        "chrono",
+        "macros",
+        "mysql",
+        "postgres",
+        "runtime-tokio",
+        "sqlite",
+        "tls-native-tls",
+        "uuid"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "ee57ed2558fa921b6d7aabadc490f0b4c88a9f7fe3c389efbeeaa0110efd3b42",
+        "rustdoc_sha256": "8baee5a9f0a97e9440b5444e1d6eb423910538455a7e9776c782e27874649a85",
+        "crate_version": "0.8.6"
+      }
+    },
+    {
+      "cache_key": "impl-dep-tokio",
+      "crate_name": "tokio",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "fs",
+        "io-std",
+        "io-util",
+        "macros",
+        "net",
+        "process",
+        "rt",
+        "rt-multi-thread",
+        "signal",
+        "sync",
+        "time"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "6107a290a2214a8ec80d8c71faf8d1b1784342ad61fc2726a08b1348172565bf",
+        "rustdoc_sha256": "96712dfb40183f45669116f6c4a078ba58d755f8ee0aa4d3d6f3bb13d8658b9f",
+        "crate_version": "1.52.3"
+      }
+    },
+    {
+      "cache_key": "impl-dep-wgpu",
+      "crate_name": "wgpu",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde",
+        "wgsl"
+      ],
+      "uses_default_features": false,
+      "fingerprint": {
+        "build_inputs_hash": "1ccf0de21bc72926024d84b011ad95c1ab8966838e5ddfd38c5509633c37c9af",
+        "rustdoc_sha256": "dd80e91c756422d5e6601ec5d412dd32d8a132c5b26deac4877dd343cf204edb",
+        "crate_version": "29.0.3"
+      }
+    },
+    {
+      "cache_key": "impl-dep-winit",
+      "crate_name": "winit",
+      "build_kind": "MemberDependency",
+      "reference_member": "elicitation",
+      "features": [
+        "serde"
+      ],
+      "uses_default_features": true,
+      "fingerprint": {
+        "build_inputs_hash": "0513e0fe7fdd6145edee5af4269a104f1557b50f89e5883c1768b387e1a9a622",
+        "rustdoc_sha256": "bd4c02c98ecb1dd304fba496b3c5a98dfd48154586fa6ccfbfc0a4f633c5186d",
+        "crate_version": "0.30.13"
+      }
+    }
+  ],
+  "skipped_shadows": [
+    {
+      "upstream_crate": "tower",
+      "shadow_crate": "elicit_tower",
+      "cache_key": "shadow-dep-elicit_tower-tower",
+      "error": "elicit_doc: cargo invocation failed: cargo rustdoc for dep tower exited with exit status: 101 at src/collect.rs:557"
+    },
+    {
+      "upstream_crate": "polars",
+      "shadow_crate": "elicit_polars",
+      "cache_key": "member-elicit_polars",
+      "error": "elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect.rs:1548"
+    },
+    {
+      "upstream_crate": "clap",
+      "shadow_crate": "elicit_clap",
+      "cache_key": "shadow-dep-elicit_clap-clap",
+      "error": "elicit_doc: cargo invocation failed: cargo rustdoc for dep clap exited with exit status: 101 at src/collect.rs:557"
+    },
+    {
+      "upstream_crate": "leptos",
+      "shadow_crate": "elicit_leptos",
+      "cache_key": "shadow-dep-elicit_leptos-leptos",
+      "error": "elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect.rs:1452"
+    },
+    {
+      "upstream_crate": "surrealdb-types",
+      "shadow_crate": "elicit_surrealdb",
+      "cache_key": "member-elicit_surrealdb",
+      "error": "elicit_doc: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:299"
+    }
+  ]
+}
