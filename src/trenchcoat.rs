@@ -31,6 +31,31 @@ pub struct WrapperCoverage {
 /// Foreign type -> known wrapper coverage providers.
 pub type WrapperCoverageMap = HashMap<String, Vec<WrapperCoverage>>;
 
+/// Look up wrapper coverage for a foreign type, trying the exact path first
+/// and falling back to a crate-prefix + bare-name match.
+///
+/// Rustdoc records internal module paths (`chrono::month::Month`) while the
+/// inventory uses the public re-export path (`chrono::Month`). The trenchcoat
+/// pairs are built from rustdoc, so the map keys may be internal paths that
+/// won't match the inventory's public path with a direct lookup.
+pub fn lookup_wrapper_coverage<'a>(
+    map: &'a WrapperCoverageMap,
+    type_path: &str,
+) -> Option<&'a Vec<WrapperCoverage>> {
+    if let Some(wrappers) = map.get(type_path) {
+        return Some(wrappers);
+    }
+    let bare_name = type_path.rsplit("::").next().unwrap_or("");
+    let crate_prefix = type_path.split("::").next().unwrap_or("");
+    if bare_name.is_empty() || crate_prefix.is_empty() || bare_name == crate_prefix {
+        return None;
+    }
+    let suffix = format!("::{bare_name}");
+    map.iter()
+        .find(|(key, _)| key.ends_with(&suffix) && key.split("::").next() == Some(crate_prefix))
+        .map(|(_, v)| v)
+}
+
 /// The 5 elicitation-owned traits that we can always implement for foreign types.
 type OurTraitChecker = fn(&TraitPrereqs) -> bool;
 const OUR_TRAITS: &[(&str, OurTraitChecker)] = &[

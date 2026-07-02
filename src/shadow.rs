@@ -63,7 +63,7 @@ pub struct DriftPair {
 }
 
 /// Full shadow coverage report for one target+shadow pair.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ShadowReport {
     pub target_crate: String,
     pub target_version: String,
@@ -457,6 +457,7 @@ mod tests {
                     is_generic: false,
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
+                    alias_target: None,
                 },
                 Item {
                     path: vec!["upstream".to_string(), "build_widget".to_string()],
@@ -465,6 +466,7 @@ mod tests {
                     is_generic: false,
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
+                    alias_target: None,
                 },
             ],
         };
@@ -478,6 +480,7 @@ mod tests {
                 is_generic: false,
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
+                alias_target: None,
             }],
         };
 
@@ -512,6 +515,7 @@ mod tests {
                     is_generic: false,
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
+                    alias_target: None,
                 },
                 Item {
                     path: vec!["upstream".to_string(), "nested".to_string()],
@@ -520,6 +524,7 @@ mod tests {
                     is_generic: false,
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
+                    alias_target: None,
                 },
                 Item {
                     path: vec!["upstream".to_string(), "Widget".to_string()],
@@ -528,6 +533,7 @@ mod tests {
                     is_generic: false,
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
+                    alias_target: None,
                 },
             ],
         };
@@ -541,6 +547,7 @@ mod tests {
                 is_generic: false,
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
+                alias_target: None,
             }],
         };
 

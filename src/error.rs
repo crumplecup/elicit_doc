@@ -33,6 +33,14 @@ pub enum ElicitDocErrorKind {
     /// Internal analysis invariant was violated.
     #[display("analysis invariant violated: {}", _0)]
     Invariant(String),
+
+    /// A required pipeline artifact is missing.
+    #[display("pipeline artifact missing: {}", _0)]
+    ArtifactMissing(String),
+
+    /// Failed to serialize or deserialize a pipeline artifact.
+    #[display("pipeline artifact error: {}", _0)]
+    Artifact(String),
 }
 
 /// Wrapper error carrying kind + call site location.
@@ -88,5 +96,15 @@ impl ElicitDocError {
     #[track_caller]
     pub fn invariant(msg: impl Into<String>) -> Self {
         Self::new(ElicitDocErrorKind::Invariant(msg.into()))
+    }
+
+    #[track_caller]
+    pub fn artifact_missing(path: impl Into<String>) -> Self {
+        Self::new(ElicitDocErrorKind::ArtifactMissing(path.into()))
+    }
+
+    #[track_caller]
+    pub fn artifact(msg: impl Into<String>) -> Self {
+        Self::new(ElicitDocErrorKind::Artifact(msg.into()))
     }
 }

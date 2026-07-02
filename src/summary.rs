@@ -3,47 +3,66 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
+use serde::{Deserialize, Serialize};
 use tracing::instrument;
 
+use crate::digest::{ShadowCoreSupportDigest, ShadowCoreSupportStatus};
 use crate::error::{ElicitDocError, ElicitDocResult};
 use crate::gaps::{ImplGapEntry, ImplGapKind, ShadowGapEntry, ShadowGapKind, assess_impl_entry};
 use crate::impl_coverage::ImplCoverageReport;
 use crate::shadow::ShadowReport;
-use crate::trenchcoat::WrapperCoverageMap;
+use crate::trenchcoat::{WrapperCoverageMap, lookup_wrapper_coverage};
 
 /// Shadow pair that could not be inventoried.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ShadowSkippedPair {
     pub upstream_crate: String,
     pub shadow_crate: String,
     pub error: String,
 }
 
+/// Inputs for [`write_summary_md`].
+pub struct SummaryInputs<'a> {
+    pub impl_reports: &'a [(String, ImplCoverageReport)],
+    pub impl_gaps: &'a [ImplGapEntry],
+    pub wrapper_coverage: Option<&'a WrapperCoverageMap>,
+    pub shadow_reports: &'a [(String, String, ShadowReport)],
+    pub shadow_gaps: &'a [ShadowGapEntry],
+    pub skipped_shadow_pairs: &'a [ShadowSkippedPair],
+    pub shadow_core_support: Option<&'a ShadowCoreSupportDigest>,
+}
+
 /// Write `summary.md` to `output_path` from all collected reports and gaps.
 #[instrument(skip_all, fields(output = %output_path.display()))]
-pub fn write_summary_md(
-    impl_reports: &[(String, ImplCoverageReport)],
-    impl_gaps: &[ImplGapEntry],
-    wrapper_coverage: Option<&WrapperCoverageMap>,
-    shadow_reports: &[(String, String, ShadowReport)],
-    shadow_gaps: &[ShadowGapEntry],
-    skipped_shadow_pairs: &[ShadowSkippedPair],
-    output_path: &Path,
-) -> ElicitDocResult<()> {
+pub fn write_summary_md(inputs: &SummaryInputs<'_>, output_path: &Path) -> ElicitDocResult<()> {
     let mut out = String::with_capacity(4096);
 
     out.push_str("# elicitation Coverage Summary\n\n");
     out.push_str(&format!("_Generated: {}_\n\n", today_string()));
     out.push_str("---\n\n");
 
-    if !impl_reports.is_empty() {
-        write_impl_section(&mut out, impl_reports, impl_gaps, wrapper_coverage);
+    if !inputs.impl_reports.is_empty() {
+        write_impl_section(
+            &mut out,
+            inputs.impl_reports,
+            inputs.impl_gaps,
+            inputs.wrapper_coverage,
+        );
     }
 
-    if !shadow_reports.is_empty() {
-        write_shadow_section(&mut out, shadow_reports, shadow_gaps, skipped_shadow_pairs);
-    } else if !skipped_shadow_pairs.is_empty() {
-        write_skipped_shadow_section(&mut out, skipped_shadow_pairs);
+    if !inputs.shadow_reports.is_empty() {
+        write_shadow_section(
+            &mut out,
+            inputs.shadow_reports,
+            inputs.shadow_gaps,
+            inputs.skipped_shadow_pairs,
+        );
+    } else if !inputs.skipped_shadow_pairs.is_empty() {
+        write_skipped_shadow_section(&mut out, inputs.skipped_shadow_pairs);
+    }
+
+    if let Some(core_support) = inputs.shadow_core_support {
+        write_shadow_core_support_section(&mut out, core_support);
     }
 
     std::fs::write(output_path, out)
@@ -87,7 +106,9 @@ fn write_impl_section(
                     &r.source_crate,
                     entry,
                     None,
-                    wrapper_coverage.and_then(|map| map.get(&entry.type_path).map(Vec::as_slice)),
+                    wrapper_coverage.and_then(|map| {
+                        lookup_wrapper_coverage(map, &entry.type_path).map(Vec::as_slice)
+                    }),
                 )
             })
             .collect();
@@ -287,6 +308,101 @@ fn write_shadow_section(
     if !skipped_shadow_pairs.is_empty() {
         write_skipped_shadow_section(out, skipped_shadow_pairs);
     }
+}
+
+#[instrument(skip(out, digest))]
+fn write_shadow_core_support_section(out: &mut String, digest: &ShadowCoreSupportDigest) {
+    out.push_str("## Target Support (core + shadow)\n\n");
+    out.push_str(
+        "Each row is one upstream crate from `TRACKED_TARGETS`: core impl coverage and the matching `elicit_*` shadow mirror share the same target version.\n\n",
+    );
+
+    if !digest.roster.gaps.members_without_tracked_target.is_empty() {
+        out.push_str("### Workspace members not in `TRACKED_TARGETS`\n\n");
+        out.push_str(&format!(
+            "{}\n\n",
+            format_crate_list(&digest.roster.gaps.members_without_tracked_target)
+        ));
+    }
+
+    let awaiting_impl: Vec<_> = digest
+        .summaries
+        .iter()
+        .filter(|summary| summary.status == ShadowCoreSupportStatus::CorePending)
+        .collect();
+    if !awaiting_impl.is_empty() {
+        out.push_str("### Awaiting impl coverage reports\n\n");
+        out.push_str(
+            "These targets have `elicitation_impl: true` and inventories but no impl report yet.\n\n",
+        );
+        for summary in awaiting_impl {
+            out.push_str(&format!(
+                "- `{}` ↔ `{}` ({} types inventoried)\n",
+                summary.target_crate, summary.shadow_crate, summary.target_types
+            ));
+        }
+        out.push('\n');
+    }
+
+    let shadow_only: Vec<_> = digest
+        .summaries
+        .iter()
+        .filter(|summary| summary.status == ShadowCoreSupportStatus::ShadowOnly)
+        .collect();
+    if !shadow_only.is_empty() {
+        out.push_str("### Shadow-only targets (not wired in elicitation)\n\n");
+        for summary in shadow_only {
+            out.push_str(&format!(
+                "- `{}` ↔ `{}` ({} types via shadow inventory)\n",
+                summary.target_crate, summary.shadow_crate, summary.target_types
+            ));
+        }
+        out.push('\n');
+    }
+
+    out.push_str("### Per upstream target\n\n");
+    out.push_str(
+        "| Upstream | Shadow | Core impl | Types | Status | OurTraitsDone | Wrapper-covered | Core coverage |\n",
+    );
+    out.push_str(
+        "|----------|--------|-----------|------:|--------|--------------:|----------------:|--------------:|\n",
+    );
+
+    for summary in &digest.summaries {
+        let our_traits = if summary.impl_report_available {
+            summary.our_traits_done.to_string()
+        } else {
+            "—".to_string()
+        };
+        let core_impl = if summary.elicitation_impl {
+            "yes"
+        } else {
+            "no"
+        };
+        out.push_str(&format!(
+            "| `{}` | `{}` | {} | {} | {} | {} | {} | {:.1}% |\n",
+            summary.target_crate,
+            summary.shadow_crate,
+            core_impl,
+            summary.target_types,
+            summary.status,
+            our_traits,
+            summary.wrapper_covered_types,
+            summary.coverage_pct,
+        ));
+    }
+    out.push('\n');
+}
+
+fn format_crate_list(crates: &[String]) -> String {
+    if crates.is_empty() {
+        return "—".to_string();
+    }
+    crates
+        .iter()
+        .map(|name| format!("`{name}`"))
+        .collect::<Vec<_>>()
+        .join(", ")
 }
 
 #[instrument(skip(out, skipped_shadow_pairs), fields(skipped_count = skipped_shadow_pairs.len()))]

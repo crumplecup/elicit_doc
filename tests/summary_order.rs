@@ -3,8 +3,8 @@ use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use elicit_doc::{
-    ImplCoverageEntry, ImplCoverageReport, ImplStatus, ItemKind, ShadowReport, TestStatus,
-    TraitPrereqs, WrapperCoverage, WrapperCoverageMap, write_summary_md,
+    ImplCoverageEntry, ImplCoverageReport, ImplStatus, ItemKind, ShadowReport, SummaryInputs,
+    TestStatus, TraitPrereqs, WrapperCoverage, WrapperCoverageMap, write_summary_md,
 };
 
 fn temp_summary_path(test_name: &str) -> PathBuf {
@@ -111,12 +111,15 @@ fn summary_sorts_impl_and_shadow_sections_alphabetically() {
     ];
 
     let write_result = write_summary_md(
-        &impl_reports,
-        &[],
-        None,
-        &shadow_reports,
-        &[],
-        &[],
+        &SummaryInputs {
+            impl_reports: &impl_reports,
+            impl_gaps: &[],
+            wrapper_coverage: None,
+            shadow_reports: &shadow_reports,
+            shadow_gaps: &[],
+            skipped_shadow_pairs: &[],
+            shadow_core_support: None,
+        },
         &summary_path,
     );
     assert!(
@@ -258,7 +261,18 @@ fn summary_uses_effective_coverage_not_only_direct_elicit_complete() {
         },
     )];
 
-    let write_result = write_summary_md(&impl_reports, &[], None, &[], &[], &[], &summary_path);
+    let write_result = write_summary_md(
+        &SummaryInputs {
+            impl_reports: &impl_reports,
+            impl_gaps: &[],
+            wrapper_coverage: None,
+            shadow_reports: &[],
+            shadow_gaps: &[],
+            skipped_shadow_pairs: &[],
+            shadow_core_support: None,
+        },
+        &summary_path,
+    );
     assert!(
         write_result.is_ok(),
         "summary should write: {write_result:?}"
@@ -330,12 +344,15 @@ fn summary_counts_wrapper_coverage_as_done() {
     );
 
     let write_result = write_summary_md(
-        &impl_reports,
-        &[],
-        Some(&wrapper_coverage),
-        &[],
-        &[],
-        &[],
+        &SummaryInputs {
+            impl_reports: &impl_reports,
+            impl_gaps: &[],
+            wrapper_coverage: Some(&wrapper_coverage),
+            shadow_reports: &[],
+            shadow_gaps: &[],
+            skipped_shadow_pairs: &[],
+            shadow_core_support: None,
+        },
         &summary_path,
     );
     assert!(

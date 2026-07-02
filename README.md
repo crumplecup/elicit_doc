@@ -144,9 +144,20 @@ surfaces matched shadow types that still fail verification readiness.
 
 ## Usage
 
+The tool runs as a **segmented pipeline**. Each stage writes inspectable JSON
+artifacts under `verif/cache/`; final CSV reports still land in `verif/coverage/`.
+
 ```sh
-# Full run — all impl and shadow reports
+# Full run — all stages, same output as before
 elicit_doc run
+
+# Run individual stages (inspect intermediate artifacts between steps)
+elicit_doc build
+elicit_doc inventory
+elicit_doc extract
+elicit_doc assess
+elicit_doc report
+elicit_doc summarize
 
 # Impl reports only
 elicit_doc run --only impls
@@ -157,9 +168,56 @@ elicit_doc run --only shadows
 # Single third-party crate
 elicit_doc run --crate-name url
 
+# Rebuild cached artifacts even when present
+elicit_doc build --force
+
 # Point at a different elicitation workspace
 elicit_doc --workspace /path/to/elicitation run
 ```
+
+### Terminal progress vs log file
+
+Progress and status go to the terminal via **indicatif** (stage banners, `build 3/35: chrono`,
+cache hits, spinners while `cargo rustdoc` runs). Structured diagnostics go to a log file
+only — nothing from `tracing` is written to stderr, so spinners stay readable.
+
+Default log path: `verif/cache/elicit_doc.log` (override with `--log-file`). Filter with
+`RUST_LOG` (defaults to `debug` when unset). On failure the CLI prints one error line plus
+the log path.
+
+### Pipeline cache and snapshots
+
+```text
+verif/cache/                   # local-only (gitignored)
+├── manifest.json
+├── builds/*.build.json
+├── rustdocs/*.json            # fingerprinted rustdoc JSON (~ hundreds of MB)
+├── inventories/*.inventory.json
+├── digests/*.json             # machine-readable stats for local refresh
+├── extracts/
+└── assessed/
+
+verif/snapshots/               # check in after `just run`
+├── fingerprints.json          # compact doc fingerprints + skipped shadow pairs
+├── index.md                   # links to digest markdown
+└── digests/
+    ├── member-elicitation.inventory.md
+    ├── shadow-reqwest.compare.md
+    └── impl-dep-url.trenchcoat.md
+```
+
+Human-readable digests summarize intermediate stages:
+
+- **Inventory digest** — item counts by kind, function breakdown, type shape
+- **Shadow mirror compare** — upstream vs `elicit_*` surface (same-name paradigm)
+- **Trenchcoat overlay** — distinct-name wrappers for orphan-blocked foreign types
+
+`just run` writes bulk artifacts under `verif/cache/` (local dev cache) and lightweight
+snapshots under `verif/snapshots/` for review and version control. Commit
+`verif/snapshots/` and `verif/coverage/` after a run; keep `verif/cache/` local.
+A fresh run reuses the local cache when doc fingerprints still match the elicitation
+workspace lockfile, crate versions/features, and rustdoc SHA-256. Use `--force` to
+rebuild anyway.
 
 ### Configuration
 
@@ -167,6 +225,8 @@ elicit_doc --workspace /path/to/elicitation run
 |---|---|---|
 | `--workspace` | `ELICITATION_WORKSPACE` | `../elicitation` relative to this repo |
 | `--output-dir` | — | `verif/coverage/` inside this repo |
+| `--cache-dir` | — | `verif/cache/` inside this repo (local-only) |
+| `--log-file` | — | `{cache_dir}/elicit_doc.log` |
 
 ---
 
@@ -189,9 +249,10 @@ elicit_doc --workspace /path/to/elicitation run
    remains.
 
 5. **`FeatureGatedExternal` rows** may resolve automatically once the dep's serde/schemars
-   feature flags are enabled in Cargo.toml. The per-dep feature lists in `cli.rs`
-   (`THIRD_PARTY_CRATES`) control what `elicit_doc` tries; update them if a dep gains
-   new optional serde support.
+   feature flags are enabled in Cargo.toml. The per-target `impl_dep_features` in
+   `pipeline/config.rs` (`TRACKED_TARGETS`) control what `elicit_doc` tries when building
+   impl coverage from `elicitation`. Dep rustdoc runs through lockfile-seeded probe crates
+   so transitive versions (e.g. `tracing` for `tower`) match the reference workspace.
 
 6. **`gaps-shadow.csv` `Missing` rows** represent upstream public API surface that is
    not yet shadowed. `ShadowVerificationGap` rows are the follow-on queue for matched
@@ -203,10 +264,11 @@ elicit_doc --workspace /path/to/elicitation run
 
 ```
 elicit_doc
+├── pipeline/        — segmented stages + cache artifact I/O
+│   ├── stages.rs    — build → inventory → extract → assess → report
+│   ├── layout.rs    — cache path conventions
+│   └── manifest.rs  — run manifest tying stages together
 ├── collect.rs       — rustdoc JSON parsing, dep builds, trait prereq extraction
-│                      collect_dep_inventory() — 3-step build: all-features →
-│                        preferred-features → default-features
-│                      collect_trenchcoat_pairs() — From<T> structural scan
 ├── impl_coverage.rs — per-type coverage entries and reports
 ├── gaps.rs          — ImplGapEntry / ShadowGapEntry classification
 ├── shadow.rs        — shadow crate drift analysis
@@ -214,14 +276,17 @@ elicit_doc
 ├── report.rs        — CSV writers
 ├── summary.rs       — summary.md writer
 ├── inventory.rs     — type inventory primitives
-└── cli.rs           — CLI parsing and orchestration
+└── cli.rs           — CLI parsing and stage dispatch
 ```
 
-Reports are generated in two passes:
+Reports are generated in two passes (each pass is six pipeline stages):
 
-1. **Impl pass** — builds elicitation with all features, then builds each tracked
-   third-party dep to extract trait presence. Produces per-crate CSVs, `gaps-impl.csv`,
-   and `trenchcoats.csv`.
+1. **Impl pass** — builds `elicitation` with all features, then builds each upstream
+   target from `TRACKED_TARGETS` with `elicitation_impl: true` via `elicitation` (impl-dep)
+   to extract trait presence. Targets with `elicitation_impl: false` are shadow-only for core
+   metrics until wired in elicitation.
+   Produces per-crate CSVs, `gaps-impl.csv`, and `trenchcoats.csv`.
 
-2. **Shadow pass** — builds each upstream crate and its shadow crate, then diffs
-   the public type surfaces. Produces per-pair shadow CSVs and `gaps-shadow.csv`.
+2. **Shadow pass** — for the same `TRACKED_TARGETS` entries, builds each upstream crate
+   via its shadow member (shadow-dep) and diffs the public surfaces against the shadow
+   crate. Produces per-pair shadow CSVs and `gaps-shadow.csv`.

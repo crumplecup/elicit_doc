@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/elicitation", "crates/url"]
+resolver = "2"
