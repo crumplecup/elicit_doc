@@ -1,6 +1,7 @@
 //! CSV report serialization.
 
 use std::collections::HashMap;
+use std::fmt::Write as _;
 use std::path::Path;
 
 use tracing::instrument;
@@ -10,9 +11,37 @@ use crate::error::{ElicitDocError, ElicitDocResult};
 use crate::gaps::{
     ImplGapKind, ImplRowKind, ShadowCoverageKind, assess_impl_entry, assess_shadow_row,
 };
-use crate::impl_coverage::ImplCoverageReport;
+use crate::impl_coverage::{ImplCoverageEntry, ImplCoverageReport};
 use crate::shadow::ShadowReport;
-use crate::trenchcoat::WrapperCoverageMap;
+use crate::skip_list::SkipMap;
+use crate::trenchcoat::{WrapperCoverage, WrapperCoverageMap, lookup_wrapper_coverage};
+
+/// Count entries in `report` whose elicitation-owned traits are all covered,
+/// taking trenchcoat/wrapper coverage into account.
+///
+/// This is the authoritative coverage count used in checklist headers and CLI
+/// summaries. It produces higher (correct) numbers than the raw-trait-only
+/// `ImplCoverageReport::coverage_complete_count()` because it credits wrapper
+/// types that carry the required traits on behalf of the raw foreign type.
+#[instrument(skip(report, wrapper_coverage), fields(source_crate = %report.source_crate))]
+pub fn wrapper_aware_covered_count(
+    report: &ImplCoverageReport,
+    wrapper_coverage: Option<&WrapperCoverageMap>,
+) -> usize {
+    let empty: &[WrapperCoverage] = &[];
+    report
+        .entries
+        .iter()
+        .filter(|entry| {
+            let wrappers = wrapper_coverage
+                .and_then(|m| lookup_wrapper_coverage(m, &entry.type_path))
+                .map(Vec::as_slice)
+                .unwrap_or(empty);
+            let assessment = assess_impl_entry(&report.source_crate, entry, None, Some(wrappers));
+            assessment.our_traits_complete
+        })
+        .count()
+}
 
 /// Convert a bool trait presence into a two-value availability string.
 ///
@@ -83,7 +112,8 @@ pub fn write_impl_coverage_csv(
                 &report.source_crate,
                 entry,
                 type_feature_probes.and_then(|m| m.get(&entry.type_path)),
-                wrapper_coverage.and_then(|m| m.get(&entry.type_path).map(Vec::as_slice)),
+                wrapper_coverage
+                    .and_then(|m| lookup_wrapper_coverage(m, &entry.type_path).map(Vec::as_slice)),
             );
             (entry, assessment)
         })
@@ -421,6 +451,288 @@ pub fn write_trenchcoats_csv(
     wtr.flush()
         .map_err(|e| ElicitDocError::csv(e.to_string()))?;
     tracing::info!(path = %path.display(), rows = entries.len(), "wrote trenchcoats CSV");
+    Ok(())
+}
+
+// ── Checklist ────────────────────────────────────────────────────────────────
+
+/// Which tier of work remains for a type in the implementation checklist.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+enum ChecklistTier {
+    /// Trenchcoat needed; all five elicitation-owned traits already present on raw type.
+    TrenchcoatOnly,
+    /// Trenchcoat needed; some of our traits present, rest still missing.
+    TrenchcoatAndSomeTraits,
+    /// Trenchcoat needed; none of our traits implemented yet.
+    TrenchcoatAndAllTraits,
+    /// Has a lifetime parameter — trenchcoat must own the data.
+    LifetimeBound,
+    /// Could be unblocked by enabling upstream features.
+    FeatureGated,
+}
+
+fn checklist_tier(
+    entry: &ImplCoverageEntry,
+    assessment: &crate::gaps::ImplRowAssessment,
+) -> Option<ChecklistTier> {
+    if assessment.row_kind == ImplRowKind::Covered {
+        return None;
+    }
+    if entry.lifetime_blocks_elicitation() {
+        return Some(ChecklistTier::LifetimeBound);
+    }
+    if assessment.feature_gated_external {
+        return Some(ChecklistTier::FeatureGated);
+    }
+    if assessment.our_traits_complete {
+        return Some(ChecklistTier::TrenchcoatOnly);
+    }
+    let p = &entry.prereqs;
+    let any_our = p.elicitation_trait
+        || p.elicit_introspect
+        || p.elicit_spec
+        || p.elicit_prompt_tree
+        || p.to_code_literal;
+    if any_our {
+        Some(ChecklistTier::TrenchcoatAndSomeTraits)
+    } else {
+        Some(ChecklistTier::TrenchcoatAndAllTraits)
+    }
+}
+
+/// Format the type path with generic/lifetime params for checklist display.
+fn fmt_type_label(entry: &ImplCoverageEntry) -> String {
+    if entry.lifetime_params.is_empty() && entry.type_params.is_empty() {
+        return entry.type_path.clone();
+    }
+    let mut params = Vec::new();
+    for lp in &entry.lifetime_params {
+        if lp.starts_with('\'') {
+            params.push(lp.clone());
+        } else {
+            params.push(format!("'{lp}"));
+        }
+    }
+    for tp in &entry.type_params {
+        params.push(tp.clone());
+    }
+    format!("{}<{}>", entry.type_path, params.join(", "))
+}
+
+/// Which of our five traits are present vs missing, as two short strings.
+fn our_trait_status(entry: &ImplCoverageEntry) -> (String, String) {
+    let p = &entry.prereqs;
+    let all = [
+        ("Elicitation", p.elicitation_trait),
+        ("ElicitIntrospect", p.elicit_introspect),
+        ("ElicitSpec", p.elicit_spec),
+        ("ElicitPromptTree", p.elicit_prompt_tree),
+        ("ToCodeLiteral", p.to_code_literal),
+    ];
+    let present: Vec<&str> = all.iter().filter(|(_, ok)| *ok).map(|(n, _)| *n).collect();
+    let missing: Vec<&str> = all.iter().filter(|(_, ok)| !ok).map(|(n, _)| *n).collect();
+    (present.join(", "), missing.join(", "))
+}
+
+fn write_section(
+    out: &mut String,
+    heading: &str,
+    description: &str,
+    entries: &[(String, String)], // (label, detail)
+) {
+    if entries.is_empty() {
+        return;
+    }
+    let _ = writeln!(out, "## {heading}");
+    let _ = writeln!(out);
+    let _ = writeln!(out, "{description}");
+    let _ = writeln!(out);
+    for (label, detail) in entries {
+        if detail.is_empty() {
+            let _ = writeln!(out, "- [ ] `{label}`");
+        } else {
+            let _ = writeln!(out, "- [ ] `{label}` — {detail}");
+        }
+    }
+    let _ = writeln!(out);
+}
+
+/// Write a markdown implementation checklist for a single source crate.
+///
+/// Types are grouped into tiers by how much work remains before a trenchcoat
+/// can be made `ElicitComplete`.  Covered types are omitted.  Types listed in
+/// `skip` are excluded from both the coverage count and the open-task sections,
+/// and instead appear in a dedicated "Intentionally skipped" section.
+#[instrument(skip(report, wrapper_coverage, skip, path), fields(path = %path.display(), crate_name = %report.source_crate))]
+pub fn write_impl_checklist_md(
+    report: &ImplCoverageReport,
+    wrapper_coverage: Option<&WrapperCoverageMap>,
+    skip: Option<&SkipMap>,
+    path: &Path,
+) -> ElicitDocResult<()> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    }
+
+    let empty_skip = SkipMap::new();
+    let skip = skip.unwrap_or(&empty_skip);
+
+    let empty_wrappers: &[WrapperCoverage] = &[];
+    let mut rows: Vec<(&ImplCoverageEntry, crate::gaps::ImplRowAssessment)> = report
+        .entries
+        .iter()
+        .filter(|entry| !skip.contains_key(&entry.type_path))
+        .map(|entry| {
+            let wrappers = wrapper_coverage
+                .and_then(|m| lookup_wrapper_coverage(m, &entry.type_path))
+                .map(Vec::as_slice)
+                .unwrap_or(empty_wrappers);
+            let assessment = assess_impl_entry(&report.source_crate, entry, None, Some(wrappers));
+            (entry, assessment)
+        })
+        .collect();
+    rows.sort_by(|(a, _), (b, _)| a.type_path.cmp(&b.type_path));
+
+    let covered = rows
+        .iter()
+        .filter(|(_, assessment)| assessment.our_traits_complete)
+        .count();
+    let total = rows.len();
+    let pct = if total == 0 {
+        0.0
+    } else {
+        covered as f32 / total as f32 * 100.0
+    };
+
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "# `{}` implementation checklist ({})",
+        report.source_crate, report.source_version
+    );
+    let _ = writeln!(out);
+    let _ = writeln!(
+        out,
+        "_Generated by elicit_doc · {covered}/{total} covered ({pct:.1}%)_"
+    );
+    let _ = writeln!(out);
+    let _ = writeln!(
+        out,
+        "Every type needs a trenchcoat that can be `ElicitComplete`."
+    );
+    let _ = writeln!(
+        out,
+        "The sections below are ordered by how much work remains."
+    );
+    let _ = writeln!(out);
+
+    let mut tc_only: Vec<(String, String)> = Vec::new();
+    let mut tc_some: Vec<(String, String)> = Vec::new();
+    let mut tc_all: Vec<(String, String)> = Vec::new();
+    let mut lifetime_bound: Vec<(String, String)> = Vec::new();
+    let mut feature_gated: Vec<(String, String)> = Vec::new();
+
+    for (entry, assessment) in &rows {
+        let Some(tier) = checklist_tier(entry, assessment) else {
+            continue;
+        };
+        let label = fmt_type_label(entry);
+        let kind = entry.type_kind.to_string();
+        let detail = match tier {
+            ChecklistTier::TrenchcoatOnly => {
+                format!("{kind} — our traits complete; add trenchcoat with serde+schema")
+            }
+            ChecklistTier::TrenchcoatAndSomeTraits => {
+                let (present, missing) = our_trait_status(entry);
+                format!("{kind} — present: {present}; missing: {missing}")
+            }
+            ChecklistTier::TrenchcoatAndAllTraits => {
+                format!("{kind} — implement all five our-traits + add trenchcoat")
+            }
+            ChecklistTier::LifetimeBound => {
+                let (present, missing) = our_trait_status(entry);
+                let detail = if missing.is_empty() {
+                    format!("{kind} — lifetime-bound; trenchcoat must own the data")
+                } else {
+                    format!(
+                        "{kind} — lifetime-bound; trenchcoat must own the data; missing: {missing}"
+                    )
+                };
+                let _ = present;
+                detail
+            }
+            ChecklistTier::FeatureGated => {
+                format!(
+                    "{kind} — enable features: {}",
+                    assessment.candidate_unlock_features
+                )
+            }
+        };
+
+        match tier {
+            ChecklistTier::TrenchcoatOnly => tc_only.push((label, detail)),
+            ChecklistTier::TrenchcoatAndSomeTraits => tc_some.push((label, detail)),
+            ChecklistTier::TrenchcoatAndAllTraits => tc_all.push((label, detail)),
+            ChecklistTier::LifetimeBound => lifetime_bound.push((label, detail)),
+            ChecklistTier::FeatureGated => feature_gated.push((label, detail)),
+        }
+    }
+
+    write_section(
+        &mut out,
+        "Trenchcoat only (our traits complete)",
+        "All five elicitation-owned traits are already implemented on the raw type. \
+         The only remaining step is a trenchcoat that derives \
+         `Serialize + Deserialize + JsonSchema`.",
+        &tc_only,
+    );
+    write_section(
+        &mut out,
+        "Trenchcoat + complete our traits",
+        "Some elicitation-owned traits are already present. \
+         Add the missing ones to the raw type, then create a trenchcoat.",
+        &tc_some,
+    );
+    write_section(
+        &mut out,
+        "Trenchcoat + all our traits",
+        "No elicitation-owned traits implemented yet. \
+         Implement all five on the raw type, then create a trenchcoat.",
+        &tc_all,
+    );
+    write_section(
+        &mut out,
+        "Lifetime-bound (trenchcoat must own the data)",
+        "These types carry a lifetime parameter. \
+         `Elicitation` requires `'static`, so a trenchcoat must use owned fields.",
+        &lifetime_bound,
+    );
+    write_section(
+        &mut out,
+        "Feature-gated (enable upstream features)",
+        "Enabling additional upstream features may unlock `Serialize + Deserialize + JsonSchema`.",
+        &feature_gated,
+    );
+
+    // Intentionally-skipped section — sorted for stable output.
+    if !skip.is_empty() {
+        let mut sorted: Vec<(&String, &String)> = skip.iter().collect();
+        sorted.sort_by_key(|(k, _)| k.as_str());
+        let _ = writeln!(out, "## Intentionally skipped");
+        let _ = writeln!(out);
+        let _ = writeln!(
+            out,
+            "These types are excluded from the coverage count for the reasons listed."
+        );
+        let _ = writeln!(out);
+        for (type_path, reason) in &sorted {
+            let _ = writeln!(out, "- `{type_path}` — {reason}");
+        }
+        let _ = writeln!(out);
+    }
+
+    std::fs::write(path, &out).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    tracing::info!(path = %path.display(), "wrote impl checklist");
     Ok(())
 }
 
