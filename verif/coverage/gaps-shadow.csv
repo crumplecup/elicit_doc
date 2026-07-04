@@ -358,7 +358,6 @@ bevy,elicit_bevy,bevy_world_serialization::WorldSerializationPlugin,Struct,Missi
 chrono,elicit_chrono,chrono::Date,Struct,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::Datelike,Trait,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::Days,Struct,Missing,,,,,,,,
-chrono,elicit_chrono,chrono::Duration,TypeAlias,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::DurationRound,Trait,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::FixedOffset,Struct,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::IsoWeek,Struct,Missing,,,,,,,,
@@ -370,8 +369,6 @@ chrono,elicit_chrono,chrono::MIN_DATETIME,Constant,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::MappedLocalTime,TypeAlias,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::Month,Enum,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::Months,Struct,Missing,,,,,,,,
-chrono,elicit_chrono,chrono::NaiveDate,Struct,Missing,,,,,,,,
-chrono,elicit_chrono,chrono::NaiveTime,Struct,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::NaiveWeek,Struct,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::Offset,Trait,Missing,,,,,,,,
 chrono,elicit_chrono,chrono::OutOfRange,Struct,Missing,,,,,,,,
@@ -6740,27 +6737,25 @@ bevy,elicit_bevy,schemars::JsonSchema,Trait,PossiblyStale,,,,,,,,"in shadow, not
 bevy,elicit_bevy,serde_core::de::DeserializeOwned,Trait,PossiblyStale,,,,,,,,"in shadow, not in target"
 bevy,elicit_bevy,serde_core::ser::Serialize,Trait,PossiblyStale,,,,,,,,"in shadow, not in target"
 bevy,elicit_bevy,serde_json::value::Value,Enum,PossiblyStale,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::DateTime,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::DateTimeFixed,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::DateTimeFuture,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::DateTimeInRange,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::DateTimeParsed,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicit_chrono::DateTimeUtc,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::FutureDateTimeProof,TypeAlias,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::FutureDateTimeState,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::ParsedDateTime,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::RangedDateTimeProof,TypeAlias,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::RangedDateTimeState,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::UnvalidatedDateStr,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicit_chrono::parse_rfc3339,Function,PossiblyStale,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicit_chrono::workflow::add_seconds_descriptor,Function,PossiblyStale,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicit_chrono::workflow::assert_future_descriptor,Function,PossiblyStale,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicit_chrono::workflow::assert_in_range_descriptor,Function,PossiblyStale,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicit_chrono::workflow::compute_duration_descriptor,Function,PossiblyStale,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicit_chrono::workflow::parse_datetime_descriptor,Function,PossiblyStale,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::Utc,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicitation::contracts::Established,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicitation::error::ElicitError,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,rmcp::handler::server::wrapper::parameters::Parameters,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,rmcp::model::ErrorData,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,rmcp::model::tool::Tool,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,rmcp::service::Peer,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,rmcp::service::server::RoleServer,Struct,PossiblyStale,,,,,,,,"in shadow, not in target"
 clap,elicit_clap,clap_builder::derive::Args,Trait,PossiblyStale,,,,,,,,"in shadow, not in target"
 clap,elicit_clap,clap_builder::derive::Subcommand,Trait,PossiblyStale,,,,,,,,"in shadow, not in target"
 clap,elicit_clap,clap_builder::derive::ValueEnum,Trait,PossiblyStale,,,,,,,,"in shadow, not in target"
@@ -7845,8 +7840,19 @@ chrono,elicit_chrono,elicit_chrono::AssertFutureParams,Struct,InfrastructureExtr
 chrono,elicit_chrono,elicit_chrono::AssertInRangeParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::ChronoWorkflowPlugin,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,elicit_chrono::ComputeDurationParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicit_chrono::ParseDateTimeParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
-chrono,elicit_chrono,elicitation::plugin::descriptor::ToolDescriptor,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::DateCreateParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::DateTimeRegistryPlugin,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::IterDaysParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::IterDropParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::IterNextParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::IterWeeksParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::NaiveDateIterPlugin,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::NaiveDateRegistryPlugin,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::NaiveDateTimeRegistryPlugin,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::NaiveTimeRegistryPlugin,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::ParseDatetimeParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::TimeCreateParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
+chrono,elicit_chrono,elicit_chrono::UtcCreateParams,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
 chrono,elicit_chrono,rmcp::handler::server::wrapper::json::Json,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
 clap,elicit_clap,clap_builder::derive::CommandFactory,Trait,InfrastructureExtra,,,,,,,,"in shadow, not in target"
 clap,elicit_clap,elicit_clap::trait_factories::ArgsFactory,Struct,InfrastructureExtra,,,,,,,,"in shadow, not in target"
@@ -8586,7 +8592,10 @@ bevy,elicit_bevy,bevy_picking::PickingSettings,Struct,ShadowVerificationGap,elic
 bevy,elicit_bevy,bevy_ui::UiScale,Struct,ShadowVerificationGap,elicit_bevy::UiScale,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `elicit_bevy::UiScale` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",
 bevy,elicit_bevy,bevy_ui_render::UiRenderPlugin,Struct,ShadowVerificationGap,elicit_bevy::BevyRenderPlugin,0.78,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `elicit_bevy::BevyRenderPlugin` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",probable rename
 chrono,elicit_chrono,chrono::DateTime,Struct,ShadowVerificationGap,chrono::datetime::DateTime,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `chrono::datetime::DateTime` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",
+chrono,elicit_chrono,chrono::Duration,TypeAlias,ShadowVerificationGap,elicit_chrono::Duration,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `elicit_chrono::Duration` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",
+chrono,elicit_chrono,chrono::NaiveDate,Struct,ShadowVerificationGap,elicit_chrono::NaiveDate,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `elicit_chrono::NaiveDate` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",
 chrono,elicit_chrono,chrono::NaiveDateTime,Struct,ShadowVerificationGap,elicit_chrono::NaiveDateTime,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `elicit_chrono::NaiveDateTime` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",
+chrono,elicit_chrono,chrono::NaiveTime,Struct,ShadowVerificationGap,elicit_chrono::NaiveTime,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `elicit_chrono::NaiveTime` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",
 chrono,elicit_chrono,chrono::Utc,Struct,ShadowVerificationGap,chrono::offset::utc::Utc,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `chrono::offset::utc::Utc` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",
 egui,elicit_egui,accesskit::Node,Struct,ShadowVerificationGap,accesskit::Node,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `accesskit::Node` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",
 egui,elicit_egui,accesskit::NodeId,Struct,ShadowVerificationGap,accesskit::NodeId,,Missing,false,Serialize(absent);Deserialize(absent);JsonSchema(absent),Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral,"Finish `accesskit::NodeId` by adding our traits: Elicitation, ElicitIntrospect, ElicitSpec, ElicitPromptTree, ToCodeLiteral; also add external traits: Serialize(absent), Deserialize(absent), JsonSchema(absent)",

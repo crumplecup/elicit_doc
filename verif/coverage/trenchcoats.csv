@@ -156,6 +156,7 @@ chrono,chrono::naive::NaiveWeek,elicitation::datetime_chrono::NaiveWeekWrap,true
 chrono,chrono::naive::date::NaiveDateDaysIterator,elicitation::datetime_chrono::NaiveDateDaysIteratorWrap,true,,Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral
 chrono,chrono::naive::date::NaiveDateWeeksIterator,elicitation::datetime_chrono::NaiveDateWeeksIteratorWrap,true,,Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral
 chrono,chrono::naive::isoweek::IsoWeek,elicitation::datetime_chrono::IsoWeekWrap,true,,Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral
+chrono,chrono::offset::LocalResult,elicitation::datetime_chrono::LocalResultWrap,true,,
 chrono,chrono::offset::fixed::FixedOffset,elicitation::datetime_chrono::FixedOffsetWrap,true,,Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral
 chrono,chrono::offset::local::Local,elicitation::datetime_chrono::LocalWrap,true,,Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral
 chrono,chrono::offset::utc::Utc,elicitation::datetime_chrono::UtcWrap,true,,Elicitation;ElicitIntrospect;ElicitSpec;ElicitPromptTree;ToCodeLiteral

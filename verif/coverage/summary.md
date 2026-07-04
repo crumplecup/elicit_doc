@@ -1,6 +1,6 @@
 # elicitation Coverage Summary
 
-_Generated: 2026-07-02_
+_Generated: 2026-07-04_
 
 ---
 
@@ -10,14 +10,14 @@ _Generated: 2026-07-02_
 |-------|---------|------:|--------------:|-----------------:|---------------:|------------------:|------------------:|---------:|
 | `accesskit` | 0.24.1 | 35 | 32 | 3 | 32 | 0 | 0 | 91.4% |
 | `bevy` | 0.19.0 | 16 | 1 | 15 | 0 | 0 | 0 | 6.2% |
-| `chrono` | 0.4.41 | 42 | 36 | 6 | 6 | 0 | 0 | 85.7% |
+| `chrono` | 0.4.41 | 42 | 39 | 3 | 7 | 0 | 1 | 92.9% |
 | `clap` | 4.6.1 | 4 | 0 | 4 | 0 | 0 | 0 | 0.0% |
 | `csv` | 1.4.0 | 28 | 5 | 23 | 0 | 0 | 0 | 17.9% |
 | `egui` | 0.35.0 | 234 | 25 | 209 | 5 | 0 | 0 | 10.7% |
-| `elicitation` | 0.11.1 | 1104 | 640 | 464 | 474 | 0 | 0 | 58.0% |
+| `elicitation` | 0.11.1 | 1106 | 642 | 464 | 476 | 0 | 0 | 58.0% |
 | `geo` | 0.33.1 | 74 | 0 | 74 | 0 | 0 | 0 | 0.0% |
 | `geo-types` | 0.7.19 | 16 | 12 | 4 | 0 | 0 | 0 | 75.0% |
-| `geojson` | 1.0.0 | 20 | 7 | 13 | 0 | 0 | 6 | 35.0% |
+| `geojson` | 1.0.0 | 20 | 9 | 11 | 1 | 0 | 7 | 45.0% |
 | `georaster` | 0.2.0 | 7 | 5 | 2 | 0 | 0 | 4 | 71.4% |
 | `jiff` | 0.2.28 | 90 | 3 | 87 | 3 | 0 | 0 | 3.3% |
 | `proj` | 0.31.0 | 48 | 1 | 47 | 0 | 0 | 0 | 2.1% |
@@ -39,7 +39,7 @@ _Generated: 2026-07-02_
 | `winit` | 0.30.13 | 74 | 8 | 66 | 0 | 0 | 0 | 10.8% |
 | `wkb` | 0.9.2 | 17 | 3 | 14 | 0 | 0 | 0 | 17.6% |
 | `wkt` | 0.14.0 | 15 | 11 | 4 | 0 | 0 | 0 | 73.3% |
-| **Total** | | **2625** | **831** | **1794** | **524** | **0** | **27** | **31.7%** |
+| **Total** | | **2627** | **838** | **1789** | **528** | **0** | **29** | **31.9%** |
 
 `OurTraitsDone` counts effective trait coverage. A trait counts when it is satisfied either directly on the target type or indirectly via a wrapper that deductively covers that target. Lifetime-bound types such as `Pixels<'a, R>` are still not expected to implement `Elicitation` or `ElicitIntrospect` directly because `Elicitation` requires `'static`.
 
@@ -51,10 +51,10 @@ _Generated: 2026-07-02_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| MissingOurTraits | 1794 | Missing one or more elicitation-owned support traits |
+| MissingOurTraits | 1789 | Missing one or more elicitation-owned support traits |
 | ReadyForElicitComplete | 0 | All prerequisites present; only `impl ElicitComplete` is missing |
 | FeatureGatedExternal | 0 | Missing external serde/schemars traits may be unlockable with more features |
-| **Total** | **1794** | |
+| **Total** | **1789** | |
 
 ---
 
@@ -65,7 +65,7 @@ _Generated: 2026-07-02_
 | `accesskit` | 0.24.1 | `elicit_accesskit` | 31 | 0 | 38 | 31 | 81.6% |
 | `axum` | 0.8.9 | `elicit_axum` | 0 | 0 | 190 | 0 | 0.0% |
 | `bevy` | 0.19.0 | `elicit_bevy` | 10 | 3 | 172 | 12 | 7.6% |
-| `chrono` | 0.4.41 | `elicit_chrono` | 3 | 0 | 62 | 3 | 4.8% |
+| `chrono` | 0.4.41 | `elicit_chrono` | 6 | 0 | 62 | 6 | 9.7% |
 | `clap` | 4.6.1 | `elicit_clap` | 0 | 0 | 4 | 0 | 0.0% |
 | `csv` | 1.4.0 | `elicit_csv` | 2 | 2 | 33 | 0 | 12.1% |
 | `egui` | 0.35.0 | `elicit_egui` | 5 | 1 | 310 | 6 | 1.9% |
@@ -99,12 +99,12 @@ _Generated: 2026-07-02_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| Missing | 6273 | Upstream public item not yet shadowed |
+| Missing | 6270 | Upstream public item not yet shadowed |
 | Drifted | 23 | Probable rename or naming drift in the shadow crate |
-| PossiblyStale | 1151 | Shadow item with no matching upstream — needs audit |
-| InfrastructureExtra | 1096 | Shadow-only infrastructure item — expected |
-| ShadowVerificationGap | 192 | Matched shadow type exists but is not yet `ElicitComplete`-ready |
-| **Total** | **8735** | |
+| PossiblyStale | 1149 | Shadow item with no matching upstream — needs audit |
+| InfrastructureExtra | 1107 | Shadow-only infrastructure item — expected |
+| ShadowVerificationGap | 195 | Matched shadow type exists but is not yet `ElicitComplete`-ready |
+| **Total** | **8744** | |
 
 ### Skipped Shadow Crates
 
@@ -112,7 +112,7 @@ _Generated: 2026-07-02_
 |----------|--------------|-------|
 | `leptos` | `elicit_leptos` | elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect.rs:1452 |
 | `polars` | `elicit_polars` | elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect.rs:1548 |
-| `surrealdb-types` | `elicit_surrealdb` | elicit_doc: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:299 |
+| `surrealdb-types` | `elicit_surrealdb` | elicit_doc: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:330 |
 
 ## Target Support (core + shadow)
 
@@ -134,13 +134,13 @@ Each row is one upstream crate from `TRACKED_TARGETS`: core impl coverage and th
 | `accesskit` | `elicit_accesskit` | yes | 35 | CoreTracked | 32 | 0 | 91.4% |
 | `axum` | `elicit_axum` | no | 122 | ShadowOnly | — | 0 | 0.0% |
 | `bevy` | `elicit_bevy` | yes | 16 | CoreTracked | 1 | 1 | 6.2% |
-| `chrono` | `elicit_chrono` | yes | 42 | CoreTracked | 35 | 11 | 83.3% |
+| `chrono` | `elicit_chrono` | yes | 42 | CoreTracked | 38 | 12 | 90.5% |
 | `clap` | `elicit_clap` | yes | 4 | CoreTracked | 0 | 0 | 0.0% |
 | `csv` | `elicit_csv` | yes | 28 | CoreTracked | 3 | 3 | 10.7% |
 | `egui` | `elicit_egui` | yes | 234 | CoreTracked | 19 | 14 | 8.1% |
 | `geo` | `elicit_geo` | yes | 74 | CoreTracked | 0 | 0 | 0.0% |
 | `geo-types` | `elicit_geo_types` | yes | 16 | CoreTracked | 1 | 1 | 6.2% |
-| `geojson` | `elicit_geojson` | yes | 20 | CoreTracked | 7 | 1 | 35.0% |
+| `geojson` | `elicit_geojson` | yes | 20 | CoreTracked | 9 | 1 | 45.0% |
 | `georaster` | `elicit_georaster` | yes | 7 | CoreTracked | 5 | 0 | 71.4% |
 | `jiff` | `elicit_jiff` | yes | 90 | CoreTracked | 3 | 0 | 3.3% |
 | `leptos` | `elicit_leptos` | no | 0 | Missing | — | 0 | 0.0% |

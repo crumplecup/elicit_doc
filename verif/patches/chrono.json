@@ -10,5 +10,9 @@
   {
     "path": "chrono::ParseResult",
     "reason": "type alias for Result<T, ParseError>; orphan rule prevents implementing our traits on std::result::Result"
+  },
+  {
+    "path": "chrono::MappedLocalTime",
+    "reason": "type alias for chrono::LocalResult<T>; covered by LocalResultWrap<T> which wraps the underlying enum"
   }
 ]
