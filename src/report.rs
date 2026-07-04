@@ -11,7 +11,7 @@ use crate::error::{ElicitDocError, ElicitDocResult};
 use crate::gaps::{
     ImplGapKind, ImplRowKind, ShadowCoverageKind, assess_impl_entry, assess_shadow_row,
 };
-use crate::impl_coverage::{ImplCoverageEntry, ImplCoverageReport, ImplStatus};
+use crate::impl_coverage::{ImplCoverageEntry, ImplCoverageReport};
 use crate::shadow::ShadowReport;
 use crate::skip_list::{MethodSkipMap, SkipMap};
 use crate::trenchcoat::{WrapperCoverage, WrapperCoverageMap, lookup_wrapper_coverage};
@@ -475,11 +475,8 @@ fn checklist_tier(
     entry: &ImplCoverageEntry,
     assessment: &crate::gaps::ImplRowAssessment,
 ) -> Option<ChecklistTier> {
-    // Only truly done when ElicitComplete itself is declared.
-    if matches!(
-        entry.elicit_impl,
-        ImplStatus::Complete | ImplStatus::CompleteFactory
-    ) {
+    // Covered = ElicitComplete present (directly or via wrapper). Truly done.
+    if assessment.row_kind == ImplRowKind::Covered {
         return None;
     }
     if entry.lifetime_blocks_elicitation() {
@@ -488,7 +485,7 @@ fn checklist_tier(
     if assessment.feature_gated_external {
         return Some(ChecklistTier::FeatureGated);
     }
-    // our_traits_complete via wrapper means trenchcoat exists but needs serde+schema.
+    // our_traits_complete but not Covered: trenchcoat has all 5 traits, needs `impl ElicitComplete`.
     if assessment.our_traits_complete {
         return Some(ChecklistTier::TrenchcoatOnly);
     }
@@ -600,12 +597,7 @@ pub fn write_impl_checklist_md(
 
     let complete = rows
         .iter()
-        .filter(|(entry, _)| {
-            matches!(
-                entry.elicit_impl,
-                ImplStatus::Complete | ImplStatus::CompleteFactory
-            )
-        })
+        .filter(|(_, assessment)| assessment.row_kind == ImplRowKind::Covered)
         .count();
     let total = rows.len();
     let pct = if total == 0 {
@@ -651,10 +643,10 @@ pub fn write_impl_checklist_md(
         let detail = match tier {
             ChecklistTier::TrenchcoatOnly => {
                 if assessment.wrapper_paths.is_empty() {
-                    format!("{kind} — our traits complete; create trenchcoat with serde+schema and declare `impl ElicitComplete`")
+                    format!("{kind} — our traits complete; declare `impl ElicitComplete`")
                 } else {
                     format!(
-                        "{kind} — trenchcoat `{}`; add serde+schema derives and declare `impl ElicitComplete`",
+                        "{kind} — trenchcoat `{}`; declare `impl ElicitComplete`",
                         assessment.wrapper_paths
                     )
                 }
