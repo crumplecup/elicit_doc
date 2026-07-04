@@ -9,9 +9,9 @@ _Paradigm: distinct-name wrappers in elicitation core (`*Select`, hand-written n
 | Foreign types in inventory | 42 |
 | Orphan-blocked (missing serde/schema) | 35 |
 | Direct-eligible | 0 |
-| With trenchcoat wrapper | 11 |
-| With complete trenchcoat | 11 |
-| Orphan-blocked & unwrapped | 25 |
+| With trenchcoat wrapper | 12 |
+| With complete trenchcoat | 12 |
+| Orphan-blocked & unwrapped | 24 |
 
 ## Foreign types
 
@@ -41,7 +41,6 @@ _Paradigm: distinct-name wrappers in elicitation core (`*Select`, hand-written n
 | `chrono::format::Parsed` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
 | `chrono::naive::NaiveDateDaysIterator` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
 | `chrono::naive::NaiveDateWeeksIterator` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
-| `chrono::offset::LocalResult` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
 | `chrono::Date` | unknown | 0 (—) | 0 | no |
 | `chrono::Duration` | unknown | 0 (—) | 0 | no |
 | `chrono::MappedLocalTime` | unknown | 0 (—) | 0 | no |
@@ -59,3 +58,4 @@ _Paradigm: distinct-name wrappers in elicitation core (`*Select`, hand-written n
 | `chrono::format::OffsetPrecision` | trenchcoat (complete) | 1 (elicitation::datetime_chrono::OffsetPrecisionSelect) | 1 | yes |
 | `chrono::format::Pad` | trenchcoat (complete) | 1 (elicitation::datetime_chrono::PadSelect) | 1 | yes |
 | `chrono::format::ParseErrorKind` | trenchcoat (complete) | 1 (elicitation::datetime_chrono::ParseErrorKindSelect) | 1 | yes |
+| `chrono::offset::LocalResult` | trenchcoat (complete) | 1 (elicitation::datetime_chrono::LocalResultWrap) | 1 | yes |

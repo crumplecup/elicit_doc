@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_wgpu-wgpu`
 - Paradigm: **upstream**
-- Doc fingerprint: `3a218dfd551c1ab9db799889bc4b8667ede488224b6f810b55b35e4f9428dbf0` (rustdoc `dd80e91c7564…`)
+- Doc fingerprint: `63764313843e1a74f66a860cafdc68745f73b23cf658f2a39507ed39b0da8b4c` (rustdoc `16ff9698f252…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

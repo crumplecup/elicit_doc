@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_jiff-jiff`
 - Paradigm: **upstream**
-- Doc fingerprint: `ec2183844513d539d1f325f3f3f3204cb5261d07f8f72ae8f9b9db5a50bf7d6f` (rustdoc `0d54550367aa…`)
+- Doc fingerprint: `6877413e2ca105cca9f9faa6a9109017cb088433c4e75d5ac1f072a2253b24ff` (rustdoc `0d54550367aa…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-wgpu`
 - Paradigm: **upstream**
-- Doc fingerprint: `1ccf0de21bc72926024d84b011ad95c1ab8966838e5ddfd38c5509633c37c9af` (rustdoc `dd80e91c7564…`)
+- Doc fingerprint: `faf4393431a9a030397946c6b3e46b96458eaa760666a75c84269622d4fa5996` (rustdoc `16ff9698f252…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_georaster`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `a979d449f5c3bd5e1faba2f42e543bb9e516480fd60db55069f368d096701d07` (rustdoc `4246216e8d1c…`)
+- Doc fingerprint: `71fd9fcdaf73ddb9c2b0142b9d67f82765d5014ade50cfd37a59b46ce39f0816` (rustdoc `4246216e8d1c…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

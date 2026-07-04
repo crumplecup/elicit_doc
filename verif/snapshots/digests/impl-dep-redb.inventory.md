@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-redb`
 - Paradigm: **upstream**
-- Doc fingerprint: `d0826b10f6f9573c372f5d9febbed1ee7241dfa78493e4a2fe3200f2cf071128` (rustdoc `b1405fe76659…`)
+- Doc fingerprint: `d4387d4c4fc70428bc960f39401f0c88fa5cd3058e3969677d308eb446008208` (rustdoc `b1405fe76659…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

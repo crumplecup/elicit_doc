@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_redb-redb`
 - Paradigm: **upstream**
-- Doc fingerprint: `efd596b611e4470f938f0992a987f3306dc9036ce28f1f0a5b4f82875eebe4ce` (rustdoc `b1405fe76659…`)
+- Doc fingerprint: `3856eb484ccb9279bfc877edc724f302e5db66295bacd159dc919a64b8198c67` (rustdoc `b1405fe76659…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

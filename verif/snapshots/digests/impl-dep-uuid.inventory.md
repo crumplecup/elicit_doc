@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-uuid`
 - Paradigm: **upstream**
-- Doc fingerprint: `d81988c36a3996a38e9f88efbf3af630258fba8753af5baef233fa695bd7b5bb` (rustdoc `2d06ea8b724b…`)
+- Doc fingerprint: `257f00cf1b47fdda3aa9a4e96d5b4714b0218f9a1f1df50df3bb00b55305170f` (rustdoc `2d06ea8b724b…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

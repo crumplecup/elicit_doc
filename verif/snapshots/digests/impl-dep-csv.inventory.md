@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-csv`
 - Paradigm: **upstream**
-- Doc fingerprint: `a27ff636be9e73e731c10461f6062e53bf3f39fb23247cb3511b4aebc877725d` (rustdoc `491126888b71…`)
+- Doc fingerprint: `b9d2bb01d359abc552e6c9a5889782937d655dd19730dd1072610c15e30624fc` (rustdoc `491126888b71…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

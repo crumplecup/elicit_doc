@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-reqwest`
 - Paradigm: **upstream**
-- Doc fingerprint: `e341d1cf9d5d6fa9c65dc019b171547d92ea901fd7e54de224e27d819a48e07f` (rustdoc `c1178c6d13e5…`)
+- Doc fingerprint: `9c0934e24986d681755b38ec12ca963e128a13684b43bfe3432ac605b9f28f65` (rustdoc `c1178c6d13e5…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

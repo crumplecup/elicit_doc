@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_toml-toml`
 - Paradigm: **upstream**
-- Doc fingerprint: `c67d4b4f90b9be3751f085f9b4728cc356f02c05d1d9e94a1b67feb97c0feaa8` (rustdoc `e0befcf75ec3…`)
+- Doc fingerprint: `9bf2bda12476987ca0ae2aef1f91d74068c8c4037c6aa925ed895b5355d4284b` (rustdoc `e0befcf75ec3…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

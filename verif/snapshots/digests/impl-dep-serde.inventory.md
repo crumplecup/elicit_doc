@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-serde`
 - Paradigm: **upstream**
-- Doc fingerprint: `71b636d44acac692c8aa84501a4a83df07316fd3a4a783da7c7145935df878b8` (rustdoc `66a264bbf843…`)
+- Doc fingerprint: `d125da5ae964e8a6722338d0a953a4b5212490f404d53c2815e1ee49518e876a` (rustdoc `66a264bbf843…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-ratatui`
 - Paradigm: **upstream**
-- Doc fingerprint: `56aaae17b48cb8003e50fbe33d7ab438a42b37e69dcedcdfa6dd72e685cb939b` (rustdoc `a963658fcab4…`)
+- Doc fingerprint: `0d079eb5606fdcf2f539ac76accd2a75a7de910e170f14b39ace7c02de4a425a` (rustdoc `a963658fcab4…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

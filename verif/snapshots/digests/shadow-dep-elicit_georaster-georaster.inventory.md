@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_georaster-georaster`
 - Paradigm: **upstream**
-- Doc fingerprint: `ee61c1e9cdec822e2e6b4bc1b782d21a58abf94b52967cc5405fb62e6a391dfd` (rustdoc `f8a2c75209fc…`)
+- Doc fingerprint: `541ffd6dcee83de0a69c7e540bc88db44b30c1fb350c71c3af25dae660b8b30c` (rustdoc `f8a2c75209fc…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

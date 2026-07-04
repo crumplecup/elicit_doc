@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-sqlx`
 - Paradigm: **upstream**
-- Doc fingerprint: `ee57ed2558fa921b6d7aabadc490f0b4c88a9f7fe3c389efbeeaa0110efd3b42` (rustdoc `8baee5a9f0a9…`)
+- Doc fingerprint: `532cea524bdc181bf3fd3a5957424ecb9d5266d25b437cd4fa2de9c8ddcc45cb` (rustdoc `8baee5a9f0a9…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

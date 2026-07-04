@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_time-time`
 - Paradigm: **upstream**
-- Doc fingerprint: `cebd673151d0fcc52d4e703353d2a95c26438b84edeb9a62e0445876313bffad` (rustdoc `27e00ae7942d…`)
+- Doc fingerprint: `d5f1baa12fa43441bc9f620a5e70d187ebb9fb975b649702df796606528c6762` (rustdoc `27e00ae7942d…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

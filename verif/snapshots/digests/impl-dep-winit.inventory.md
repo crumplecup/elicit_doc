@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-winit`
 - Paradigm: **upstream**
-- Doc fingerprint: `0513e0fe7fdd6145edee5af4269a104f1557b50f89e5883c1768b387e1a9a622` (rustdoc `bd4c02c98ecb…`)
+- Doc fingerprint: `5679825153d4312565fa10dd11342cf837b6385ceffb886b9ac64be0659bbd1d` (rustdoc `dc60b11bc246…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

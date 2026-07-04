@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-jiff`
 - Paradigm: **upstream**
-- Doc fingerprint: `9604a3d9503b8fd0b28464dc4aa742b9a6bcfd3ab5a283f0af8e3f6e1e336abd` (rustdoc `0d54550367aa…`)
+- Doc fingerprint: `04c7c6fe2cb5fb15ad7d0c3ea4a0247efac0105e57f4b24bbfeb93d209ecca97` (rustdoc `0d54550367aa…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

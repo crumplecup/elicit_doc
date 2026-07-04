@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-tokio`
 - Paradigm: **upstream**
-- Doc fingerprint: `6107a290a2214a8ec80d8c71faf8d1b1784342ad61fc2726a08b1348172565bf` (rustdoc `96712dfb4018…`)
+- Doc fingerprint: `b58bb788bfcbf589eb96cb4c47a70bd9543d72ec46f1c509b07758f4a755a78a` (rustdoc `96712dfb4018…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

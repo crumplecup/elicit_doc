@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-geo`
 - Paradigm: **upstream**
-- Doc fingerprint: `4c7a8e037b076cc97789c48f91ff9389b15fb2ac90ed9abaa9d010a12e0c6a32` (rustdoc `afcd3128ba71…`)
+- Doc fingerprint: `7afb6d84523f2de5cb816868aadaf0f2ee67f6fdaaeea2b5c6e8a14a4b324bc3` (rustdoc `3205d1a8ef44…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

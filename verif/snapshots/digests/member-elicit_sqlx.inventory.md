@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_sqlx`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `b6a8b854f17ace355408d67893586bcf6bef16cdbe78f486492ca80925f4c909` (rustdoc `0a2981115c86…`)
+- Doc fingerprint: `7a9407db1fd3f9b2376f3e71f963236eb9c7ab209c2a3363dac35066601aa7f9` (rustdoc `0a2981115c86…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

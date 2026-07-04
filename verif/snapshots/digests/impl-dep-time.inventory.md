@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-time`
 - Paradigm: **upstream**
-- Doc fingerprint: `402db5a10d901d8fb5bd108d1fc4c0363152b877edae9cafaed183aeef74bfec` (rustdoc `27e00ae7942d…`)
+- Doc fingerprint: `6e83f1022268b79a9ba5c47bc9c0f6dadd41e16ca36aaa047bd313e9808a8b0c` (rustdoc `27e00ae7942d…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

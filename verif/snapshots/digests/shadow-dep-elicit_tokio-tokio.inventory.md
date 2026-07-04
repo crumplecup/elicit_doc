@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_tokio-tokio`
 - Paradigm: **upstream**
-- Doc fingerprint: `7b6afa18cc453ea446604e8bded04a2c43e8c5bb332157425a89af0ff4f66543` (rustdoc `96712dfb4018…`)
+- Doc fingerprint: `e32f3f184e7c90a076c48165d3b0e8ec06290970a500d2b648eed5eb94b8cb21` (rustdoc `96712dfb4018…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

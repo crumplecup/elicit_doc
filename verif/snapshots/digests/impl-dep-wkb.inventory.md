@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-wkb`
 - Paradigm: **upstream**
-- Doc fingerprint: `af3bba019ae2a3695baaca67ed59ac2ffe96de09b5701326f30ab8d478523a7a` (rustdoc `e6920841901a…`)
+- Doc fingerprint: `e299e8543848be264ca1c90c2b2d5f70280480ecbf4733055f27ea7078178504` (rustdoc `e6920841901a…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

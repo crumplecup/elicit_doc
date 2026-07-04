@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-geojson`
 - Paradigm: **upstream**
-- Doc fingerprint: `d5dab1d56f4622cb2cc029f7d9b7665040ae5009330e7dddaa14e6e4bd954b79` (rustdoc `302753da12b7…`)
+- Doc fingerprint: `5c986e543d189048c9783b279202792c9d11e0aa6b90dbebad897638c44d7d1b` (rustdoc `302753da12b7…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

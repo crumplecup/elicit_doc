@@ -65,13 +65,13 @@ Core trenchcoats use distinct wrapper names; shadow crates reuse upstream bare n
 | `accesskit` | `elicit_accesskit` | yes | 35 | CoreTracked | 32 | 0 | 91.4% |
 | `axum` | `elicit_axum` | no | 122 | ShadowOnly | — | 0 | 0.0% |
 | `bevy` | `elicit_bevy` | yes | 16 | CoreTracked | 1 | 1 | 6.2% |
-| `chrono` | `elicit_chrono` | yes | 42 | CoreTracked | 35 | 11 | 83.3% |
+| `chrono` | `elicit_chrono` | yes | 42 | CoreTracked | 38 | 12 | 90.5% |
 | `clap` | `elicit_clap` | yes | 4 | CoreTracked | 0 | 0 | 0.0% |
 | `csv` | `elicit_csv` | yes | 28 | CoreTracked | 3 | 3 | 10.7% |
 | `egui` | `elicit_egui` | yes | 234 | CoreTracked | 19 | 14 | 8.1% |
 | `geo` | `elicit_geo` | yes | 74 | CoreTracked | 0 | 0 | 0.0% |
 | `geo-types` | `elicit_geo_types` | yes | 16 | CoreTracked | 1 | 1 | 6.2% |
-| `geojson` | `elicit_geojson` | yes | 20 | CoreTracked | 7 | 1 | 35.0% |
+| `geojson` | `elicit_geojson` | yes | 20 | CoreTracked | 9 | 1 | 45.0% |
 | `georaster` | `elicit_georaster` | yes | 7 | CoreTracked | 5 | 0 | 71.4% |
 | `jiff` | `elicit_jiff` | yes | 90 | CoreTracked | 3 | 0 | 3.3% |
 | `leptos` | `elicit_leptos` | no | 0 | Missing | — | 0 | 0.0% |

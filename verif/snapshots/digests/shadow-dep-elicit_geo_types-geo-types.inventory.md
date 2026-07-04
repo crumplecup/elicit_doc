@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_geo_types-geo-types`
 - Paradigm: **upstream**
-- Doc fingerprint: `29722df74e04d88893747dad0dcc9fe8f946dfdf62aad701c59bec7732d51638` (rustdoc `70b0d6e24890…`)
+- Doc fingerprint: `b6b00c63fc4ef0218f319143062119bea043049482554dfb42978b56c929de73` (rustdoc `70b0d6e24890…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

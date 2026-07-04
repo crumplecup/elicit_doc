@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_leptos`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `2a4377329911deac088809cdf986c0e6367f296104107edf746644118915de9d` (rustdoc `f3b6cfc04fb0…`)
+- Doc fingerprint: `e44d2ad07da57b500c7b4cd107c63f8c8ff9be3dfdf160e443553b89ea26bede` (rustdoc `f3b6cfc04fb0…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

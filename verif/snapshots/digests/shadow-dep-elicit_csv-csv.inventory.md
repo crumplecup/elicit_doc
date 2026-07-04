@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_csv-csv`
 - Paradigm: **upstream**
-- Doc fingerprint: `b56eda16105addfb2e44ba1782a16892ccd6e98dd4205bb462c18cb7533f0ef1` (rustdoc `491126888b71…`)
+- Doc fingerprint: `52b810d44412437ba14054b82002e3adb367a26996c635d7bba2d3d592b6c9ac` (rustdoc `491126888b71…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

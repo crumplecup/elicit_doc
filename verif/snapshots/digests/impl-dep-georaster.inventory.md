@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-georaster`
 - Paradigm: **upstream**
-- Doc fingerprint: `93a0d7fe041a273fd882b3e264f2255027b1272fe8b91564e6704e2586359dfe` (rustdoc `f8a2c75209fc…`)
+- Doc fingerprint: `3c8da746de19b26971d1ff214b004596600762f0dd51558c585140452a4330cf` (rustdoc `f8a2c75209fc…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

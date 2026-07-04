@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_ratatui-ratatui`
 - Paradigm: **upstream**
-- Doc fingerprint: `b4765e000314656346534cd27b7e468825cbd6536f0ea5d6ec09b33c86097517` (rustdoc `a963658fcab4…`)
+- Doc fingerprint: `0aa75626d4c4b048ac992f9e4367800de567e6fba0f718de52047ed68358bd31` (rustdoc `a963658fcab4…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

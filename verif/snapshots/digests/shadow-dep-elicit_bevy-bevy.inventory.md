@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_bevy-bevy`
 - Paradigm: **upstream**
-- Doc fingerprint: `2d2d56ed410dc4ee6bd2f509108edb08434a15520e66eb5308a4609ba6f50a37` (rustdoc `a646da8cfae6…`)
+- Doc fingerprint: `d40c983b3b5492ef38910c34097259d2f40d35f2fe7a149bfdfbaf4a0955c4e3` (rustdoc `edc2b2683d55…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

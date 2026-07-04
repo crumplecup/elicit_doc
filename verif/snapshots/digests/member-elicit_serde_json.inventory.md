@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_serde_json`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `a1de892b0b1c25558effaabcf07e1bb5e4c8b12bf6d7ed5c9fb9f5f7bf33ec39` (rustdoc `ed532e822585…`)
+- Doc fingerprint: `d2d5d152a292cb0b36a07a77a8234cb5e8132dfb9ce326c562f61a3bc843b1a1` (rustdoc `ed532e822585…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

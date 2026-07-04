@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-toml`
 - Paradigm: **upstream**
-- Doc fingerprint: `0efd98f4b4d53264369aa66cbee8a8752c7dc4a4416056e51fc4365b9153a794` (rustdoc `e0befcf75ec3…`)
+- Doc fingerprint: `3d2b5b294df136af361880d829c29f9bd8f223069cbcc7f6c1e59744602d136a` (rustdoc `e0befcf75ec3…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

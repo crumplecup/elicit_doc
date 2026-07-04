@@ -8,7 +8,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 
 | Cache key | Crate | Types | Assessable | Digest |
 |-----------|-------|------:|-----------:|--------|
-| `member-elicitation` | elicitation | 1104 | 1306 | [view](digests/member-elicitation.inventory.md) |
+| `member-elicitation` | elicitation | 1106 | 1308 | [view](digests/member-elicitation.inventory.md) |
 | `impl-dep-url` | url | 13 | 15 | [view](digests/impl-dep-url.inventory.md) |
 | `impl-dep-geo-types` | geo-types | 16 | 24 | [view](digests/impl-dep-geo-types.inventory.md) |
 | `impl-dep-geo` | geo | 74 | 199 | [view](digests/impl-dep-geo.inventory.md) |
@@ -56,7 +56,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | `shadow-dep-elicit_toml-toml` | toml | 31 | 39 | [view](digests/shadow-dep-elicit_toml-toml.inventory.md) |
 | `member-elicit_csv` | elicit_csv | 2 | 7 | [view](digests/member-elicit_csv.inventory.md) |
 | `shadow-dep-elicit_csv-csv` | csv | 28 | 33 | [view](digests/shadow-dep-elicit_csv-csv.inventory.md) |
-| `member-elicit_chrono` | elicit_chrono | 26 | 32 | [view](digests/member-elicit_chrono.inventory.md) |
+| `member-elicit_chrono` | elicit_chrono | 44 | 44 | [view](digests/member-elicit_chrono.inventory.md) |
 | `shadow-dep-elicit_chrono-chrono` | chrono | 42 | 62 | [view](digests/shadow-dep-elicit_chrono-chrono.inventory.md) |
 | `member-elicit_time` | elicit_time | 24 | 30 | [view](digests/member-elicit_time.inventory.md) |
 | `shadow-dep-elicit_time-time` | time | 60 | 117 | [view](digests/shadow-dep-elicit_time-time.inventory.md) |
@@ -112,7 +112,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | accesskit | elicit_accesskit | 31 | 7 | 81.6% | [view](digests/shadow-accesskit.compare.md) |
 | axum | elicit_axum | 0 | 190 | 0.0% | [view](digests/shadow-axum.compare.md) |
 | bevy | elicit_bevy | 10 | 162 | 5.8% | [view](digests/shadow-bevy.compare.md) |
-| chrono | elicit_chrono | 3 | 59 | 4.8% | [view](digests/shadow-chrono.compare.md) |
+| chrono | elicit_chrono | 6 | 56 | 9.7% | [view](digests/shadow-chrono.compare.md) |
 | clap | elicit_clap | 0 | 4 | 0.0% | [view](digests/shadow-clap.compare.md) |
 | csv | elicit_csv | 2 | 31 | 6.1% | [view](digests/shadow-csv.compare.md) |
 | egui | elicit_egui | 5 | 305 | 1.6% | [view](digests/shadow-egui.compare.md) |
@@ -149,13 +149,13 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | accesskit | elicit_accesskit | 35 | CoreTracked | 91.4% | [view](digests/shadow-accesskit.core-support.md) |
 | axum | elicit_axum | 122 | ShadowOnly | 0.0% | [view](digests/shadow-axum.core-support.md) |
 | bevy | elicit_bevy | 16 | CoreTracked | 6.2% | [view](digests/shadow-bevy.core-support.md) |
-| chrono | elicit_chrono | 42 | CoreTracked | 83.3% | [view](digests/shadow-chrono.core-support.md) |
+| chrono | elicit_chrono | 42 | CoreTracked | 90.5% | [view](digests/shadow-chrono.core-support.md) |
 | clap | elicit_clap | 4 | CoreTracked | 0.0% | [view](digests/shadow-clap.core-support.md) |
 | csv | elicit_csv | 28 | CoreTracked | 10.7% | [view](digests/shadow-csv.core-support.md) |
 | egui | elicit_egui | 234 | CoreTracked | 8.1% | [view](digests/shadow-egui.core-support.md) |
 | geo | elicit_geo | 74 | CoreTracked | 0.0% | [view](digests/shadow-geo.core-support.md) |
 | geo-types | elicit_geo_types | 16 | CoreTracked | 6.2% | [view](digests/shadow-geo-types.core-support.md) |
-| geojson | elicit_geojson | 20 | CoreTracked | 35.0% | [view](digests/shadow-geojson.core-support.md) |
+| geojson | elicit_geojson | 20 | CoreTracked | 45.0% | [view](digests/shadow-geojson.core-support.md) |
 | georaster | elicit_georaster | 7 | CoreTracked | 71.4% | [view](digests/shadow-georaster.core-support.md) |
 | jiff | elicit_jiff | 90 | CoreTracked | 3.3% | [view](digests/shadow-jiff.core-support.md) |
 | leptos | elicit_leptos | 0 | Missing | 0.0% | [view](digests/shadow-leptos.core-support.md) |
@@ -190,7 +190,7 @@ Roster gaps: [view](digests/shadow-target-roster.md) · Combined report: [view](
 |-------|---------------:|----------:|-------------------:|--------|
 | accesskit | 0 | 0 | 0 | [view](digests/impl-dep-accesskit.trenchcoat.md) |
 | bevy | 1 | 0 | 1 | [view](digests/impl-dep-bevy.trenchcoat.md) |
-| chrono | 35 | 25 | 11 | [view](digests/impl-dep-chrono.trenchcoat.md) |
+| chrono | 35 | 24 | 12 | [view](digests/impl-dep-chrono.trenchcoat.md) |
 | clap | 0 | 0 | 0 | [view](digests/impl-dep-clap.trenchcoat.md) |
 | csv | 0 | 0 | 3 | [view](digests/impl-dep-csv.trenchcoat.md) |
 | egui | 64 | 63 | 1 | [view](digests/impl-dep-egui.trenchcoat.md) |

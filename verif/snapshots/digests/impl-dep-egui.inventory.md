@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-egui`
 - Paradigm: **upstream**
-- Doc fingerprint: `fe3677682cf43b2860cbab92ae39ba726c80fda55c32d0dfadd0222b63276503` (rustdoc `d89078eb3aa1…`)
+- Doc fingerprint: `90bc5e8005f0f92a4c324ceb1a78ba658c3983e6abc25d5a967ca78f9e61a194` (rustdoc `1629f2b9f70c…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

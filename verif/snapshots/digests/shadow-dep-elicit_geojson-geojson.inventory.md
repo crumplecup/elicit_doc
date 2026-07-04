@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_geojson-geojson`
 - Paradigm: **upstream**
-- Doc fingerprint: `59262a4fb3c1f596e0ded6df77271b353f5b25ba7b2724ff397692c057b21c78` (rustdoc `302753da12b7…`)
+- Doc fingerprint: `96837bd4eddff7dd8c2fd8382044f11bb08f46ab71c3e6d3c9e4e691a9667b86` (rustdoc `302753da12b7…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

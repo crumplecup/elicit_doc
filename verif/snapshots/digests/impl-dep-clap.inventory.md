@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-clap`
 - Paradigm: **upstream**
-- Doc fingerprint: `c87ae23ef4b3f5a3a55a7b7427db7b2696e76af9f00fb19c4db278102bfdc77a` (rustdoc `e131ed9451d1…`)
+- Doc fingerprint: `0a36c4d8532b98cbfe7eeb99fa04ad68abe3ba669adae21f409c74e0b96e7b9b` (rustdoc `e131ed9451d1…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

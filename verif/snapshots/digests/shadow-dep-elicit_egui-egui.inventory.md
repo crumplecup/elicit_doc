@@ -2,7 +2,7 @@
 
 - Cache key: `shadow-dep-elicit_egui-egui`
 - Paradigm: **upstream**
-- Doc fingerprint: `46e3cb9f8ef39a6d5b473a9e68fd1f404ea94dffb4704564a462caf8b5b119c1` (rustdoc `d89078eb3aa1…`)
+- Doc fingerprint: `eacad5351617b1dc86e5a1a5af5a2842e0bf5460767e9d7c3520ac6c2df73337` (rustdoc `1629f2b9f70c…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 

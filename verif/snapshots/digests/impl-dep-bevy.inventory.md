@@ -2,7 +2,7 @@
 
 - Cache key: `impl-dep-bevy`
 - Paradigm: **upstream**
-- Doc fingerprint: `32a0e9b9c9edd2efe0a399687997b95714bce17b44b44b5a0e2b4908cee289ff` (rustdoc `5598957fa74c…`)
+- Doc fingerprint: `057c814b21694b5e89aeb7542c69fe3047686910b13446b5b47ba6b0ac7226dd` (rustdoc `e828a20b4772…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 
