@@ -10,7 +10,7 @@ use crate::collect::{
     DepBuildConfig, TypeFeatureProbe, collect_dep_serde_features, collect_elicit_complete_paths,
     collect_inventory_with_json_path, collect_member_dep_build_config,
     collect_member_dep_inventory_with_json_path, collect_proof_harness, collect_trait_prereqs,
-    collect_trait_prereqs_for_inventory, collect_trenchcoat_pairs,
+    collect_trait_prereqs_for_inventory, collect_trenchcoat_pairs, collect_type_methods,
 };
 use crate::error::ElicitDocResult;
 use crate::gaps::{ImplGapEntry, ShadowGapEntry, build_impl_gaps, build_shadow_gaps};
@@ -27,10 +27,11 @@ use crate::pipeline::{
 };
 use crate::report::{
     wrapper_aware_covered_count, write_impl_checklist_md, write_impl_coverage_csv,
-    write_impl_gaps_csv, write_shadow_csv, write_shadow_gaps_csv, write_trenchcoats_csv,
+    write_impl_gaps_csv, write_shadow_checklist_md, write_shadow_csv, write_shadow_gaps_csv,
+    write_trenchcoats_csv,
 };
 use crate::shadow::{ShadowReport, build_shadow_report};
-use crate::skip_list::load_skip_map;
+use crate::skip_list::{load_method_skip_map, load_skip_map};
 use crate::summary::{ShadowSkippedPair, write_summary_md};
 use crate::trenchcoat::{
     TrenchcoatEntry, WrapperCoverageMap, build_trenchcoat_report, build_wrapper_coverage_map,
@@ -1067,8 +1068,23 @@ fn stage_assess_shadow(
         let shadow_prereqs: HashMap<String, crate::collect::TraitPrereqs> =
             read_json(&ctx.cache.prereqs_artifact(&shadow_key))?;
 
-        let report =
-            build_shadow_report(&target_inv, &shadow_inv, &shadow_complete, &shadow_prereqs);
+        let target_build: BuildArtifact = read_json(&ctx.cache.build_artifact(&target_key))?;
+        let shadow_build: BuildArtifact = read_json(&ctx.cache.build_artifact(&shadow_key))?;
+        let target_rustdoc =
+            resolve_rustdoc_json_path(&ctx.cache, &target_key, &target_build.rustdoc_json);
+        let shadow_rustdoc =
+            resolve_rustdoc_json_path(&ctx.cache, &shadow_key, &shadow_build.rustdoc_json);
+        let target_methods = collect_type_methods(&target_rustdoc).unwrap_or_default();
+        let shadow_methods = collect_type_methods(&shadow_rustdoc).unwrap_or_default();
+
+        let report = build_shadow_report(
+            &target_inv,
+            &shadow_inv,
+            &shadow_complete,
+            &shadow_prereqs,
+            &target_methods,
+            &shadow_methods,
+        );
         write_json(&ctx.cache.shadow_report_artifact(target.upstream), &report)?;
         all_shadow.push((
             target.upstream.to_string(),
@@ -1119,7 +1135,11 @@ fn stage_report_impl(
         let path = ctx.output_dir.join(format!("{safe_name}.csv"));
         write_impl_coverage_csv(&report, probes.as_ref(), Some(&wrapper_coverage), &path)?;
         let checklist_path = ctx.output_dir.join(format!("{safe_name}.checklist.md"));
-        let patches_dir = ctx.workspace.join("verif").join("patches");
+        let patches_dir = ctx
+            .output_dir
+            .parent()
+            .unwrap_or(&ctx.output_dir)
+            .join("patches");
         let skip = load_skip_map(&patches_dir, target.upstream);
         write_impl_checklist_md(
             &report,
@@ -1179,6 +1199,33 @@ fn stage_report_shadow(
             .join(format!("shadow-{}.csv", target.upstream));
         write_shadow_csv(&report, &path)?;
         ui.wrote(&path, Some(&report.summary()));
+        let has_method_coverage = !report.method_coverage.is_empty();
+        let has_missing_types = report.rows.iter().any(|r| {
+            r.status == crate::shadow::ShadowStatus::Missing
+                && matches!(
+                    r.item_kind,
+                    crate::inventory::ItemKind::Struct | crate::inventory::ItemKind::Enum
+                )
+        });
+        if has_method_coverage || has_missing_types {
+            let checklist_path = ctx
+                .output_dir
+                .join(format!("shadow-{}.checklist.md", target.upstream));
+            let patches_dir = ctx
+                .output_dir
+                .parent()
+                .unwrap_or(&ctx.output_dir)
+                .join("patches");
+            let type_skip = load_skip_map(&patches_dir, target.upstream);
+            let method_skip = load_method_skip_map(&patches_dir, target.upstream);
+            write_shadow_checklist_md(
+                &report,
+                Some(&type_skip).filter(|m| !m.is_empty()),
+                Some(&method_skip).filter(|m| !m.is_empty()),
+                &checklist_path,
+            )?;
+            ui.wrote(&checklist_path, None);
+        }
     }
 
     if should_write_shadow_gaps(options) && artifact_exists(&ctx.cache.shadow_gaps_artifact()) {

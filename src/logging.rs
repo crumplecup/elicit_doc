@@ -24,7 +24,6 @@ impl LogGuard {
 ///
 /// Respects `RUST_LOG` for filtering; defaults to `debug` when unset so the log
 /// file captures enough detail for post-mortems without cluttering the TTY.
-#[must_use]
 pub fn init_file_logging(log_path: &Path) -> ElicitDocResult<LogGuard> {
     if let Some(parent) = log_path.parent() {
         std::fs::create_dir_all(parent).map_err(|e| ElicitDocError::io(e.to_string()))?;

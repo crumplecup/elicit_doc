@@ -10,6 +10,12 @@ pub struct PipelineUi {
     mp: MultiProgress,
 }
 
+impl Default for PipelineUi {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl PipelineUi {
     /// Visible progress for interactive CLI runs.
     pub fn new() -> Self {
