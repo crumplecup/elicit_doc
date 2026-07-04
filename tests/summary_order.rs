@@ -73,6 +73,7 @@ fn summary_sorts_impl_and_shadow_sections_alphabetically() {
                 coverage_pct: 0.0,
                 verification_gap_count: 0,
                 method_coverage: Vec::new(),
+                missing_type_methods: Vec::new(),
             },
         ),
         (
@@ -91,6 +92,7 @@ fn summary_sorts_impl_and_shadow_sections_alphabetically() {
                 coverage_pct: 0.0,
                 verification_gap_count: 0,
                 method_coverage: Vec::new(),
+                missing_type_methods: Vec::new(),
             },
         ),
         (
@@ -109,6 +111,7 @@ fn summary_sorts_impl_and_shadow_sections_alphabetically() {
                 coverage_pct: 0.0,
                 verification_gap_count: 0,
                 method_coverage: Vec::new(),
+                missing_type_methods: Vec::new(),
             },
         ),
     ];

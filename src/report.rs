@@ -879,13 +879,25 @@ pub fn write_shadow_checklist_md(
                 let _ = writeln!(out, "_All missing concrete types are intentionally skipped._");
                 let _ = writeln!(out);
             } else {
+                // Build a lookup from upstream_type → method list for missing types.
+                let method_lookup: std::collections::HashMap<&str, &crate::shadow::TypeMethodCoverage> =
+                    report
+                        .missing_type_methods
+                        .iter()
+                        .map(|tc| (tc.upstream_type.as_str(), tc))
+                        .collect();
+
                 for row in &actionable {
-                    let _ = writeln!(
-                        out,
-                        "- [ ] `{}` — {}",
-                        row.item_path,
-                        format!("{:?}", row.item_kind)
-                    );
+                    let kind = format!("{:?}", row.item_kind);
+                    if let Some(tc) = method_lookup.get(row.item_path.as_str()) {
+                        let n = tc.missing.len();
+                        let _ = writeln!(out, "- [ ] `{}` — {} — {} methods", row.item_path, kind, n);
+                        for m in &tc.missing {
+                            let _ = writeln!(out, "  - [ ] `{m}`");
+                        }
+                    } else {
+                        let _ = writeln!(out, "- [ ] `{}` — {}", row.item_path, kind);
+                    }
                 }
                 let _ = writeln!(out);
             }
@@ -1097,6 +1109,7 @@ mod tests {
             coverage_pct: 50.0,
             verification_gap_count: 1,
             method_coverage: Vec::new(),
+            missing_type_methods: Vec::new(),
         };
         let path = std::env::temp_dir().join(format!(
             "elicit_doc-report-{}-shadow.csv",

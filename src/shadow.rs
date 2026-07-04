@@ -98,9 +98,13 @@ pub struct ShadowReport {
     pub drifted_count: usize,
     pub coverage_pct: f32,
     pub verification_gap_count: usize,
-    /// Per-type method coverage, populated when rustdoc JSON is available.
+    /// Per-type method coverage for already-shadowed types (Covered/Drifted rows).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub method_coverage: Vec<TypeMethodCoverage>,
+    /// Per-type method list for upstream types that have no shadow yet (Missing rows).
+    /// All methods are in `missing`; `covered` and `extra` are empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub missing_type_methods: Vec<TypeMethodCoverage>,
 }
 
 impl ShadowReport {
@@ -323,6 +327,30 @@ pub fn build_shadow_report(
             .collect()
     };
 
+    // Method list for upstream types that have no shadow yet.
+    let missing_type_methods: Vec<TypeMethodCoverage> = if target_methods.is_empty() {
+        Vec::new()
+    } else {
+        rows.iter()
+            .filter(|r| r.status == ShadowStatus::Missing && r.item_kind.is_type())
+            .filter_map(|r| {
+                let up = methods_for_path(&r.item_path, target_methods);
+                if up.is_empty() {
+                    return None;
+                }
+                let mut missing: Vec<String> = up.into_iter().collect();
+                missing.sort();
+                Some(TypeMethodCoverage {
+                    upstream_type: r.item_path.clone(),
+                    shadow_type: String::new(),
+                    covered: Vec::new(),
+                    missing,
+                    extra: Vec::new(),
+                })
+            })
+            .collect()
+    };
+
     tracing::info!(
         covered = covered_count,
         missing = missing_count,
@@ -331,6 +359,7 @@ pub fn build_shadow_report(
         pct = coverage_pct,
         verification_gaps = verification_gap_count,
         method_types = method_coverage.len(),
+        missing_type_method_types = missing_type_methods.len(),
         "built shadow report"
     );
 
@@ -347,6 +376,7 @@ pub fn build_shadow_report(
         coverage_pct,
         verification_gap_count,
         method_coverage,
+        missing_type_methods,
     }
 }
 
