@@ -9,10 +9,10 @@ The sections below are ordered by how much work remains.
 
 All five elicitation-owned traits are present (directly or via trenchcoat). The remaining step is to add `Serialize + Deserialize + JsonSchema` to the trenchcoat and declare `impl ElicitComplete`.
 
-- [ ] `georaster::Coordinate` — Struct — our traits complete; create trenchcoat with serde+schema and declare `impl ElicitComplete`
-- [ ] `georaster::geotiff::GeoTiffReader<R>` — Struct — our traits complete; create trenchcoat with serde+schema and declare `impl ElicitComplete`
-- [ ] `georaster::geotiff::ImageInfo` — Struct — our traits complete; create trenchcoat with serde+schema and declare `impl ElicitComplete`
-- [ ] `georaster::geotiff::RasterValue` — Enum — our traits complete; create trenchcoat with serde+schema and declare `impl ElicitComplete`
+- [ ] `georaster::Coordinate` — Struct — our traits complete; declare `impl ElicitComplete`
+- [ ] `georaster::geotiff::GeoTiffReader<R>` — Struct — our traits complete; declare `impl ElicitComplete`
+- [ ] `georaster::geotiff::ImageInfo` — Struct — our traits complete; declare `impl ElicitComplete`
+- [ ] `georaster::geotiff::RasterValue` — Enum — our traits complete; declare `impl ElicitComplete`
 
 ## Trenchcoat + all our traits
 

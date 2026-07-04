@@ -87,37 +87,18 @@ _Extra methods in shadow (not in upstream):_
 - `type_spec`
 - `verus_proof`
 
-### `geojson::GeoJson` ↔ `elicit_geojson::GeoJson` (1/10)
+### `geojson::GeoJson` ↔ `elicit_geojson::GeoJson` (8/10)
 
-- [ ] `clone`
-- [ ] `deserialize`
 - [ ] `eq`
-- [ ] `fmt`
 - [ ] `from_iter`
-- [ ] `from_reader`
-- [ ] `from_str`
-- [ ] `serialize`
-- [ ] `to_string_pretty`
-- [x] `from`
-
-### `geojson::Geometry` ↔ `elicit_geojson::Geometry` (8/16)
-
-- [ ] `eq`
-- [ ] `new_geometry_collection`
-- [ ] `new_line_string`
-- [ ] `new_multi_line_string`
-- [ ] `new_multi_point`
-- [ ] `new_multi_polygon`
-- [ ] `new_point`
-- [ ] `new_polygon`
 - [x] `clone`
 - [x] `deserialize`
 - [x] `fmt`
 - [x] `from`
+- [x] `from_reader`
 - [x] `from_str`
-- [x] `new`
 - [x] `serialize`
-- [x] `try_from`
+- [x] `to_string_pretty`
 
 _Extra methods in shadow (not in upstream):_
 - `as_ref`
@@ -135,8 +116,28 @@ _Extra methods in shadow (not in upstream):_
 - `prompt_tree`
 - `schema_name`
 - `to_code_literal`
+- `to_json_value`
 - `type_spec`
 - `verus_proof`
+
+### `geojson::Geometry` ↔ `elicit_geojson::Geometry` (1/16)
+
+- [ ] `clone`
+- [ ] `deserialize`
+- [ ] `eq`
+- [ ] `fmt`
+- [ ] `from`
+- [ ] `from_str`
+- [ ] `new`
+- [ ] `new_geometry_collection`
+- [ ] `new_line_string`
+- [ ] `new_multi_line_string`
+- [ ] `new_multi_point`
+- [ ] `new_multi_polygon`
+- [ ] `new_point`
+- [ ] `new_polygon`
+- [ ] `serialize`
+- [x] `try_from`
 
 ### `geojson::JsonObject` ↔ `geojson::JsonObject` (0/1)
 

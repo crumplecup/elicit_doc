@@ -9,8 +9,8 @@ The sections below are ordered by how much work remains.
 
 All five elicitation-owned traits are present (directly or via trenchcoat). The remaining step is to add `Serialize + Deserialize + JsonSchema` to the trenchcoat and declare `impl ElicitComplete`.
 
-- [ ] `time::OffsetDateTime` — Struct — trenchcoat `elicitation::verification::types::datetimes::OffsetDateTimeAfter;elicitation::verification::types::datetimes::OffsetDateTimeBefore`; add serde+schema derives and declare `impl ElicitComplete`
-- [ ] `time::PrimitiveDateTime` — Struct — our traits complete; create trenchcoat with serde+schema and declare `impl ElicitComplete`
+- [ ] `time::OffsetDateTime` — Struct — trenchcoat `elicitation::verification::types::datetimes::OffsetDateTimeAfter;elicitation::verification::types::datetimes::OffsetDateTimeBefore`; declare `impl ElicitComplete`
+- [ ] `time::PrimitiveDateTime` — Struct — our traits complete; declare `impl ElicitComplete`
 
 ## Trenchcoat + complete our traits
 
