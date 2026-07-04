@@ -3,7 +3,7 @@
 //! Compares a target crate's [`Inventory`] against its shadow crate inventory
 //! to produce a [`ShadowReport`] showing coverage, extras, and probable drifts.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 use tracing::instrument;
@@ -62,6 +62,28 @@ pub struct DriftPair {
     pub confidence: f32,
 }
 
+/// Method-level coverage for one matched (upstream_type, shadow_type) pair.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TypeMethodCoverage {
+    /// Canonical path of the upstream type (from the target inventory).
+    pub upstream_type: String,
+    /// Canonical path of the matching shadow type (from the shadow inventory).
+    pub shadow_type: String,
+    /// Method names present in both upstream and shadow.
+    pub covered: Vec<String>,
+    /// Method names present in upstream but absent from shadow.
+    pub missing: Vec<String>,
+    /// Method names present in shadow but absent from upstream.
+    pub extra: Vec<String>,
+}
+
+impl TypeMethodCoverage {
+    /// Total upstream method count (covered + missing).
+    pub fn upstream_count(&self) -> usize {
+        self.covered.len() + self.missing.len()
+    }
+}
+
 /// Full shadow coverage report for one target+shadow pair.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ShadowReport {
@@ -76,6 +98,9 @@ pub struct ShadowReport {
     pub drifted_count: usize,
     pub coverage_pct: f32,
     pub verification_gap_count: usize,
+    /// Per-type method coverage, populated when rustdoc JSON is available.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub method_coverage: Vec<TypeMethodCoverage>,
 }
 
 impl ShadowReport {
@@ -102,8 +127,13 @@ impl ShadowReport {
 ///
 /// Drift detection runs separately on unmatched items and flags probable renames
 /// with edit-distance heuristics (shown as `Drifted`, not `Covered`).
+///
+/// When `target_methods` and `shadow_methods` are provided, the report also
+/// includes per-type method-level coverage in `method_coverage`.  Both maps
+/// should be keyed by the canonical type path from `krate.paths`.  Pass
+/// empty maps to skip method diff.
 #[instrument(
-    skip(target, shadow, shadow_complete, shadow_prereqs),
+    skip(target, shadow, shadow_complete, shadow_prereqs, target_methods, shadow_methods),
     fields(target = %target.crate_name, shadow = %shadow.crate_name)
 )]
 pub fn build_shadow_report(
@@ -111,6 +141,8 @@ pub fn build_shadow_report(
     shadow: &Inventory,
     shadow_complete: &ElicitCompleteSet,
     shadow_prereqs: &HashMap<String, TraitPrereqs>,
+    target_methods: &HashMap<String, BTreeSet<String>>,
+    shadow_methods: &HashMap<String, BTreeSet<String>>,
 ) -> ShadowReport {
     // Exact name → shadow item (same kind wins over cross-kind collision).
     // We collect all shadow items by bare name; if multiple items share a name,
@@ -262,6 +294,35 @@ pub fn build_shadow_report(
     };
     let verification_gap_count = rows.iter().filter(|r| shadow_verification_gap(r)).count();
 
+    // Method-level diff for all Covered / Drifted type pairs.
+    let method_coverage = if target_methods.is_empty() && shadow_methods.is_empty() {
+        Vec::new()
+    } else {
+        rows.iter()
+            .filter(|r| {
+                matches!(r.status, ShadowStatus::Covered | ShadowStatus::Drifted)
+                    && r.item_kind.is_type()
+            })
+            .map(|r| {
+                let up = methods_for_path(&r.item_path, target_methods);
+                let sh = methods_for_path(&r.shadow_item, shadow_methods);
+                let mut covered: Vec<String> = up.intersection(&sh).cloned().collect();
+                let mut missing: Vec<String> = up.difference(&sh).cloned().collect();
+                let mut extra: Vec<String> = sh.difference(&up).cloned().collect();
+                covered.sort();
+                missing.sort();
+                extra.sort();
+                TypeMethodCoverage {
+                    upstream_type: r.item_path.clone(),
+                    shadow_type: r.shadow_item.clone(),
+                    covered,
+                    missing,
+                    extra,
+                }
+            })
+            .collect()
+    };
+
     tracing::info!(
         covered = covered_count,
         missing = missing_count,
@@ -269,6 +330,7 @@ pub fn build_shadow_report(
         drifted = drifted_count,
         pct = coverage_pct,
         verification_gaps = verification_gap_count,
+        method_types = method_coverage.len(),
         "built shadow report"
     );
 
@@ -284,7 +346,31 @@ pub fn build_shadow_report(
         drifted_count,
         coverage_pct,
         verification_gap_count,
+        method_coverage,
     }
+}
+
+/// Look up the method set for a type by its inventory path.
+///
+/// First tries an exact path match; falls back to any entry whose last
+/// `::Name` segment matches, since rustdoc canonical paths may differ from
+/// the re-export paths used in the inventory (e.g. `reqwest::async_impl::client::Client`
+/// vs the inventory's `reqwest::Client`).
+fn methods_for_path(
+    item_path: &str,
+    methods: &HashMap<String, BTreeSet<String>>,
+) -> BTreeSet<String> {
+    if let Some(m) = methods.get(item_path) {
+        return m.clone();
+    }
+    let bare = item_path.split("::").last().unwrap_or(item_path);
+    let suffix = format!("::{bare}");
+    for (path, m) in methods {
+        if path == bare || path.ends_with(&suffix) {
+            return m.clone();
+        }
+    }
+    BTreeSet::new()
 }
 
 fn counts_toward_shadow_coverage(item: &Item) -> bool {
@@ -489,6 +575,8 @@ mod tests {
             &shadow,
             &ElicitCompleteSet::default(),
             &HashMap::new(),
+            &HashMap::new(),
+            &HashMap::new(),
         );
 
         let function_row_index = report
@@ -555,6 +643,8 @@ mod tests {
             &target,
             &shadow,
             &ElicitCompleteSet::default(),
+            &HashMap::new(),
+            &HashMap::new(),
             &HashMap::new(),
         );
 

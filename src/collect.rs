@@ -1,7 +1,7 @@
 //! Collection layer: invoke `cargo rustdoc` and parse the JSON output into
 //! an [`Inventory`], and scan proof harness test files.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -3488,4 +3488,102 @@ fn find_top_level_comma(s: &str) -> Option<usize> {
         }
     }
     None
+}
+
+/// Returns `false` for compiler-generated or derive-injected method names that
+/// are never called directly by users and would clutter the shadow checklist.
+fn is_user_facing_method(name: &str) -> bool {
+    !name.starts_with("__")
+        && name != "assert_receiver_is_total_eq"
+        && name != "assert_fields_are_eq"
+}
+
+/// Collect all public method names for each public type in a rustdoc JSON.
+///
+/// Returns a map from the canonical type path (as recorded in `krate.paths`)
+/// to the set of public method names the type exposes, covering inherent impl
+/// methods and explicitly-overridden trait impl methods.
+///
+/// **Visibility handling:**
+/// - Inherent impl methods: only `Visibility::Public` items are included.
+/// - Trait impl methods: `Visibility::Default` is accepted alongside `Public`
+///   because rustdoc assigns `Default` to associated items of public traits
+///   (e.g. `year()`/`month()`/`day()` from `impl Datelike for NaiveDateTime`).
+///
+/// **Skipped (noise reduction):**
+/// - Synthetic impls (`is_synthetic: true`) — auto-traits (Send, Sync, Sized)
+///   have no user-callable methods.
+/// - Blanket impls (`blanket_impl: Some(...)`) — too broad; every type that
+///   implements `Display` would pick up `to_string()` from the blanket `ToString`
+///   impl, producing noise rather than actionable signal.
+/// - `provided_trait_methods` — default implementations inherited without
+///   override (`clone_from`, `ne`, `ge`, `le`, `hash_slice`, etc.).  Shadow
+///   types receive these for free when they implement the same trait, so they
+///   add no checklist work.
+/// - Methods whose names start with `__` — compiler-generated comparison chain
+///   helpers (`__chaining_ge`, `__chaining_lt`, …).
+/// - `assert_receiver_is_total_eq` / `assert_fields_are_eq` — static
+///   assertions injected by `#[derive(Eq)]`; never called by users.
+#[instrument(skip(json_path), fields(path = %json_path.display()))]
+pub fn collect_type_methods(
+    json_path: &Path,
+) -> ElicitDocResult<HashMap<String, BTreeSet<String>>> {
+    let content =
+        std::fs::read_to_string(json_path).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    let krate: rustdoc_types::Crate =
+        serde_json::from_str(&content).map_err(|e| ElicitDocError::rustdoc_parse(e.to_string()))?;
+
+    let mut methods: HashMap<String, BTreeSet<String>> = HashMap::new();
+
+    for item in krate.index.values() {
+        let rustdoc_types::ItemEnum::Impl(impl_item) = &item.inner else {
+            continue;
+        };
+        if impl_item.is_synthetic || impl_item.blanket_impl.is_some() {
+            continue;
+        }
+        let rustdoc_types::Type::ResolvedPath(resolved) = &impl_item.for_ else {
+            continue;
+        };
+        let Some(summary) = krate.paths.get(&resolved.id) else {
+            continue;
+        };
+        let type_path = summary.path.join("::");
+        let entry = methods.entry(type_path).or_default();
+
+        let in_trait_impl = impl_item.trait_.is_some();
+        for method_id in &impl_item.items {
+            let Some(method_item) = krate.index.get(method_id) else {
+                continue;
+            };
+            // Trait impl methods are associated items of a public trait, so
+            // rustdoc assigns them Visibility::Default (not Visibility::Public).
+            // Accept Default as effectively public in that context.
+            let visible = if in_trait_impl {
+                matches!(
+                    method_item.visibility,
+                    rustdoc_types::Visibility::Public | rustdoc_types::Visibility::Default
+                )
+            } else {
+                item_is_public(method_item)
+            };
+            if !visible {
+                continue;
+            }
+            if !matches!(method_item.inner, rustdoc_types::ItemEnum::Function(_)) {
+                continue;
+            }
+            if let Some(name) = &method_item.name {
+                if is_user_facing_method(name) {
+                    entry.insert(name.clone());
+                }
+            }
+        }
+        // provided_trait_methods (inherited defaults) intentionally omitted:
+        // shadow types get them for free by implementing the same trait.
+    }
+
+    tracing::debug!(types = methods.len(), "collected type methods from JSON");
+
+    Ok(methods)
 }
