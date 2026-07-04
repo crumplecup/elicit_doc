@@ -26,6 +26,15 @@ pub struct BuildInputs {
     pub resolved_version: String,
     pub package_checksum: Option<String>,
     pub manifest_sha256: Option<String>,
+    /// Hash of all `.rs` source files under `src/` for workspace-member crates.
+    ///
+    /// `None` for external registry dependencies (version + manifest hash suffices).
+    /// When present, any source file change invalidates the build cache automatically.
+    ///
+    /// Omitted from JSON when `None` so that dep-build fingerprints are byte-for-byte
+    /// identical to pre-existing cached hashes — no spurious cache bust for target crates.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub src_tree_hash: Option<String>,
 }
 
 /// Fingerprint of one rustdoc JSON artifact and the inputs that produced it.
@@ -84,6 +93,7 @@ pub fn resolve_member_build_inputs(
     features: &[&str],
 ) -> ElicitDocResult<BuildInputs> {
     let identity = resolve_workspace_package_identity(workspace, crate_name)?;
+    let src_tree_hash = identity.src_dir.as_deref().and_then(hash_src_tree);
     Ok(BuildInputs {
         workspace_identity: workspace_identity(workspace)?,
         cache_key: cache_key.to_string(),
@@ -95,10 +105,17 @@ pub fn resolve_member_build_inputs(
         resolved_version: identity.version,
         package_checksum: identity.checksum,
         manifest_sha256: identity.manifest_sha256,
+        src_tree_hash,
     })
 }
 
 /// Resolve build inputs for an external dependency built via a workspace member.
+///
+/// `workspace_identity` (which hashes `Cargo.lock`) is intentionally omitted here.
+/// An external package's build is fully determined by its own version, checksum,
+/// feature set, and manifest hash — not by the workspace lock file.  Including the
+/// lock-file hash would invalidate *all* external-dep caches whenever any workspace
+/// member adds or removes a dependency, even if those external packages are unchanged.
 #[instrument(skip(workspace, dep_config))]
 pub fn resolve_dep_build_inputs(
     workspace: &Path,
@@ -109,7 +126,7 @@ pub fn resolve_dep_build_inputs(
 ) -> ElicitDocResult<BuildInputs> {
     let identity = resolve_dependency_identity(workspace, member_crate_name, crate_name)?;
     Ok(BuildInputs {
-        workspace_identity: workspace_identity(workspace)?,
+        workspace_identity: String::new(),
         cache_key: cache_key.to_string(),
         crate_name: crate_name.to_string(),
         build_kind: BuildKind::MemberDependency,
@@ -119,6 +136,7 @@ pub fn resolve_dep_build_inputs(
         resolved_version: identity.version,
         package_checksum: identity.checksum,
         manifest_sha256: identity.manifest_sha256,
+        src_tree_hash: None,
     })
 }
 
@@ -147,7 +165,16 @@ pub fn validate_build_cache(
         return CacheStatus::Missing;
     };
 
-    if cached.build_inputs_hash != inputs.fingerprint_hash() {
+    let expected_hash = inputs.fingerprint_hash();
+    if cached.build_inputs_hash != expected_hash {
+        tracing::info!(
+            cache_key = %inputs.cache_key,
+            crate_name = %inputs.crate_name,
+            cached_hash = %short_hash(&cached.build_inputs_hash),
+            expected_hash = %short_hash(&expected_hash),
+            workspace_identity = %short_hash(&inputs.workspace_identity),
+            "build cache stale: build inputs changed"
+        );
         return CacheStatus::Stale {
             reason: "build inputs changed (workspace, features, or resolved crate identity)"
                 .to_string(),
@@ -284,6 +311,10 @@ struct ResolvedIdentity {
     version: String,
     checksum: Option<String>,
     manifest_sha256: Option<String>,
+    /// Path to the crate's `src/` directory, if it exists on disk.
+    ///
+    /// Present only for workspace-local packages; `None` for registry crates.
+    src_dir: Option<PathBuf>,
 }
 
 fn resolve_workspace_package_identity(
@@ -324,6 +355,7 @@ fn resolve_dependency_identity(
         version: "unknown".to_string(),
         checksum: None,
         manifest_sha256,
+        src_dir: None,
     })
 }
 
@@ -331,10 +363,16 @@ fn identity_from_package(package: &cargo_metadata::Package) -> ElicitDocResult<R
     let manifest_sha256 = fs::read(package.manifest_path.as_std_path())
         .ok()
         .map(|bytes| hash_bytes(&bytes));
+    let src_dir = package
+        .manifest_path
+        .parent()
+        .map(|p| PathBuf::from(p).join("src"))
+        .filter(|p| p.is_dir());
     Ok(ResolvedIdentity {
         version: package.version.to_string(),
         checksum: None,
         manifest_sha256,
+        src_dir,
     })
 }
 
@@ -390,6 +428,45 @@ fn hash_json_value<T: Serialize>(value: &T) -> String {
     hash_bytes(json.as_bytes())
 }
 
+/// Compute a stable hash of all `.rs` source files under `src_dir`.
+///
+/// Files are processed in sorted path order. Each file contributes its
+/// relative path and content to the hash, so renames and edits both
+/// invalidate the result. Returns `None` if the directory cannot be read.
+#[instrument(fields(src_dir = %src_dir.display()))]
+fn hash_src_tree(src_dir: &Path) -> Option<String> {
+    let mut paths = Vec::new();
+    collect_rs_files(src_dir, &mut paths).ok()?;
+    paths.sort();
+
+    let mut hasher = Sha256::new();
+    for path in &paths {
+        let rel = path.strip_prefix(src_dir).unwrap_or(path);
+        hasher.update(rel.to_string_lossy().as_bytes());
+        hasher.update(b"\x00");
+        let content = fs::read(path).ok()?;
+        hasher.update((content.len() as u64).to_le_bytes());
+        hasher.update(&content);
+    }
+    let hash = hex_encode(hasher.finalize().as_slice());
+    tracing::debug!(file_count = paths.len(), hash = %hash, "src tree hashed");
+    Some(hash)
+}
+
+#[instrument(skip(out), fields(dir = %dir.display()))]
+fn collect_rs_files(dir: &Path, out: &mut Vec<PathBuf>) -> ElicitDocResult<()> {
+    for entry in fs::read_dir(dir).map_err(|e| ElicitDocError::io(e.to_string()))? {
+        let entry = entry.map_err(|e| ElicitDocError::io(e.to_string()))?;
+        let path = entry.path();
+        if path.is_dir() {
+            collect_rs_files(&path, out)?;
+        } else if path.extension().is_some_and(|ext| ext == "rs") {
+            out.push(path);
+        }
+    }
+    Ok(())
+}
+
 fn hex_encode(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
@@ -411,6 +488,7 @@ mod tests {
             resolved_version: "2.5.8".to_string(),
             package_checksum: Some("abc".to_string()),
             manifest_sha256: None,
+            src_tree_hash: None,
         };
         assert_eq!(inputs.fingerprint_hash(), inputs.fingerprint_hash());
     }
@@ -428,6 +506,7 @@ mod tests {
             resolved_version: "2.5.8".to_string(),
             package_checksum: None,
             manifest_sha256: None,
+            src_tree_hash: None,
         };
         let cached = DocFingerprint {
             build_inputs_hash: "old".to_string(),
