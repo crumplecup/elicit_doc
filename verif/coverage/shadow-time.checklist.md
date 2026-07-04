@@ -6,61 +6,653 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `time::Date` — Struct
-- [ ] `time::Duration` — Struct
-- [ ] `time::Error` — Enum
-- [ ] `time::Month` — Enum
-- [ ] `time::Time` — Struct
-- [ ] `time::UtcDateTime` — Struct
-- [ ] `time::UtcOffset` — Struct
-- [ ] `time::Weekday` — Enum
-- [ ] `time::error::ComponentRange` — Struct
-- [ ] `time::error::ConversionRange` — Struct
-- [ ] `time::error::DifferentVariant` — Struct
-- [ ] `time::error::Format` — Enum
-- [ ] `time::error::InvalidFormatDescription` — Enum
-- [ ] `time::error::InvalidVariant` — Struct
-- [ ] `time::error::Parse` — Enum
-- [ ] `time::error::ParseFromDescription` — Enum
-- [ ] `time::error::TryFromParsed` — Enum
-- [ ] `time::format_description::BorrowedFormatItem` — Enum
-- [ ] `time::format_description::Component` — Enum
-- [ ] `time::format_description::OwnedFormatItem` — Enum
-- [ ] `time::format_description::modifier::Day` — Struct
-- [ ] `time::format_description::modifier::End` — Struct
-- [ ] `time::format_description::modifier::Hour` — Struct
-- [ ] `time::format_description::modifier::Ignore` — Struct
-- [ ] `time::format_description::modifier::Minute` — Struct
-- [ ] `time::format_description::modifier::Month` — Struct
-- [ ] `time::format_description::modifier::MonthRepr` — Enum
-- [ ] `time::format_description::modifier::OffsetHour` — Struct
-- [ ] `time::format_description::modifier::OffsetMinute` — Struct
-- [ ] `time::format_description::modifier::OffsetSecond` — Struct
-- [ ] `time::format_description::modifier::Ordinal` — Struct
-- [ ] `time::format_description::modifier::Padding` — Enum
-- [ ] `time::format_description::modifier::Period` — Struct
-- [ ] `time::format_description::modifier::Second` — Struct
-- [ ] `time::format_description::modifier::Subsecond` — Struct
-- [ ] `time::format_description::modifier::SubsecondDigits` — Enum
-- [ ] `time::format_description::modifier::TrailingInput` — Enum
-- [ ] `time::format_description::modifier::UnixTimestamp` — Struct
-- [ ] `time::format_description::modifier::UnixTimestampPrecision` — Enum
-- [ ] `time::format_description::modifier::WeekNumber` — Struct
-- [ ] `time::format_description::modifier::WeekNumberRepr` — Enum
-- [ ] `time::format_description::modifier::Weekday` — Struct
-- [ ] `time::format_description::modifier::WeekdayRepr` — Enum
-- [ ] `time::format_description::modifier::Year` — Struct
-- [ ] `time::format_description::modifier::YearRange` — Enum
-- [ ] `time::format_description::modifier::YearRepr` — Enum
-- [ ] `time::format_description::well_known::Iso8601` — Struct
-- [ ] `time::format_description::well_known::Rfc2822` — Struct
-- [ ] `time::format_description::well_known::Rfc3339` — Struct
-- [ ] `time::format_description::well_known::iso8601::Config` — Struct
-- [ ] `time::format_description::well_known::iso8601::DateKind` — Enum
-- [ ] `time::format_description::well_known::iso8601::FormattedComponents` — Enum
-- [ ] `time::format_description::well_known::iso8601::OffsetPrecision` — Enum
-- [ ] `time::format_description::well_known::iso8601::TimePrecision` — Enum
-- [ ] `time::parsing::Parsed` — Struct
+- [ ] `time::Date` — Struct — 56 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `checked_add`
+  - [ ] `checked_add_std`
+  - [ ] `checked_sub`
+  - [ ] `checked_sub_std`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `day`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `fmt_with_metadata`
+  - [ ] `format`
+  - [ ] `format_into`
+  - [ ] `from_calendar_date`
+  - [ ] `from_iso_week_date`
+  - [ ] `from_julian_day`
+  - [ ] `from_ordinal_date`
+  - [ ] `hash`
+  - [ ] `iso_week`
+  - [ ] `metadata`
+  - [ ] `midnight`
+  - [ ] `monday_based_week`
+  - [ ] `month`
+  - [ ] `next_day`
+  - [ ] `next_occurrence`
+  - [ ] `nth_next_occurrence`
+  - [ ] `nth_prev_occurrence`
+  - [ ] `ordinal`
+  - [ ] `parse`
+  - [ ] `partial_cmp`
+  - [ ] `prev_occurrence`
+  - [ ] `previous_day`
+  - [ ] `replace_day`
+  - [ ] `replace_month`
+  - [ ] `replace_ordinal`
+  - [ ] `replace_year`
+  - [ ] `saturating_add`
+  - [ ] `saturating_sub`
+  - [ ] `serialize`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `sunday_based_week`
+  - [ ] `to_calendar_date`
+  - [ ] `to_iso_week_date`
+  - [ ] `to_julian_day`
+  - [ ] `to_ordinal_date`
+  - [ ] `try_from`
+  - [ ] `weekday`
+  - [ ] `with_hms`
+  - [ ] `with_hms_micro`
+  - [ ] `with_hms_milli`
+  - [ ] `with_hms_nano`
+  - [ ] `with_time`
+  - [ ] `year`
+- [ ] `time::Duration` — Struct — 62 methods
+  - [ ] `abs`
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `as_seconds_f32`
+  - [ ] `as_seconds_f64`
+  - [ ] `checked_add`
+  - [ ] `checked_div`
+  - [ ] `checked_mul`
+  - [ ] `checked_neg`
+  - [ ] `checked_seconds_f32`
+  - [ ] `checked_seconds_f64`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `days`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `div`
+  - [ ] `div_assign`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `hours`
+  - [ ] `is_negative`
+  - [ ] `is_positive`
+  - [ ] `is_zero`
+  - [ ] `microseconds`
+  - [ ] `milliseconds`
+  - [ ] `minutes`
+  - [ ] `mul`
+  - [ ] `mul_assign`
+  - [ ] `nanoseconds`
+  - [ ] `nanoseconds_i128`
+  - [ ] `neg`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+  - [ ] `saturating_add`
+  - [ ] `saturating_mul`
+  - [ ] `saturating_seconds_f32`
+  - [ ] `saturating_seconds_f64`
+  - [ ] `saturating_sub`
+  - [ ] `seconds`
+  - [ ] `seconds_f32`
+  - [ ] `seconds_f64`
+  - [ ] `serialize`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `subsec_microseconds`
+  - [ ] `subsec_milliseconds`
+  - [ ] `subsec_nanoseconds`
+  - [ ] `sum`
+  - [ ] `try_from`
+  - [ ] `unsigned_abs`
+  - [ ] `weeks`
+  - [ ] `whole_days`
+  - [ ] `whole_hours`
+  - [ ] `whole_microseconds`
+  - [ ] `whole_milliseconds`
+  - [ ] `whole_minutes`
+  - [ ] `whole_nanoseconds`
+  - [ ] `whole_seconds`
+  - [ ] `whole_weeks`
+- [ ] `time::Error` — Enum — 1 methods
+  - [ ] `try_from`
+- [ ] `time::Month` — Enum — 16 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `length`
+  - [ ] `metadata`
+  - [ ] `next`
+  - [ ] `nth_next`
+  - [ ] `nth_prev`
+  - [ ] `partial_cmp`
+  - [ ] `previous`
+  - [ ] `serialize`
+  - [ ] `try_from`
+- [ ] `time::Time` — Struct — 45 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `as_hms`
+  - [ ] `as_hms_micro`
+  - [ ] `as_hms_milli`
+  - [ ] `as_hms_nano`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `duration_since`
+  - [ ] `duration_until`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `fmt_with_metadata`
+  - [ ] `format`
+  - [ ] `format_into`
+  - [ ] `from_hms`
+  - [ ] `from_hms_micro`
+  - [ ] `from_hms_milli`
+  - [ ] `from_hms_nano`
+  - [ ] `hash`
+  - [ ] `hour`
+  - [ ] `metadata`
+  - [ ] `microsecond`
+  - [ ] `millisecond`
+  - [ ] `minute`
+  - [ ] `nanosecond`
+  - [ ] `parse`
+  - [ ] `partial_cmp`
+  - [ ] `replace_hour`
+  - [ ] `replace_microsecond`
+  - [ ] `replace_millisecond`
+  - [ ] `replace_minute`
+  - [ ] `replace_nanosecond`
+  - [ ] `replace_second`
+  - [ ] `second`
+  - [ ] `serialize`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `truncate_to_hour`
+  - [ ] `truncate_to_microsecond`
+  - [ ] `truncate_to_millisecond`
+  - [ ] `truncate_to_minute`
+  - [ ] `truncate_to_second`
+  - [ ] `try_from`
+- [ ] `time::UtcDateTime` — Struct — 73 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `as_hms`
+  - [ ] `as_hms_micro`
+  - [ ] `as_hms_milli`
+  - [ ] `as_hms_nano`
+  - [ ] `checked_add`
+  - [ ] `checked_sub`
+  - [ ] `checked_to_offset`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `date`
+  - [ ] `day`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `fmt_with_metadata`
+  - [ ] `format`
+  - [ ] `format_into`
+  - [ ] `from`
+  - [ ] `from_unix_timestamp`
+  - [ ] `from_unix_timestamp_nanos`
+  - [ ] `hash`
+  - [ ] `hour`
+  - [ ] `iso_week`
+  - [ ] `metadata`
+  - [ ] `microsecond`
+  - [ ] `millisecond`
+  - [ ] `minute`
+  - [ ] `monday_based_week`
+  - [ ] `month`
+  - [ ] `nanosecond`
+  - [ ] `new`
+  - [ ] `now`
+  - [ ] `ordinal`
+  - [ ] `parse`
+  - [ ] `partial_cmp`
+  - [ ] `replace_date`
+  - [ ] `replace_day`
+  - [ ] `replace_hour`
+  - [ ] `replace_microsecond`
+  - [ ] `replace_millisecond`
+  - [ ] `replace_minute`
+  - [ ] `replace_month`
+  - [ ] `replace_nanosecond`
+  - [ ] `replace_ordinal`
+  - [ ] `replace_second`
+  - [ ] `replace_time`
+  - [ ] `replace_year`
+  - [ ] `saturating_add`
+  - [ ] `saturating_sub`
+  - [ ] `second`
+  - [ ] `serialize`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `sunday_based_week`
+  - [ ] `time`
+  - [ ] `to_calendar_date`
+  - [ ] `to_iso_week_date`
+  - [ ] `to_julian_day`
+  - [ ] `to_offset`
+  - [ ] `to_ordinal_date`
+  - [ ] `truncate_to_day`
+  - [ ] `truncate_to_hour`
+  - [ ] `truncate_to_microsecond`
+  - [ ] `truncate_to_millisecond`
+  - [ ] `truncate_to_minute`
+  - [ ] `truncate_to_second`
+  - [ ] `try_from`
+  - [ ] `unix_timestamp`
+  - [ ] `unix_timestamp_nanos`
+  - [ ] `weekday`
+  - [ ] `year`
+- [ ] `time::UtcOffset` — Struct — 26 methods
+  - [ ] `as_hms`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `fmt_with_metadata`
+  - [ ] `format`
+  - [ ] `format_into`
+  - [ ] `from_hms`
+  - [ ] `from_whole_seconds`
+  - [ ] `hash`
+  - [ ] `is_negative`
+  - [ ] `is_positive`
+  - [ ] `is_utc`
+  - [ ] `metadata`
+  - [ ] `minutes_past_hour`
+  - [ ] `neg`
+  - [ ] `parse`
+  - [ ] `partial_cmp`
+  - [ ] `seconds_past_minute`
+  - [ ] `serialize`
+  - [ ] `try_from`
+  - [ ] `whole_hours`
+  - [ ] `whole_minutes`
+  - [ ] `whole_seconds`
+- [ ] `time::Weekday` — Enum — 16 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `metadata`
+  - [ ] `next`
+  - [ ] `nth_next`
+  - [ ] `nth_prev`
+  - [ ] `number_days_from_monday`
+  - [ ] `number_days_from_sunday`
+  - [ ] `number_from_monday`
+  - [ ] `number_from_sunday`
+  - [ ] `previous`
+  - [ ] `serialize`
+- [ ] `time::error::ComponentRange` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `is_conditional`
+  - [ ] `name`
+  - [ ] `try_from`
+- [ ] `time::error::ConversionRange` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `try_from`
+- [ ] `time::error::DifferentVariant` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `try_from`
+- [ ] `time::error::Format` — Enum — 4 methods
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `source`
+  - [ ] `try_from`
+- [ ] `time::error::InvalidFormatDescription` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `try_from`
+- [ ] `time::error::InvalidVariant` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `try_from`
+- [ ] `time::error::Parse` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `source`
+  - [ ] `try_from`
+- [ ] `time::error::ParseFromDescription` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `try_from`
+- [ ] `time::error::TryFromParsed` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `source`
+  - [ ] `try_from`
+- [ ] `time::format_description::BorrowedFormatItem` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `time::format_description::Component` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `try_from`
+- [ ] `time::format_description::OwnedFormatItem` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `time::format_description::modifier::Day` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_padding`
+- [ ] `time::format_description::modifier::End` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_trailing_input`
+- [ ] `time::format_description::modifier::Hour` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_is_12_hour_clock`
+  - [ ] `with_padding`
+- [ ] `time::format_description::modifier::Ignore` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `count`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_count`
+- [ ] `time::format_description::modifier::Minute` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_padding`
+- [ ] `time::format_description::modifier::Month` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_case_sensitive`
+  - [ ] `with_padding`
+  - [ ] `with_repr`
+- [ ] `time::format_description::modifier::MonthRepr` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::modifier::OffsetHour` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_padding`
+  - [ ] `with_sign_is_mandatory`
+- [ ] `time::format_description::modifier::OffsetMinute` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_padding`
+- [ ] `time::format_description::modifier::OffsetSecond` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_padding`
+- [ ] `time::format_description::modifier::Ordinal` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_padding`
+- [ ] `time::format_description::modifier::Padding` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::modifier::Period` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_case_sensitive`
+  - [ ] `with_is_uppercase`
+- [ ] `time::format_description::modifier::Second` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_padding`
+- [ ] `time::format_description::modifier::Subsecond` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_digits`
+- [ ] `time::format_description::modifier::SubsecondDigits` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::modifier::TrailingInput` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::modifier::UnixTimestamp` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_precision`
+  - [ ] `with_sign_is_mandatory`
+- [ ] `time::format_description::modifier::UnixTimestampPrecision` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::modifier::WeekNumber` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_padding`
+  - [ ] `with_repr`
+- [ ] `time::format_description::modifier::WeekNumberRepr` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::modifier::Weekday` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_case_sensitive`
+  - [ ] `with_one_indexed`
+  - [ ] `with_repr`
+- [ ] `time::format_description::modifier::WeekdayRepr` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::modifier::Year` — Struct — 9 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `with_iso_week_based`
+  - [ ] `with_padding`
+  - [ ] `with_range`
+  - [ ] `with_repr`
+  - [ ] `with_sign_is_mandatory`
+- [ ] `time::format_description::modifier::YearRange` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::modifier::YearRepr` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::well_known::Iso8601` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::well_known::Rfc2822` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::well_known::Rfc3339` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::well_known::iso8601::Config` — Struct — 8 methods
+  - [ ] `encode`
+  - [ ] `fmt`
+  - [ ] `set_date_kind`
+  - [ ] `set_formatted_components`
+  - [ ] `set_offset_precision`
+  - [ ] `set_time_precision`
+  - [ ] `set_use_separators`
+  - [ ] `set_year_is_six_digits`
+- [ ] `time::format_description::well_known::iso8601::DateKind` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::well_known::iso8601::FormattedComponents` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::well_known::iso8601::OffsetPrecision` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::format_description::well_known::iso8601::TimePrecision` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `time::parsing::Parsed` — Struct — 79 methods
+  - [ ] `clone`
+  - [ ] `day`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `hour_12`
+  - [ ] `hour_12_is_pm`
+  - [ ] `hour_24`
+  - [ ] `iso_week_number`
+  - [ ] `iso_year`
+  - [ ] `iso_year_century`
+  - [ ] `iso_year_century_is_negative`
+  - [ ] `iso_year_last_two`
+  - [ ] `minute`
+  - [ ] `monday_week_number`
+  - [ ] `month`
+  - [ ] `new`
+  - [ ] `offset_hour`
+  - [ ] `offset_minute_signed`
+  - [ ] `offset_second_signed`
+  - [ ] `ordinal`
+  - [ ] `parse_component`
+  - [ ] `parse_item`
+  - [ ] `parse_items`
+  - [ ] `parse_literal`
+  - [ ] `second`
+  - [ ] `set_day`
+  - [ ] `set_hour_12`
+  - [ ] `set_hour_12_is_pm`
+  - [ ] `set_hour_24`
+  - [ ] `set_iso_week_number`
+  - [ ] `set_iso_year`
+  - [ ] `set_iso_year_century`
+  - [ ] `set_iso_year_last_two`
+  - [ ] `set_minute`
+  - [ ] `set_monday_week_number`
+  - [ ] `set_month`
+  - [ ] `set_offset_hour`
+  - [ ] `set_offset_minute_signed`
+  - [ ] `set_offset_second_signed`
+  - [ ] `set_ordinal`
+  - [ ] `set_second`
+  - [ ] `set_subsecond`
+  - [ ] `set_sunday_week_number`
+  - [ ] `set_unix_timestamp_nanos`
+  - [ ] `set_weekday`
+  - [ ] `set_year`
+  - [ ] `set_year_century`
+  - [ ] `set_year_last_two`
+  - [ ] `subsecond`
+  - [ ] `sunday_week_number`
+  - [ ] `unix_timestamp_nanos`
+  - [ ] `weekday`
+  - [ ] `with_day`
+  - [ ] `with_hour_12`
+  - [ ] `with_hour_12_is_pm`
+  - [ ] `with_hour_24`
+  - [ ] `with_iso_week_number`
+  - [ ] `with_iso_year`
+  - [ ] `with_iso_year_century`
+  - [ ] `with_iso_year_last_two`
+  - [ ] `with_minute`
+  - [ ] `with_monday_week_number`
+  - [ ] `with_month`
+  - [ ] `with_offset_hour`
+  - [ ] `with_offset_minute_signed`
+  - [ ] `with_offset_second_signed`
+  - [ ] `with_ordinal`
+  - [ ] `with_second`
+  - [ ] `with_subsecond`
+  - [ ] `with_sunday_week_number`
+  - [ ] `with_unix_timestamp_nanos`
+  - [ ] `with_weekday`
+  - [ ] `with_year`
+  - [ ] `with_year_century`
+  - [ ] `with_year_last_two`
+  - [ ] `year`
+  - [ ] `year_century`
+  - [ ] `year_century_is_negative`
+  - [ ] `year_last_two`
 
 ## Methods to add
 

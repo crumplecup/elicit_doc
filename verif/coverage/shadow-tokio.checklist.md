@@ -6,144 +6,1346 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `tokio::fs::DirBuilder` — Struct
-- [ ] `tokio::fs::DirEntry` — Struct
-- [ ] `tokio::fs::File` — Struct
-- [ ] `tokio::fs::OpenOptions` — Struct
-- [ ] `tokio::fs::ReadDir` — Struct
-- [ ] `tokio::io::BufReader` — Struct
-- [ ] `tokio::io::BufStream` — Struct
-- [ ] `tokio::io::BufWriter` — Struct
-- [ ] `tokio::io::Chain` — Struct
-- [ ] `tokio::io::Empty` — Struct
-- [ ] `tokio::io::Interest` — Struct
-- [ ] `tokio::io::Join` — Struct
-- [ ] `tokio::io::Lines` — Struct
-- [ ] `tokio::io::ReadBuf` — Struct
-- [ ] `tokio::io::ReadHalf` — Struct
-- [ ] `tokio::io::Ready` — Struct
-- [ ] `tokio::io::Repeat` — Struct
-- [ ] `tokio::io::Sink` — Struct
-- [ ] `tokio::io::Split` — Struct
-- [ ] `tokio::io::Stderr` — Struct
-- [ ] `tokio::io::Stdin` — Struct
-- [ ] `tokio::io::Stdout` — Struct
-- [ ] `tokio::io::Take` — Struct
-- [ ] `tokio::io::WriteHalf` — Struct
-- [ ] `tokio::io::unix::AsyncFd` — Struct
-- [ ] `tokio::io::unix::AsyncFdReadyGuard` — Struct
-- [ ] `tokio::io::unix::AsyncFdReadyMutGuard` — Struct
-- [ ] `tokio::io::unix::AsyncFdTryNewError` — Struct
-- [ ] `tokio::io::unix::TryIoError` — Struct
-- [ ] `tokio::net::TcpListener` — Struct
-- [ ] `tokio::net::TcpSocket` — Struct
-- [ ] `tokio::net::UdpSocket` — Struct
-- [ ] `tokio::net::UnixListener` — Struct
-- [ ] `tokio::net::UnixSocket` — Struct
-- [ ] `tokio::net::tcp::OwnedReadHalf` — Struct
-- [ ] `tokio::net::tcp::OwnedWriteHalf` — Struct
-- [ ] `tokio::net::tcp::ReadHalf` — Struct
-- [ ] `tokio::net::tcp::ReuniteError` — Struct
-- [ ] `tokio::net::tcp::WriteHalf` — Struct
-- [ ] `tokio::net::unix::OwnedReadHalf` — Struct
-- [ ] `tokio::net::unix::OwnedWriteHalf` — Struct
-- [ ] `tokio::net::unix::ReadHalf` — Struct
-- [ ] `tokio::net::unix::ReuniteError` — Struct
+- [ ] `tokio::fs::DirBuilder` — Struct — 6 methods
+  - [ ] `create`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `recursive`
+- [ ] `tokio::fs::DirEntry` — Struct — 6 methods
+  - [ ] `file_name`
+  - [ ] `file_type`
+  - [ ] `fmt`
+  - [ ] `ino`
+  - [ ] `metadata`
+  - [ ] `path`
+- [ ] `tokio::fs::File` — Struct — 28 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `create`
+  - [ ] `create_new`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_raw_fd`
+  - [ ] `from_std`
+  - [ ] `into_std`
+  - [ ] `is_write_vectored`
+  - [ ] `max_buf_size`
+  - [ ] `metadata`
+  - [ ] `open`
+  - [ ] `options`
+  - [ ] `poll_complete`
+  - [ ] `poll_flush`
+  - [ ] `poll_read`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `set_len`
+  - [ ] `set_max_buf_size`
+  - [ ] `set_permissions`
+  - [ ] `start_seek`
+  - [ ] `sync_all`
+  - [ ] `sync_data`
+  - [ ] `try_clone`
+  - [ ] `try_into_std`
+- [ ] `tokio::fs::OpenOptions` — Struct — 14 methods
+  - [ ] `append`
+  - [ ] `clone`
+  - [ ] `create`
+  - [ ] `create_new`
+  - [ ] `custom_flags`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `open`
+  - [ ] `read`
+  - [ ] `truncate`
+  - [ ] `write`
+- [ ] `tokio::fs::ReadDir` — Struct — 3 methods
+  - [ ] `fmt`
+  - [ ] `next_entry`
+  - [ ] `poll_next_entry`
+- [ ] `tokio::io::BufReader` — Struct — 18 methods
+  - [ ] `buffer`
+  - [ ] `consume`
+  - [ ] `fmt`
+  - [ ] `get_mut`
+  - [ ] `get_pin_mut`
+  - [ ] `get_ref`
+  - [ ] `into_inner`
+  - [ ] `is_write_vectored`
+  - [ ] `new`
+  - [ ] `poll_complete`
+  - [ ] `poll_fill_buf`
+  - [ ] `poll_flush`
+  - [ ] `poll_read`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `start_seek`
+  - [ ] `with_capacity`
+- [ ] `tokio::io::BufStream` — Struct — 18 methods
+  - [ ] `consume`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `get_mut`
+  - [ ] `get_pin_mut`
+  - [ ] `get_ref`
+  - [ ] `into_inner`
+  - [ ] `is_write_vectored`
+  - [ ] `new`
+  - [ ] `poll_complete`
+  - [ ] `poll_fill_buf`
+  - [ ] `poll_flush`
+  - [ ] `poll_read`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `start_seek`
+  - [ ] `with_capacity`
+- [ ] `tokio::io::BufWriter` — Struct — 18 methods
+  - [ ] `buffer`
+  - [ ] `consume`
+  - [ ] `fmt`
+  - [ ] `get_mut`
+  - [ ] `get_pin_mut`
+  - [ ] `get_ref`
+  - [ ] `into_inner`
+  - [ ] `is_write_vectored`
+  - [ ] `new`
+  - [ ] `poll_complete`
+  - [ ] `poll_fill_buf`
+  - [ ] `poll_flush`
+  - [ ] `poll_read`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `start_seek`
+  - [ ] `with_capacity`
+- [ ] `tokio::io::Chain` — Struct — 8 methods
+  - [ ] `consume`
+  - [ ] `fmt`
+  - [ ] `get_mut`
+  - [ ] `get_pin_mut`
+  - [ ] `get_ref`
+  - [ ] `into_inner`
+  - [ ] `poll_fill_buf`
+  - [ ] `poll_read`
+- [ ] `tokio::io::Empty` — Struct — 11 methods
+  - [ ] `consume`
+  - [ ] `fmt`
+  - [ ] `is_write_vectored`
+  - [ ] `poll_complete`
+  - [ ] `poll_fill_buf`
+  - [ ] `poll_flush`
+  - [ ] `poll_read`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `start_seek`
+- [ ] `tokio::io::Interest` — Struct — 11 methods
+  - [ ] `add`
+  - [ ] `bitor`
+  - [ ] `bitor_assign`
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `is_error`
+  - [ ] `is_priority`
+  - [ ] `is_readable`
+  - [ ] `is_writable`
+  - [ ] `remove`
+- [ ] `tokio::io::Join` — Struct — 16 methods
+  - [ ] `consume`
+  - [ ] `fmt`
+  - [ ] `into_inner`
+  - [ ] `is_write_vectored`
+  - [ ] `poll_fill_buf`
+  - [ ] `poll_flush`
+  - [ ] `poll_read`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `reader`
+  - [ ] `reader_mut`
+  - [ ] `reader_pin_mut`
+  - [ ] `writer`
+  - [ ] `writer_mut`
+  - [ ] `writer_pin_mut`
+- [ ] `tokio::io::Lines` — Struct — 6 methods
+  - [ ] `fmt`
+  - [ ] `get_mut`
+  - [ ] `get_ref`
+  - [ ] `into_inner`
+  - [ ] `next_line`
+  - [ ] `poll_next_line`
+- [ ] `tokio::io::ReadBuf` — Struct — 22 methods
+  - [ ] `advance`
+  - [ ] `advance_mut`
+  - [ ] `assume_init`
+  - [ ] `capacity`
+  - [ ] `chunk_mut`
+  - [ ] `clear`
+  - [ ] `filled`
+  - [ ] `filled_mut`
+  - [ ] `fmt`
+  - [ ] `initialize_unfilled`
+  - [ ] `initialize_unfilled_to`
+  - [ ] `initialized`
+  - [ ] `initialized_mut`
+  - [ ] `inner_mut`
+  - [ ] `new`
+  - [ ] `put_slice`
+  - [ ] `remaining`
+  - [ ] `remaining_mut`
+  - [ ] `set_filled`
+  - [ ] `take`
+  - [ ] `unfilled_mut`
+  - [ ] `uninit`
+- [ ] `tokio::io::ReadHalf` — Struct — 4 methods
+  - [ ] `fmt`
+  - [ ] `is_pair_of`
+  - [ ] `poll_read`
+  - [ ] `unsplit`
+- [ ] `tokio::io::Ready` — Struct — 16 methods
+  - [ ] `bitand`
+  - [ ] `bitor`
+  - [ ] `bitor_assign`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `is_empty`
+  - [ ] `is_error`
+  - [ ] `is_priority`
+  - [ ] `is_read_closed`
+  - [ ] `is_readable`
+  - [ ] `is_writable`
+  - [ ] `is_write_closed`
+  - [ ] `partial_cmp`
+  - [ ] `sub`
+- [ ] `tokio::io::Repeat` — Struct — 2 methods
+  - [ ] `fmt`
+  - [ ] `poll_read`
+- [ ] `tokio::io::Sink` — Struct — 4 methods
+  - [ ] `fmt`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+- [ ] `tokio::io::Split` — Struct — 3 methods
+  - [ ] `fmt`
+  - [ ] `next_segment`
+  - [ ] `poll_next_segment`
+- [ ] `tokio::io::Stderr` — Struct — 6 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `fmt`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+- [ ] `tokio::io::Stdin` — Struct — 4 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `fmt`
+  - [ ] `poll_read`
+- [ ] `tokio::io::Stdout` — Struct — 6 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `fmt`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+- [ ] `tokio::io::Take` — Struct — 10 methods
+  - [ ] `consume`
+  - [ ] `fmt`
+  - [ ] `get_mut`
+  - [ ] `get_pin_mut`
+  - [ ] `get_ref`
+  - [ ] `into_inner`
+  - [ ] `limit`
+  - [ ] `poll_fill_buf`
+  - [ ] `poll_read`
+  - [ ] `set_limit`
+- [ ] `tokio::io::WriteHalf` — Struct — 7 methods
+  - [ ] `fmt`
+  - [ ] `is_pair_of`
+  - [ ] `is_write_vectored`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+- [ ] `tokio::io::unix::AsyncFd` — Struct — 25 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `async_io`
+  - [ ] `async_io_mut`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `get_mut`
+  - [ ] `get_ref`
+  - [ ] `into_inner`
+  - [ ] `new`
+  - [ ] `poll_read_ready`
+  - [ ] `poll_read_ready_mut`
+  - [ ] `poll_write_ready`
+  - [ ] `poll_write_ready_mut`
+  - [ ] `readable`
+  - [ ] `readable_mut`
+  - [ ] `ready`
+  - [ ] `ready_mut`
+  - [ ] `try_io`
+  - [ ] `try_io_mut`
+  - [ ] `try_new`
+  - [ ] `try_with_interest`
+  - [ ] `with_interest`
+  - [ ] `writable`
+  - [ ] `writable_mut`
+- [ ] `tokio::io::unix::AsyncFdReadyGuard` — Struct — 8 methods
+  - [ ] `clear_ready`
+  - [ ] `clear_ready_matching`
+  - [ ] `fmt`
+  - [ ] `get_inner`
+  - [ ] `get_ref`
+  - [ ] `ready`
+  - [ ] `retain_ready`
+  - [ ] `try_io`
+- [ ] `tokio::io::unix::AsyncFdReadyMutGuard` — Struct — 10 methods
+  - [ ] `clear_ready`
+  - [ ] `clear_ready_matching`
+  - [ ] `fmt`
+  - [ ] `get_inner`
+  - [ ] `get_inner_mut`
+  - [ ] `get_mut`
+  - [ ] `get_ref`
+  - [ ] `ready`
+  - [ ] `retain_ready`
+  - [ ] `try_io`
+- [ ] `tokio::io::unix::AsyncFdTryNewError` — Struct — 3 methods
+  - [ ] `fmt`
+  - [ ] `into_parts`
+  - [ ] `source`
+- [ ] `tokio::io::unix::TryIoError` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `tokio::net::TcpListener` — Struct — 12 methods
+  - [ ] `accept`
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `bind`
+  - [ ] `fmt`
+  - [ ] `from_std`
+  - [ ] `into_std`
+  - [ ] `local_addr`
+  - [ ] `poll_accept`
+  - [ ] `set_ttl`
+  - [ ] `try_from`
+  - [ ] `ttl`
+- [ ] `tokio::net::TcpSocket` — Struct — 34 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `bind`
+  - [ ] `bind_device`
+  - [ ] `connect`
+  - [ ] `device`
+  - [ ] `fmt`
+  - [ ] `from_raw_fd`
+  - [ ] `from_std_stream`
+  - [ ] `into_raw_fd`
+  - [ ] `keepalive`
+  - [ ] `linger`
+  - [ ] `listen`
+  - [ ] `local_addr`
+  - [ ] `new_v4`
+  - [ ] `new_v6`
+  - [ ] `nodelay`
+  - [ ] `recv_buffer_size`
+  - [ ] `reuseaddr`
+  - [ ] `reuseport`
+  - [ ] `send_buffer_size`
+  - [ ] `set_keepalive`
+  - [ ] `set_linger`
+  - [ ] `set_nodelay`
+  - [ ] `set_recv_buffer_size`
+  - [ ] `set_reuseaddr`
+  - [ ] `set_reuseport`
+  - [ ] `set_send_buffer_size`
+  - [ ] `set_tclass_v6`
+  - [ ] `set_tos_v4`
+  - [ ] `set_zero_linger`
+  - [ ] `take_error`
+  - [ ] `tclass_v6`
+  - [ ] `tos_v4`
+- [ ] `tokio::net::UdpSocket` — Struct — 63 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `async_io`
+  - [ ] `bind`
+  - [ ] `bind_device`
+  - [ ] `broadcast`
+  - [ ] `connect`
+  - [ ] `device`
+  - [ ] `fmt`
+  - [ ] `from_std`
+  - [ ] `into_std`
+  - [ ] `join_multicast_v4`
+  - [ ] `join_multicast_v6`
+  - [ ] `leave_multicast_v4`
+  - [ ] `leave_multicast_v6`
+  - [ ] `local_addr`
+  - [ ] `multicast_loop_v4`
+  - [ ] `multicast_loop_v6`
+  - [ ] `multicast_ttl_v4`
+  - [ ] `peek`
+  - [ ] `peek_from`
+  - [ ] `peek_sender`
+  - [ ] `peer_addr`
+  - [ ] `poll_peek`
+  - [ ] `poll_peek_from`
+  - [ ] `poll_peek_sender`
+  - [ ] `poll_recv`
+  - [ ] `poll_recv_from`
+  - [ ] `poll_recv_ready`
+  - [ ] `poll_send`
+  - [ ] `poll_send_ready`
+  - [ ] `poll_send_to`
+  - [ ] `readable`
+  - [ ] `ready`
+  - [ ] `recv`
+  - [ ] `recv_buf`
+  - [ ] `recv_buf_from`
+  - [ ] `recv_from`
+  - [ ] `send`
+  - [ ] `send_to`
+  - [ ] `set_broadcast`
+  - [ ] `set_multicast_loop_v4`
+  - [ ] `set_multicast_loop_v6`
+  - [ ] `set_multicast_ttl_v4`
+  - [ ] `set_tclass_v6`
+  - [ ] `set_tos_v4`
+  - [ ] `set_ttl`
+  - [ ] `take_error`
+  - [ ] `tclass_v6`
+  - [ ] `tos_v4`
+  - [ ] `try_from`
+  - [ ] `try_io`
+  - [ ] `try_peek`
+  - [ ] `try_peek_from`
+  - [ ] `try_peek_sender`
+  - [ ] `try_recv`
+  - [ ] `try_recv_buf`
+  - [ ] `try_recv_buf_from`
+  - [ ] `try_recv_from`
+  - [ ] `try_send`
+  - [ ] `try_send_to`
+  - [ ] `ttl`
+  - [ ] `writable`
+- [ ] `tokio::net::UnixListener` — Struct — 11 methods
+  - [ ] `accept`
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `bind`
+  - [ ] `fmt`
+  - [ ] `from_std`
+  - [ ] `into_std`
+  - [ ] `local_addr`
+  - [ ] `poll_accept`
+  - [ ] `take_error`
+  - [ ] `try_from`
+- [ ] `tokio::net::UnixSocket` — Struct — 11 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `bind`
+  - [ ] `connect`
+  - [ ] `datagram`
+  - [ ] `fmt`
+  - [ ] `from_raw_fd`
+  - [ ] `into_raw_fd`
+  - [ ] `listen`
+  - [ ] `new_datagram`
+  - [ ] `new_stream`
+- [ ] `tokio::net::tcp::OwnedReadHalf` — Struct — 11 methods
+  - [ ] `as_ref`
+  - [ ] `fmt`
+  - [ ] `local_addr`
+  - [ ] `peer_addr`
+  - [ ] `poll_read`
+  - [ ] `readable`
+  - [ ] `ready`
+  - [ ] `reunite`
+  - [ ] `try_read`
+  - [ ] `try_read_buf`
+  - [ ] `try_read_vectored`
+- [ ] `tokio::net::tcp::OwnedWriteHalf` — Struct — 16 methods
+  - [ ] `as_ref`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `forget`
+  - [ ] `is_write_vectored`
+  - [ ] `local_addr`
+  - [ ] `peer_addr`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `ready`
+  - [ ] `reunite`
+  - [ ] `try_write`
+  - [ ] `try_write_vectored`
+  - [ ] `writable`
+- [ ] `tokio::net::tcp::ReadHalf` — Struct — 4 methods
+  - [ ] `fmt`
+  - [ ] `is_pair_of`
+  - [ ] `poll_read`
+  - [ ] `unsplit`
+- [ ] `tokio::net::tcp::ReuniteError` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `tokio::net::tcp::WriteHalf` — Struct — 7 methods
+  - [ ] `fmt`
+  - [ ] `is_pair_of`
+  - [ ] `is_write_vectored`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+- [ ] `tokio::net::unix::OwnedReadHalf` — Struct — 11 methods
+  - [ ] `as_ref`
+  - [ ] `fmt`
+  - [ ] `local_addr`
+  - [ ] `peer_addr`
+  - [ ] `poll_read`
+  - [ ] `readable`
+  - [ ] `ready`
+  - [ ] `reunite`
+  - [ ] `try_read`
+  - [ ] `try_read_buf`
+  - [ ] `try_read_vectored`
+- [ ] `tokio::net::unix::OwnedWriteHalf` — Struct — 16 methods
+  - [ ] `as_ref`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `forget`
+  - [ ] `is_write_vectored`
+  - [ ] `local_addr`
+  - [ ] `peer_addr`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `ready`
+  - [ ] `reunite`
+  - [ ] `try_write`
+  - [ ] `try_write_vectored`
+  - [ ] `writable`
+- [ ] `tokio::net::unix::ReadHalf` — Struct — 4 methods
+  - [ ] `fmt`
+  - [ ] `is_pair_of`
+  - [ ] `poll_read`
+  - [ ] `unsplit`
+- [ ] `tokio::net::unix::ReuniteError` — Struct — 1 methods
+  - [ ] `fmt`
 - [ ] `tokio::net::unix::SocketAddr` — Struct
-- [ ] `tokio::net::unix::UCred` — Struct
-- [ ] `tokio::net::unix::WriteHalf` — Struct
-- [ ] `tokio::net::unix::pipe::OpenOptions` — Struct
-- [ ] `tokio::net::unix::pipe::Receiver` — Struct
-- [ ] `tokio::net::unix::pipe::Sender` — Struct
-- [ ] `tokio::process::Child` — Struct
-- [ ] `tokio::process::ChildStderr` — Struct
-- [ ] `tokio::process::ChildStdin` — Struct
-- [ ] `tokio::process::ChildStdout` — Struct
-- [ ] `tokio::process::Command` — Struct
-- [ ] `tokio::runtime::Builder` — Struct
-- [ ] `tokio::runtime::EnterGuard` — Struct
-- [ ] `tokio::runtime::Handle` — Struct
-- [ ] `tokio::runtime::Id` — Struct
-- [ ] `tokio::runtime::LocalOptions` — Struct
-- [ ] `tokio::runtime::LocalRuntime` — Struct
-- [ ] `tokio::runtime::Runtime` — Struct
-- [ ] `tokio::runtime::RuntimeFlavor` — Enum
-- [ ] `tokio::runtime::RuntimeMetrics` — Struct
-- [ ] `tokio::runtime::TryCurrentError` — Struct
-- [ ] `tokio::signal::unix::Signal` — Struct
-- [ ] `tokio::signal::unix::SignalKind` — Struct
-- [ ] `tokio::sync::AcquireError` — Struct
-- [ ] `tokio::sync::Barrier` — Struct
-- [ ] `tokio::sync::BarrierWaitResult` — Struct
-- [ ] `tokio::sync::MappedMutexGuard` — Struct
-- [ ] `tokio::sync::MutexGuard` — Struct
-- [ ] `tokio::sync::Notify` — Struct
-- [ ] `tokio::sync::OnceCell` — Struct
-- [ ] `tokio::sync::OwnedMappedMutexGuard` — Struct
-- [ ] `tokio::sync::OwnedMutexGuard` — Struct
-- [ ] `tokio::sync::OwnedRwLockMappedWriteGuard` — Struct
-- [ ] `tokio::sync::OwnedRwLockReadGuard` — Struct
-- [ ] `tokio::sync::OwnedRwLockWriteGuard` — Struct
-- [ ] `tokio::sync::OwnedSemaphorePermit` — Struct
-- [ ] `tokio::sync::RwLock` — Struct
-- [ ] `tokio::sync::RwLockMappedWriteGuard` — Struct
-- [ ] `tokio::sync::RwLockReadGuard` — Struct
-- [ ] `tokio::sync::Semaphore` — Struct
-- [ ] `tokio::sync::SemaphorePermit` — Struct
-- [ ] `tokio::sync::SetError` — Enum
-- [ ] `tokio::sync::SetOnce` — Struct
-- [ ] `tokio::sync::SetOnceError` — Struct
-- [ ] `tokio::sync::TryAcquireError` — Enum
-- [ ] `tokio::sync::TryLockError` — Struct
-- [ ] `tokio::sync::broadcast::Receiver` — Struct
-- [ ] `tokio::sync::broadcast::Sender` — Struct
-- [ ] `tokio::sync::broadcast::WeakSender` — Struct
-- [ ] `tokio::sync::broadcast::error::RecvError` — Enum
-- [ ] `tokio::sync::broadcast::error::SendError` — Struct
-- [ ] `tokio::sync::broadcast::error::TryRecvError` — Enum
-- [ ] `tokio::sync::futures::Notified` — Struct
-- [ ] `tokio::sync::futures::OwnedNotified` — Struct
-- [ ] `tokio::sync::mpsc::OwnedPermit` — Struct
-- [ ] `tokio::sync::mpsc::Permit` — Struct
-- [ ] `tokio::sync::mpsc::PermitIterator` — Struct
-- [ ] `tokio::sync::mpsc::Receiver` — Struct
-- [ ] `tokio::sync::mpsc::Sender` — Struct
-- [ ] `tokio::sync::mpsc::UnboundedReceiver` — Struct
-- [ ] `tokio::sync::mpsc::UnboundedSender` — Struct
-- [ ] `tokio::sync::mpsc::WeakSender` — Struct
-- [ ] `tokio::sync::mpsc::WeakUnboundedSender` — Struct
-- [ ] `tokio::sync::mpsc::error::SendError` — Struct
-- [ ] `tokio::sync::mpsc::error::SendTimeoutError` — Enum
-- [ ] `tokio::sync::mpsc::error::TryRecvError` — Enum
-- [ ] `tokio::sync::mpsc::error::TrySendError` — Enum
-- [ ] `tokio::sync::oneshot::Receiver` — Struct
-- [ ] `tokio::sync::oneshot::Sender` — Struct
-- [ ] `tokio::sync::oneshot::error::RecvError` — Struct
-- [ ] `tokio::sync::oneshot::error::TryRecvError` — Enum
-- [ ] `tokio::sync::watch::Receiver` — Struct
-- [ ] `tokio::sync::watch::Ref` — Struct
-- [ ] `tokio::sync::watch::Sender` — Struct
-- [ ] `tokio::sync::watch::error::RecvError` — Struct
-- [ ] `tokio::sync::watch::error::SendError` — Struct
-- [ ] `tokio::task::AbortHandle` — Struct
-- [ ] `tokio::task::Id` — Struct
-- [ ] `tokio::task::JoinError` — Struct
-- [ ] `tokio::task::JoinHandle` — Struct
-- [ ] `tokio::task::JoinSet` — Struct
-- [ ] `tokio::task::LocalEnterGuard` — Struct
-- [ ] `tokio::task::LocalKey` — Struct
-- [ ] `tokio::task::LocalSet` — Struct
-- [ ] `tokio::task::coop::Coop` — Struct
-- [ ] `tokio::task::coop::RestoreOnPending` — Struct
-- [ ] `tokio::task::coop::Unconstrained` — Struct
-- [ ] `tokio::task::futures::TaskLocalFuture` — Struct
-- [ ] `tokio::time::Instant` — Struct
-- [ ] `tokio::time::Interval` — Struct
-- [ ] `tokio::time::MissedTickBehavior` — Enum
-- [ ] `tokio::time::Sleep` — Struct
-- [ ] `tokio::time::Timeout` — Struct
-- [ ] `tokio::time::error::Elapsed` — Struct
-- [ ] `tokio::time::error::Error` — Struct
+- [ ] `tokio::net::unix::UCred` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `gid`
+  - [ ] `hash`
+  - [ ] `pid`
+  - [ ] `uid`
+- [ ] `tokio::net::unix::WriteHalf` — Struct — 7 methods
+  - [ ] `fmt`
+  - [ ] `is_pair_of`
+  - [ ] `is_write_vectored`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+- [ ] `tokio::net::unix::pipe::OpenOptions` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `open_receiver`
+  - [ ] `open_sender`
+  - [ ] `read_write`
+  - [ ] `unchecked`
+- [ ] `tokio::net::unix::pipe::Receiver` — Struct — 17 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `fmt`
+  - [ ] `from_file`
+  - [ ] `from_file_unchecked`
+  - [ ] `from_owned_fd`
+  - [ ] `from_owned_fd_unchecked`
+  - [ ] `into_blocking_fd`
+  - [ ] `into_nonblocking_fd`
+  - [ ] `poll_read`
+  - [ ] `poll_read_ready`
+  - [ ] `readable`
+  - [ ] `ready`
+  - [ ] `try_io`
+  - [ ] `try_read`
+  - [ ] `try_read_buf`
+  - [ ] `try_read_vectored`
+- [ ] `tokio::net::unix::pipe::Sender` — Struct — 20 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `fmt`
+  - [ ] `from_file`
+  - [ ] `from_file_unchecked`
+  - [ ] `from_owned_fd`
+  - [ ] `from_owned_fd_unchecked`
+  - [ ] `into_blocking_fd`
+  - [ ] `into_nonblocking_fd`
+  - [ ] `is_write_vectored`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_ready`
+  - [ ] `poll_write_vectored`
+  - [ ] `ready`
+  - [ ] `try_io`
+  - [ ] `try_write`
+  - [ ] `try_write_vectored`
+  - [ ] `writable`
+- [ ] `tokio::process::Child` — Struct — 7 methods
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `kill`
+  - [ ] `start_kill`
+  - [ ] `try_wait`
+  - [ ] `wait`
+  - [ ] `wait_with_output`
+- [ ] `tokio::process::ChildStderr` — Struct — 7 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `fmt`
+  - [ ] `from_std`
+  - [ ] `into_owned_fd`
+  - [ ] `poll_read`
+  - [ ] `try_into`
+- [ ] `tokio::process::ChildStdin` — Struct — 11 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `fmt`
+  - [ ] `from_std`
+  - [ ] `into_owned_fd`
+  - [ ] `is_write_vectored`
+  - [ ] `poll_flush`
+  - [ ] `poll_shutdown`
+  - [ ] `poll_write`
+  - [ ] `poll_write_vectored`
+  - [ ] `try_into`
+- [ ] `tokio::process::ChildStdout` — Struct — 7 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `fmt`
+  - [ ] `from_std`
+  - [ ] `into_owned_fd`
+  - [ ] `poll_read`
+  - [ ] `try_into`
+- [ ] `tokio::process::Command` — Struct — 26 methods
+  - [ ] `arg`
+  - [ ] `arg0`
+  - [ ] `args`
+  - [ ] `as_std`
+  - [ ] `as_std_mut`
+  - [ ] `current_dir`
+  - [ ] `env`
+  - [ ] `env_clear`
+  - [ ] `env_remove`
+  - [ ] `envs`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `get_kill_on_drop`
+  - [ ] `gid`
+  - [ ] `into_std`
+  - [ ] `kill_on_drop`
+  - [ ] `new`
+  - [ ] `output`
+  - [ ] `pre_exec`
+  - [ ] `process_group`
+  - [ ] `spawn`
+  - [ ] `status`
+  - [ ] `stderr`
+  - [ ] `stdin`
+  - [ ] `stdout`
+  - [ ] `uid`
+- [ ] `tokio::runtime::Builder` — Struct — 22 methods
+  - [ ] `build`
+  - [ ] `build_local`
+  - [ ] `enable_all`
+  - [ ] `enable_io`
+  - [ ] `enable_time`
+  - [ ] `event_interval`
+  - [ ] `fmt`
+  - [ ] `global_queue_interval`
+  - [ ] `max_blocking_threads`
+  - [ ] `max_io_events_per_tick`
+  - [ ] `name`
+  - [ ] `new_current_thread`
+  - [ ] `new_multi_thread`
+  - [ ] `on_thread_park`
+  - [ ] `on_thread_start`
+  - [ ] `on_thread_stop`
+  - [ ] `on_thread_unpark`
+  - [ ] `thread_keep_alive`
+  - [ ] `thread_name`
+  - [ ] `thread_name_fn`
+  - [ ] `thread_stack_size`
+  - [ ] `worker_threads`
+- [ ] `tokio::runtime::EnterGuard` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `tokio::runtime::Handle` — Struct — 12 methods
+  - [ ] `block_on`
+  - [ ] `clone`
+  - [ ] `current`
+  - [ ] `enter`
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `metrics`
+  - [ ] `name`
+  - [ ] `runtime_flavor`
+  - [ ] `spawn`
+  - [ ] `spawn_blocking`
+  - [ ] `try_current`
+- [ ] `tokio::runtime::Id` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+- [ ] `tokio::runtime::LocalOptions` — Struct — 2 methods
+  - [ ] `default`
+  - [ ] `fmt`
+- [ ] `tokio::runtime::LocalRuntime` — Struct — 11 methods
+  - [ ] `block_on`
+  - [ ] `drop`
+  - [ ] `enter`
+  - [ ] `fmt`
+  - [ ] `handle`
+  - [ ] `metrics`
+  - [ ] `new`
+  - [ ] `shutdown_background`
+  - [ ] `shutdown_timeout`
+  - [ ] `spawn_blocking`
+  - [ ] `spawn_local`
+- [ ] `tokio::runtime::Runtime` — Struct — 11 methods
+  - [ ] `block_on`
+  - [ ] `drop`
+  - [ ] `enter`
+  - [ ] `fmt`
+  - [ ] `handle`
+  - [ ] `metrics`
+  - [ ] `new`
+  - [ ] `shutdown_background`
+  - [ ] `shutdown_timeout`
+  - [ ] `spawn`
+  - [ ] `spawn_blocking`
+- [ ] `tokio::runtime::RuntimeFlavor` — Enum — 2 methods
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::runtime::RuntimeMetrics` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `global_queue_depth`
+  - [ ] `num_alive_tasks`
+  - [ ] `num_workers`
+  - [ ] `worker_park_count`
+  - [ ] `worker_park_unpark_count`
+  - [ ] `worker_total_busy_duration`
+- [ ] `tokio::runtime::TryCurrentError` — Struct — 3 methods
+  - [ ] `fmt`
+  - [ ] `is_missing_context`
+  - [ ] `is_thread_local_destroyed`
+- [ ] `tokio::signal::unix::Signal` — Struct — 3 methods
+  - [ ] `fmt`
+  - [ ] `poll_recv`
+  - [ ] `recv`
+- [ ] `tokio::signal::unix::SignalKind` — Struct — 18 methods
+  - [ ] `alarm`
+  - [ ] `as_raw_value`
+  - [ ] `child`
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_raw`
+  - [ ] `hangup`
+  - [ ] `hash`
+  - [ ] `interrupt`
+  - [ ] `io`
+  - [ ] `pipe`
+  - [ ] `quit`
+  - [ ] `terminate`
+  - [ ] `user_defined1`
+  - [ ] `user_defined2`
+  - [ ] `window_change`
+- [ ] `tokio::sync::AcquireError` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `tokio::sync::Barrier` — Struct — 3 methods
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `wait`
+- [ ] `tokio::sync::BarrierWaitResult` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `is_leader`
+- [ ] `tokio::sync::MappedMutexGuard` — Struct — 6 methods
+  - [ ] `deref`
+  - [ ] `deref_mut`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `map`
+  - [ ] `try_map`
+- [ ] `tokio::sync::MutexGuard` — Struct — 7 methods
+  - [ ] `deref`
+  - [ ] `deref_mut`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `map`
+  - [ ] `mutex`
+  - [ ] `try_map`
+- [ ] `tokio::sync::Notify` — Struct — 9 methods
+  - [ ] `const_new`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `notified`
+  - [ ] `notified_owned`
+  - [ ] `notify_last`
+  - [ ] `notify_one`
+  - [ ] `notify_waiters`
+- [ ] `tokio::sync::OnceCell` — Struct — 18 methods
+  - [ ] `clone`
+  - [ ] `const_new`
+  - [ ] `const_new_with`
+  - [ ] `default`
+  - [ ] `drop`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `get`
+  - [ ] `get_mut`
+  - [ ] `get_or_init`
+  - [ ] `get_or_try_init`
+  - [ ] `initialized`
+  - [ ] `into_inner`
+  - [ ] `new`
+  - [ ] `new_with`
+  - [ ] `set`
+  - [ ] `take`
+- [ ] `tokio::sync::OwnedMappedMutexGuard` — Struct — 6 methods
+  - [ ] `deref`
+  - [ ] `deref_mut`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `map`
+  - [ ] `try_map`
+- [ ] `tokio::sync::OwnedMutexGuard` — Struct — 7 methods
+  - [ ] `deref`
+  - [ ] `deref_mut`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `map`
+  - [ ] `mutex`
+  - [ ] `try_map`
+- [ ] `tokio::sync::OwnedRwLockMappedWriteGuard` — Struct — 7 methods
+  - [ ] `deref`
+  - [ ] `deref_mut`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `map`
+  - [ ] `rwlock`
+  - [ ] `try_map`
+- [ ] `tokio::sync::OwnedRwLockReadGuard` — Struct — 6 methods
+  - [ ] `deref`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `map`
+  - [ ] `rwlock`
+  - [ ] `try_map`
+- [ ] `tokio::sync::OwnedRwLockWriteGuard` — Struct — 11 methods
+  - [ ] `deref`
+  - [ ] `deref_mut`
+  - [ ] `downgrade`
+  - [ ] `downgrade_map`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `into_mapped`
+  - [ ] `map`
+  - [ ] `rwlock`
+  - [ ] `try_downgrade_map`
+  - [ ] `try_map`
+- [ ] `tokio::sync::OwnedSemaphorePermit` — Struct — 7 methods
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `forget`
+  - [ ] `merge`
+  - [ ] `num_permits`
+  - [ ] `semaphore`
+  - [ ] `split`
+- [ ] `tokio::sync::RwLock` — Struct — 19 methods
+  - [ ] `blocking_read`
+  - [ ] `blocking_write`
+  - [ ] `const_new`
+  - [ ] `const_with_max_readers`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `get_mut`
+  - [ ] `into_inner`
+  - [ ] `new`
+  - [ ] `read`
+  - [ ] `read_owned`
+  - [ ] `try_read`
+  - [ ] `try_read_owned`
+  - [ ] `try_write`
+  - [ ] `try_write_owned`
+  - [ ] `with_max_readers`
+  - [ ] `write`
+  - [ ] `write_owned`
+- [ ] `tokio::sync::RwLockMappedWriteGuard` — Struct — 6 methods
+  - [ ] `deref`
+  - [ ] `deref_mut`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `map`
+  - [ ] `try_map`
+- [ ] `tokio::sync::RwLockReadGuard` — Struct — 5 methods
+  - [ ] `deref`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `map`
+  - [ ] `try_map`
+- [ ] `tokio::sync::Semaphore` — Struct — 16 methods
+  - [ ] `acquire`
+  - [ ] `acquire_many`
+  - [ ] `acquire_many_owned`
+  - [ ] `acquire_owned`
+  - [ ] `add_permits`
+  - [ ] `available_permits`
+  - [ ] `close`
+  - [ ] `const_new`
+  - [ ] `fmt`
+  - [ ] `forget_permits`
+  - [ ] `is_closed`
+  - [ ] `new`
+  - [ ] `try_acquire`
+  - [ ] `try_acquire_many`
+  - [ ] `try_acquire_many_owned`
+  - [ ] `try_acquire_owned`
+- [ ] `tokio::sync::SemaphorePermit` — Struct — 6 methods
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `forget`
+  - [ ] `merge`
+  - [ ] `num_permits`
+  - [ ] `split`
+- [ ] `tokio::sync::SetError` — Enum — 4 methods
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `is_already_init_err`
+  - [ ] `is_initializing_err`
+- [ ] `tokio::sync::SetOnce` — Struct — 15 methods
+  - [ ] `clone`
+  - [ ] `const_new`
+  - [ ] `const_new_with`
+  - [ ] `default`
+  - [ ] `drop`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `get`
+  - [ ] `initialized`
+  - [ ] `into_inner`
+  - [ ] `new`
+  - [ ] `new_with`
+  - [ ] `set`
+  - [ ] `wait`
+- [ ] `tokio::sync::SetOnceError` — Struct — 2 methods
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::sync::TryAcquireError` — Enum — 2 methods
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::sync::TryLockError` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `tokio::sync::broadcast::Receiver` — Struct — 12 methods
+  - [ ] `blocking_recv`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `is_closed`
+  - [ ] `is_empty`
+  - [ ] `len`
+  - [ ] `recv`
+  - [ ] `resubscribe`
+  - [ ] `same_channel`
+  - [ ] `sender_strong_count`
+  - [ ] `sender_weak_count`
+  - [ ] `try_recv`
+- [ ] `tokio::sync::broadcast::Sender` — Struct — 14 methods
+  - [ ] `clone`
+  - [ ] `closed`
+  - [ ] `downgrade`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `is_empty`
+  - [ ] `len`
+  - [ ] `new`
+  - [ ] `receiver_count`
+  - [ ] `same_channel`
+  - [ ] `send`
+  - [ ] `strong_count`
+  - [ ] `subscribe`
+  - [ ] `weak_count`
+- [ ] `tokio::sync::broadcast::WeakSender` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `strong_count`
+  - [ ] `upgrade`
+  - [ ] `weak_count`
+- [ ] `tokio::sync::broadcast::error::RecvError` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::sync::broadcast::error::SendError` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `tokio::sync::broadcast::error::TryRecvError` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::sync::futures::Notified` — Struct — 4 methods
+  - [ ] `drop`
+  - [ ] `enable`
+  - [ ] `fmt`
+  - [ ] `poll`
+- [ ] `tokio::sync::futures::OwnedNotified` — Struct — 4 methods
+  - [ ] `drop`
+  - [ ] `enable`
+  - [ ] `fmt`
+  - [ ] `poll`
+- [ ] `tokio::sync::mpsc::OwnedPermit` — Struct — 6 methods
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `release`
+  - [ ] `same_channel`
+  - [ ] `same_channel_as_sender`
+  - [ ] `send`
+- [ ] `tokio::sync::mpsc::Permit` — Struct — 3 methods
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `send`
+- [ ] `tokio::sync::mpsc::PermitIterator` — Struct — 4 methods
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `next`
+  - [ ] `size_hint`
+- [ ] `tokio::sync::mpsc::Receiver` — Struct — 11 methods
+  - [ ] `borrow`
+  - [ ] `borrow_and_update`
+  - [ ] `changed`
+  - [ ] `clone`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `has_changed`
+  - [ ] `mark_changed`
+  - [ ] `mark_unchanged`
+  - [ ] `same_channel`
+  - [ ] `wait_for`
+- [ ] `tokio::sync::mpsc::Sender` — Struct — 16 methods
+  - [ ] `borrow`
+  - [ ] `clone`
+  - [ ] `closed`
+  - [ ] `default`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `is_closed`
+  - [ ] `new`
+  - [ ] `receiver_count`
+  - [ ] `same_channel`
+  - [ ] `send`
+  - [ ] `send_if_modified`
+  - [ ] `send_modify`
+  - [ ] `send_replace`
+  - [ ] `sender_count`
+  - [ ] `subscribe`
+- [ ] `tokio::sync::mpsc::UnboundedReceiver` — Struct — 14 methods
+  - [ ] `blocking_recv`
+  - [ ] `blocking_recv_many`
+  - [ ] `close`
+  - [ ] `fmt`
+  - [ ] `is_closed`
+  - [ ] `is_empty`
+  - [ ] `len`
+  - [ ] `poll_recv`
+  - [ ] `poll_recv_many`
+  - [ ] `recv`
+  - [ ] `recv_many`
+  - [ ] `sender_strong_count`
+  - [ ] `sender_weak_count`
+  - [ ] `try_recv`
+- [ ] `tokio::sync::mpsc::UnboundedSender` — Struct — 9 methods
+  - [ ] `clone`
+  - [ ] `closed`
+  - [ ] `downgrade`
+  - [ ] `fmt`
+  - [ ] `is_closed`
+  - [ ] `same_channel`
+  - [ ] `send`
+  - [ ] `strong_count`
+  - [ ] `weak_count`
+- [ ] `tokio::sync::mpsc::WeakSender` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `strong_count`
+  - [ ] `upgrade`
+  - [ ] `weak_count`
+- [ ] `tokio::sync::mpsc::WeakUnboundedSender` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `strong_count`
+  - [ ] `upgrade`
+  - [ ] `weak_count`
+- [ ] `tokio::sync::mpsc::error::SendError` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::sync::mpsc::error::SendTimeoutError` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `into_inner`
+- [ ] `tokio::sync::mpsc::error::TryRecvError` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::sync::mpsc::error::TrySendError` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `into_inner`
+- [ ] `tokio::sync::oneshot::Receiver` — Struct — 8 methods
+  - [ ] `blocking_recv`
+  - [ ] `close`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `is_empty`
+  - [ ] `is_terminated`
+  - [ ] `poll`
+  - [ ] `try_recv`
+- [ ] `tokio::sync::oneshot::Sender` — Struct — 6 methods
+  - [ ] `closed`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `is_closed`
+  - [ ] `poll_closed`
+  - [ ] `send`
+- [ ] `tokio::sync::oneshot::error::RecvError` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::sync::oneshot::error::TryRecvError` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::sync::watch::Receiver` — Struct — 11 methods
+  - [ ] `borrow`
+  - [ ] `borrow_and_update`
+  - [ ] `changed`
+  - [ ] `clone`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `has_changed`
+  - [ ] `mark_changed`
+  - [ ] `mark_unchanged`
+  - [ ] `same_channel`
+  - [ ] `wait_for`
+- [ ] `tokio::sync::watch::Ref` — Struct — 3 methods
+  - [ ] `deref`
+  - [ ] `fmt`
+  - [ ] `has_changed`
+- [ ] `tokio::sync::watch::Sender` — Struct — 16 methods
+  - [ ] `borrow`
+  - [ ] `clone`
+  - [ ] `closed`
+  - [ ] `default`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `is_closed`
+  - [ ] `new`
+  - [ ] `receiver_count`
+  - [ ] `same_channel`
+  - [ ] `send`
+  - [ ] `send_if_modified`
+  - [ ] `send_modify`
+  - [ ] `send_replace`
+  - [ ] `sender_count`
+  - [ ] `subscribe`
+- [ ] `tokio::sync::watch::error::RecvError` — Struct — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `tokio::sync::watch::error::SendError` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::task::AbortHandle` — Struct — 6 methods
+  - [ ] `abort`
+  - [ ] `clone`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `is_finished`
+- [ ] `tokio::task::Id` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+- [ ] `tokio::task::JoinError` — Struct — 6 methods
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `into_panic`
+  - [ ] `is_cancelled`
+  - [ ] `is_panic`
+  - [ ] `try_into_panic`
+- [ ] `tokio::task::JoinHandle` — Struct — 7 methods
+  - [ ] `abort`
+  - [ ] `abort_handle`
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `is_finished`
+  - [ ] `poll`
+- [ ] `tokio::task::JoinSet` — Struct — 24 methods
+  - [ ] `abort_all`
+  - [ ] `default`
+  - [ ] `detach_all`
+  - [ ] `drop`
+  - [ ] `extend`
+  - [ ] `fmt`
+  - [ ] `from_iter`
+  - [ ] `is_empty`
+  - [ ] `join_all`
+  - [ ] `join_next`
+  - [ ] `join_next_with_id`
+  - [ ] `len`
+  - [ ] `new`
+  - [ ] `poll_join_next`
+  - [ ] `poll_join_next_with_id`
+  - [ ] `shutdown`
+  - [ ] `spawn`
+  - [ ] `spawn_blocking`
+  - [ ] `spawn_blocking_on`
+  - [ ] `spawn_local`
+  - [ ] `spawn_local_on`
+  - [ ] `spawn_on`
+  - [ ] `try_join_next`
+  - [ ] `try_join_next_with_id`
+- [ ] `tokio::task::LocalEnterGuard` — Struct — 2 methods
+  - [ ] `drop`
+  - [ ] `fmt`
+- [ ] `tokio::task::LocalKey` — Struct — 7 methods
+  - [ ] `fmt`
+  - [ ] `get`
+  - [ ] `scope`
+  - [ ] `sync_scope`
+  - [ ] `try_get`
+  - [ ] `try_with`
+  - [ ] `with`
+- [ ] `tokio::task::LocalSet` — Struct — 10 methods
+  - [ ] `block_on`
+  - [ ] `default`
+  - [ ] `drop`
+  - [ ] `enter`
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `new`
+  - [ ] `poll`
+  - [ ] `run_until`
+  - [ ] `spawn_local`
+- [ ] `tokio::task::coop::Coop` — Struct — 1 methods
+  - [ ] `poll`
+- [ ] `tokio::task::coop::RestoreOnPending` — Struct — 3 methods
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `made_progress`
+- [ ] `tokio::task::coop::Unconstrained` — Struct — 1 methods
+  - [ ] `poll`
+- [ ] `tokio::task::futures::TaskLocalFuture` — Struct — 4 methods
+  - [ ] `drop`
+  - [ ] `fmt`
+  - [ ] `poll`
+  - [ ] `take_value`
+- [ ] `tokio::time::Instant` — Struct — 20 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `checked_add`
+  - [ ] `checked_duration_since`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `duration_since`
+  - [ ] `elapsed`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_std`
+  - [ ] `hash`
+  - [ ] `into_std`
+  - [ ] `now`
+  - [ ] `partial_cmp`
+  - [ ] `saturating_duration_since`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+- [ ] `tokio::time::Interval` — Struct — 10 methods
+  - [ ] `fmt`
+  - [ ] `missed_tick_behavior`
+  - [ ] `period`
+  - [ ] `poll_tick`
+  - [ ] `reset`
+  - [ ] `reset_after`
+  - [ ] `reset_at`
+  - [ ] `reset_immediately`
+  - [ ] `set_missed_tick_behavior`
+  - [ ] `tick`
+- [ ] `tokio::time::MissedTickBehavior` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::time::Sleep` — Struct — 5 methods
+  - [ ] `deadline`
+  - [ ] `fmt`
+  - [ ] `is_elapsed`
+  - [ ] `poll`
+  - [ ] `reset`
+- [ ] `tokio::time::Timeout` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `get_mut`
+  - [ ] `get_ref`
+  - [ ] `into_inner`
+  - [ ] `poll`
+- [ ] `tokio::time::error::Elapsed` — Struct — 2 methods
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `tokio::time::error::Error` — Struct — 8 methods
+  - [ ] `at_capacity`
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `invalid`
+  - [ ] `is_at_capacity`
+  - [ ] `is_invalid`
+  - [ ] `is_shutdown`
+  - [ ] `shutdown`
 
 ## Methods to add
 

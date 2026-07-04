@@ -6,30 +6,252 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `serde_json::Deserializer` — Struct
-- [ ] `serde_json::Error` — Struct
-- [ ] `serde_json::Map` — Struct
-- [ ] `serde_json::Number` — Struct
-- [ ] `serde_json::Serializer` — Struct
-- [ ] `serde_json::StreamDeserializer` — Struct
-- [ ] `serde_json::de::IoRead` — Struct
-- [ ] `serde_json::de::SliceRead` — Struct
-- [ ] `serde_json::de::StrRead` — Struct
-- [ ] `serde_json::error::Category` — Enum
-- [ ] `serde_json::map::Entry` — Enum
-- [ ] `serde_json::map::IntoIter` — Struct
-- [ ] `serde_json::map::IntoValues` — Struct
-- [ ] `serde_json::map::Iter` — Struct
-- [ ] `serde_json::map::IterMut` — Struct
-- [ ] `serde_json::map::Keys` — Struct
-- [ ] `serde_json::map::OccupiedEntry` — Struct
-- [ ] `serde_json::map::VacantEntry` — Struct
-- [ ] `serde_json::map::Values` — Struct
-- [ ] `serde_json::map::ValuesMut` — Struct
+- [ ] `serde_json::Deserializer` — Struct — 6 methods
+  - [ ] `end`
+  - [ ] `from_reader`
+  - [ ] `from_slice`
+  - [ ] `from_str`
+  - [ ] `into_iter`
+  - [ ] `new`
+- [ ] `serde_json::Error` — Struct — 13 methods
+  - [ ] `classify`
+  - [ ] `column`
+  - [ ] `custom`
+  - [ ] `fmt`
+  - [ ] `invalid_type`
+  - [ ] `invalid_value`
+  - [ ] `io_error_kind`
+  - [ ] `is_data`
+  - [ ] `is_eof`
+  - [ ] `is_io`
+  - [ ] `is_syntax`
+  - [ ] `line`
+  - [ ] `source`
+- [ ] `serde_json::Map` — Struct — 68 methods
+  - [ ] `append`
+  - [ ] `clear`
+  - [ ] `clone`
+  - [ ] `clone_from`
+  - [ ] `contains_key`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `deserialize_any`
+  - [ ] `deserialize_bool`
+  - [ ] `deserialize_byte_buf`
+  - [ ] `deserialize_bytes`
+  - [ ] `deserialize_char`
+  - [ ] `deserialize_enum`
+  - [ ] `deserialize_f32`
+  - [ ] `deserialize_f64`
+  - [ ] `deserialize_i128`
+  - [ ] `deserialize_i16`
+  - [ ] `deserialize_i32`
+  - [ ] `deserialize_i64`
+  - [ ] `deserialize_i8`
+  - [ ] `deserialize_identifier`
+  - [ ] `deserialize_ignored_any`
+  - [ ] `deserialize_map`
+  - [ ] `deserialize_newtype_struct`
+  - [ ] `deserialize_option`
+  - [ ] `deserialize_seq`
+  - [ ] `deserialize_str`
+  - [ ] `deserialize_string`
+  - [ ] `deserialize_struct`
+  - [ ] `deserialize_tuple`
+  - [ ] `deserialize_tuple_struct`
+  - [ ] `deserialize_u128`
+  - [ ] `deserialize_u16`
+  - [ ] `deserialize_u32`
+  - [ ] `deserialize_u64`
+  - [ ] `deserialize_u8`
+  - [ ] `deserialize_unit`
+  - [ ] `deserialize_unit_struct`
+  - [ ] `entry`
+  - [ ] `eq`
+  - [ ] `extend`
+  - [ ] `fmt`
+  - [ ] `from_iter`
+  - [ ] `from_str`
+  - [ ] `get`
+  - [ ] `get_key_value`
+  - [ ] `get_mut`
+  - [ ] `hash`
+  - [ ] `index`
+  - [ ] `index_mut`
+  - [ ] `insert`
+  - [ ] `into_deserializer`
+  - [ ] `into_iter`
+  - [ ] `into_values`
+  - [ ] `is_empty`
+  - [ ] `iter`
+  - [ ] `iter_mut`
+  - [ ] `keys`
+  - [ ] `len`
+  - [ ] `new`
+  - [ ] `remove`
+  - [ ] `remove_entry`
+  - [ ] `retain`
+  - [ ] `serialize`
+  - [ ] `sort_keys`
+  - [ ] `values`
+  - [ ] `values_mut`
+  - [ ] `with_capacity`
+- [ ] `serde_json::Number` — Struct — 50 methods
+  - [ ] `as_f64`
+  - [ ] `as_i128`
+  - [ ] `as_i64`
+  - [ ] `as_u128`
+  - [ ] `as_u64`
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `deserialize_any`
+  - [ ] `deserialize_bool`
+  - [ ] `deserialize_byte_buf`
+  - [ ] `deserialize_bytes`
+  - [ ] `deserialize_char`
+  - [ ] `deserialize_enum`
+  - [ ] `deserialize_f32`
+  - [ ] `deserialize_f64`
+  - [ ] `deserialize_i128`
+  - [ ] `deserialize_i16`
+  - [ ] `deserialize_i32`
+  - [ ] `deserialize_i64`
+  - [ ] `deserialize_i8`
+  - [ ] `deserialize_identifier`
+  - [ ] `deserialize_ignored_any`
+  - [ ] `deserialize_map`
+  - [ ] `deserialize_newtype_struct`
+  - [ ] `deserialize_option`
+  - [ ] `deserialize_seq`
+  - [ ] `deserialize_str`
+  - [ ] `deserialize_string`
+  - [ ] `deserialize_struct`
+  - [ ] `deserialize_tuple`
+  - [ ] `deserialize_tuple_struct`
+  - [ ] `deserialize_u128`
+  - [ ] `deserialize_u16`
+  - [ ] `deserialize_u32`
+  - [ ] `deserialize_u64`
+  - [ ] `deserialize_u8`
+  - [ ] `deserialize_unit`
+  - [ ] `deserialize_unit_struct`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_f64`
+  - [ ] `from_i128`
+  - [ ] `from_str`
+  - [ ] `from_u128`
+  - [ ] `hash`
+  - [ ] `is_f64`
+  - [ ] `is_i64`
+  - [ ] `is_u64`
+  - [ ] `serialize`
+- [ ] `serde_json::Serializer` — Struct — 4 methods
+  - [ ] `into_inner`
+  - [ ] `new`
+  - [ ] `pretty`
+  - [ ] `with_formatter`
+- [ ] `serde_json::StreamDeserializer` — Struct — 3 methods
+  - [ ] `byte_offset`
+  - [ ] `new`
+  - [ ] `next`
+- [ ] `serde_json::de::IoRead` — Struct — 1 methods
+  - [ ] `new`
+- [ ] `serde_json::de::SliceRead` — Struct — 1 methods
+  - [ ] `new`
+- [ ] `serde_json::de::StrRead` — Struct — 1 methods
+  - [ ] `new`
+- [ ] `serde_json::error::Category` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `serde_json::map::Entry` — Enum — 4 methods
+  - [ ] `and_modify`
+  - [ ] `key`
+  - [ ] `or_insert`
+  - [ ] `or_insert_with`
+- [ ] `serde_json::map::IntoIter` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `size_hint`
+- [ ] `serde_json::map::IntoValues` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `size_hint`
+- [ ] `serde_json::map::Iter` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `size_hint`
+- [ ] `serde_json::map::IterMut` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `size_hint`
+- [ ] `serde_json::map::Keys` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `size_hint`
+- [ ] `serde_json::map::OccupiedEntry` — Struct — 7 methods
+  - [ ] `get`
+  - [ ] `get_mut`
+  - [ ] `insert`
+  - [ ] `into_mut`
+  - [ ] `key`
+  - [ ] `remove`
+  - [ ] `remove_entry`
+- [ ] `serde_json::map::VacantEntry` — Struct — 2 methods
+  - [ ] `insert`
+  - [ ] `key`
+- [ ] `serde_json::map::Values` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `size_hint`
+- [ ] `serde_json::map::ValuesMut` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `size_hint`
 - [ ] `serde_json::ser::CharEscape` — Enum
-- [ ] `serde_json::ser::CompactFormatter` — Struct
-- [ ] `serde_json::ser::PrettyFormatter` — Struct
-- [ ] `serde_json::value::Serializer` — Struct
+- [ ] `serde_json::ser::CompactFormatter` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+- [ ] `serde_json::ser::PrettyFormatter` — Struct — 14 methods
+  - [ ] `begin_array`
+  - [ ] `begin_array_value`
+  - [ ] `begin_object`
+  - [ ] `begin_object_key`
+  - [ ] `begin_object_value`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `end_array`
+  - [ ] `end_array_value`
+  - [ ] `end_object`
+  - [ ] `end_object_value`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `with_indent`
+- [ ] `serde_json::value::Serializer` — Struct — 4 methods
+  - [ ] `into_inner`
+  - [ ] `new`
+  - [ ] `pretty`
+  - [ ] `with_formatter`
 
 ## Methods to add
 

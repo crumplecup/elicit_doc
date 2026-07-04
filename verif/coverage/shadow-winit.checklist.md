@@ -8,70 +8,510 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 - [ ] `bitflags::iter::Iter` — Struct
 - [ ] `bitflags::iter::IterNames` — Struct
-- [ ] `cursor_icon::CursorIcon` — Enum
+- [ ] `cursor_icon::CursorIcon` — Enum — 1 methods
+  - [ ] `from`
 - [ ] `dpi::PhysicalPosition` — Struct
 - [ ] `dpi::PhysicalSize` — Struct
 - [ ] `dpi::Position` — Enum
 - [ ] `dpi::Size` — Enum
 - [ ] `raw_window_handle::RawWindowHandle` — Enum
-- [ ] `winit::error::EventLoopError` — Enum
-- [ ] `winit::error::ExternalError` — Enum
-- [ ] `winit::error::NotSupportedError` — Struct
-- [ ] `winit::error::OsError` — Struct
-- [ ] `winit::event::DeviceEvent` — Enum
-- [ ] `winit::event::DeviceId` — Struct
-- [ ] `winit::event::ElementState` — Enum
-- [ ] `winit::event::Event` — Enum
-- [ ] `winit::event::Force` — Enum
-- [ ] `winit::event::Ime` — Enum
-- [ ] `winit::event::InnerSizeWriter` — Struct
-- [ ] `winit::event::KeyEvent` — Struct
-- [ ] `winit::event::Modifiers` — Struct
-- [ ] `winit::event::MouseButton` — Enum
-- [ ] `winit::event::MouseScrollDelta` — Enum
-- [ ] `winit::event::RawKeyEvent` — Struct
-- [ ] `winit::event::StartCause` — Enum
-- [ ] `winit::event::Touch` — Struct
-- [ ] `winit::event::TouchPhase` — Enum
-- [ ] `winit::event::WindowEvent` — Enum
-- [ ] `winit::event_loop::ActiveEventLoop` — Struct
-- [ ] `winit::event_loop::AsyncRequestSerial` — Struct
-- [ ] `winit::event_loop::ControlFlow` — Enum
-- [ ] `winit::event_loop::DeviceEvents` — Enum
-- [ ] `winit::event_loop::EventLoop` — Struct
-- [ ] `winit::event_loop::EventLoopBuilder` — Struct
-- [ ] `winit::event_loop::EventLoopClosed` — Struct
-- [ ] `winit::event_loop::OwnedDisplayHandle` — Struct
-- [ ] `winit::keyboard::Key` — Enum
-- [ ] `winit::keyboard::KeyCode` — Enum
-- [ ] `winit::keyboard::KeyLocation` — Enum
-- [ ] `winit::keyboard::ModifiersKeyState` — Enum
-- [ ] `winit::keyboard::ModifiersState` — Struct
-- [ ] `winit::keyboard::NamedKey` — Enum
-- [ ] `winit::keyboard::NativeKey` — Enum
-- [ ] `winit::keyboard::NativeKeyCode` — Enum
-- [ ] `winit::keyboard::PhysicalKey` — Enum
-- [ ] `winit::monitor::MonitorHandle` — Struct
-- [ ] `winit::monitor::VideoModeHandle` — Struct
+- [ ] `winit::error::EventLoopError` — Enum — 2 methods
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `winit::error::ExternalError` — Enum — 1 methods
+  - [ ] `fmt`
+- [ ] `winit::error::NotSupportedError` — Struct — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `winit::error::OsError` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `winit::event::DeviceEvent` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::event::DeviceId` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `dummy`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+- [ ] `winit::event::ElementState` — Enum — 7 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `is_pressed`
+  - [ ] `serialize`
+- [ ] `winit::event::Event` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `map_nonuser_event`
+- [ ] `winit::event::Force` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `normalized`
+- [ ] `winit::event::Ime` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `winit::event::InnerSizeWriter` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `request_inner_size`
+- [ ] `winit::event::KeyEvent` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `key_without_modifiers`
+  - [ ] `text_with_all_modifiers`
+- [ ] `winit::event::Modifiers` — Struct — 14 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `lalt_state`
+  - [ ] `lcontrol_state`
+  - [ ] `lshift_state`
+  - [ ] `lsuper_state`
+  - [ ] `ralt_state`
+  - [ ] `rcontrol_state`
+  - [ ] `rshift_state`
+  - [ ] `rsuper_state`
+  - [ ] `state`
+- [ ] `winit::event::MouseButton` — Enum — 8 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `winit::event::MouseScrollDelta` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `winit::event::RawKeyEvent` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `winit::event::StartCause` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::event::Touch` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::event::TouchPhase` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `winit::event::WindowEvent` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::event_loop::ActiveEventLoop` — Struct — 16 methods
+  - [ ] `available_monitors`
+  - [ ] `control_flow`
+  - [ ] `create_custom_cursor`
+  - [ ] `create_window`
+  - [ ] `display_handle`
+  - [ ] `exit`
+  - [ ] `exiting`
+  - [ ] `fmt`
+  - [ ] `is_wayland`
+  - [ ] `is_x11`
+  - [ ] `listen_device_events`
+  - [ ] `owned_display_handle`
+  - [ ] `primary_monitor`
+  - [ ] `read_token_from_env`
+  - [ ] `set_control_flow`
+  - [ ] `system_theme`
+- [ ] `winit::event_loop::AsyncRequestSerial` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::event_loop::ControlFlow` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `wait_duration`
+- [ ] `winit::event_loop::DeviceEvents` — Enum — 7 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+- [ ] `winit::event_loop::EventLoop` — Struct — 19 methods
+  - [ ] `as_fd`
+  - [ ] `as_raw_fd`
+  - [ ] `builder`
+  - [ ] `create_custom_cursor`
+  - [ ] `create_proxy`
+  - [ ] `create_window`
+  - [ ] `display_handle`
+  - [ ] `fmt`
+  - [ ] `is_wayland`
+  - [ ] `is_x11`
+  - [ ] `listen_device_events`
+  - [ ] `new`
+  - [ ] `owned_display_handle`
+  - [ ] `pump_events`
+  - [ ] `run`
+  - [ ] `run_app`
+  - [ ] `run_on_demand`
+  - [ ] `set_control_flow`
+  - [ ] `with_user_event`
+- [ ] `winit::event_loop::EventLoopBuilder` — Struct — 6 methods
+  - [ ] `build`
+  - [ ] `default`
+  - [ ] `new`
+  - [ ] `with_any_thread`
+  - [ ] `with_wayland`
+  - [ ] `with_x11`
+- [ ] `winit::event_loop::EventLoopClosed` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `winit::event_loop::OwnedDisplayHandle` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `display_handle`
+  - [ ] `fmt`
+- [ ] `winit::keyboard::Key` — Enum — 11 methods
+  - [ ] `as_ref`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `to_text`
+- [ ] `winit::keyboard::KeyCode` — Enum — 10 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_scancode`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `to_scancode`
+- [ ] `winit::keyboard::KeyLocation` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `winit::keyboard::ModifiersKeyState` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::keyboard::ModifiersState` — Struct — 48 methods
+  - [ ] `all`
+  - [ ] `all_named`
+  - [ ] `alt_key`
+  - [ ] `bitand`
+  - [ ] `bitand_assign`
+  - [ ] `bitor`
+  - [ ] `bitor_assign`
+  - [ ] `bits`
+  - [ ] `bitxor`
+  - [ ] `bitxor_assign`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `complement`
+  - [ ] `contains`
+  - [ ] `control_key`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `difference`
+  - [ ] `empty`
+  - [ ] `eq`
+  - [ ] `extend`
+  - [ ] `fmt`
+  - [ ] `from_bits`
+  - [ ] `from_bits_retain`
+  - [ ] `from_bits_truncate`
+  - [ ] `from_iter`
+  - [ ] `from_name`
+  - [ ] `hash`
+  - [ ] `insert`
+  - [ ] `intersection`
+  - [ ] `intersects`
+  - [ ] `into_iter`
+  - [ ] `is_all`
+  - [ ] `is_empty`
+  - [ ] `iter`
+  - [ ] `iter_names`
+  - [ ] `not`
+  - [ ] `partial_cmp`
+  - [ ] `remove`
+  - [ ] `serialize`
+  - [ ] `set`
+  - [ ] `shift_key`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `super_key`
+  - [ ] `symmetric_difference`
+  - [ ] `toggle`
+  - [ ] `union`
+- [ ] `winit::keyboard::NamedKey` — Enum — 9 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `to_text`
+- [ ] `winit::keyboard::NativeKey` — Enum — 9 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `winit::keyboard::NativeKeyCode` — Enum — 8 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `winit::keyboard::PhysicalKey` — Enum — 11 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_scancode`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `to_scancode`
+- [ ] `winit::monitor::MonitorHandle` — Struct — 12 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `name`
+  - [ ] `native_id`
+  - [ ] `partial_cmp`
+  - [ ] `position`
+  - [ ] `refresh_rate_millihertz`
+  - [ ] `scale_factor`
+  - [ ] `size`
+  - [ ] `video_modes`
+- [ ] `winit::monitor::VideoModeHandle` — Struct — 10 methods
+  - [ ] `bit_depth`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `monitor`
+  - [ ] `partial_cmp`
+  - [ ] `refresh_rate_millihertz`
+  - [ ] `size`
 - [ ] `winit::platform::pump_events::PumpStatus` — Enum
-- [ ] `winit::platform::wayland::Theme` — Enum
-- [ ] `winit::platform::x11::WindowType` — Enum
-- [ ] `winit::window::ActivationToken` — Struct
-- [ ] `winit::window::BadIcon` — Enum
-- [ ] `winit::window::BadImage` — Enum
-- [ ] `winit::window::Cursor` — Enum
-- [ ] `winit::window::CursorGrabMode` — Enum
-- [ ] `winit::window::CustomCursor` — Struct
-- [ ] `winit::window::CustomCursorSource` — Struct
-- [ ] `winit::window::Fullscreen` — Enum
-- [ ] `winit::window::Icon` — Struct
-- [ ] `winit::window::ImePurpose` — Enum
-- [ ] `winit::window::ResizeDirection` — Enum
-- [ ] `winit::window::UserAttentionType` — Enum
-- [ ] `winit::window::WindowAttributes` — Struct
-- [ ] `winit::window::WindowButtons` — Struct
-- [ ] `winit::window::WindowId` — Struct
-- [ ] `winit::window::WindowLevel` — Enum
+- [ ] `winit::platform::wayland::Theme` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `try_from`
+- [ ] `winit::platform::x11::WindowType` — Enum — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `winit::window::ActivationToken` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_raw`
+  - [ ] `into_raw`
+- [ ] `winit::window::BadIcon` — Enum — 1 methods
+  - [ ] `fmt`
+- [ ] `winit::window::BadImage` — Enum — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `winit::window::Cursor` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+- [ ] `winit::window::CursorGrabMode` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `winit::window::CustomCursor` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_rgba`
+  - [ ] `hash`
+- [ ] `winit::window::CustomCursorSource` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `winit::window::Fullscreen` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::window::Icon` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from_rgba`
+- [ ] `winit::window::ImePurpose` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::window::ResizeDirection` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `winit::window::UserAttentionType` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `winit::window::WindowAttributes` — Struct — 35 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `parent_window`
+  - [ ] `transparent`
+  - [ ] `with_activation_token`
+  - [ ] `with_active`
+  - [ ] `with_base_size`
+  - [ ] `with_blur`
+  - [ ] `with_content_protected`
+  - [ ] `with_cursor`
+  - [ ] `with_decorations`
+  - [ ] `with_embed_parent_window`
+  - [ ] `with_enabled_buttons`
+  - [ ] `with_fullscreen`
+  - [ ] `with_inner_size`
+  - [ ] `with_max_inner_size`
+  - [ ] `with_maximized`
+  - [ ] `with_min_inner_size`
+  - [ ] `with_name`
+  - [ ] `with_override_redirect`
+  - [ ] `with_parent_window`
+  - [ ] `with_position`
+  - [ ] `with_resizable`
+  - [ ] `with_resize_increments`
+  - [ ] `with_theme`
+  - [ ] `with_title`
+  - [ ] `with_transparent`
+  - [ ] `with_visible`
+  - [ ] `with_window_icon`
+  - [ ] `with_window_level`
+  - [ ] `with_x11_screen`
+  - [ ] `with_x11_visual`
+  - [ ] `with_x11_window_type`
+- [ ] `winit::window::WindowButtons` — Struct — 39 methods
+  - [ ] `all`
+  - [ ] `all_named`
+  - [ ] `bitand`
+  - [ ] `bitand_assign`
+  - [ ] `bitor`
+  - [ ] `bitor_assign`
+  - [ ] `bits`
+  - [ ] `bitxor`
+  - [ ] `bitxor_assign`
+  - [ ] `clone`
+  - [ ] `complement`
+  - [ ] `contains`
+  - [ ] `difference`
+  - [ ] `empty`
+  - [ ] `eq`
+  - [ ] `extend`
+  - [ ] `fmt`
+  - [ ] `from_bits`
+  - [ ] `from_bits_retain`
+  - [ ] `from_bits_truncate`
+  - [ ] `from_iter`
+  - [ ] `from_name`
+  - [ ] `hash`
+  - [ ] `insert`
+  - [ ] `intersection`
+  - [ ] `intersects`
+  - [ ] `into_iter`
+  - [ ] `is_all`
+  - [ ] `is_empty`
+  - [ ] `iter`
+  - [ ] `iter_names`
+  - [ ] `not`
+  - [ ] `remove`
+  - [ ] `set`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `symmetric_difference`
+  - [ ] `toggle`
+  - [ ] `union`
+- [ ] `winit::window::WindowId` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `dummy`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+- [ ] `winit::window::WindowLevel` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
 
 ## Methods to add
 

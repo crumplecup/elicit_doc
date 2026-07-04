@@ -6,31 +6,144 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `redb::AccessGuard` — Struct
-- [ ] `redb::AccessGuardMut` — Struct
-- [ ] `redb::AccessGuardMutInPlace` — Struct
-- [ ] `redb::Builder` — Struct
-- [ ] `redb::Durability` — Enum
-- [ ] `redb::Error` — Enum
-- [ ] `redb::ExtractIf` — Struct
-- [ ] `redb::MultimapRange` — Struct
-- [ ] `redb::MultimapTable` — Struct
-- [ ] `redb::MultimapTableDefinition` — Struct
-- [ ] `redb::MultimapValue` — Struct
-- [ ] `redb::Range` — Struct
-- [ ] `redb::ReadOnlyDatabase` — Struct
-- [ ] `redb::ReadOnlyMultimapTable` — Struct
-- [ ] `redb::ReadOnlyTable` — Struct
-- [ ] `redb::ReadOnlyUntypedMultimapTable` — Struct
-- [ ] `redb::ReadOnlyUntypedTable` — Struct
-- [ ] `redb::RepairSession` — Struct
-- [ ] `redb::Table` — Struct
-- [ ] `redb::TableDefinition` — Struct
-- [ ] `redb::TypeName` — Struct
-- [ ] `redb::UntypedMultimapTableHandle` — Struct
-- [ ] `redb::UntypedTableHandle` — Struct
-- [ ] `redb::backends::FileBackend` — Struct
-- [ ] `redb::backends::InMemoryBackend` — Struct
+- [ ] `redb::AccessGuard` — Struct — 2 methods
+  - [ ] `drop`
+  - [ ] `value`
+- [ ] `redb::AccessGuardMut` — Struct — 3 methods
+  - [ ] `drop`
+  - [ ] `insert`
+  - [ ] `value`
+- [ ] `redb::AccessGuardMutInPlace` — Struct — 2 methods
+  - [ ] `as_mut`
+  - [ ] `drop`
+- [ ] `redb::Builder` — Struct — 8 methods
+  - [ ] `create`
+  - [ ] `create_file`
+  - [ ] `create_with_backend`
+  - [ ] `new`
+  - [ ] `open`
+  - [ ] `open_read_only`
+  - [ ] `set_cache_size`
+  - [ ] `set_repair_callback`
+- [ ] `redb::Durability` — Enum — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `redb::Error` — Enum — 2 methods
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `redb::ExtractIf` — Struct — 2 methods
+  - [ ] `next`
+  - [ ] `next_back`
+- [ ] `redb::MultimapRange` — Struct — 2 methods
+  - [ ] `next`
+  - [ ] `next_back`
+- [ ] `redb::MultimapTable` — Struct — 9 methods
+  - [ ] `drop`
+  - [ ] `get`
+  - [ ] `insert`
+  - [ ] `len`
+  - [ ] `name`
+  - [ ] `range`
+  - [ ] `remove`
+  - [ ] `remove_all`
+  - [ ] `stats`
+- [ ] `redb::MultimapTableDefinition` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `name`
+  - [ ] `new`
+- [ ] `redb::MultimapValue` — Struct — 5 methods
+  - [ ] `drop`
+  - [ ] `is_empty`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+- [ ] `redb::Range` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `next`
+  - [ ] `next_back`
+- [ ] `redb::ReadOnlyDatabase` — Struct — 3 methods
+  - [ ] `begin_read`
+  - [ ] `cache_stats`
+  - [ ] `open`
+- [ ] `redb::ReadOnlyMultimapTable` — Struct — 4 methods
+  - [ ] `get`
+  - [ ] `len`
+  - [ ] `range`
+  - [ ] `stats`
+- [ ] `redb::ReadOnlyTable` — Struct — 8 methods
+  - [ ] `first`
+  - [ ] `fmt`
+  - [ ] `get`
+  - [ ] `last`
+  - [ ] `len`
+  - [ ] `name`
+  - [ ] `range`
+  - [ ] `stats`
+- [ ] `redb::ReadOnlyUntypedMultimapTable` — Struct — 2 methods
+  - [ ] `len`
+  - [ ] `stats`
+- [ ] `redb::ReadOnlyUntypedTable` — Struct — 2 methods
+  - [ ] `len`
+  - [ ] `stats`
+- [ ] `redb::RepairSession` — Struct — 2 methods
+  - [ ] `abort`
+  - [ ] `progress`
+- [ ] `redb::Table` — Struct — 19 methods
+  - [ ] `drop`
+  - [ ] `extract_from_if`
+  - [ ] `extract_if`
+  - [ ] `first`
+  - [ ] `fmt`
+  - [ ] `get`
+  - [ ] `get_mut`
+  - [ ] `insert`
+  - [ ] `insert_reserve`
+  - [ ] `last`
+  - [ ] `len`
+  - [ ] `name`
+  - [ ] `pop_first`
+  - [ ] `pop_last`
+  - [ ] `range`
+  - [ ] `remove`
+  - [ ] `retain`
+  - [ ] `retain_in`
+  - [ ] `stats`
+- [ ] `redb::TableDefinition` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `name`
+  - [ ] `new`
+- [ ] `redb::TypeName` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `name`
+  - [ ] `new`
+- [ ] `redb::UntypedMultimapTableHandle` — Struct — 2 methods
+  - [ ] `clone`
+  - [ ] `name`
+- [ ] `redb::UntypedTableHandle` — Struct — 2 methods
+  - [ ] `clone`
+  - [ ] `name`
+- [ ] `redb::backends::FileBackend` — Struct — 8 methods
+  - [ ] `close`
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `new`
+  - [ ] `read`
+  - [ ] `set_len`
+  - [ ] `sync_data`
+  - [ ] `write`
+- [ ] `redb::backends::InMemoryBackend` — Struct — 8 methods
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `new`
+  - [ ] `read`
+  - [ ] `set_len`
+  - [ ] `sync_data`
+  - [ ] `write`
 
 ## Methods to add
 

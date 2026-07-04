@@ -8,15 +8,64 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 - [ ] `form_urlencoded::Parse` — Struct
 - [ ] `form_urlencoded::Serializer` — Struct
-- [ ] `url::Host` — Enum
-- [ ] `url::OpaqueOrigin` — Struct
-- [ ] `url::Origin` — Enum
-- [ ] `url::ParseError` — Enum
-- [ ] `url::ParseOptions` — Struct
-- [ ] `url::PathSegmentsMut` — Struct
-- [ ] `url::Position` — Enum
-- [ ] `url::SyntaxViolation` — Enum
-- [ ] `url::UrlQuery` — Struct
+- [ ] `url::Host` — Enum — 11 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `parse`
+  - [ ] `parse_opaque`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `to_owned`
+- [ ] `url::OpaqueOrigin` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `url::Origin` — Enum — 8 methods
+  - [ ] `ascii_serialization`
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `is_tuple`
+  - [ ] `new_opaque`
+  - [ ] `unicode_serialization`
+- [ ] `url::ParseError` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `url::ParseOptions` — Struct — 5 methods
+  - [ ] `base_url`
+  - [ ] `clone`
+  - [ ] `encoding_override`
+  - [ ] `parse`
+  - [ ] `syntax_violation_callback`
+- [ ] `url::PathSegmentsMut` — Struct — 7 methods
+  - [ ] `clear`
+  - [ ] `drop`
+  - [ ] `extend`
+  - [ ] `fmt`
+  - [ ] `pop`
+  - [ ] `pop_if_empty`
+  - [ ] `push`
+- [ ] `url::Position` — Enum — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `url::SyntaxViolation` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `description`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `url::UrlQuery` — Struct — 4 methods
+  - [ ] `as_mut_string`
+  - [ ] `drop`
+  - [ ] `finish`
+  - [ ] `fmt`
 
 ## Methods to add
 

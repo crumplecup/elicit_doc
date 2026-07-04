@@ -14,175 +14,1983 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 - [ ] `ecolor::color32::Color32` — Struct
 - [ ] `ecolor::hsva::Hsva` — Struct
 - [ ] `ecolor::rgba::Rgba` — Struct
-- [ ] `egui::Context` — Struct
-- [ ] `egui::CursorIcon` — Enum
-- [ ] `egui::CustomCursorImage` — Struct
-- [ ] `egui::DragAndDrop` — Struct
-- [ ] `egui::FocusDirection` — Enum
-- [ ] `egui::FontSelection` — Enum
-- [ ] `egui::FullOutput` — Struct
-- [ ] `egui::Grid` — Struct
-- [ ] `egui::Id` — Struct
-- [ ] `egui::IdSalt` — Struct
-- [ ] `egui::IdSource` — Enum
-- [ ] `egui::InnerResponse` — Struct
-- [ ] `egui::InputOptions` — Struct
-- [ ] `egui::InputState` — Struct
-- [ ] `egui::InteractOptions` — Struct
-- [ ] `egui::Key` — Enum
-- [ ] `egui::LayerId` — Struct
-- [ ] `egui::Memory` — Struct
-- [ ] `egui::MenuBar` — Struct
-- [ ] `egui::MultiTouchInfo` — Struct
-- [ ] `egui::OpenUrl` — Struct
-- [ ] `egui::Options` — Struct
-- [ ] `egui::Order` — Enum
-- [ ] `egui::OutputCommand` — Enum
-- [ ] `egui::Painter` — Struct
-- [ ] `egui::PlatformOutput` — Struct
-- [ ] `egui::PointerState` — Struct
-- [ ] `egui::RepaintCause` — Struct
-- [ ] `egui::RequestRepaintInfo` — Struct
-- [ ] `egui::Response` — Struct
-- [ ] `egui::RichText` — Struct
-- [ ] `egui::Sense` — Struct
-- [ ] `egui::SizeHint` — Enum
-- [ ] `egui::Spacing` — Struct
-- [ ] `egui::Style` — Struct
-- [ ] `egui::SurrenderFocusOn` — Enum
-- [ ] `egui::TextStyle` — Enum
-- [ ] `egui::Theme` — Enum
-- [ ] `egui::ThemePreference` — Enum
-- [ ] `egui::UiBuilder` — Struct
-- [ ] `egui::UserAttentionType` — Enum
-- [ ] `egui::UserData` — Struct
-- [ ] `egui::Visuals` — Struct
-- [ ] `egui::WidgetInfo` — Struct
-- [ ] `egui::WidgetRect` — Struct
-- [ ] `egui::WidgetRects` — Struct
-- [ ] `egui::WidgetText` — Enum
-- [ ] `egui::cache::CacheStorage` — Struct
-- [ ] `egui::cache::FrameCache` — Struct
-- [ ] `egui::cache::FramePublisher` — Struct
-- [ ] `egui::containers::Area` — Struct
-- [ ] `egui::containers::AreaState` — Struct
-- [ ] `egui::containers::ClosableTag` — Struct
-- [ ] `egui::containers::CollapsingHeader` — Struct
-- [ ] `egui::containers::CollapsingResponse` — Struct
-- [ ] `egui::containers::DragPanButtons` — Struct
-- [ ] `egui::containers::Frame` — Struct
-- [ ] `egui::containers::Modal` — Struct
-- [ ] `egui::containers::ModalResponse` — Struct
-- [ ] `egui::containers::Resize` — Struct
-- [ ] `egui::containers::Scene` — Struct
-- [ ] `egui::containers::ScrollArea` — Struct
-- [ ] `egui::containers::Sides` — Struct
-- [ ] `egui::containers::Window` — Struct
-- [ ] `egui::containers::WindowDrag` — Enum
-- [ ] `egui::containers::collapsing_header::CollapsingState` — Struct
-- [ ] `egui::containers::collapsing_header::HeaderResponse` — Struct
-- [ ] `egui::containers::frame::Prepared` — Struct
-- [ ] `egui::containers::menu::MenuButton` — Struct
-- [ ] `egui::containers::menu::MenuConfig` — Struct
-- [ ] `egui::containers::menu::MenuState` — Struct
-- [ ] `egui::containers::menu::SubMenu` — Struct
-- [ ] `egui::containers::menu::SubMenuButton` — Struct
-- [ ] `egui::containers::panel::CentralPanel` — Struct
-- [ ] `egui::containers::panel::Panel` — Struct
-- [ ] `egui::containers::panel::PanelState` — Struct
-- [ ] `egui::containers::scroll_area::DragScroll` — Enum
+- [ ] `egui::Context` — Struct — 162 methods
+  - [ ] `accesskit_node_builder`
+  - [ ] `add_bytes_loader`
+  - [ ] `add_font`
+  - [ ] `add_image_loader`
+  - [ ] `add_plugin`
+  - [ ] `add_texture_loader`
+  - [ ] `all_styles_mut`
+  - [ ] `animate_bool`
+  - [ ] `animate_bool_responsive`
+  - [ ] `animate_bool_with_easing`
+  - [ ] `animate_bool_with_time`
+  - [ ] `animate_bool_with_time_and_easing`
+  - [ ] `animate_value_with_time`
+  - [ ] `any_popup_open`
+  - [ ] `begin_pass`
+  - [ ] `check_for_id_clash`
+  - [ ] `clear_animations`
+  - [ ] `clone`
+  - [ ] `content_rect`
+  - [ ] `copy_image`
+  - [ ] `copy_text`
+  - [ ] `cumulative_frame_nr`
+  - [ ] `cumulative_frame_nr_for`
+  - [ ] `cumulative_pass_nr`
+  - [ ] `cumulative_pass_nr_for`
+  - [ ] `current_pass_index`
+  - [ ] `data`
+  - [ ] `data_mut`
+  - [ ] `debug_on_hover`
+  - [ ] `debug_painter`
+  - [ ] `debug_text`
+  - [ ] `default`
+  - [ ] `disable_accesskit`
+  - [ ] `drag_started_id`
+  - [ ] `drag_stopped_id`
+  - [ ] `dragged_id`
+  - [ ] `dragging_something_else`
+  - [ ] `egui_is_using_pointer`
+  - [ ] `egui_wants_keyboard_input`
+  - [ ] `egui_wants_pointer_input`
+  - [ ] `embed_viewports`
+  - [ ] `enable_accesskit`
+  - [ ] `end_pass`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `fonts`
+  - [ ] `fonts_mut`
+  - [ ] `forget_all_images`
+  - [ ] `forget_image`
+  - [ ] `format_modifiers`
+  - [ ] `format_shortcut`
+  - [ ] `global_style`
+  - [ ] `global_style_mut`
+  - [ ] `globally_used_rect`
+  - [ ] `graphics`
+  - [ ] `graphics_mut`
+  - [ ] `has_pending_images`
+  - [ ] `has_requested_repaint`
+  - [ ] `has_requested_repaint_for`
+  - [ ] `highlight_widget`
+  - [ ] `include_bytes`
+  - [ ] `input`
+  - [ ] `input_for`
+  - [ ] `input_mut`
+  - [ ] `input_mut_for`
+  - [ ] `inspection_ui`
+  - [ ] `interaction_snapshot`
+  - [ ] `interactive_rects_last_pass`
+  - [ ] `is_being_dragged`
+  - [ ] `is_loader_installed`
+  - [ ] `is_pointer_over_egui`
+  - [ ] `layer_id_at`
+  - [ ] `layer_painter`
+  - [ ] `layer_transform_from_global`
+  - [ ] `layer_transform_to_global`
+  - [ ] `load_texture`
+  - [ ] `loaders`
+  - [ ] `loaders_ui`
+  - [ ] `memory`
+  - [ ] `memory_mut`
+  - [ ] `memory_ui`
+  - [ ] `move_to_top`
+  - [ ] `multi_touch`
+  - [ ] `native_pixels_per_point`
+  - [ ] `on_begin_pass`
+  - [ ] `on_end_pass`
+  - [ ] `open_url`
+  - [ ] `options`
+  - [ ] `options_mut`
+  - [ ] `os`
+  - [ ] `output`
+  - [ ] `output_mut`
+  - [ ] `parent_viewport_id`
+  - [ ] `pixels_per_point`
+  - [ ] `plugin`
+  - [ ] `plugin_opt`
+  - [ ] `plugin_or_default`
+  - [ ] `pointer_hover_pos`
+  - [ ] `pointer_interact_pos`
+  - [ ] `pointer_latest_pos`
+  - [ ] `read_response`
+  - [ ] `rect_contains_pointer`
+  - [ ] `register_widget_info`
+  - [ ] `repaint_causes`
+  - [ ] `request_discard`
+  - [ ] `request_repaint`
+  - [ ] `request_repaint_after`
+  - [ ] `request_repaint_after_for`
+  - [ ] `request_repaint_after_secs`
+  - [ ] `request_repaint_of`
+  - [ ] `requested_repaint_last_pass`
+  - [ ] `requested_repaint_last_pass_for`
+  - [ ] `run_ui`
+  - [ ] `send_cmd`
+  - [ ] `send_viewport_cmd`
+  - [ ] `send_viewport_cmd_to`
+  - [ ] `set_cursor_icon`
+  - [ ] `set_cursor_image`
+  - [ ] `set_debug_on_hover`
+  - [ ] `set_dragged_id`
+  - [ ] `set_embed_viewports`
+  - [ ] `set_fonts`
+  - [ ] `set_global_style`
+  - [ ] `set_immediate_viewport_renderer`
+  - [ ] `set_os`
+  - [ ] `set_pixels_per_point`
+  - [ ] `set_request_repaint_callback`
+  - [ ] `set_style_of`
+  - [ ] `set_sublayer`
+  - [ ] `set_theme`
+  - [ ] `set_transform_layer`
+  - [ ] `set_visuals`
+  - [ ] `set_visuals_of`
+  - [ ] `set_zoom_factor`
+  - [ ] `settings_ui`
+  - [ ] `show_viewport_deferred`
+  - [ ] `show_viewport_immediate`
+  - [ ] `stop_dragging`
+  - [ ] `style_mut_of`
+  - [ ] `style_of`
+  - [ ] `style_ui`
+  - [ ] `system_theme`
+  - [ ] `tessellate`
+  - [ ] `tessellation_options`
+  - [ ] `tessellation_options_mut`
+  - [ ] `tex_manager`
+  - [ ] `text_edit_focused`
+  - [ ] `texture_ui`
+  - [ ] `theme`
+  - [ ] `time`
+  - [ ] `top_layer_id`
+  - [ ] `transform_layer_shapes`
+  - [ ] `try_load_bytes`
+  - [ ] `try_load_image`
+  - [ ] `try_load_texture`
+  - [ ] `viewport`
+  - [ ] `viewport_for`
+  - [ ] `viewport_id`
+  - [ ] `viewport_rect`
+  - [ ] `will_discard`
+  - [ ] `with_plugin`
+  - [ ] `zoom_factor`
+- [ ] `egui::CursorIcon` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::CustomCursorImage` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `egui::DragAndDrop` — Struct — 11 methods
+  - [ ] `clear_payload`
+  - [ ] `clone`
+  - [ ] `debug_name`
+  - [ ] `default`
+  - [ ] `has_any_payload`
+  - [ ] `has_payload_of_type`
+  - [ ] `on_begin_pass`
+  - [ ] `on_end_pass`
+  - [ ] `payload`
+  - [ ] `set_payload`
+  - [ ] `take_payload`
+- [ ] `egui::FocusDirection` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `egui::FontSelection` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `resolve`
+  - [ ] `resolve_with_fallback`
+- [ ] `egui::FullOutput` — Struct — 3 methods
+  - [ ] `append`
+  - [ ] `clone`
+  - [ ] `default`
+- [ ] `egui::Grid` — Struct — 10 methods
+  - [ ] `max_col_width`
+  - [ ] `min_col_width`
+  - [ ] `min_row_height`
+  - [ ] `new`
+  - [ ] `num_columns`
+  - [ ] `show`
+  - [ ] `spacing`
+  - [ ] `start_row`
+  - [ ] `striped`
+  - [ ] `with_row_color`
+- [ ] `egui::Id` — Struct — 12 methods
+  - [ ] `accesskit_id`
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `serialize`
+  - [ ] `short_debug_format`
+  - [ ] `value`
+  - [ ] `with`
+- [ ] `egui::IdSalt` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `serialize`
+  - [ ] `value`
+- [ ] `egui::IdSource` — Enum — 1 methods
+  - [ ] `clone`
+- [ ] `egui::InnerResponse` — Struct — 2 methods
+  - [ ] `fmt`
+  - [ ] `new`
+- [ ] `egui::InputOptions` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::InputState` — Struct — 36 methods
+  - [ ] `accesskit_action_requests`
+  - [ ] `aim_radius`
+  - [ ] `any_touches`
+  - [ ] `begin_pass`
+  - [ ] `clone`
+  - [ ] `consume_accesskit_action_requests`
+  - [ ] `consume_key`
+  - [ ] `consume_shortcut`
+  - [ ] `content_rect`
+  - [ ] `count_and_consume_key`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `filtered_events`
+  - [ ] `fmt`
+  - [ ] `has_accesskit_action_request`
+  - [ ] `has_touch_screen`
+  - [ ] `is_scrolling`
+  - [ ] `key_down`
+  - [ ] `key_pressed`
+  - [ ] `key_released`
+  - [ ] `multi_touch`
+  - [ ] `num_accesskit_action_requests`
+  - [ ] `num_presses`
+  - [ ] `physical_pixel_size`
+  - [ ] `pixels_per_point`
+  - [ ] `rotation_delta`
+  - [ ] `safe_area_insets`
+  - [ ] `serialize`
+  - [ ] `smooth_scroll_delta`
+  - [ ] `time_since_last_scroll`
+  - [ ] `translation_delta`
+  - [ ] `ui`
+  - [ ] `viewport`
+  - [ ] `viewport_rect`
+  - [ ] `zoom_delta`
+  - [ ] `zoom_delta_2d`
+- [ ] `egui::InteractOptions` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `egui::Key` — Enum — 11 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_name`
+  - [ ] `hash`
+  - [ ] `name`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `symbol_or_name`
+- [ ] `egui::LayerId` — Struct — 10 methods
+  - [ ] `background`
+  - [ ] `clone`
+  - [ ] `debug`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `serialize`
+  - [ ] `short_debug_format`
+- [ ] `egui::Memory` — Struct — 26 methods
+  - [ ] `allows_interaction`
+  - [ ] `area_rect`
+  - [ ] `areas`
+  - [ ] `areas_mut`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `everything_is_visible`
+  - [ ] `fmt`
+  - [ ] `focused`
+  - [ ] `had_focus_last_frame`
+  - [ ] `has_focus`
+  - [ ] `interested_in_focus`
+  - [ ] `interrupt_ime`
+  - [ ] `is_above_modal_layer`
+  - [ ] `layer_id_at`
+  - [ ] `layer_ids`
+  - [ ] `move_focus`
+  - [ ] `owns_ime_events`
+  - [ ] `request_focus`
+  - [ ] `reset_areas`
+  - [ ] `set_everything_is_visible`
+  - [ ] `set_focus_lock_filter`
+  - [ ] `set_modal_layer`
+  - [ ] `stop_text_input`
+  - [ ] `surrender_focus`
+  - [ ] `top_modal_layer`
+- [ ] `egui::MenuBar` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `config`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `style`
+  - [ ] `ui`
+- [ ] `egui::MultiTouchInfo` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `egui::OpenUrl` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `new_tab`
+  - [ ] `same_tab`
+  - [ ] `serialize`
+- [ ] `egui::Options` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::Order` — Enum — 10 methods
+  - [ ] `allow_interaction`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `short_debug_format`
+- [ ] `egui::OutputCommand` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::Painter` — Struct — 44 methods
+  - [ ] `add`
+  - [ ] `arrow`
+  - [ ] `circle`
+  - [ ] `circle_filled`
+  - [ ] `circle_stroke`
+  - [ ] `clip_rect`
+  - [ ] `clone`
+  - [ ] `ctx`
+  - [ ] `debug_rect`
+  - [ ] `debug_text`
+  - [ ] `error`
+  - [ ] `extend`
+  - [ ] `fonts`
+  - [ ] `fonts_mut`
+  - [ ] `for_each_shape`
+  - [ ] `galley`
+  - [ ] `galley_with_override_text_color`
+  - [ ] `hline`
+  - [ ] `image`
+  - [ ] `is_visible`
+  - [ ] `layer_id`
+  - [ ] `layout`
+  - [ ] `layout_job`
+  - [ ] `layout_no_wrap`
+  - [ ] `line`
+  - [ ] `line_segment`
+  - [ ] `multiply_opacity`
+  - [ ] `new`
+  - [ ] `opacity`
+  - [ ] `pixels_per_point`
+  - [ ] `rect`
+  - [ ] `rect_filled`
+  - [ ] `rect_stroke`
+  - [ ] `round_to_pixel_center`
+  - [ ] `set`
+  - [ ] `set_clip_rect`
+  - [ ] `set_invisible`
+  - [ ] `set_layer_id`
+  - [ ] `set_opacity`
+  - [ ] `shrink_clip_rect`
+  - [ ] `text`
+  - [ ] `vline`
+  - [ ] `with_clip_rect`
+  - [ ] `with_layer_id`
+- [ ] `egui::PlatformOutput` — Struct — 9 methods
+  - [ ] `append`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `events_description`
+  - [ ] `requested_discard`
+  - [ ] `serialize`
+  - [ ] `take`
+- [ ] `egui::PointerState` — Struct — 43 methods
+  - [ ] `any_click`
+  - [ ] `any_down`
+  - [ ] `any_pressed`
+  - [ ] `any_released`
+  - [ ] `button_clicked`
+  - [ ] `button_double_clicked`
+  - [ ] `button_down`
+  - [ ] `button_pressed`
+  - [ ] `button_released`
+  - [ ] `button_triple_clicked`
+  - [ ] `clone`
+  - [ ] `could_any_button_be_click`
+  - [ ] `default`
+  - [ ] `delta`
+  - [ ] `deserialize`
+  - [ ] `direction`
+  - [ ] `fmt`
+  - [ ] `has_pointer`
+  - [ ] `hover_pos`
+  - [ ] `interact_pos`
+  - [ ] `is_decidedly_dragging`
+  - [ ] `is_moving`
+  - [ ] `is_moving_towards_rect`
+  - [ ] `is_still`
+  - [ ] `latest_pos`
+  - [ ] `middle_down`
+  - [ ] `motion`
+  - [ ] `press_origin`
+  - [ ] `press_start_time`
+  - [ ] `primary_clicked`
+  - [ ] `primary_down`
+  - [ ] `primary_pressed`
+  - [ ] `primary_released`
+  - [ ] `secondary_clicked`
+  - [ ] `secondary_down`
+  - [ ] `secondary_pressed`
+  - [ ] `secondary_released`
+  - [ ] `serialize`
+  - [ ] `time_since_last_click`
+  - [ ] `time_since_last_movement`
+  - [ ] `total_drag_delta`
+  - [ ] `ui`
+  - [ ] `velocity`
+- [ ] `egui::RepaintCause` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `new_reason`
+- [ ] `egui::RequestRepaintInfo` — Struct — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `egui::Response` — Struct — 69 methods
+  - [ ] `bitor`
+  - [ ] `bitor_assign`
+  - [ ] `changed`
+  - [ ] `clicked`
+  - [ ] `clicked_by`
+  - [ ] `clicked_elsewhere`
+  - [ ] `clicked_with_open_in_background`
+  - [ ] `clone`
+  - [ ] `contains_pointer`
+  - [ ] `context_menu`
+  - [ ] `context_menu_opened`
+  - [ ] `dnd_hover_payload`
+  - [ ] `dnd_release_payload`
+  - [ ] `dnd_set_drag_payload`
+  - [ ] `double_clicked`
+  - [ ] `double_clicked_by`
+  - [ ] `drag_delta`
+  - [ ] `drag_motion`
+  - [ ] `drag_started`
+  - [ ] `drag_started_by`
+  - [ ] `drag_stopped`
+  - [ ] `drag_stopped_by`
+  - [ ] `dragged`
+  - [ ] `dragged_by`
+  - [ ] `enabled`
+  - [ ] `fmt`
+  - [ ] `gained_focus`
+  - [ ] `has_focus`
+  - [ ] `highlight`
+  - [ ] `hover_pos`
+  - [ ] `hovered`
+  - [ ] `interact`
+  - [ ] `interact_pointer_pos`
+  - [ ] `intrinsic_size`
+  - [ ] `is_pointer_button_down_on`
+  - [ ] `is_tooltip_open`
+  - [ ] `labelled_by`
+  - [ ] `long_touched`
+  - [ ] `lost_focus`
+  - [ ] `mark_changed`
+  - [ ] `middle_clicked`
+  - [ ] `on_disabled_hover_text`
+  - [ ] `on_disabled_hover_ui`
+  - [ ] `on_hover_and_drag_cursor`
+  - [ ] `on_hover_cursor`
+  - [ ] `on_hover_text`
+  - [ ] `on_hover_text_at_pointer`
+  - [ ] `on_hover_ui`
+  - [ ] `on_hover_ui_at_pointer`
+  - [ ] `output_event`
+  - [ ] `paint_debug_info`
+  - [ ] `parent_id`
+  - [ ] `request_focus`
+  - [ ] `scroll_to_me`
+  - [ ] `scroll_to_me_animation`
+  - [ ] `secondary_clicked`
+  - [ ] `set_close`
+  - [ ] `set_intrinsic_size`
+  - [ ] `should_close`
+  - [ ] `show_tooltip_text`
+  - [ ] `show_tooltip_ui`
+  - [ ] `surrender_focus`
+  - [ ] `total_drag_delta`
+  - [ ] `triple_clicked`
+  - [ ] `triple_clicked_by`
+  - [ ] `union`
+  - [ ] `widget_info`
+  - [ ] `widget_state`
+  - [ ] `with_new_rect`
+- [ ] `egui::RichText` — Struct — 32 methods
+  - [ ] `append_to`
+  - [ ] `background_color`
+  - [ ] `clone`
+  - [ ] `code`
+  - [ ] `color`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `extra_letter_spacing`
+  - [ ] `fallback_text_style`
+  - [ ] `family`
+  - [ ] `fmt`
+  - [ ] `font`
+  - [ ] `font_height`
+  - [ ] `from`
+  - [ ] `heading`
+  - [ ] `is_empty`
+  - [ ] `italics`
+  - [ ] `line_height`
+  - [ ] `monospace`
+  - [ ] `new`
+  - [ ] `raised`
+  - [ ] `size`
+  - [ ] `small`
+  - [ ] `small_raised`
+  - [ ] `strikethrough`
+  - [ ] `strong`
+  - [ ] `text`
+  - [ ] `text_style`
+  - [ ] `underline`
+  - [ ] `variation`
+  - [ ] `variations`
+  - [ ] `weak`
+- [ ] `egui::Sense` — Struct — 47 methods
+  - [ ] `all`
+  - [ ] `all_named`
+  - [ ] `bitand`
+  - [ ] `bitand_assign`
+  - [ ] `bitor`
+  - [ ] `bitor_assign`
+  - [ ] `bits`
+  - [ ] `bitxor`
+  - [ ] `bitxor_assign`
+  - [ ] `click`
+  - [ ] `click_and_drag`
+  - [ ] `clone`
+  - [ ] `complement`
+  - [ ] `contains`
+  - [ ] `difference`
+  - [ ] `drag`
+  - [ ] `empty`
+  - [ ] `eq`
+  - [ ] `extend`
+  - [ ] `fmt`
+  - [ ] `focusable_noninteractive`
+  - [ ] `from_bits`
+  - [ ] `from_bits_retain`
+  - [ ] `from_bits_truncate`
+  - [ ] `from_iter`
+  - [ ] `from_name`
+  - [ ] `hover`
+  - [ ] `insert`
+  - [ ] `interactive`
+  - [ ] `intersection`
+  - [ ] `intersects`
+  - [ ] `into_iter`
+  - [ ] `is_all`
+  - [ ] `is_empty`
+  - [ ] `is_focusable`
+  - [ ] `iter`
+  - [ ] `iter_names`
+  - [ ] `not`
+  - [ ] `remove`
+  - [ ] `senses_click`
+  - [ ] `senses_drag`
+  - [ ] `set`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `symmetric_difference`
+  - [ ] `toggle`
+  - [ ] `union`
+- [ ] `egui::SizeHint` — Enum — 8 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `scale_by`
+- [ ] `egui::Spacing` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `icon_rectangles`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::Style` — Struct — 16 methods
+  - [ ] `button_style`
+  - [ ] `checkbox_style`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `interact`
+  - [ ] `interact_selectable`
+  - [ ] `label_style`
+  - [ ] `noninteractive`
+  - [ ] `separator_style`
+  - [ ] `serialize`
+  - [ ] `text_styles`
+  - [ ] `ui`
+  - [ ] `widget_style`
+- [ ] `egui::SurrenderFocusOn` — Enum — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::TextStyle` — Enum — 9 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `resolve`
+  - [ ] `serialize`
+- [ ] `egui::Theme` — Enum — 9 methods
+  - [ ] `clone`
+  - [ ] `default_style`
+  - [ ] `default_visuals`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_dark_mode`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `egui::ThemePreference` — Enum — 9 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `radio_buttons`
+  - [ ] `serialize`
+- [ ] `egui::UiBuilder` — Struct — 18 methods
+  - [ ] `accessibility_parent`
+  - [ ] `classes`
+  - [ ] `classes_mut`
+  - [ ] `clone`
+  - [ ] `closable`
+  - [ ] `default`
+  - [ ] `disabled`
+  - [ ] `id`
+  - [ ] `id_salt`
+  - [ ] `invisible`
+  - [ ] `layer_id`
+  - [ ] `layout`
+  - [ ] `max_rect`
+  - [ ] `new`
+  - [ ] `sense`
+  - [ ] `sizing_pass`
+  - [ ] `style`
+  - [ ] `ui_stack_info`
+- [ ] `egui::UserAttentionType` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::UserData` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `serialize`
+- [ ] `egui::Visuals` — Struct — 19 methods
+  - [ ] `clone`
+  - [ ] `dark`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `disable`
+  - [ ] `disabled_alpha`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `gray_out`
+  - [ ] `light`
+  - [ ] `noninteractive`
+  - [ ] `serialize`
+  - [ ] `strong_text_color`
+  - [ ] `text_color`
+  - [ ] `text_edit_bg_color`
+  - [ ] `ui`
+  - [ ] `weak_text_color`
+  - [ ] `window_fill`
+  - [ ] `window_stroke`
+- [ ] `egui::WidgetInfo` — Struct — 13 methods
+  - [ ] `clone`
+  - [ ] `description`
+  - [ ] `deserialize`
+  - [ ] `drag_value`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `labeled`
+  - [ ] `new`
+  - [ ] `selected`
+  - [ ] `serialize`
+  - [ ] `slider`
+  - [ ] `text_edit`
+  - [ ] `text_selection_changed`
+- [ ] `egui::WidgetRect` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `transform`
+- [ ] `egui::WidgetRects` — Struct — 13 methods
+  - [ ] `clear`
+  - [ ] `clone`
+  - [ ] `contains`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `get`
+  - [ ] `get_layer`
+  - [ ] `info`
+  - [ ] `insert`
+  - [ ] `layer_ids`
+  - [ ] `layers`
+  - [ ] `order`
+  - [ ] `set_info`
+- [ ] `egui::WidgetText` — Enum — 24 methods
+  - [ ] `background_color`
+  - [ ] `clone`
+  - [ ] `code`
+  - [ ] `color`
+  - [ ] `default`
+  - [ ] `fallback_text_style`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `heading`
+  - [ ] `into_galley`
+  - [ ] `into_galley_impl`
+  - [ ] `into_layout_job`
+  - [ ] `is_empty`
+  - [ ] `italics`
+  - [ ] `monospace`
+  - [ ] `raised`
+  - [ ] `small`
+  - [ ] `small_raised`
+  - [ ] `strikethrough`
+  - [ ] `strong`
+  - [ ] `text`
+  - [ ] `text_style`
+  - [ ] `underline`
+  - [ ] `weak`
+- [ ] `egui::cache::CacheStorage` — Struct — 5 methods
+  - [ ] `cache`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `update`
+- [ ] `egui::cache::FrameCache` — Struct — 6 methods
+  - [ ] `default`
+  - [ ] `evict_cache`
+  - [ ] `get`
+  - [ ] `len`
+  - [ ] `new`
+  - [ ] `update`
+- [ ] `egui::cache::FramePublisher` — Struct — 7 methods
+  - [ ] `default`
+  - [ ] `evict_cache`
+  - [ ] `get`
+  - [ ] `len`
+  - [ ] `new`
+  - [ ] `set`
+  - [ ] `update`
+- [ ] `egui::containers::Area` — Struct — 28 methods
+  - [ ] `anchor`
+  - [ ] `clone`
+  - [ ] `constrain`
+  - [ ] `constrain_to`
+  - [ ] `current_pos`
+  - [ ] `default_height`
+  - [ ] `default_pos`
+  - [ ] `default_size`
+  - [ ] `default_width`
+  - [ ] `enabled`
+  - [ ] `fade_in`
+  - [ ] `fixed_pos`
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `info`
+  - [ ] `interactable`
+  - [ ] `is_enabled`
+  - [ ] `is_movable`
+  - [ ] `kind`
+  - [ ] `layer`
+  - [ ] `layout`
+  - [ ] `movable`
+  - [ ] `new`
+  - [ ] `order`
+  - [ ] `pivot`
+  - [ ] `sense`
+  - [ ] `show`
+  - [ ] `sizing_pass`
+- [ ] `egui::containers::AreaState` — Struct — 9 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `fmt`
+  - [ ] `left_top_pos`
+  - [ ] `load`
+  - [ ] `rect`
+  - [ ] `serialize`
+  - [ ] `set_left_top_pos`
+- [ ] `egui::containers::ClosableTag` — Struct — 4 methods
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `set_close`
+  - [ ] `should_close`
+- [ ] `egui::containers::CollapsingHeader` — Struct — 9 methods
+  - [ ] `default_open`
+  - [ ] `enabled`
+  - [ ] `icon`
+  - [ ] `id_salt`
+  - [ ] `new`
+  - [ ] `open`
+  - [ ] `show`
+  - [ ] `show_background`
+  - [ ] `show_unindented`
+- [ ] `egui::containers::CollapsingResponse` — Struct — 2 methods
+  - [ ] `fully_closed`
+  - [ ] `fully_open`
+- [ ] `egui::containers::DragPanButtons` — Struct — 39 methods
+  - [ ] `all`
+  - [ ] `all_named`
+  - [ ] `bitand`
+  - [ ] `bitand_assign`
+  - [ ] `bitor`
+  - [ ] `bitor_assign`
+  - [ ] `bits`
+  - [ ] `bitxor`
+  - [ ] `bitxor_assign`
+  - [ ] `clone`
+  - [ ] `complement`
+  - [ ] `contains`
+  - [ ] `default`
+  - [ ] `difference`
+  - [ ] `empty`
+  - [ ] `eq`
+  - [ ] `extend`
+  - [ ] `fmt`
+  - [ ] `from_bits`
+  - [ ] `from_bits_retain`
+  - [ ] `from_bits_truncate`
+  - [ ] `from_iter`
+  - [ ] `from_name`
+  - [ ] `insert`
+  - [ ] `intersection`
+  - [ ] `intersects`
+  - [ ] `into_iter`
+  - [ ] `is_all`
+  - [ ] `is_empty`
+  - [ ] `iter`
+  - [ ] `iter_names`
+  - [ ] `not`
+  - [ ] `remove`
+  - [ ] `set`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `symmetric_difference`
+  - [ ] `toggle`
+  - [ ] `union`
+- [ ] `egui::containers::Frame` — Struct — 30 methods
+  - [ ] `begin`
+  - [ ] `canvas`
+  - [ ] `central_panel`
+  - [ ] `clone`
+  - [ ] `corner_radius`
+  - [ ] `dark_canvas`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fill`
+  - [ ] `fill_rect`
+  - [ ] `fmt`
+  - [ ] `group`
+  - [ ] `inner_margin`
+  - [ ] `menu`
+  - [ ] `multiply_with_opacity`
+  - [ ] `new`
+  - [ ] `outer_margin`
+  - [ ] `outer_rect`
+  - [ ] `paint`
+  - [ ] `popup`
+  - [ ] `serialize`
+  - [ ] `shadow`
+  - [ ] `show`
+  - [ ] `show_dyn`
+  - [ ] `side_top_panel`
+  - [ ] `stroke`
+  - [ ] `total_margin`
+  - [ ] `widget_rect`
+  - [ ] `window`
+- [ ] `egui::containers::Modal` — Struct — 6 methods
+  - [ ] `area`
+  - [ ] `backdrop_color`
+  - [ ] `default_area`
+  - [ ] `frame`
+  - [ ] `new`
+  - [ ] `show`
+- [ ] `egui::containers::ModalResponse` — Struct — 1 methods
+  - [ ] `should_close`
+- [ ] `egui::containers::Resize` — Struct — 20 methods
+  - [ ] `auto_sized`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `default_height`
+  - [ ] `default_size`
+  - [ ] `default_width`
+  - [ ] `fixed_size`
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `id_salt`
+  - [ ] `is_resizable`
+  - [ ] `max_height`
+  - [ ] `max_size`
+  - [ ] `max_width`
+  - [ ] `min_height`
+  - [ ] `min_size`
+  - [ ] `min_width`
+  - [ ] `resizable`
+  - [ ] `show`
+  - [ ] `with_stroke`
+- [ ] `egui::containers::Scene` — Struct — 10 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `drag_pan_buttons`
+  - [ ] `fmt`
+  - [ ] `max_inner_size`
+  - [ ] `new`
+  - [ ] `register_pan_and_zoom`
+  - [ ] `sense`
+  - [ ] `show`
+  - [ ] `zoom_range`
+- [ ] `egui::containers::ScrollArea` — Struct — 32 methods
+  - [ ] `animated`
+  - [ ] `auto_shrink`
+  - [ ] `both`
+  - [ ] `clone`
+  - [ ] `content_margin`
+  - [ ] `fmt`
+  - [ ] `horizontal`
+  - [ ] `horizontal_scroll_offset`
+  - [ ] `hscroll`
+  - [ ] `id_salt`
+  - [ ] `max_height`
+  - [ ] `max_width`
+  - [ ] `min_scrolled_height`
+  - [ ] `min_scrolled_width`
+  - [ ] `neither`
+  - [ ] `new`
+  - [ ] `on_drag_cursor`
+  - [ ] `on_hover_cursor`
+  - [ ] `scroll`
+  - [ ] `scroll_bar_rect`
+  - [ ] `scroll_bar_visibility`
+  - [ ] `scroll_offset`
+  - [ ] `scroll_source`
+  - [ ] `show`
+  - [ ] `show_rows`
+  - [ ] `show_viewport`
+  - [ ] `stick_to_bottom`
+  - [ ] `stick_to_right`
+  - [ ] `vertical`
+  - [ ] `vertical_scroll_offset`
+  - [ ] `vscroll`
+  - [ ] `wheel_scroll_multiplier`
+- [ ] `egui::containers::Sides` — Struct — 13 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `extend`
+  - [ ] `fmt`
+  - [ ] `height`
+  - [ ] `new`
+  - [ ] `show`
+  - [ ] `shrink_left`
+  - [ ] `shrink_right`
+  - [ ] `spacing`
+  - [ ] `truncate`
+  - [ ] `wrap`
+  - [ ] `wrap_mode`
+- [ ] `egui::containers::Window` — Struct — 44 methods
+  - [ ] `anchor`
+  - [ ] `auto_sized`
+  - [ ] `collapsible`
+  - [ ] `constrain`
+  - [ ] `constrain_to`
+  - [ ] `current_pos`
+  - [ ] `default_height`
+  - [ ] `default_open`
+  - [ ] `default_pos`
+  - [ ] `default_rect`
+  - [ ] `default_size`
+  - [ ] `default_width`
+  - [ ] `drag_area`
+  - [ ] `drag_to_scroll`
+  - [ ] `enabled`
+  - [ ] `fade_in`
+  - [ ] `fade_out`
+  - [ ] `fixed_pos`
+  - [ ] `fixed_rect`
+  - [ ] `fixed_size`
+  - [ ] `frame`
+  - [ ] `from_viewport`
+  - [ ] `hscroll`
+  - [ ] `id`
+  - [ ] `interactable`
+  - [ ] `max_height`
+  - [ ] `max_size`
+  - [ ] `max_width`
+  - [ ] `min_height`
+  - [ ] `min_size`
+  - [ ] `min_width`
+  - [ ] `movable`
+  - [ ] `mutate`
+  - [ ] `new`
+  - [ ] `open`
+  - [ ] `order`
+  - [ ] `pivot`
+  - [ ] `resizable`
+  - [ ] `resize`
+  - [ ] `scroll`
+  - [ ] `scroll_bar_visibility`
+  - [ ] `show`
+  - [ ] `title_bar`
+  - [ ] `vscroll`
+- [ ] `egui::containers::WindowDrag` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::containers::collapsing_header::CollapsingState` — Struct — 15 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `id`
+  - [ ] `is_open`
+  - [ ] `load`
+  - [ ] `load_with_default_open`
+  - [ ] `openness`
+  - [ ] `remove`
+  - [ ] `set_open`
+  - [ ] `show_body_indented`
+  - [ ] `show_body_unindented`
+  - [ ] `show_header`
+  - [ ] `show_toggle_button`
+  - [ ] `store`
+  - [ ] `toggle`
+- [ ] `egui::containers::collapsing_header::HeaderResponse` — Struct — 5 methods
+  - [ ] `body`
+  - [ ] `body_unindented`
+  - [ ] `is_open`
+  - [ ] `set_open`
+  - [ ] `toggle`
+- [ ] `egui::containers::frame::Prepared` — Struct — 3 methods
+  - [ ] `allocate_space`
+  - [ ] `end`
+  - [ ] `paint`
+- [ ] `egui::containers::menu::MenuButton` — Struct — 4 methods
+  - [ ] `config`
+  - [ ] `from_button`
+  - [ ] `new`
+  - [ ] `ui`
+- [ ] `egui::containers::menu::MenuConfig` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `close_behavior`
+  - [ ] `default`
+  - [ ] `find`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `style`
+- [ ] `egui::containers::menu::MenuState` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `from_id`
+  - [ ] `from_ui`
+  - [ ] `is_deepest_open_sub_menu`
+  - [ ] `mark_shown`
+- [ ] `egui::containers::menu::SubMenu` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `config`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `id_from_widget_id`
+  - [ ] `new`
+  - [ ] `show`
+- [ ] `egui::containers::menu::SubMenuButton` — Struct — 4 methods
+  - [ ] `config`
+  - [ ] `from_button`
+  - [ ] `new`
+  - [ ] `ui`
+- [ ] `egui::containers::panel::CentralPanel` — Struct — 6 methods
+  - [ ] `default`
+  - [ ] `default_margins`
+  - [ ] `frame`
+  - [ ] `no_frame`
+  - [ ] `show`
+  - [ ] `show_inside`
+- [ ] `egui::containers::panel::Panel` — Struct — 18 methods
+  - [ ] `bottom`
+  - [ ] `default_size`
+  - [ ] `exact_size`
+  - [ ] `frame`
+  - [ ] `left`
+  - [ ] `max_size`
+  - [ ] `min_size`
+  - [ ] `resizable`
+  - [ ] `right`
+  - [ ] `show`
+  - [ ] `show_animated_between_inside`
+  - [ ] `show_animated_inside`
+  - [ ] `show_collapsible`
+  - [ ] `show_inside`
+  - [ ] `show_separator_line`
+  - [ ] `show_switched`
+  - [ ] `size_range`
+  - [ ] `top`
+- [ ] `egui::containers::panel::PanelState` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `fmt`
+  - [ ] `load`
+  - [ ] `serialize`
+  - [ ] `size`
+- [ ] `egui::containers::scroll_area::DragScroll` — Enum — 8 methods
+  - [ ] `bitor`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `enabled`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
 - [ ] `egui::containers::scroll_area::ScrollAreaOutput` — Struct
-- [ ] `egui::containers::scroll_area::ScrollBarVisibility` — Enum
-- [ ] `egui::containers::scroll_area::ScrollSource` — Struct
-- [ ] `egui::containers::scroll_area::State` — Struct
-- [ ] `egui::debug_text::DebugTextPlugin` — Struct
-- [ ] `egui::layers::GraphicLayers` — Struct
-- [ ] `egui::layers::PaintList` — Struct
-- [ ] `egui::layers::ShapeIdx` — Struct
-- [ ] `egui::load::Bytes` — Enum
-- [ ] `egui::load::BytesPoll` — Enum
-- [ ] `egui::load::DefaultBytesLoader` — Struct
-- [ ] `egui::load::DefaultTextureLoader` — Struct
-- [ ] `egui::load::ImagePoll` — Enum
-- [ ] `egui::load::LoadError` — Enum
-- [ ] `egui::load::Loaders` — Struct
-- [ ] `egui::load::SizedTexture` — Struct
-- [ ] `egui::load::TexturePoll` — Enum
-- [ ] `egui::os::OperatingSystem` — Enum
-- [ ] `egui::plugin::TypedPluginGuard` — Struct
-- [ ] `egui::plugin::TypedPluginHandle` — Struct
-- [ ] `egui::style::DebugOptions` — Struct
-- [ ] `egui::style::HandleShape` — Enum
-- [ ] `egui::style::ImeComposition` — Struct
-- [ ] `egui::style::Interaction` — Struct
-- [ ] `egui::style::NumberFormatter` — Struct
-- [ ] `egui::style::NumericColorSpace` — Enum
-- [ ] `egui::style::ScrollAnimation` — Struct
-- [ ] `egui::style::ScrollFadeStyle` — Struct
-- [ ] `egui::style::ScrollStyle` — Struct
-- [ ] `egui::style::Selection` — Struct
-- [ ] `egui::style::StyleModifier` — Struct
-- [ ] `egui::style::TextCursorStyle` — Struct
-- [ ] `egui::style::WidgetVisuals` — Struct
-- [ ] `egui::style::Widgets` — Struct
-- [ ] `egui::text::CCursorRange` — Struct
-- [ ] `egui::text_selection::LabelSelectionState` — Struct
-- [ ] `egui::text_selection::TextCursorState` — Struct
-- [ ] `egui::text_selection::visuals::RowVertexIndices` — Struct
-- [ ] `egui::util::IdTypeMap` — Struct
-- [ ] `egui::util::id_type_map::RawKey` — Struct
-- [ ] `egui::util::id_type_map::TypeId` — Struct
-- [ ] `egui::util::undoer::Settings` — Struct
-- [ ] `egui::util::undoer::Undoer` — Struct
-- [ ] `egui::viewport::CursorGrab` — Enum
-- [ ] `egui::viewport::IMEPurpose` — Enum
-- [ ] `egui::viewport::IconData` — Struct
+- [ ] `egui::containers::scroll_area::ScrollBarVisibility` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::containers::scroll_area::ScrollSource` — Struct — 13 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `any`
+  - [ ] `bitor`
+  - [ ] `bitor_assign`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `is_all`
+  - [ ] `is_none`
+  - [ ] `serialize`
+- [ ] `egui::containers::scroll_area::State` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `fmt`
+  - [ ] `load`
+  - [ ] `serialize`
+  - [ ] `store`
+  - [ ] `velocity`
+- [ ] `egui::debug_text::DebugTextPlugin` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `debug_name`
+  - [ ] `default`
+  - [ ] `on_end_pass`
+- [ ] `egui::layers::GraphicLayers` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `drain`
+  - [ ] `entry`
+  - [ ] `get`
+  - [ ] `get_mut`
+- [ ] `egui::layers::PaintList` — Struct — 12 methods
+  - [ ] `add`
+  - [ ] `all_entries`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `extend`
+  - [ ] `is_empty`
+  - [ ] `mutate_shape`
+  - [ ] `next_idx`
+  - [ ] `reset_shape`
+  - [ ] `set`
+  - [ ] `transform`
+  - [ ] `transform_range`
+- [ ] `egui::layers::ShapeIdx` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `egui::load::Bytes` — Enum — 5 methods
+  - [ ] `as_ref`
+  - [ ] `clone`
+  - [ ] `deref`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `egui::load::BytesPoll` — Enum — 1 methods
+  - [ ] `clone`
+- [ ] `egui::load::DefaultBytesLoader` — Struct — 7 methods
+  - [ ] `byte_size`
+  - [ ] `default`
+  - [ ] `forget`
+  - [ ] `forget_all`
+  - [ ] `id`
+  - [ ] `insert`
+  - [ ] `load`
+- [ ] `egui::load::DefaultTextureLoader` — Struct — 7 methods
+  - [ ] `byte_size`
+  - [ ] `default`
+  - [ ] `end_pass`
+  - [ ] `forget`
+  - [ ] `forget_all`
+  - [ ] `id`
+  - [ ] `load`
+- [ ] `egui::load::ImagePoll` — Enum — 1 methods
+  - [ ] `clone`
+- [ ] `egui::load::LoadError` — Enum — 4 methods
+  - [ ] `byte_size`
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `egui::load::Loaders` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `end_pass`
+- [ ] `egui::load::SizedTexture` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_handle`
+  - [ ] `new`
+- [ ] `egui::load::TexturePoll` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `is_pending`
+  - [ ] `is_ready`
+  - [ ] `size`
+  - [ ] `texture_id`
+- [ ] `egui::os::OperatingSystem` — Enum — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_target_os`
+  - [ ] `from_user_agent`
+  - [ ] `hash`
+  - [ ] `is_mac`
+- [ ] `egui::plugin::TypedPluginGuard` — Struct — 2 methods
+  - [ ] `deref`
+  - [ ] `deref_mut`
+- [ ] `egui::plugin::TypedPluginHandle` — Struct — 1 methods
+  - [ ] `lock`
+- [ ] `egui::style::DebugOptions` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::style::HandleShape` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::style::ImeComposition` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::style::Interaction` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::style::NumberFormatter` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `format`
+  - [ ] `new`
+- [ ] `egui::style::NumericColorSpace` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `toggle_button_ui`
+- [ ] `egui::style::ScrollAnimation` — Struct — 10 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `duration`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `none`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::style::ScrollFadeStyle` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::style::ScrollStyle` — Struct — 12 methods
+  - [ ] `allocated_width`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `details_ui`
+  - [ ] `eq`
+  - [ ] `floating`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `solid`
+  - [ ] `thin`
+  - [ ] `ui`
+- [ ] `egui::style::Selection` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `ui`
+- [ ] `egui::style::StyleModifier` — Struct — 6 methods
+  - [ ] `apply`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `new`
+- [ ] `egui::style::TextCursorStyle` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::style::WidgetVisuals` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+  - [ ] `text_color`
+  - [ ] `ui`
+- [ ] `egui::style::Widgets` — Struct — 11 methods
+  - [ ] `clone`
+  - [ ] `dark`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `light`
+  - [ ] `serialize`
+  - [ ] `state`
+  - [ ] `style`
+  - [ ] `ui`
+- [ ] `egui::text::CCursorRange` — Struct — 18 methods
+  - [ ] `as_sorted_char_range`
+  - [ ] `clone`
+  - [ ] `contains`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `is_empty`
+  - [ ] `is_sorted`
+  - [ ] `on_event`
+  - [ ] `on_key_press`
+  - [ ] `one`
+  - [ ] `select_all`
+  - [ ] `serialize`
+  - [ ] `single`
+  - [ ] `slice_str`
+  - [ ] `sorted_cursors`
+  - [ ] `two`
+- [ ] `egui::text_selection::LabelSelectionState` — Struct — 9 methods
+  - [ ] `clear_selection`
+  - [ ] `clone`
+  - [ ] `debug_name`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `has_selection`
+  - [ ] `label_text_selection`
+  - [ ] `on_begin_pass`
+  - [ ] `on_end_pass`
+- [ ] `egui::text_selection::TextCursorState` — Struct — 11 methods
+  - [ ] `char_range`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `is_empty`
+  - [ ] `pointer_interaction`
+  - [ ] `range`
+  - [ ] `serialize`
+  - [ ] `set_char_range`
+- [ ] `egui::text_selection::visuals::RowVertexIndices` — Struct — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `egui::util::IdTypeMap` — Struct — 27 methods
+  - [ ] `clear`
+  - [ ] `clone`
+  - [ ] `count`
+  - [ ] `count_serialized`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `get_persisted`
+  - [ ] `get_persisted_mut_or`
+  - [ ] `get_persisted_mut_or_default`
+  - [ ] `get_persisted_mut_or_insert_with`
+  - [ ] `get_temp`
+  - [ ] `get_temp_mut_or`
+  - [ ] `get_temp_mut_or_default`
+  - [ ] `get_temp_mut_or_insert_with`
+  - [ ] `get_temp_raw`
+  - [ ] `get_temp_raw_mut`
+  - [ ] `insert_persisted`
+  - [ ] `insert_temp`
+  - [ ] `is_empty`
+  - [ ] `len`
+  - [ ] `max_bytes_per_type`
+  - [ ] `remove`
+  - [ ] `remove_by_type`
+  - [ ] `remove_temp`
+  - [ ] `remove_temp_raw`
+  - [ ] `set_max_bytes_per_type`
+  - [ ] `temp_keys`
+- [ ] `egui::util::id_type_map::RawKey` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+- [ ] `egui::util::id_type_map::TypeId` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `of`
+- [ ] `egui::util::undoer::Settings` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::util::undoer::Undoer` — Struct — 13 methods
+  - [ ] `add_undo`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `feed_state`
+  - [ ] `fmt`
+  - [ ] `has_redo`
+  - [ ] `has_undo`
+  - [ ] `is_in_flux`
+  - [ ] `redo`
+  - [ ] `serialize`
+  - [ ] `undo`
+  - [ ] `with_settings`
+- [ ] `egui::viewport::CursorGrab` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::viewport::IMEPurpose` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::viewport::IconData` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `is_empty`
+  - [ ] `serialize`
 - [ ] `egui::viewport::ImmediateViewport` — Struct
-- [ ] `egui::viewport::ResizeDirection` — Enum
-- [ ] `egui::viewport::SystemTheme` — Enum
-- [ ] `egui::viewport::ViewportBuilder` — Struct
-- [ ] `egui::viewport::ViewportClass` — Enum
-- [ ] `egui::viewport::ViewportCommand` — Enum
-- [ ] `egui::viewport::ViewportId` — Struct
-- [ ] `egui::viewport::ViewportIdPair` — Struct
-- [ ] `egui::viewport::ViewportOutput` — Struct
-- [ ] `egui::viewport::WindowLevel` — Enum
-- [ ] `egui::viewport::X11WindowType` — Enum
+- [ ] `egui::viewport::ResizeDirection` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::viewport::SystemTheme` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::viewport::ViewportBuilder` — Struct — 37 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `patch`
+  - [ ] `with_active`
+  - [ ] `with_always_on_top`
+  - [ ] `with_app_id`
+  - [ ] `with_clamp_size_to_monitor_size`
+  - [ ] `with_close_button`
+  - [ ] `with_decorations`
+  - [ ] `with_drag_and_drop`
+  - [ ] `with_fullscreen`
+  - [ ] `with_fullsize_content_view`
+  - [ ] `with_has_shadow`
+  - [ ] `with_icon`
+  - [ ] `with_inner_size`
+  - [ ] `with_max_inner_size`
+  - [ ] `with_maximize_button`
+  - [ ] `with_maximized`
+  - [ ] `with_min_inner_size`
+  - [ ] `with_minimize_button`
+  - [ ] `with_monitor`
+  - [ ] `with_mouse_passthrough`
+  - [ ] `with_movable_by_background`
+  - [ ] `with_override_redirect`
+  - [ ] `with_position`
+  - [ ] `with_resizable`
+  - [ ] `with_taskbar`
+  - [ ] `with_title`
+  - [ ] `with_title_shown`
+  - [ ] `with_titlebar_buttons_shown`
+  - [ ] `with_titlebar_shown`
+  - [ ] `with_transparent`
+  - [ ] `with_visible`
+  - [ ] `with_window_level`
+  - [ ] `with_window_type`
+- [ ] `egui::viewport::ViewportClass` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `egui::viewport::ViewportCommand` — Enum — 7 methods
+  - [ ] `center_on_screen`
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `requires_parent_repaint`
+  - [ ] `serialize`
+- [ ] `egui::viewport::ViewportId` — Struct — 10 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_hash_of`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `egui::viewport::ViewportIdPair` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_self_and_parent`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `egui::viewport::ViewportOutput` — Struct — 2 methods
+  - [ ] `append`
+  - [ ] `clone`
+- [ ] `egui::viewport::WindowLevel` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::viewport::X11WindowType` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `serialize`
 - [ ] `egui::widget_style::ButtonStyle` — Struct
 - [ ] `egui::widget_style::CheckboxStyle` — Struct
-- [ ] `egui::widget_style::Classes` — Struct
+- [ ] `egui::widget_style::Classes` — Struct — 5 methods
+  - [ ] `classes`
+  - [ ] `classes_mut`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
 - [ ] `egui::widget_style::LabelStyle` — Struct
 - [ ] `egui::widget_style::SeparatorStyle` — Struct
 - [ ] `egui::widget_style::TextVisuals` — Struct
 - [ ] `egui::widget_style::WidgetStyle` — Struct
-- [ ] `egui::widgets::Button` — Struct
-- [ ] `egui::widgets::Checkbox` — Struct
-- [ ] `egui::widgets::DragValue` — Struct
-- [ ] `egui::widgets::FrameDurations` — Struct
-- [ ] `egui::widgets::Hyperlink` — Struct
-- [ ] `egui::widgets::Image` — Struct
-- [ ] `egui::widgets::ImageFit` — Enum
-- [ ] `egui::widgets::ImageOptions` — Struct
-- [ ] `egui::widgets::ImageSize` — Struct
-- [ ] `egui::widgets::ImageSource` — Enum
-- [ ] `egui::widgets::Label` — Struct
-- [ ] `egui::widgets::Link` — Struct
-- [ ] `egui::widgets::ProgressBar` — Struct
-- [ ] `egui::widgets::RadioButton` — Struct
-- [ ] `egui::widgets::Separator` — Struct
-- [ ] `egui::widgets::Slider` — Struct
-- [ ] `egui::widgets::SliderClamping` — Enum
-- [ ] `egui::widgets::SliderOrientation` — Enum
-- [ ] `egui::widgets::Spinner` — Struct
-- [ ] `egui::widgets::TextEdit` — Struct
-- [ ] `egui::widgets::color_picker::Alpha` — Enum
+- [ ] `egui::widgets::Button` — Struct — 27 methods
+  - [ ] `atom_ui`
+  - [ ] `atoms`
+  - [ ] `classes`
+  - [ ] `classes_mut`
+  - [ ] `corner_radius`
+  - [ ] `fill`
+  - [ ] `frame`
+  - [ ] `frame_when_inactive`
+  - [ ] `gap`
+  - [ ] `image`
+  - [ ] `image_and_text`
+  - [ ] `image_tint_follows_text_color`
+  - [ ] `left_text`
+  - [ ] `min_size`
+  - [ ] `new`
+  - [ ] `opt_image_and_text`
+  - [ ] `right_text`
+  - [ ] `selectable`
+  - [ ] `selected`
+  - [ ] `sense`
+  - [ ] `shortcut_text`
+  - [ ] `small`
+  - [ ] `stroke`
+  - [ ] `truncate`
+  - [ ] `ui`
+  - [ ] `wrap`
+  - [ ] `wrap_mode`
+- [ ] `egui::widgets::Checkbox` — Struct — 7 methods
+  - [ ] `atoms`
+  - [ ] `classes`
+  - [ ] `classes_mut`
+  - [ ] `indeterminate`
+  - [ ] `new`
+  - [ ] `ui`
+  - [ ] `without_text`
+- [ ] `egui::widgets::DragValue` — Struct — 19 methods
+  - [ ] `atoms`
+  - [ ] `binary`
+  - [ ] `clamp_existing_to_range`
+  - [ ] `custom_formatter`
+  - [ ] `custom_parser`
+  - [ ] `fixed_decimals`
+  - [ ] `from_get_set`
+  - [ ] `hexadecimal`
+  - [ ] `max_decimals`
+  - [ ] `max_decimals_opt`
+  - [ ] `min_decimals`
+  - [ ] `new`
+  - [ ] `octal`
+  - [ ] `prefix`
+  - [ ] `range`
+  - [ ] `speed`
+  - [ ] `suffix`
+  - [ ] `ui`
+  - [ ] `update_while_editing`
+- [ ] `egui::widgets::FrameDurations` — Struct — 7 methods
+  - [ ] `all`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+- [ ] `egui::widgets::Hyperlink` — Struct — 4 methods
+  - [ ] `from_label_and_url`
+  - [ ] `new`
+  - [ ] `open_in_new_tab`
+  - [ ] `ui`
+- [ ] `egui::widgets::Image` — Struct — 33 methods
+  - [ ] `alt_text`
+  - [ ] `bg_fill`
+  - [ ] `calc_size`
+  - [ ] `clone`
+  - [ ] `corner_radius`
+  - [ ] `fit_to_exact_size`
+  - [ ] `fit_to_fraction`
+  - [ ] `fit_to_original_size`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_bytes`
+  - [ ] `from_texture`
+  - [ ] `from_uri`
+  - [ ] `image_options`
+  - [ ] `load_and_calc_size`
+  - [ ] `load_for_size`
+  - [ ] `maintain_aspect_ratio`
+  - [ ] `max_height`
+  - [ ] `max_size`
+  - [ ] `max_width`
+  - [ ] `new`
+  - [ ] `paint_at`
+  - [ ] `rotate`
+  - [ ] `sense`
+  - [ ] `show_loading_spinner`
+  - [ ] `shrink_to_fit`
+  - [ ] `size`
+  - [ ] `source`
+  - [ ] `texture_options`
+  - [ ] `tint`
+  - [ ] `ui`
+  - [ ] `uri`
+  - [ ] `uv`
+- [ ] `egui::widgets::ImageFit` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `fmt`
+  - [ ] `resolve`
+  - [ ] `serialize`
+- [ ] `egui::widgets::ImageOptions` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `egui::widgets::ImageSize` — Struct — 5 methods
+  - [ ] `calc_size`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `hint`
+- [ ] `egui::widgets::ImageSource` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `load`
+  - [ ] `texture_size`
+  - [ ] `uri`
+- [ ] `egui::widgets::Label` — Struct — 12 methods
+  - [ ] `extend`
+  - [ ] `halign`
+  - [ ] `layout_in_ui`
+  - [ ] `new`
+  - [ ] `selectable`
+  - [ ] `sense`
+  - [ ] `show_tooltip_when_elided`
+  - [ ] `text`
+  - [ ] `truncate`
+  - [ ] `ui`
+  - [ ] `wrap`
+  - [ ] `wrap_mode`
+- [ ] `egui::widgets::Link` — Struct — 2 methods
+  - [ ] `new`
+  - [ ] `ui`
+- [ ] `egui::widgets::ProgressBar` — Struct — 9 methods
+  - [ ] `animate`
+  - [ ] `corner_radius`
+  - [ ] `desired_height`
+  - [ ] `desired_width`
+  - [ ] `fill`
+  - [ ] `new`
+  - [ ] `show_percentage`
+  - [ ] `text`
+  - [ ] `ui`
+- [ ] `egui::widgets::RadioButton` — Struct — 3 methods
+  - [ ] `atoms`
+  - [ ] `new`
+  - [ ] `ui`
+- [ ] `egui::widgets::Separator` — Struct — 9 methods
+  - [ ] `classes`
+  - [ ] `classes_mut`
+  - [ ] `default`
+  - [ ] `grow`
+  - [ ] `horizontal`
+  - [ ] `shrink`
+  - [ ] `spacing`
+  - [ ] `ui`
+  - [ ] `vertical`
+- [ ] `egui::widgets::Slider` — Struct — 30 methods
+  - [ ] `binary`
+  - [ ] `clamping`
+  - [ ] `custom_formatter`
+  - [ ] `custom_parser`
+  - [ ] `drag_value_speed`
+  - [ ] `fixed_decimals`
+  - [ ] `from_get_set`
+  - [ ] `handle_shape`
+  - [ ] `hexadecimal`
+  - [ ] `integer`
+  - [ ] `largest_finite`
+  - [ ] `logarithmic`
+  - [ ] `max_decimals`
+  - [ ] `max_decimals_opt`
+  - [ ] `min_decimals`
+  - [ ] `new`
+  - [ ] `octal`
+  - [ ] `orientation`
+  - [ ] `prefix`
+  - [ ] `show_value`
+  - [ ] `smallest_positive`
+  - [ ] `smart_aim`
+  - [ ] `step_by`
+  - [ ] `suffix`
+  - [ ] `text`
+  - [ ] `text_color`
+  - [ ] `trailing_fill`
+  - [ ] `ui`
+  - [ ] `update_while_editing`
+  - [ ] `vertical`
+- [ ] `egui::widgets::SliderClamping` — Enum — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `egui::widgets::SliderOrientation` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `serialize`
+- [ ] `egui::widgets::Spinner` — Struct — 6 methods
+  - [ ] `color`
+  - [ ] `default`
+  - [ ] `new`
+  - [ ] `paint_at`
+  - [ ] `size`
+  - [ ] `ui`
+- [ ] `egui::widgets::TextEdit` — Struct — 32 methods
+  - [ ] `background_color`
+  - [ ] `char_limit`
+  - [ ] `clip_text`
+  - [ ] `code_editor`
+  - [ ] `cursor_at_end`
+  - [ ] `desired_rows`
+  - [ ] `desired_width`
+  - [ ] `font`
+  - [ ] `frame`
+  - [ ] `hint_text`
+  - [ ] `horizontal_align`
+  - [ ] `id`
+  - [ ] `id_salt`
+  - [ ] `id_source`
+  - [ ] `interactive`
+  - [ ] `layouter`
+  - [ ] `load_state`
+  - [ ] `lock_focus`
+  - [ ] `margin`
+  - [ ] `min_size`
+  - [ ] `multiline`
+  - [ ] `password`
+  - [ ] `prefix`
+  - [ ] `return_key`
+  - [ ] `show`
+  - [ ] `singleline`
+  - [ ] `store_state`
+  - [ ] `suffix`
+  - [ ] `text_color`
+  - [ ] `text_color_opt`
+  - [ ] `ui`
+  - [ ] `vertical_align`
+- [ ] `egui::widgets::color_picker::Alpha` — Enum — 2 methods
+  - [ ] `clone`
+  - [ ] `eq`
 - [ ] `egui::widgets::text_edit::TextEditOutput` — Struct
-- [ ] `egui::widgets::text_edit::TextEditState` — Struct
+- [ ] `egui::widgets::text_edit::TextEditState` — Struct — 9 methods
+  - [ ] `clear_undoer`
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `load`
+  - [ ] `serialize`
+  - [ ] `set_undoer`
+  - [ ] `store`
+  - [ ] `undoer`
 - [ ] `emath::align::Align` — Enum
 - [ ] `emath::align::Align2` — Struct
 - [ ] `emath::pos2::Pos2` — Struct
 - [ ] `emath::range::Rangef` — Struct
-- [ ] `emath::rect::Rect` — Struct
+- [ ] `emath::rect::Rect` — Struct — 1 methods
+  - [ ] `sub`
 - [ ] `emath::rect_align::RectAlign` — Struct
 - [ ] `emath::ts_transform::TSTransform` — Struct
 - [ ] `emath::vec2::Vec2` — Struct
@@ -192,7 +2000,8 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 - [ ] `epaint::TextureId` — Enum
 - [ ] `epaint::corner_radius::CornerRadius` — Struct
 - [ ] `epaint::direction::Direction` — Enum
-- [ ] `epaint::image::ColorImage` — Struct
+- [ ] `epaint::image::ColorImage` — Struct — 1 methods
+  - [ ] `from`
 - [ ] `epaint::image::ImageData` — Enum
 - [ ] `epaint::margin::Margin` — Struct
 - [ ] `epaint::margin_f32::MarginF32` — Struct

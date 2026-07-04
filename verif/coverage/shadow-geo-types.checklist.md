@@ -6,9 +6,18 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `geo_types::Error` — Enum
-- [ ] `geo_types::InvalidRectCoordinatesError` — Struct
-- [ ] `geo_types::PointsIter` — Struct
+- [ ] `geo_types::Error` — Enum — 1 methods
+  - [ ] `fmt`
+- [ ] `geo_types::InvalidRectCoordinatesError` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `geo_types::PointsIter` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `len`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `size_hint`
 
 ## Methods to add
 

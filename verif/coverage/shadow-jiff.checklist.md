@@ -6,93 +6,1033 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `jiff::Error` — Struct
-- [ ] `jiff::RoundMode` — Enum
-- [ ] `jiff::SignedDuration` — Struct
-- [ ] `jiff::SignedDurationRound` — Struct
-- [ ] `jiff::Span` — Struct
-- [ ] `jiff::SpanArithmetic` — Struct
-- [ ] `jiff::SpanCompare` — Struct
-- [ ] `jiff::SpanFieldwise` — Struct
-- [ ] `jiff::SpanRelativeTo` — Struct
-- [ ] `jiff::SpanRound` — Struct
-- [ ] `jiff::SpanTotal` — Struct
-- [ ] `jiff::TimestampArithmetic` — Struct
-- [ ] `jiff::TimestampDifference` — Struct
-- [ ] `jiff::TimestampDisplayWithOffset` — Struct
-- [ ] `jiff::TimestampRound` — Struct
-- [ ] `jiff::Unit` — Enum
-- [ ] `jiff::ZonedArithmetic` — Struct
-- [ ] `jiff::ZonedDifference` — Struct
-- [ ] `jiff::ZonedRound` — Struct
-- [ ] `jiff::ZonedSeries` — Struct
-- [ ] `jiff::ZonedWith` — Struct
-- [ ] `jiff::civil::Date` — Struct
-- [ ] `jiff::civil::DateArithmetic` — Struct
-- [ ] `jiff::civil::DateDifference` — Struct
-- [ ] `jiff::civil::DateSeries` — Struct
-- [ ] `jiff::civil::DateTime` — Struct
-- [ ] `jiff::civil::DateTimeArithmetic` — Struct
-- [ ] `jiff::civil::DateTimeDifference` — Struct
-- [ ] `jiff::civil::DateTimeRound` — Struct
-- [ ] `jiff::civil::DateTimeSeries` — Struct
-- [ ] `jiff::civil::DateTimeWith` — Struct
-- [ ] `jiff::civil::DateWith` — Struct
-- [ ] `jiff::civil::Era` — Enum
-- [ ] `jiff::civil::ISOWeekDate` — Struct
-- [ ] `jiff::civil::Time` — Struct
-- [ ] `jiff::civil::TimeArithmetic` — Struct
-- [ ] `jiff::civil::TimeDifference` — Struct
-- [ ] `jiff::civil::TimeRound` — Struct
-- [ ] `jiff::civil::TimeSeries` — Struct
-- [ ] `jiff::civil::TimeWith` — Struct
-- [ ] `jiff::civil::Weekday` — Enum
-- [ ] `jiff::civil::WeekdaysForward` — Struct
-- [ ] `jiff::civil::WeekdaysReverse` — Struct
-- [ ] `jiff::fmt::StdFmtWrite` — Struct
-- [ ] `jiff::fmt::StdIoWrite` — Struct
-- [ ] `jiff::fmt::friendly::Designator` — Enum
-- [ ] `jiff::fmt::friendly::Direction` — Enum
-- [ ] `jiff::fmt::friendly::FractionalUnit` — Enum
-- [ ] `jiff::fmt::friendly::Spacing` — Enum
-- [ ] `jiff::fmt::friendly::SpanParser` — Struct
-- [ ] `jiff::fmt::friendly::SpanPrinter` — Struct
-- [ ] `jiff::fmt::rfc2822::DateTimeParser` — Struct
-- [ ] `jiff::fmt::rfc2822::DateTimePrinter` — Struct
-- [ ] `jiff::fmt::strtime::BrokenDownTime` — Struct
-- [ ] `jiff::fmt::strtime::Config` — Struct
-- [ ] `jiff::fmt::strtime::DefaultCustom` — Struct
-- [ ] `jiff::fmt::strtime::Display` — Struct
-- [ ] `jiff::fmt::strtime::Extension` — Struct
-- [ ] `jiff::fmt::strtime::Meridiem` — Enum
-- [ ] `jiff::fmt::strtime::PosixCustom` — Struct
-- [ ] `jiff::fmt::temporal::DateTimeParser` — Struct
-- [ ] `jiff::fmt::temporal::DateTimePrinter` — Struct
-- [ ] `jiff::fmt::temporal::Pieces` — Struct
-- [ ] `jiff::fmt::temporal::PiecesNumericOffset` — Struct
-- [ ] `jiff::fmt::temporal::PiecesOffset` — Enum
-- [ ] `jiff::fmt::temporal::SpanParser` — Struct
-- [ ] `jiff::fmt::temporal::SpanPrinter` — Struct
-- [ ] `jiff::fmt::temporal::TimeZoneAnnotation` — Struct
-- [ ] `jiff::fmt::temporal::TimeZoneAnnotationKind` — Enum
-- [ ] `jiff::fmt::temporal::TimeZoneAnnotationName` — Struct
-- [ ] `jiff::tz::AmbiguousOffset` — Enum
-- [ ] `jiff::tz::AmbiguousTimestamp` — Struct
-- [ ] `jiff::tz::AmbiguousZoned` — Struct
-- [ ] `jiff::tz::Disambiguation` — Enum
-- [ ] `jiff::tz::Dst` — Enum
-- [ ] `jiff::tz::Offset` — Struct
-- [ ] `jiff::tz::OffsetArithmetic` — Struct
-- [ ] `jiff::tz::OffsetConflict` — Enum
-- [ ] `jiff::tz::OffsetRound` — Struct
-- [ ] `jiff::tz::TimeZone` — Struct
-- [ ] `jiff::tz::TimeZoneDatabase` — Struct
-- [ ] `jiff::tz::TimeZoneFollowingTransitions` — Struct
-- [ ] `jiff::tz::TimeZoneName` — Struct
-- [ ] `jiff::tz::TimeZoneNameIter` — Struct
-- [ ] `jiff::tz::TimeZoneOffsetInfo` — Struct
-- [ ] `jiff::tz::TimeZonePrecedingTransitions` — Struct
-- [ ] `jiff::tz::TimeZoneTransition` — Struct
+- [ ] `jiff::Error` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from_args`
+  - [ ] `is_crate_feature`
+  - [ ] `is_invalid_parameter`
+  - [ ] `is_range`
+- [ ] `jiff::RoundMode` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `jiff::SignedDuration` — Struct — 76 methods
+  - [ ] `abs`
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `as_hours`
+  - [ ] `as_micros`
+  - [ ] `as_millis`
+  - [ ] `as_millis_f32`
+  - [ ] `as_millis_f64`
+  - [ ] `as_mins`
+  - [ ] `as_nanos`
+  - [ ] `as_secs`
+  - [ ] `as_secs_f32`
+  - [ ] `as_secs_f64`
+  - [ ] `checked_add`
+  - [ ] `checked_div`
+  - [ ] `checked_mul`
+  - [ ] `checked_neg`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `div`
+  - [ ] `div_assign`
+  - [ ] `div_duration_f32`
+  - [ ] `div_duration_f64`
+  - [ ] `div_f32`
+  - [ ] `div_f64`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_hours`
+  - [ ] `from_micros`
+  - [ ] `from_micros_i128`
+  - [ ] `from_millis`
+  - [ ] `from_millis_i128`
+  - [ ] `from_mins`
+  - [ ] `from_nanos`
+  - [ ] `from_nanos_i128`
+  - [ ] `from_secs`
+  - [ ] `from_secs_f32`
+  - [ ] `from_secs_f64`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `is_negative`
+  - [ ] `is_positive`
+  - [ ] `is_zero`
+  - [ ] `mul`
+  - [ ] `mul_assign`
+  - [ ] `mul_f32`
+  - [ ] `mul_f64`
+  - [ ] `neg`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+  - [ ] `round`
+  - [ ] `saturating_add`
+  - [ ] `saturating_mul`
+  - [ ] `saturating_sub`
+  - [ ] `serialize`
+  - [ ] `signum`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `subsec_micros`
+  - [ ] `subsec_millis`
+  - [ ] `subsec_nanos`
+  - [ ] `sum`
+  - [ ] `system_until`
+  - [ ] `try_from`
+  - [ ] `try_from_hours`
+  - [ ] `try_from_micros_i128`
+  - [ ] `try_from_millis_i128`
+  - [ ] `try_from_mins`
+  - [ ] `try_from_nanos_i128`
+  - [ ] `try_from_secs_f32`
+  - [ ] `try_from_secs_f64`
+  - [ ] `unsigned_abs`
+- [ ] `jiff::SignedDurationRound` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::Span` — Struct — 56 methods
+  - [ ] `abs`
+  - [ ] `checked_add`
+  - [ ] `checked_mul`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `compare`
+  - [ ] `days`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fieldwise`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_str`
+  - [ ] `get_days`
+  - [ ] `get_hours`
+  - [ ] `get_microseconds`
+  - [ ] `get_milliseconds`
+  - [ ] `get_minutes`
+  - [ ] `get_months`
+  - [ ] `get_nanoseconds`
+  - [ ] `get_seconds`
+  - [ ] `get_weeks`
+  - [ ] `get_years`
+  - [ ] `hours`
+  - [ ] `is_negative`
+  - [ ] `is_positive`
+  - [ ] `is_zero`
+  - [ ] `microseconds`
+  - [ ] `milliseconds`
+  - [ ] `minutes`
+  - [ ] `months`
+  - [ ] `mul`
+  - [ ] `nanoseconds`
+  - [ ] `neg`
+  - [ ] `negate`
+  - [ ] `new`
+  - [ ] `round`
+  - [ ] `seconds`
+  - [ ] `serialize`
+  - [ ] `signum`
+  - [ ] `to_duration`
+  - [ ] `total`
+  - [ ] `try_days`
+  - [ ] `try_from`
+  - [ ] `try_hours`
+  - [ ] `try_microseconds`
+  - [ ] `try_milliseconds`
+  - [ ] `try_minutes`
+  - [ ] `try_months`
+  - [ ] `try_nanoseconds`
+  - [ ] `try_seconds`
+  - [ ] `try_weeks`
+  - [ ] `try_years`
+  - [ ] `weeks`
+  - [ ] `years`
+- [ ] `jiff::SpanArithmetic` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `days_are_24_hours`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::SpanCompare` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `days_are_24_hours`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::SpanFieldwise` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `neg`
+- [ ] `jiff::SpanRelativeTo` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `days_are_24_hours`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::SpanRound` — Struct — 11 methods
+  - [ ] `clone`
+  - [ ] `days_are_24_hours`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `largest`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `relative`
+  - [ ] `smallest`
+- [ ] `jiff::SpanTotal` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `days_are_24_hours`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::TimestampArithmetic` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::TimestampDifference` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `largest`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::TimestampDisplayWithOffset` — Struct — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `jiff::TimestampRound` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::Unit` — Enum — 7 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+- [ ] `jiff::ZonedArithmetic` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::ZonedDifference` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `largest`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::ZonedRound` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::ZonedSeries` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::ZonedWith` — Struct — 21 methods
+  - [ ] `build`
+  - [ ] `clone`
+  - [ ] `date`
+  - [ ] `day`
+  - [ ] `day_of_year`
+  - [ ] `day_of_year_no_leap`
+  - [ ] `disambiguation`
+  - [ ] `era_year`
+  - [ ] `fmt`
+  - [ ] `hour`
+  - [ ] `microsecond`
+  - [ ] `millisecond`
+  - [ ] `minute`
+  - [ ] `month`
+  - [ ] `nanosecond`
+  - [ ] `offset`
+  - [ ] `offset_conflict`
+  - [ ] `second`
+  - [ ] `subsec_nanosecond`
+  - [ ] `time`
+  - [ ] `year`
+- [ ] `jiff::civil::Date` — Struct — 53 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `at`
+  - [ ] `checked_add`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `constant`
+  - [ ] `day`
+  - [ ] `day_of_year`
+  - [ ] `day_of_year_no_leap`
+  - [ ] `days_in_month`
+  - [ ] `days_in_year`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `duration_since`
+  - [ ] `duration_until`
+  - [ ] `eq`
+  - [ ] `era_year`
+  - [ ] `first_of_month`
+  - [ ] `first_of_year`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_iso_week_date`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `in_leap_year`
+  - [ ] `in_tz`
+  - [ ] `iso_week_date`
+  - [ ] `last_of_month`
+  - [ ] `last_of_year`
+  - [ ] `month`
+  - [ ] `new`
+  - [ ] `nth_weekday`
+  - [ ] `nth_weekday_of_month`
+  - [ ] `partial_cmp`
+  - [ ] `saturating_add`
+  - [ ] `saturating_sub`
+  - [ ] `serialize`
+  - [ ] `series`
+  - [ ] `since`
+  - [ ] `strftime`
+  - [ ] `strptime`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `to_datetime`
+  - [ ] `to_zoned`
+  - [ ] `tomorrow`
+  - [ ] `until`
+  - [ ] `weekday`
+  - [ ] `with`
+  - [ ] `year`
+  - [ ] `yesterday`
+- [ ] `jiff::civil::DateArithmetic` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::civil::DateDifference` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `largest`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::civil::DateSeries` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::civil::DateTime` — Struct — 63 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `checked_add`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `constant`
+  - [ ] `date`
+  - [ ] `day`
+  - [ ] `day_of_year`
+  - [ ] `day_of_year_no_leap`
+  - [ ] `days_in_month`
+  - [ ] `days_in_year`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `duration_since`
+  - [ ] `duration_until`
+  - [ ] `end_of_day`
+  - [ ] `eq`
+  - [ ] `era_year`
+  - [ ] `first_of_month`
+  - [ ] `first_of_year`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_parts`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `hour`
+  - [ ] `in_leap_year`
+  - [ ] `in_tz`
+  - [ ] `iso_week_date`
+  - [ ] `last_of_month`
+  - [ ] `last_of_year`
+  - [ ] `microsecond`
+  - [ ] `millisecond`
+  - [ ] `minute`
+  - [ ] `month`
+  - [ ] `nanosecond`
+  - [ ] `new`
+  - [ ] `nth_weekday`
+  - [ ] `nth_weekday_of_month`
+  - [ ] `partial_cmp`
+  - [ ] `round`
+  - [ ] `saturating_add`
+  - [ ] `saturating_sub`
+  - [ ] `second`
+  - [ ] `serialize`
+  - [ ] `series`
+  - [ ] `since`
+  - [ ] `start_of_day`
+  - [ ] `strftime`
+  - [ ] `strptime`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `subsec_nanosecond`
+  - [ ] `time`
+  - [ ] `to_zoned`
+  - [ ] `tomorrow`
+  - [ ] `until`
+  - [ ] `weekday`
+  - [ ] `with`
+  - [ ] `year`
+  - [ ] `yesterday`
+- [ ] `jiff::civil::DateTimeArithmetic` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::civil::DateTimeDifference` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `largest`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::civil::DateTimeRound` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::civil::DateTimeSeries` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::civil::DateTimeWith` — Struct — 18 methods
+  - [ ] `build`
+  - [ ] `clone`
+  - [ ] `date`
+  - [ ] `day`
+  - [ ] `day_of_year`
+  - [ ] `day_of_year_no_leap`
+  - [ ] `era_year`
+  - [ ] `fmt`
+  - [ ] `hour`
+  - [ ] `microsecond`
+  - [ ] `millisecond`
+  - [ ] `minute`
+  - [ ] `month`
+  - [ ] `nanosecond`
+  - [ ] `second`
+  - [ ] `subsec_nanosecond`
+  - [ ] `time`
+  - [ ] `year`
+- [ ] `jiff::civil::DateWith` — Struct — 9 methods
+  - [ ] `build`
+  - [ ] `clone`
+  - [ ] `day`
+  - [ ] `day_of_year`
+  - [ ] `day_of_year_no_leap`
+  - [ ] `era_year`
+  - [ ] `fmt`
+  - [ ] `month`
+  - [ ] `year`
+- [ ] `jiff::civil::Era` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `jiff::civil::ISOWeekDate` — Struct — 26 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `date`
+  - [ ] `days_in_year`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `first_of_week`
+  - [ ] `first_of_year`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_date`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `in_long_year`
+  - [ ] `last_of_week`
+  - [ ] `last_of_year`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `tomorrow`
+  - [ ] `week`
+  - [ ] `weekday`
+  - [ ] `weeks_in_year`
+  - [ ] `year`
+  - [ ] `yesterday`
+- [ ] `jiff::civil::Time` — Struct — 42 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `checked_add`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `constant`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `duration_since`
+  - [ ] `duration_until`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `hour`
+  - [ ] `microsecond`
+  - [ ] `midnight`
+  - [ ] `millisecond`
+  - [ ] `minute`
+  - [ ] `nanosecond`
+  - [ ] `new`
+  - [ ] `on`
+  - [ ] `partial_cmp`
+  - [ ] `round`
+  - [ ] `saturating_add`
+  - [ ] `saturating_sub`
+  - [ ] `second`
+  - [ ] `serialize`
+  - [ ] `series`
+  - [ ] `since`
+  - [ ] `strftime`
+  - [ ] `strptime`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `subsec_nanosecond`
+  - [ ] `to_datetime`
+  - [ ] `until`
+  - [ ] `with`
+  - [ ] `wrapping_add`
+  - [ ] `wrapping_sub`
+- [ ] `jiff::civil::TimeArithmetic` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::civil::TimeDifference` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `largest`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::civil::TimeRound` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::civil::TimeSeries` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::civil::TimeWith` — Struct — 10 methods
+  - [ ] `build`
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `hour`
+  - [ ] `microsecond`
+  - [ ] `millisecond`
+  - [ ] `minute`
+  - [ ] `nanosecond`
+  - [ ] `second`
+  - [ ] `subsec_nanosecond`
+- [ ] `jiff::civil::Weekday` — Enum — 24 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `clone`
+  - [ ] `cycle_forward`
+  - [ ] `cycle_reverse`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_monday_one_offset`
+  - [ ] `from_monday_zero_offset`
+  - [ ] `from_sunday_one_offset`
+  - [ ] `from_sunday_zero_offset`
+  - [ ] `hash`
+  - [ ] `next`
+  - [ ] `previous`
+  - [ ] `since`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `to_monday_one_offset`
+  - [ ] `to_monday_zero_offset`
+  - [ ] `to_sunday_one_offset`
+  - [ ] `to_sunday_zero_offset`
+  - [ ] `until`
+  - [ ] `wrapping_add`
+  - [ ] `wrapping_sub`
+- [ ] `jiff::civil::WeekdaysForward` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::civil::WeekdaysReverse` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::fmt::StdFmtWrite` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `write_str`
+- [ ] `jiff::fmt::StdIoWrite` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `write_str`
+- [ ] `jiff::fmt::friendly::Designator` — Enum — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `jiff::fmt::friendly::Direction` — Enum — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `jiff::fmt::friendly::FractionalUnit` — Enum — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `jiff::fmt::friendly::Spacing` — Enum — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `jiff::fmt::friendly::SpanParser` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `parse_duration`
+  - [ ] `parse_span`
+  - [ ] `parse_unsigned_duration`
+- [ ] `jiff::fmt::friendly::SpanPrinter` — Struct — 9 methods
+  - [ ] `duration_to_string`
+  - [ ] `fmt`
+  - [ ] `lowercase`
+  - [ ] `new`
+  - [ ] `print_duration`
+  - [ ] `print_span`
+  - [ ] `print_unsigned_duration`
+  - [ ] `span_to_string`
+  - [ ] `unsigned_duration_to_string`
+- [ ] `jiff::fmt::rfc2822::DateTimeParser` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `parse_timestamp`
+  - [ ] `parse_zoned`
+  - [ ] `relaxed_weekday`
+- [ ] `jiff::fmt::rfc2822::DateTimePrinter` — Struct — 8 methods
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `print_timestamp`
+  - [ ] `print_timestamp_rfc9110`
+  - [ ] `print_zoned`
+  - [ ] `timestamp_to_rfc9110_string`
+  - [ ] `timestamp_to_string`
+  - [ ] `zoned_to_string`
+- [ ] `jiff::fmt::strtime::BrokenDownTime` — Struct — 49 methods
+  - [ ] `day`
+  - [ ] `day_of_year`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `format`
+  - [ ] `format_with_config`
+  - [ ] `from`
+  - [ ] `hour`
+  - [ ] `iana_time_zone`
+  - [ ] `iso_week`
+  - [ ] `iso_week_year`
+  - [ ] `meridiem`
+  - [ ] `minute`
+  - [ ] `monday_based_week`
+  - [ ] `month`
+  - [ ] `offset`
+  - [ ] `parse`
+  - [ ] `parse_prefix`
+  - [ ] `second`
+  - [ ] `set_day`
+  - [ ] `set_day_of_year`
+  - [ ] `set_hour`
+  - [ ] `set_iana_time_zone`
+  - [ ] `set_iso_week`
+  - [ ] `set_iso_week_year`
+  - [ ] `set_meridiem`
+  - [ ] `set_minute`
+  - [ ] `set_monday_based_week`
+  - [ ] `set_month`
+  - [ ] `set_offset`
+  - [ ] `set_second`
+  - [ ] `set_subsec_nanosecond`
+  - [ ] `set_sunday_based_week`
+  - [ ] `set_timestamp`
+  - [ ] `set_weekday`
+  - [ ] `set_year`
+  - [ ] `subsec_nanosecond`
+  - [ ] `sunday_based_week`
+  - [ ] `timestamp`
+  - [ ] `to_date`
+  - [ ] `to_datetime`
+  - [ ] `to_string`
+  - [ ] `to_string_with_config`
+  - [ ] `to_time`
+  - [ ] `to_timestamp`
+  - [ ] `to_zoned`
+  - [ ] `to_zoned_with`
+  - [ ] `weekday`
+  - [ ] `year`
+- [ ] `jiff::fmt::strtime::Config` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `custom`
+  - [ ] `fmt`
+  - [ ] `lenient`
+  - [ ] `new`
+- [ ] `jiff::fmt::strtime::DefaultCustom` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `new`
+- [ ] `jiff::fmt::strtime::Display` — Struct — 1 methods
+  - [ ] `fmt`
+- [ ] `jiff::fmt::strtime::Extension` — Struct — 2 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+- [ ] `jiff::fmt::strtime::Meridiem` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+- [ ] `jiff::fmt::strtime::PosixCustom` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `format_12hour_time`
+  - [ ] `format_date`
+  - [ ] `format_datetime`
+  - [ ] `format_time`
+  - [ ] `new`
+- [ ] `jiff::fmt::temporal::DateTimeParser` — Struct — 13 methods
+  - [ ] `disambiguation`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `offset_conflict`
+  - [ ] `parse_date`
+  - [ ] `parse_datetime`
+  - [ ] `parse_pieces`
+  - [ ] `parse_time`
+  - [ ] `parse_time_zone`
+  - [ ] `parse_time_zone_with`
+  - [ ] `parse_timestamp`
+  - [ ] `parse_zoned`
+  - [ ] `parse_zoned_with`
+- [ ] `jiff::fmt::temporal::DateTimePrinter` — Struct — 21 methods
+  - [ ] `date_to_string`
+  - [ ] `datetime_to_string`
+  - [ ] `fmt`
+  - [ ] `lowercase`
+  - [ ] `new`
+  - [ ] `pieces_to_string`
+  - [ ] `precision`
+  - [ ] `print_date`
+  - [ ] `print_datetime`
+  - [ ] `print_pieces`
+  - [ ] `print_time`
+  - [ ] `print_time_zone`
+  - [ ] `print_timestamp`
+  - [ ] `print_timestamp_with_offset`
+  - [ ] `print_zoned`
+  - [ ] `separator`
+  - [ ] `time_to_string`
+  - [ ] `time_zone_to_string`
+  - [ ] `timestamp_to_string`
+  - [ ] `timestamp_with_offset_to_string`
+  - [ ] `zoned_to_string`
+- [ ] `jiff::fmt::temporal::Pieces` — Struct — 20 methods
+  - [ ] `clone`
+  - [ ] `date`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `into_owned`
+  - [ ] `offset`
+  - [ ] `parse`
+  - [ ] `time`
+  - [ ] `time_zone_annotation`
+  - [ ] `to_numeric_offset`
+  - [ ] `to_time_zone`
+  - [ ] `to_time_zone_with`
+  - [ ] `with_date`
+  - [ ] `with_offset`
+  - [ ] `with_time`
+  - [ ] `with_time_zone_annotation`
+  - [ ] `with_time_zone_name`
+  - [ ] `with_time_zone_offset`
+- [ ] `jiff::fmt::temporal::PiecesNumericOffset` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `is_negative`
+  - [ ] `offset`
+  - [ ] `with_negative_zero`
+- [ ] `jiff::fmt::temporal::PiecesOffset` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `to_numeric_offset`
+- [ ] `jiff::fmt::temporal::SpanParser` — Struct — 5 methods
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `parse_duration`
+  - [ ] `parse_span`
+  - [ ] `parse_unsigned_duration`
+- [ ] `jiff::fmt::temporal::SpanPrinter` — Struct — 9 methods
+  - [ ] `duration_to_string`
+  - [ ] `fmt`
+  - [ ] `lowercase`
+  - [ ] `new`
+  - [ ] `print_duration`
+  - [ ] `print_span`
+  - [ ] `print_unsigned_duration`
+  - [ ] `span_to_string`
+  - [ ] `unsigned_duration_to_string`
+- [ ] `jiff::fmt::temporal::TimeZoneAnnotation` — Struct — 10 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `into_owned`
+  - [ ] `is_critical`
+  - [ ] `kind`
+  - [ ] `to_time_zone`
+  - [ ] `to_time_zone_with`
+- [ ] `jiff::fmt::temporal::TimeZoneAnnotationKind` — Enum — 6 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `into_owned`
+- [ ] `jiff::fmt::temporal::TimeZoneAnnotationName` — Struct — 7 methods
+  - [ ] `as_str`
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `into_owned`
+- [ ] `jiff::tz::AmbiguousOffset` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `jiff::tz::AmbiguousTimestamp` — Struct — 11 methods
+  - [ ] `clone`
+  - [ ] `compatible`
+  - [ ] `datetime`
+  - [ ] `disambiguate`
+  - [ ] `earlier`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `is_ambiguous`
+  - [ ] `later`
+  - [ ] `offset`
+  - [ ] `unambiguous`
+- [ ] `jiff::tz::AmbiguousZoned` — Struct — 13 methods
+  - [ ] `clone`
+  - [ ] `compatible`
+  - [ ] `datetime`
+  - [ ] `disambiguate`
+  - [ ] `earlier`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `into_time_zone`
+  - [ ] `is_ambiguous`
+  - [ ] `later`
+  - [ ] `offset`
+  - [ ] `time_zone`
+  - [ ] `unambiguous`
+- [ ] `jiff::tz::Disambiguation` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+- [ ] `jiff::tz::Dst` — Enum — 9 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `hash`
+  - [ ] `is_dst`
+  - [ ] `is_std`
+  - [ ] `partial_cmp`
+- [ ] `jiff::tz::Offset` — Struct — 33 methods
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `checked_add`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `constant`
+  - [ ] `duration_since`
+  - [ ] `duration_until`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_hours`
+  - [ ] `from_seconds`
+  - [ ] `hash`
+  - [ ] `is_negative`
+  - [ ] `is_positive`
+  - [ ] `is_zero`
+  - [ ] `neg`
+  - [ ] `negate`
+  - [ ] `partial_cmp`
+  - [ ] `round`
+  - [ ] `saturating_add`
+  - [ ] `saturating_sub`
+  - [ ] `seconds`
+  - [ ] `signum`
+  - [ ] `since`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `to_datetime`
+  - [ ] `to_time_zone`
+  - [ ] `to_timestamp`
+  - [ ] `try_from`
+  - [ ] `until`
+- [ ] `jiff::tz::OffsetArithmetic` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from`
+- [ ] `jiff::tz::OffsetConflict` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `resolve`
+  - [ ] `resolve_with`
+- [ ] `jiff::tz::OffsetRound` — Struct — 8 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `increment`
+  - [ ] `mode`
+  - [ ] `new`
+  - [ ] `smallest`
+- [ ] `jiff::tz::TimeZone` — Struct — 24 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fixed`
+  - [ ] `fmt`
+  - [ ] `following`
+  - [ ] `get`
+  - [ ] `iana_name`
+  - [ ] `into_ambiguous_zoned`
+  - [ ] `is_unknown`
+  - [ ] `memory_usage`
+  - [ ] `posix`
+  - [ ] `preceding`
+  - [ ] `system`
+  - [ ] `to_ambiguous_timestamp`
+  - [ ] `to_ambiguous_zoned`
+  - [ ] `to_datetime`
+  - [ ] `to_fixed_offset`
+  - [ ] `to_offset`
+  - [ ] `to_offset_info`
+  - [ ] `to_timestamp`
+  - [ ] `to_zoned`
+  - [ ] `try_system`
+  - [ ] `tzif`
+  - [ ] `unknown`
+- [ ] `jiff::tz::TimeZoneDatabase` — Struct — 11 methods
+  - [ ] `available`
+  - [ ] `bundled`
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from_concatenated_path`
+  - [ ] `from_dir`
+  - [ ] `from_env`
+  - [ ] `get`
+  - [ ] `is_definitively_empty`
+  - [ ] `none`
+  - [ ] `reset`
+- [ ] `jiff::tz::TimeZoneFollowingTransitions` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::tz::TimeZoneName` — Struct — 7 methods
+  - [ ] `as_str`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+- [ ] `jiff::tz::TimeZoneNameIter` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::tz::TimeZoneOffsetInfo` — Struct — 7 methods
+  - [ ] `abbreviation`
+  - [ ] `clone`
+  - [ ] `dst`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `offset`
+- [ ] `jiff::tz::TimeZonePrecedingTransitions` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `next`
+- [ ] `jiff::tz::TimeZoneTransition` — Struct — 6 methods
+  - [ ] `abbreviation`
+  - [ ] `clone`
+  - [ ] `dst`
+  - [ ] `fmt`
+  - [ ] `offset`
+  - [ ] `timestamp`
 
 ## Methods to add
 

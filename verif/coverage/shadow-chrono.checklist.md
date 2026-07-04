@@ -6,38 +6,376 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `chrono::Days` — Struct
-- [ ] `chrono::FixedOffset` — Struct
-- [ ] `chrono::IsoWeek` — Struct
-- [ ] `chrono::Local` — Struct
-- [ ] `chrono::Month` — Enum
-- [ ] `chrono::Months` — Struct
-- [ ] `chrono::NaiveWeek` — Struct
-- [ ] `chrono::OutOfRange` — Struct
-- [ ] `chrono::OutOfRangeError` — Struct
-- [ ] `chrono::ParseError` — Struct
-- [ ] `chrono::ParseMonthError` — Struct
-- [ ] `chrono::ParseWeekdayError` — Struct
-- [ ] `chrono::RoundingError` — Enum
-- [ ] `chrono::SecondsFormat` — Enum
-- [ ] `chrono::TimeDelta` — Struct
-- [ ] `chrono::Weekday` — Enum
-- [ ] `chrono::WeekdaySet` — Struct
-- [ ] `chrono::format::Colons` — Enum
-- [ ] `chrono::format::Fixed` — Enum
-- [ ] `chrono::format::InternalFixed` — Struct
-- [ ] `chrono::format::InternalNumeric` — Struct
-- [ ] `chrono::format::Item` — Enum
-- [ ] `chrono::format::Numeric` — Enum
-- [ ] `chrono::format::OffsetFormat` — Struct
-- [ ] `chrono::format::OffsetPrecision` — Enum
-- [ ] `chrono::format::Pad` — Enum
-- [ ] `chrono::format::ParseErrorKind` — Enum
-- [ ] `chrono::format::Parsed` — Struct
-- [ ] `chrono::format::StrftimeItems` — Struct
-- [ ] `chrono::naive::NaiveDateDaysIterator` — Struct
-- [ ] `chrono::naive::NaiveDateWeeksIterator` — Struct
-- [ ] `chrono::offset::LocalResult` — Enum
+- [ ] `chrono::Days` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+- [ ] `chrono::FixedOffset` — Struct — 17 methods
+  - [ ] `clone`
+  - [ ] `east`
+  - [ ] `east_opt`
+  - [ ] `eq`
+  - [ ] `fix`
+  - [ ] `fmt`
+  - [ ] `from_offset`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `local_minus_utc`
+  - [ ] `offset_from_local_date`
+  - [ ] `offset_from_local_datetime`
+  - [ ] `offset_from_utc_date`
+  - [ ] `offset_from_utc_datetime`
+  - [ ] `utc_minus_local`
+  - [ ] `west`
+  - [ ] `west_opt`
+- [ ] `chrono::IsoWeek` — Struct — 9 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `partial_cmp`
+  - [ ] `week`
+  - [ ] `week0`
+  - [ ] `year`
+- [ ] `chrono::Local` — Struct — 9 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `from_offset`
+  - [ ] `now`
+  - [ ] `offset_from_local_date`
+  - [ ] `offset_from_local_datetime`
+  - [ ] `offset_from_utc_date`
+  - [ ] `offset_from_utc_datetime`
+  - [ ] `today`
+- [ ] `chrono::Month` — Enum — 18 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_i64`
+  - [ ] `from_str`
+  - [ ] `from_u32`
+  - [ ] `from_u64`
+  - [ ] `hash`
+  - [ ] `name`
+  - [ ] `num_days`
+  - [ ] `number_from_month`
+  - [ ] `partial_cmp`
+  - [ ] `pred`
+  - [ ] `serialize`
+  - [ ] `succ`
+  - [ ] `try_from`
+- [ ] `chrono::Months` — Struct — 8 methods
+  - [ ] `as_u32`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+- [ ] `chrono::NaiveWeek` — Struct — 10 methods
+  - [ ] `checked_days`
+  - [ ] `checked_first_day`
+  - [ ] `checked_last_day`
+  - [ ] `clone`
+  - [ ] `days`
+  - [ ] `eq`
+  - [ ] `first_day`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `last_day`
+- [ ] `chrono::OutOfRange` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::OutOfRangeError` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `description`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `chrono::ParseError` — Struct — 6 methods
+  - [ ] `clone`
+  - [ ] `description`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `kind`
+- [ ] `chrono::ParseMonthError` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `chrono::ParseWeekdayError` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `chrono::RoundingError` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `description`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `chrono::SecondsFormat` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::TimeDelta` — Struct — 56 methods
+  - [ ] `abs`
+  - [ ] `add`
+  - [ ] `add_assign`
+  - [ ] `as_seconds_f32`
+  - [ ] `as_seconds_f64`
+  - [ ] `checked_add`
+  - [ ] `checked_div`
+  - [ ] `checked_mul`
+  - [ ] `checked_sub`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `days`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `div`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_std`
+  - [ ] `hash`
+  - [ ] `hours`
+  - [ ] `is_zero`
+  - [ ] `max_value`
+  - [ ] `microseconds`
+  - [ ] `milliseconds`
+  - [ ] `min_value`
+  - [ ] `minutes`
+  - [ ] `mul`
+  - [ ] `nanoseconds`
+  - [ ] `neg`
+  - [ ] `new`
+  - [ ] `num_days`
+  - [ ] `num_hours`
+  - [ ] `num_microseconds`
+  - [ ] `num_milliseconds`
+  - [ ] `num_minutes`
+  - [ ] `num_nanoseconds`
+  - [ ] `num_seconds`
+  - [ ] `num_weeks`
+  - [ ] `partial_cmp`
+  - [ ] `seconds`
+  - [ ] `serialize`
+  - [ ] `sub`
+  - [ ] `sub_assign`
+  - [ ] `subsec_micros`
+  - [ ] `subsec_millis`
+  - [ ] `subsec_nanos`
+  - [ ] `sum`
+  - [ ] `to_std`
+  - [ ] `try_days`
+  - [ ] `try_hours`
+  - [ ] `try_milliseconds`
+  - [ ] `try_minutes`
+  - [ ] `try_seconds`
+  - [ ] `try_weeks`
+  - [ ] `weeks`
+  - [ ] `zero`
+- [ ] `chrono::Weekday` — Enum — 17 methods
+  - [ ] `clone`
+  - [ ] `days_since`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_i64`
+  - [ ] `from_str`
+  - [ ] `from_u64`
+  - [ ] `hash`
+  - [ ] `num_days_from_monday`
+  - [ ] `num_days_from_sunday`
+  - [ ] `number_from_monday`
+  - [ ] `number_from_sunday`
+  - [ ] `pred`
+  - [ ] `serialize`
+  - [ ] `succ`
+  - [ ] `try_from`
+- [ ] `chrono::WeekdaySet` — Struct — 24 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `contains`
+  - [ ] `default`
+  - [ ] `difference`
+  - [ ] `eq`
+  - [ ] `first`
+  - [ ] `fmt`
+  - [ ] `from_array`
+  - [ ] `from_iter`
+  - [ ] `hash`
+  - [ ] `insert`
+  - [ ] `intersection`
+  - [ ] `is_empty`
+  - [ ] `is_subset`
+  - [ ] `iter`
+  - [ ] `last`
+  - [ ] `len`
+  - [ ] `partial_cmp`
+  - [ ] `remove`
+  - [ ] `single`
+  - [ ] `single_day`
+  - [ ] `symmetric_difference`
+  - [ ] `union`
+- [ ] `chrono::format::Colons` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::Fixed` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::InternalFixed` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::InternalNumeric` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::Item` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `to_owned`
+- [ ] `chrono::format::Numeric` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::OffsetFormat` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::OffsetPrecision` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::Pad` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::ParseErrorKind` — Enum — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `chrono::format::Parsed` — Struct — 55 methods
+  - [ ] `clone`
+  - [ ] `day`
+  - [ ] `default`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `hour_div_12`
+  - [ ] `hour_mod_12`
+  - [ ] `isoweek`
+  - [ ] `isoyear`
+  - [ ] `isoyear_div_100`
+  - [ ] `isoyear_mod_100`
+  - [ ] `minute`
+  - [ ] `month`
+  - [ ] `nanosecond`
+  - [ ] `new`
+  - [ ] `offset`
+  - [ ] `ordinal`
+  - [ ] `quarter`
+  - [ ] `second`
+  - [ ] `set_ampm`
+  - [ ] `set_day`
+  - [ ] `set_hour`
+  - [ ] `set_hour12`
+  - [ ] `set_isoweek`
+  - [ ] `set_isoyear`
+  - [ ] `set_isoyear_div_100`
+  - [ ] `set_isoyear_mod_100`
+  - [ ] `set_minute`
+  - [ ] `set_month`
+  - [ ] `set_nanosecond`
+  - [ ] `set_offset`
+  - [ ] `set_ordinal`
+  - [ ] `set_quarter`
+  - [ ] `set_second`
+  - [ ] `set_timestamp`
+  - [ ] `set_week_from_mon`
+  - [ ] `set_week_from_sun`
+  - [ ] `set_weekday`
+  - [ ] `set_year`
+  - [ ] `set_year_div_100`
+  - [ ] `set_year_mod_100`
+  - [ ] `timestamp`
+  - [ ] `to_datetime`
+  - [ ] `to_datetime_with_timezone`
+  - [ ] `to_fixed_offset`
+  - [ ] `to_naive_date`
+  - [ ] `to_naive_datetime_with_offset`
+  - [ ] `to_naive_time`
+  - [ ] `week_from_mon`
+  - [ ] `week_from_sun`
+  - [ ] `weekday`
+  - [ ] `year`
+  - [ ] `year_div_100`
+  - [ ] `year_mod_100`
+- [ ] `chrono::format::StrftimeItems` — Struct — 7 methods
+  - [ ] `clone`
+  - [ ] `fmt`
+  - [ ] `new`
+  - [ ] `new_lenient`
+  - [ ] `next`
+  - [ ] `parse`
+  - [ ] `parse_to_owned`
+- [ ] `chrono::naive::NaiveDateDaysIterator` — Struct — 9 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `partial_cmp`
+  - [ ] `size_hint`
+- [ ] `chrono::naive::NaiveDateWeeksIterator` — Struct — 9 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `next`
+  - [ ] `next_back`
+  - [ ] `partial_cmp`
+  - [ ] `size_hint`
+- [ ] `chrono::offset::LocalResult` — Enum — 14 methods
+  - [ ] `and_hms_micro_opt`
+  - [ ] `and_hms_milli_opt`
+  - [ ] `and_hms_nano_opt`
+  - [ ] `and_hms_opt`
+  - [ ] `and_time`
+  - [ ] `clone`
+  - [ ] `earliest`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `latest`
+  - [ ] `map`
+  - [ ] `single`
+  - [ ] `unwrap`
 
 ### Intentionally skipped
 

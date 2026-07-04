@@ -6,17 +6,150 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `uuid::Builder` — Struct
-- [ ] `uuid::Error` — Struct
-- [ ] `uuid::NoContext` — Struct
-- [ ] `uuid::NonNilUuid` — Struct
-- [ ] `uuid::Timestamp` — Struct
-- [ ] `uuid::Variant` — Enum
-- [ ] `uuid::Version` — Enum
-- [ ] `uuid::fmt::Braced` — Struct
-- [ ] `uuid::fmt::Hyphenated` — Struct
-- [ ] `uuid::fmt::Simple` — Struct
-- [ ] `uuid::fmt::Urn` — Struct
+- [ ] `uuid::Builder` — Struct — 23 methods
+  - [ ] `as_uuid`
+  - [ ] `fmt`
+  - [ ] `from_bytes`
+  - [ ] `from_bytes_le`
+  - [ ] `from_custom_bytes`
+  - [ ] `from_fields`
+  - [ ] `from_fields_le`
+  - [ ] `from_gregorian_timestamp`
+  - [ ] `from_md5_bytes`
+  - [ ] `from_random_bytes`
+  - [ ] `from_sha1_bytes`
+  - [ ] `from_slice`
+  - [ ] `from_slice_le`
+  - [ ] `from_sorted_gregorian_timestamp`
+  - [ ] `from_u128`
+  - [ ] `from_u128_le`
+  - [ ] `from_unix_timestamp_millis`
+  - [ ] `into_uuid`
+  - [ ] `nil`
+  - [ ] `set_variant`
+  - [ ] `set_version`
+  - [ ] `with_variant`
+  - [ ] `with_version`
+- [ ] `uuid::Error` — Struct — 4 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+- [ ] `uuid::NoContext` — Struct — 5 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `fmt`
+  - [ ] `generate_sequence`
+  - [ ] `usable_bits`
+- [ ] `uuid::NonNilUuid` — Struct — 12 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `get`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `new_unchecked`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `try_from`
+- [ ] `uuid::Timestamp` — Struct — 11 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from_gregorian_time`
+  - [ ] `from_unix`
+  - [ ] `from_unix_time`
+  - [ ] `hash`
+  - [ ] `now`
+  - [ ] `to_gregorian`
+  - [ ] `to_unix`
+  - [ ] `try_from`
+- [ ] `uuid::Variant` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `uuid::Version` — Enum — 3 methods
+  - [ ] `clone`
+  - [ ] `eq`
+  - [ ] `fmt`
+- [ ] `uuid::fmt::Braced` — Struct — 18 methods
+  - [ ] `as_ref`
+  - [ ] `as_uuid`
+  - [ ] `borrow`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `encode_lower`
+  - [ ] `encode_upper`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_str`
+  - [ ] `from_uuid`
+  - [ ] `hash`
+  - [ ] `into_uuid`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `uuid::fmt::Hyphenated` — Struct — 18 methods
+  - [ ] `as_ref`
+  - [ ] `as_uuid`
+  - [ ] `borrow`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `encode_lower`
+  - [ ] `encode_upper`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_str`
+  - [ ] `from_uuid`
+  - [ ] `hash`
+  - [ ] `into_uuid`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `uuid::fmt::Simple` — Struct — 18 methods
+  - [ ] `as_ref`
+  - [ ] `as_uuid`
+  - [ ] `borrow`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `encode_lower`
+  - [ ] `encode_upper`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_str`
+  - [ ] `from_uuid`
+  - [ ] `hash`
+  - [ ] `into_uuid`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `uuid::fmt::Urn` — Struct — 18 methods
+  - [ ] `as_ref`
+  - [ ] `as_uuid`
+  - [ ] `borrow`
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `encode_lower`
+  - [ ] `encode_upper`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_str`
+  - [ ] `from_uuid`
+  - [ ] `hash`
+  - [ ] `into_uuid`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
 
 ## Methods to add
 

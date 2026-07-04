@@ -6,22 +6,181 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-- [ ] `rstar::DefaultParams` — Struct
-- [ ] `rstar::ParentNode` — Struct
+- [ ] `rstar::DefaultParams` — Struct — 3 methods
+  - [ ] `clone`
+  - [ ] `default`
+  - [ ] `eq`
+- [ ] `rstar::ParentNode` — Struct — 6 methods
+  - [ ] `children`
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `envelope`
+  - [ ] `fmt`
+  - [ ] `serialize`
 - [ ] `rstar::RStarInsertionStrategy` — Enum
-- [ ] `rstar::RTree` — Struct
-- [ ] `rstar::RTreeNode` — Enum
-- [ ] `rstar::algorithm::iterators::DrainIterator` — Struct
-- [ ] `rstar::algorithm::iterators::IntersectionIterator` — Struct
-- [ ] `rstar::algorithm::iterators::IntoIter` — Struct
-- [ ] `rstar::algorithm::iterators::NearestNeighborDistance2Iterator` — Struct
-- [ ] `rstar::algorithm::iterators::NearestNeighborIterator` — Struct
-- [ ] `rstar::primitives::CachedEnvelope` — Struct
-- [ ] `rstar::primitives::GeomWithData` — Struct
-- [ ] `rstar::primitives::Line` — Struct
-- [ ] `rstar::primitives::ObjectRef` — Struct
-- [ ] `rstar::primitives::PointWithData` — Struct
-- [ ] `rstar::primitives::Rectangle` — Struct
+- [ ] `rstar::RTree` — Struct — 52 methods
+  - [ ] `bulk_load`
+  - [ ] `bulk_load_with_params`
+  - [ ] `clone`
+  - [ ] `contains`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `drain`
+  - [ ] `drain_in_envelope`
+  - [ ] `drain_in_envelope_intersecting`
+  - [ ] `drain_with_selection_function`
+  - [ ] `drain_within_distance`
+  - [ ] `fmt`
+  - [ ] `insert`
+  - [ ] `intersection_candidates_with_other_tree`
+  - [ ] `into_iter`
+  - [ ] `iter`
+  - [ ] `iter_mut`
+  - [ ] `locate_all_at_point`
+  - [ ] `locate_all_at_point_int`
+  - [ ] `locate_all_at_point_int_mut`
+  - [ ] `locate_all_at_point_mut`
+  - [ ] `locate_at_point`
+  - [ ] `locate_at_point_int`
+  - [ ] `locate_at_point_int_mut`
+  - [ ] `locate_at_point_mut`
+  - [ ] `locate_in_envelope`
+  - [ ] `locate_in_envelope_int`
+  - [ ] `locate_in_envelope_int_mut`
+  - [ ] `locate_in_envelope_intersecting`
+  - [ ] `locate_in_envelope_intersecting_int`
+  - [ ] `locate_in_envelope_intersecting_int_mut`
+  - [ ] `locate_in_envelope_intersecting_mut`
+  - [ ] `locate_in_envelope_mut`
+  - [ ] `locate_with_selection_function`
+  - [ ] `locate_with_selection_function_mut`
+  - [ ] `locate_within_distance`
+  - [ ] `nearest_neighbor`
+  - [ ] `nearest_neighbor_iter`
+  - [ ] `nearest_neighbor_iter_with_distance`
+  - [ ] `nearest_neighbor_iter_with_distance_2`
+  - [ ] `nearest_neighbor_with_distance_2`
+  - [ ] `nearest_neighbors`
+  - [ ] `nearest_neighbors_with_distance_2`
+  - [ ] `new`
+  - [ ] `new_with_params`
+  - [ ] `pop_nearest_neighbor`
+  - [ ] `remove`
+  - [ ] `remove_at_point`
+  - [ ] `remove_with_selection_function`
+  - [ ] `root`
+  - [ ] `serialize`
+  - [ ] `size`
+- [ ] `rstar::RTreeNode` — Enum — 5 methods
+  - [ ] `clone`
+  - [ ] `deserialize`
+  - [ ] `envelope`
+  - [ ] `fmt`
+  - [ ] `serialize`
+- [ ] `rstar::algorithm::iterators::DrainIterator` — Struct — 2 methods
+  - [ ] `drop`
+  - [ ] `next`
+- [ ] `rstar::algorithm::iterators::IntersectionIterator` — Struct — 1 methods
+  - [ ] `next`
+- [ ] `rstar::algorithm::iterators::IntoIter` — Struct — 1 methods
+  - [ ] `next`
+- [ ] `rstar::algorithm::iterators::NearestNeighborDistance2Iterator` — Struct — 1 methods
+  - [ ] `next`
+- [ ] `rstar::algorithm::iterators::NearestNeighborIterator` — Struct — 1 methods
+  - [ ] `next`
+- [ ] `rstar::primitives::CachedEnvelope` — Struct — 15 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `contains_point`
+  - [ ] `default`
+  - [ ] `deref`
+  - [ ] `deserialize`
+  - [ ] `distance_2`
+  - [ ] `distance_2_if_less_or_equal`
+  - [ ] `envelope`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `rstar::primitives::GeomWithData` — Struct — 15 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `contains_point`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `distance_2`
+  - [ ] `distance_2_if_less_or_equal`
+  - [ ] `envelope`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `geom`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `rstar::primitives::Line` — Struct — 13 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `deserialize`
+  - [ ] `distance_2`
+  - [ ] `envelope`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `length_2`
+  - [ ] `nearest_point`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+- [ ] `rstar::primitives::ObjectRef` — Struct — 12 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `contains_point`
+  - [ ] `deref`
+  - [ ] `distance_2`
+  - [ ] `distance_2_if_less_or_equal`
+  - [ ] `envelope`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+- [ ] `rstar::primitives::PointWithData` — Struct — 14 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `contains_point`
+  - [ ] `default`
+  - [ ] `deserialize`
+  - [ ] `distance_2`
+  - [ ] `envelope`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `hash`
+  - [ ] `new`
+  - [ ] `partial_cmp`
+  - [ ] `position`
+  - [ ] `serialize`
+- [ ] `rstar::primitives::Rectangle` — Struct — 18 methods
+  - [ ] `clone`
+  - [ ] `cmp`
+  - [ ] `contains_point`
+  - [ ] `deserialize`
+  - [ ] `distance_2`
+  - [ ] `distance_2_if_less_or_equal`
+  - [ ] `envelope`
+  - [ ] `eq`
+  - [ ] `fmt`
+  - [ ] `from`
+  - [ ] `from_aabb`
+  - [ ] `from_corners`
+  - [ ] `hash`
+  - [ ] `lower`
+  - [ ] `nearest_point`
+  - [ ] `partial_cmp`
+  - [ ] `serialize`
+  - [ ] `upper`
 
 ## Methods to add
 
