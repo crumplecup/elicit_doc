@@ -24,6 +24,46 @@
     "reason": "format-side serde trait (for writing serde backends such as JSON/TOML serializers); appears in the inventory because chrono's serde module has functions with S: Serializer bounds. Shadow types implement serde::Serialize via #[derive] and delegate serialize() to the inner chrono type — the factory/delegation pattern guarantees correct serialization into any format S without shadow types implementing Serializer themselves."
   },
   {
+    "path": "chrono::MAX_DATE",
+    "reason": "deprecated since chrono 0.4.x; type is Date<Utc> which is itself deprecated; use DateTime::MAX_UTC instead"
+  },
+  {
+    "path": "chrono::MIN_DATE",
+    "reason": "deprecated since chrono 0.4.x; type is Date<Utc> which is itself deprecated; use DateTime::MIN_UTC instead"
+  },
+  {
+    "path": "chrono::MAX_DATETIME",
+    "reason": "deprecated; superseded by the associated constant DateTime::MAX_UTC"
+  },
+  {
+    "path": "chrono::MIN_DATETIME",
+    "reason": "deprecated; superseded by the associated constant DateTime::MIN_UTC"
+  },
+  {
+    "path": "chrono::naive::MAX_DATE",
+    "reason": "deprecated; superseded by the associated constant NaiveDate::MAX"
+  },
+  {
+    "path": "chrono::naive::MIN_DATE",
+    "reason": "deprecated; superseded by the associated constant NaiveDate::MIN"
+  },
+  {
+    "path": "chrono::naive::MAX_DATETIME",
+    "reason": "deprecated; superseded by the associated constant NaiveDateTime::MAX"
+  },
+  {
+    "path": "chrono::naive::MIN_DATETIME",
+    "reason": "deprecated; superseded by the associated constant NaiveDateTime::MIN"
+  },
+  {
+    "path": "chrono::format::format",
+    "reason": "deprecated; upstream note: Use DelayedFormat::fmt or DelayedFormat::write_to instead; internal formatting helper not intended for direct use"
+  },
+  {
+    "path": "chrono::format::format_item",
+    "reason": "deprecated; upstream note: Use DelayedFormat::fmt or DelayedFormat::write_to instead; internal single-item formatter not intended for direct use"
+  },
+  {
     "path": "serde_core::de::Deserializer",
     "reason": "format-side serde trait (for reading serde backends such as JSON/TOML deserializers); appears in the inventory because chrono's serde module has functions with D: Deserializer bounds. Shadow types implement serde::Deserialize via #[derive] and delegate deserialize() to the inner chrono type — the factory/delegation pattern guarantees correct deserialization from any format D without shadow types implementing Deserializer themselves."
   }

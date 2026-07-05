@@ -3549,11 +3549,19 @@ pub fn collect_type_methods(
             continue;
         };
         let type_path = summary.path.join("::");
-        let entry = methods.entry(type_path).or_default();
+        let entry = methods.entry(type_path.clone()).or_default();
 
         let in_trait_impl = impl_item.trait_.is_some();
+        let impl_item_count = impl_item.items.len();
+        tracing::trace!(
+            type_path,
+            in_trait_impl,
+            impl_item_count,
+            "scanning impl block"
+        );
         for method_id in &impl_item.items {
             let Some(method_item) = krate.index.get(method_id) else {
+                tracing::trace!(type_path, ?method_id, "method id not in index (external)");
                 continue;
             };
             // Trait impl methods are associated items of a public trait, so
@@ -3567,17 +3575,21 @@ pub fn collect_type_methods(
             } else {
                 item_is_public(method_item)
             };
-            if !visible {
+            let name = method_item.name.as_deref().unwrap_or("?");
+            let is_fn = matches!(method_item.inner, rustdoc_types::ItemEnum::Function(_));
+            let user_facing = is_fn && is_user_facing_method(name);
+            tracing::trace!(
+                type_path,
+                name,
+                visible,
+                is_fn,
+                user_facing,
+                "evaluating method"
+            );
+            if !visible || !is_fn || !user_facing {
                 continue;
             }
-            if !matches!(method_item.inner, rustdoc_types::ItemEnum::Function(_)) {
-                continue;
-            }
-            if let Some(name) = &method_item.name
-                && is_user_facing_method(name)
-            {
-                entry.insert(name.clone());
-            }
+            entry.insert(name.to_owned());
         }
         // provided_trait_methods (inherited defaults) intentionally omitted:
         // shadow types get them for free by implementing the same trait.

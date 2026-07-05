@@ -712,8 +712,8 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "057f00220d7f00f78f7a15ed0bf07b6cb4fa8ed1346c47016a9ba785736920eb",
-        "rustdoc_sha256": "dcdbe3c20cd0aa068127888ec613540e49f4116864491cf0b6f7af66428f30b5",
+        "build_inputs_hash": "ddaa4dedf266f9e5a2fae987a9cc5fd6c3f09b64417d079daed7232de3a9d82c",
+        "rustdoc_sha256": "342ad33f5497f34d625fee4c5f41b8c3ea9d415f525fa19ddf283cb6d602c87a",
         "crate_version": "0.11.1"
       }
     },

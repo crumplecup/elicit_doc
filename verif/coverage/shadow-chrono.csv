@@ -15,8 +15,6 @@ chrono::Timelike,Trait,chrono::Timelike,Missing,Missing,Missing,,,,false,false,,
 chrono::format::DelayedFormat,Struct,chrono::format::DelayedFormat,Missing,Missing,Missing,,,,false,false,,,,Add a shadow for upstream `chrono::format::DelayedFormat` and make the new wrapper `ElicitComplete`,
 chrono::format::format,Function,chrono::format::format,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `chrono::format::format` so the full public API surface is represented,
 chrono::format::format_item,Function,chrono::format::format_item,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `chrono::format::format_item` so the full public API surface is represented,
-chrono::format::parse,Function,chrono::format::parse,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `chrono::format::parse` so the full public API surface is represented,
-chrono::format::parse_and_remainder,Function,chrono::format::parse_and_remainder,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `chrono::format::parse_and_remainder` so the full public API surface is represented,
 chrono::naive::MAX_DATE,Constant,chrono::naive::MAX_DATE,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `chrono::naive::MAX_DATE` so the full public API surface is represented,
 chrono::naive::MAX_DATETIME,Constant,chrono::naive::MAX_DATETIME,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `chrono::naive::MAX_DATETIME` so the full public API surface is represented,
 chrono::naive::MIN_DATE,Constant,chrono::naive::MIN_DATE,Missing,Missing,Missing,,,,false,false,,,,Add a shadow item for upstream `chrono::naive::MIN_DATE` so the full public API surface is represented,
@@ -105,3 +103,5 @@ elicit_chrono::StrftimeNextParams,Struct,elicit_chrono::StrftimeNextParams,Extra
 elicit_chrono::TimeCreateParams,Struct,elicit_chrono::TimeCreateParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
 elicit_chrono::UtcCreateParams,Struct,elicit_chrono::UtcCreateParams,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
 rmcp::handler::server::wrapper::json::Json,Struct,rmcp::handler::server,Extra,InfrastructureExtra,InfrastructureExtra,,,,false,false,,,,Shadow-only infrastructure item; keep unless it should instead map to an upstream API item,"in shadow, not in target"
+chrono::format::parse,Function,chrono::format::parse,Covered,Covered,,elicit_chrono::parse,,Missing,false,false,,,,,
+chrono::format::parse_and_remainder,Function,chrono::format::parse_and_remainder,Covered,Covered,,elicit_chrono::parse_and_remainder,,Missing,false,false,,,,,

@@ -512,12 +512,33 @@ fn methods_for_path(
     }
     let bare = item_path.split("::").last().unwrap_or(item_path);
     let suffix = format!("::{bare}");
-    for (path, m) in methods {
-        if path == bare || path.ends_with(&suffix) {
-            return m.clone();
+    let crate_prefix = item_path.split("::").next().unwrap_or("");
+    let matches: Vec<(&String, &BTreeSet<String>)> = methods
+        .iter()
+        .filter(|(path, _)| *path == bare || path.ends_with(&suffix))
+        .collect();
+    match matches.len() {
+        0 => BTreeSet::new(),
+        1 => matches[0].1.clone(),
+        _ => {
+            // Multiple keys share the bare name; prefer the one whose crate prefix
+            // matches the lookup path to break the ambiguity deterministically.
+            tracing::debug!(
+                item_path,
+                bare,
+                candidates = ?matches.iter().map(|(k, _)| k.as_str()).collect::<Vec<_>>(),
+                "multiple suffix matches for method lookup; preferring same-crate key"
+            );
+            if let Some((_, m)) = matches
+                .iter()
+                .find(|(k, _)| k.split("::").next() == Some(crate_prefix))
+            {
+                (*m).clone()
+            } else {
+                matches[0].1.clone()
+            }
         }
     }
-    BTreeSet::new()
 }
 
 fn counts_toward_shadow_coverage(item: &Item) -> bool {
