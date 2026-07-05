@@ -8,7 +8,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 
 | Cache key | Crate | Types | Assessable | Digest |
 |-----------|-------|------:|-----------:|--------|
-| `member-elicitation` | elicitation | 1106 | 1308 | [view](digests/member-elicitation.inventory.md) |
+| `member-elicitation` | elicitation | 1107 | 1309 | [view](digests/member-elicitation.inventory.md) |
 | `impl-dep-url` | url | 13 | 15 | [view](digests/impl-dep-url.inventory.md) |
 | `impl-dep-geo-types` | geo-types | 16 | 24 | [view](digests/impl-dep-geo-types.inventory.md) |
 | `impl-dep-geo` | geo | 74 | 199 | [view](digests/impl-dep-geo.inventory.md) |

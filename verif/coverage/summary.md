@@ -1,6 +1,6 @@
 # elicitation Coverage Summary
 
-_Generated: 2026-07-04_
+_Generated: 2026-07-05_
 
 ---
 
@@ -14,7 +14,7 @@ _Generated: 2026-07-04_
 | `clap` | 4.6.1 | 4 | 0 | 4 | 0 | 0 | 0 | 0.0% |
 | `csv` | 1.4.0 | 28 | 5 | 23 | 0 | 0 | 0 | 17.9% |
 | `egui` | 0.35.0 | 234 | 25 | 209 | 5 | 0 | 0 | 10.7% |
-| `elicitation` | 0.11.1 | 1106 | 642 | 464 | 476 | 0 | 0 | 58.0% |
+| `elicitation` | 0.11.1 | 1107 | 642 | 465 | 476 | 0 | 0 | 58.0% |
 | `geo` | 0.33.1 | 74 | 0 | 74 | 0 | 0 | 0 | 0.0% |
 | `geo-types` | 0.7.19 | 16 | 12 | 4 | 0 | 0 | 0 | 75.0% |
 | `geojson` | 1.0.0 | 20 | 9 | 11 | 1 | 0 | 7 | 45.0% |
@@ -39,7 +39,7 @@ _Generated: 2026-07-04_
 | `winit` | 0.30.13 | 74 | 8 | 66 | 0 | 0 | 0 | 10.8% |
 | `wkb` | 0.9.2 | 17 | 3 | 14 | 0 | 0 | 0 | 17.6% |
 | `wkt` | 0.14.0 | 15 | 11 | 4 | 0 | 0 | 0 | 73.3% |
-| **Total** | | **2627** | **838** | **1789** | **528** | **0** | **29** | **31.9%** |
+| **Total** | | **2628** | **838** | **1790** | **528** | **0** | **29** | **31.9%** |
 
 `OurTraitsDone` counts effective trait coverage. A trait counts when it is satisfied either directly on the target type or indirectly via a wrapper that deductively covers that target. Lifetime-bound types such as `Pixels<'a, R>` are still not expected to implement `Elicitation` or `ElicitIntrospect` directly because `Elicitation` requires `'static`.
 
@@ -51,10 +51,10 @@ _Generated: 2026-07-04_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| MissingOurTraits | 1789 | Missing one or more elicitation-owned support traits |
+| MissingOurTraits | 1790 | Missing one or more elicitation-owned support traits |
 | ReadyForElicitComplete | 0 | All prerequisites present; only `impl ElicitComplete` is missing |
 | FeatureGatedExternal | 0 | Missing external serde/schemars traits may be unlockable with more features |
-| **Total** | **1789** | |
+| **Total** | **1790** | |
 
 ---
 
@@ -65,7 +65,7 @@ _Generated: 2026-07-04_
 | `accesskit` | 0.24.1 | `elicit_accesskit` | 31 | 0 | 38 | 31 | 81.6% |
 | `axum` | 0.8.9 | `elicit_axum` | 0 | 0 | 190 | 0 | 0.0% |
 | `bevy` | 0.19.0 | `elicit_bevy` | 10 | 3 | 172 | 12 | 7.6% |
-| `chrono` | 0.4.41 | `elicit_chrono` | 38 | 0 | 62 | 38 | 61.3% |
+| `chrono` | 0.4.41 | `elicit_chrono` | 40 | 0 | 62 | 38 | 64.5% |
 | `clap` | 4.6.1 | `elicit_clap` | 0 | 0 | 4 | 0 | 0.0% |
 | `csv` | 1.4.0 | `elicit_csv` | 2 | 2 | 33 | 0 | 12.1% |
 | `egui` | 0.35.0 | `elicit_egui` | 5 | 1 | 310 | 6 | 1.9% |
@@ -99,12 +99,12 @@ _Generated: 2026-07-04_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| Missing | 6238 | Upstream public item not yet shadowed |
+| Missing | 6236 | Upstream public item not yet shadowed |
 | Drifted | 23 | Probable rename or naming drift in the shadow crate |
 | PossiblyStale | 1150 | Shadow item with no matching upstream — needs audit |
 | InfrastructureExtra | 1112 | Shadow-only infrastructure item — expected |
 | ShadowVerificationGap | 227 | Matched shadow type exists but is not yet `ElicitComplete`-ready |
-| **Total** | **8750** | |
+| **Total** | **8748** | |
 
 ### Skipped Shadow Crates
 

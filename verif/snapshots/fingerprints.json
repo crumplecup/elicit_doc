@@ -13,8 +13,8 @@
       ],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "f4ae56e487afd5312872205a4fc73640c066651a164bc446f4883e7b68d61c11",
-        "rustdoc_sha256": "f1af5971b106d6e2ca76d91fedb1830c6ffcdbdb3b7eee4bbc29db00a5fd830a",
+        "build_inputs_hash": "8f80eca664ab0c63d22155591b2db438ee8a8b2d5f1a89e03be3282451bac9cf",
+        "rustdoc_sha256": "f8b72d2be237bb4f3584d1caee05feb903f74e47dff0c6ea061f26a2450aea7f",
         "crate_version": "0.11.1"
       }
     },
