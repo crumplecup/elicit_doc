@@ -18,5 +18,13 @@
   {
     "path": "chrono::SubsecRound",
     "reason": "blanket impl for T: Timelike + Add<TimeDelta, Output=T> + Sub<TimeDelta, Output=T>; shadow DateTime, NaiveDateTime, and NaiveTime satisfy all bounds and receive it automatically"
+  },
+  {
+    "path": "serde_core::ser::Serializer",
+    "reason": "format-side serde trait (for writing serde backends such as JSON/TOML serializers); appears in the inventory because chrono's serde module has functions with S: Serializer bounds. Shadow types implement serde::Serialize via #[derive] and delegate serialize() to the inner chrono type — the factory/delegation pattern guarantees correct serialization into any format S without shadow types implementing Serializer themselves."
+  },
+  {
+    "path": "serde_core::de::Deserializer",
+    "reason": "format-side serde trait (for reading serde backends such as JSON/TOML deserializers); appears in the inventory because chrono's serde module has functions with D: Deserializer bounds. Shadow types implement serde::Deserialize via #[derive] and delegate deserialize() to the inner chrono type — the factory/delegation pattern guarantees correct deserialization from any format D without shadow types implementing Deserializer themselves."
   }
 ]

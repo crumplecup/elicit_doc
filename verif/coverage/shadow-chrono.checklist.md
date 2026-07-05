@@ -19,12 +19,11 @@ _All missing concrete types are intentionally skipped._
 
 Shadow types must implement these upstream traits to serve as drop-in replacements in generic bounds. Do not create a shadow trait — implement the upstream trait directly.
 
-- [ ] `serde_core::de::Deserializer`
-- [ ] `serde_core::ser::Serializer`
-
 ### Intentionally skipped
 
 - `chrono::SubsecRound` — blanket impl for T: Timelike + Add<TimeDelta, Output=T> + Sub<TimeDelta, Output=T>; shadow DateTime, NaiveDateTime, and NaiveTime satisfy all bounds and receive it automatically
+- `serde_core::de::Deserializer` — format-side serde trait (for reading serde backends such as JSON/TOML deserializers); appears in the inventory because chrono's serde module has functions with D: Deserializer bounds. Shadow types implement serde::Deserialize via #[derive] and delegate deserialize() to the inner chrono type — the factory/delegation pattern guarantees correct deserialization from any format D without shadow types implementing Deserializer themselves.
+- `serde_core::ser::Serializer` — format-side serde trait (for writing serde backends such as JSON/TOML serializers); appears in the inventory because chrono's serde module has functions with S: Serializer bounds. Shadow types implement serde::Serialize via #[derive] and delegate serialize() to the inner chrono type — the factory/delegation pattern guarantees correct serialization into any format S without shadow types implementing Serializer themselves.
 
 ## Free functions, constants, and macros to expose
 
