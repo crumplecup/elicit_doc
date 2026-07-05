@@ -1270,6 +1270,7 @@ mod tests {
             verification_gap_count: 1,
             method_coverage: Vec::new(),
             missing_type_methods: Vec::new(),
+            trait_coverage: Vec::new(),
         };
 
         let gaps_result = build_shadow_gaps(&[("reqwest", "elicit_reqwest", &report)]);

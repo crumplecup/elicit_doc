@@ -62,6 +62,20 @@ pub struct DriftPair {
     pub confidence: f32,
 }
 
+/// Trait-implementation coverage for one upstream trait.
+///
+/// For each upstream trait that is missing from the shadow crate, this records
+/// which shadow types still need to implement it and which already do.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TraitImplCoverage {
+    /// Canonical path of the upstream trait (e.g. `"chrono::Datelike"`).
+    pub trait_path: String,
+    /// Bare names of shadow types that implement the trait in the target but not in the shadow.
+    pub missing_on_shadow: Vec<String>,
+    /// Bare names of shadow types that implement the trait in both target and shadow.
+    pub covered_on_shadow: Vec<String>,
+}
+
 /// Method-level coverage for one matched (upstream_type, shadow_type) pair.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TypeMethodCoverage {
@@ -105,6 +119,10 @@ pub struct ShadowReport {
     /// All methods are in `missing`; `covered` and `extra` are empty.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub missing_type_methods: Vec<TypeMethodCoverage>,
+    /// Per-trait impl coverage for upstream traits missing from the shadow crate.
+    /// Only populated for traits where at least one shadow type could implement it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub trait_coverage: Vec<TraitImplCoverage>,
 }
 
 impl ShadowReport {
@@ -123,6 +141,49 @@ impl ShadowReport {
     }
 }
 
+/// Per-crate method and trait-impl maps passed into [`build_shadow_report`].
+///
+/// Grouping these reduces the function's arity below the clippy `too_many_arguments` limit.
+pub struct ShadowBuildMaps<'a> {
+    /// Method names keyed by canonical type path — target crate.
+    pub target_methods: &'a HashMap<String, BTreeSet<String>>,
+    /// Method names keyed by canonical type path — shadow crate.
+    pub shadow_methods: &'a HashMap<String, BTreeSet<String>>,
+    /// Trait implementors keyed by trait canonical path — target crate.
+    pub target_trait_impls: &'a HashMap<String, BTreeSet<String>>,
+    /// Trait implementors keyed by trait canonical path — shadow crate.
+    pub shadow_trait_impls: &'a HashMap<String, BTreeSet<String>>,
+}
+
+/// Look up `key` in `map`, falling back to a suffix match on the bare trait name.
+///
+/// External traits in a shadow crate's rustdoc JSON resolve to their internal module
+/// path (e.g. `chrono::traits::Datelike`) rather than the public re-export path
+/// (`chrono::Datelike`) because `collect_public_same_crate_reexport_aliases` only
+/// covers the shadow crate's own re-exports.  The target map uses the public path
+/// as its key, so a direct lookup misses.  Matching by bare name bridges the gap.
+fn trait_impls_for_path<'a>(
+    key: &str,
+    map: &'a HashMap<String, BTreeSet<String>>,
+) -> Option<&'a BTreeSet<String>> {
+    if let Some(v) = map.get(key) {
+        return Some(v);
+    }
+    let bare = key.split("::").last()?;
+    let suffix = format!("::{bare}");
+    let mut matches = map.iter().filter(|(k, _)| k.as_str() == bare || k.ends_with(&suffix));
+    let first = matches.next();
+    if matches.next().is_some() {
+        tracing::warn!(
+            key,
+            bare,
+            "multiple shadow trait keys share bare name; suffix match is ambiguous"
+        );
+        return None;
+    }
+    first.map(|(_, v)| v)
+}
+
 /// Build a [`ShadowReport`] by diffing `target` against `shadow`.
 ///
 /// Coverage is determined by **exact bare name match**: `egui::Vec2` is covered
@@ -137,7 +198,7 @@ impl ShadowReport {
 /// should be keyed by the canonical type path from `krate.paths`.  Pass
 /// empty maps to skip method diff.
 #[instrument(
-    skip(target, shadow, shadow_complete, shadow_prereqs, target_methods, shadow_methods),
+    skip(target, shadow, shadow_complete, shadow_prereqs, maps),
     fields(target = %target.crate_name, shadow = %shadow.crate_name)
 )]
 pub fn build_shadow_report(
@@ -145,9 +206,12 @@ pub fn build_shadow_report(
     shadow: &Inventory,
     shadow_complete: &ElicitCompleteSet,
     shadow_prereqs: &HashMap<String, TraitPrereqs>,
-    target_methods: &HashMap<String, BTreeSet<String>>,
-    shadow_methods: &HashMap<String, BTreeSet<String>>,
+    maps: &ShadowBuildMaps<'_>,
 ) -> ShadowReport {
+    let target_methods = maps.target_methods;
+    let shadow_methods = maps.shadow_methods;
+    let target_trait_impls = maps.target_trait_impls;
+    let shadow_trait_impls = maps.shadow_trait_impls;
     // Exact name → shadow item (same kind wins over cross-kind collision).
     // We collect all shadow items by bare name; if multiple items share a name,
     // prefer the one whose kind matches the target item at lookup time.
@@ -351,6 +415,57 @@ pub fn build_shadow_report(
             .collect()
     };
 
+    // Bare names of shadow types that exist (Covered or Drifted), used to filter which
+    // upstream implementors are relevant to report on.
+    let shadow_bare_names: HashSet<String> = rows
+        .iter()
+        .filter(|r| matches!(r.status, ShadowStatus::Covered | ShadowStatus::Drifted))
+        .filter_map(|r| r.item_path.split("::").last().map(str::to_owned))
+        .collect();
+
+    // For each upstream trait that is Missing from the shadow, compute which shadow types
+    // still need to implement it vs which already do.
+    let trait_coverage: Vec<TraitImplCoverage> = rows
+        .iter()
+        .filter(|r| r.status == ShadowStatus::Missing && r.item_kind == ItemKind::Trait)
+        .filter_map(|r| {
+            let empty = BTreeSet::new();
+            let target_impls = target_trait_impls.get(&r.item_path).unwrap_or(&empty);
+            // The shadow JSON resolves external trait paths via krate.paths, which gives the
+            // internal module path (e.g. chrono::traits::Datelike) rather than the public
+            // re-export path (e.g. chrono::Datelike) used by the target inventory. Fall back
+            // to a suffix match on the bare trait name so the two maps join correctly.
+            let shadow_impls = trait_impls_for_path(&r.item_path, shadow_trait_impls)
+                .unwrap_or(&empty);
+
+            // Only consider types that have a shadow counterpart.
+            let mut missing_on_shadow: Vec<String> = target_impls
+                .iter()
+                .filter(|name| shadow_bare_names.contains(*name))
+                .filter(|name| !shadow_impls.contains(*name))
+                .cloned()
+                .collect();
+            let mut covered_on_shadow: Vec<String> = target_impls
+                .iter()
+                .filter(|name| shadow_impls.contains(*name))
+                .cloned()
+                .collect();
+            missing_on_shadow.sort();
+            covered_on_shadow.sort();
+
+            // Skip traits where no shadow types are relevant (e.g. blanket-only traits).
+            if missing_on_shadow.is_empty() && covered_on_shadow.is_empty() {
+                return None;
+            }
+
+            Some(TraitImplCoverage {
+                trait_path: r.item_path.clone(),
+                missing_on_shadow,
+                covered_on_shadow,
+            })
+        })
+        .collect();
+
     tracing::info!(
         covered = covered_count,
         missing = missing_count,
@@ -360,6 +475,7 @@ pub fn build_shadow_report(
         verification_gaps = verification_gap_count,
         method_types = method_coverage.len(),
         missing_type_method_types = missing_type_methods.len(),
+        trait_types = trait_coverage.len(),
         "built shadow report"
     );
 
@@ -377,6 +493,7 @@ pub fn build_shadow_report(
         verification_gap_count,
         method_coverage,
         missing_type_methods,
+        trait_coverage,
     }
 }
 
@@ -605,8 +722,12 @@ mod tests {
             &shadow,
             &ElicitCompleteSet::default(),
             &HashMap::new(),
-            &HashMap::new(),
-            &HashMap::new(),
+            &ShadowBuildMaps {
+                target_methods: &HashMap::new(),
+                shadow_methods: &HashMap::new(),
+                target_trait_impls: &HashMap::new(),
+                shadow_trait_impls: &HashMap::new(),
+            },
         );
 
         let function_row_index = report
@@ -674,8 +795,12 @@ mod tests {
             &shadow,
             &ElicitCompleteSet::default(),
             &HashMap::new(),
-            &HashMap::new(),
-            &HashMap::new(),
+            &ShadowBuildMaps {
+                target_methods: &HashMap::new(),
+                shadow_methods: &HashMap::new(),
+                target_trait_impls: &HashMap::new(),
+                shadow_trait_impls: &HashMap::new(),
+            },
         );
 
         assert_eq!(report.covered_count, 1);
