@@ -1,7 +1,9 @@
 //! CLI entry point for `elicit_doc`.
 
+mod boundary;
+
 fn main() {
-    if elicit_doc::cli::run().is_err() {
-        std::process::exit(1);
+    if let Err(report) = boundary::run() {
+        boundary::exit_on_error(report);
     }
 }

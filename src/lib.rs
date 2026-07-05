@@ -19,6 +19,7 @@ mod impl_coverage;
 mod inventory;
 mod logging;
 mod pipeline;
+mod quality;
 mod report;
 mod shadow;
 mod skip_list;
@@ -30,7 +31,7 @@ pub mod testing;
 pub mod cli;
 
 pub use collect::{
-    DepBuildConfig, TraitPrereqs, TypeFeatureProbe, collect_dep_build_config,
+    DepBuildConfig, ElicitCompleteSet, TraitPrereqs, TypeFeatureProbe, collect_dep_build_config,
     collect_dep_inventory, collect_dep_inventory_with_json_path, collect_dep_serde_features,
     collect_inventory, collect_inventory_with_json_path, collect_member_dep_build_config,
     collect_member_dep_inventory, collect_member_dep_inventory_with_json_path,
@@ -42,9 +43,14 @@ pub use digest::{
     ShadowCoreSupportDigest, ShadowCoreSupportStatus, ShadowCoreSupportSummary,
     ShadowMirrorCompare, ShadowTargetRosterDigest, TrackedTargetRosterDigest,
 };
-pub use error::{ElicitDocError, ElicitDocErrorKind, ElicitDocResult};
+pub use error::{
+    ArtifactError, ArtifactJsonSource, CargoMetadataError, CargoMetadataSource, CsvSource,
+    ElicitDocError, ElicitDocErrorKind, ElicitDocResult, IoSource, JsonSource, RustdocParseSource,
+    SynSource,
+};
 pub use gaps::{
-    ImplGapEntry, ImplGapKind, ShadowGapEntry, ShadowGapKind, build_impl_gaps, build_shadow_gaps,
+    ImplGapEntry, ImplGapKind, ImplRowKind, ShadowCoverageKind, ShadowGapEntry, ShadowGapKind,
+    assess_impl_entry, assess_shadow_row, build_impl_gaps, build_shadow_gaps,
 };
 pub use impl_coverage::{
     ImplCoverageEntry, ImplCoverageReport, ImplStatus, ProofHarness, TestStatus,
@@ -60,14 +66,51 @@ pub use pipeline::{
     summarize_from_cache, tracked_target_for_shadow, tracked_target_for_upstream,
     tracked_upstream_crates, write_json,
 };
+pub use quality::{
+    AntipatternFinding, AntipatternRuleId, AntipatternScanReport, DeriveFinding, DeriveRuleId,
+    DeriveScanReport, ErrorOriginClass, ErrorSiteFinding, ErrorSiteKind, ErrorSitePartitionReport,
+    ErrorSiteScanReport, ErrorChainFinding, ErrorChainProbeId, ErrorChainScanReport,
+    ErrorHandlingResolutionId, ForeignErrorAttenuationFinding, ForeignErrorAttenuationReport,
+    ForeignErrorHandlingClass, ForeignErrorTypeFinding, ForeignErrorTypeReport, ForeignTypeConfidence,
+    FunctionKind, FunctionRecord, FunctionRecordBuilder, GapReport, PanicFinding, PanicScanReport,
+    PanicSourceKind, PartitionedErrorSiteFinding, ScanOptions, ScanReport, ScanTarget,
+    VisibilityLabel, WorkspaceAntipatternsSummary, WorkspaceDerivesSummary,
+    WorkspaceErrorSitePartitionSummary, WorkspaceErrorSitesSummary, WorkspaceForeignErrorTypeSummary,
+    WorkspaceForeignErrorAttenuationSummary, WorkspaceErrorChainSummary, WorkspacePanicsSummary,
+    WorkspaceTracingSummary, assess_scan,
+    build_error_site_partition_report, build_foreign_error_attenuation_report,
+    build_foreign_error_type_report, build_workspace_antipatterns_summary,
+    build_workspace_derives_summary, build_workspace_error_site_partition_summary,
+    build_workspace_error_sites_summary, build_workspace_foreign_error_type_summary,
+    build_workspace_foreign_error_attenuation_summary, build_workspace_error_chain_summary, build_workspace_panics_summary, build_workspace_summary, list_scan_targets,
+    partition_error_site_finding, partition_error_site_findings, resolve_quality_cache_dir,
+    resolve_quality_output_dir, run_quality_antipatterns, run_quality_derives, run_quality_error_sites,
+    run_quality_panics, run_quality_tracing, scan_antipatterns_rust_source, scan_crate_antipatterns,
+    scan_crate_derives, scan_crate_error_chain, scan_crate_error_sites, scan_crate_panics, scan_crate_sources,
+    scan_derives_rust_source, scan_error_chain_rust_source, scan_error_sites_rust_source, scan_panics_rust_source, scan_rust_source,
+    write_antipatterns_checklist, write_antipatterns_csv, write_antipatterns_quality_summary,
+    write_antipatterns_scan_cache, write_derives_checklist, write_derives_csv,
+    write_derives_quality_summary, write_derives_scan_cache, write_error_sites_checklist,
+    write_error_sites_csv, write_error_sites_partition_cache, write_error_sites_partition_summary,
+    write_error_sites_partitioned_csv, write_error_sites_quality_summary, write_error_sites_scan_cache,
+    write_error_chain_checklist, write_error_chain_csv, write_error_chain_summary,
+    write_foreign_error_attenuation_checklist, write_foreign_error_attenuation_csv,
+    write_foreign_error_attenuation_summary,
+    write_foreign_error_types_checklist, write_foreign_error_types_csv, write_foreign_error_types_summary,
+    write_foreign_errors_checklist, write_panics_checklist, write_panics_csv,
+    write_panics_quality_summary, write_panics_scan_cache, write_scan_cache,
+    write_tracing_instrument_checklist, write_tracing_instrument_csv, write_tracing_quality_summary,
+};
 pub use report::{
-    write_impl_coverage_csv, write_impl_gaps_csv, write_shadow_checklist_md, write_shadow_csv,
-    write_shadow_gaps_csv, write_trenchcoats_csv,
+    wrapper_aware_covered_count, write_impl_checklist_md, write_impl_coverage_csv,
+    write_impl_gaps_csv, write_shadow_checklist_md, write_shadow_csv, write_shadow_gaps_csv,
+    write_trenchcoats_csv,
 };
 pub use shadow::{
-    DriftPair, ShadowBuildMaps, ShadowReport, TraitImplCoverage, TypeMethodCoverage,
-    build_shadow_report,
+    DriftPair, ShadowBuildMaps, ShadowReport, ShadowRow, ShadowStatus, TraitImplCoverage,
+    TypeMethodCoverage, build_shadow_report,
 };
+pub use skip_list::{MethodSkipEntry, MethodSkipMap, SkipMap, load_method_skip_map, load_skip_map};
 pub use summary::{ShadowSkippedPair, SummaryInputs, write_summary_md};
 pub use trenchcoat::{
     TrenchcoatEntry, WrapperCoverage, WrapperCoverageMap, build_trenchcoat_report,

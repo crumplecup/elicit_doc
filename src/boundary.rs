@@ -1,0 +1,81 @@
+//! Binary-only error reporting with miette.
+//!
+//! Not linked from `lib.rs` — keeps miette out of library API and error routing.
+
+use std::process;
+
+use elicit_doc::ElicitDocError;
+use miette::{Diagnostic, Report};
+
+/// Run the CLI and render failures with miette.
+pub fn run() -> Result<(), Report> {
+    install_hook();
+    elicit_doc::cli::run().map_err(|err| Report::from(CliError(err)))
+}
+
+/// Print a diagnostic report to stderr and exit with status 1.
+pub fn exit_on_error(report: Report) -> ! {
+    eprintln!("{report:?}");
+    process::exit(1);
+}
+
+fn install_hook() {
+    let _ = miette::set_hook(Box::new(|_| {
+        Box::new(
+            miette::MietteHandlerOpts::new()
+                .terminal_links(true)
+                .unicode(true)
+                .build(),
+        )
+    }));
+}
+
+/// Local wrapper so `Diagnostic` can be implemented without touching library types.
+#[derive(Debug)]
+struct CliError(ElicitDocError);
+
+impl std::fmt::Display for CliError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.0.fmt(formatter)
+    }
+}
+
+impl std::error::Error for CliError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        Some(&self.0)
+    }
+}
+
+impl Diagnostic for CliError {
+    fn code<'a>(&'a self) -> Option<Box<dyn std::fmt::Display + 'a>> {
+        Some(Box::new(format!(
+            "elicit_doc::{}",
+            error_kind_code(&self.0.kind)
+        )))
+    }
+
+    fn help<'a>(&'a self) -> Option<Box<dyn std::fmt::Display + 'a>> {
+        Some(Box::new(
+            "See `verif/cache/elicit_doc.log` (or `--log-file`) for tracing detail.",
+        ))
+    }
+}
+
+fn error_kind_code(kind: &elicit_doc::ElicitDocErrorKind) -> &'static str {
+    use elicit_doc::ElicitDocErrorKind::{
+        Artifact, ArtifactMissing, CargoInvocation, CargoMetadata, Csv, Invariant, Io,
+        RustdocOutputMissing, RustdocParse, SynParse,
+    };
+    match kind {
+        CargoInvocation { .. } => "CargoInvocation",
+        RustdocOutputMissing { .. } => "RustdocOutputMissing",
+        RustdocParse { .. } => "RustdocParse",
+        CargoMetadata(_) => "CargoMetadata",
+        Io { .. } => "Io",
+        Csv { .. } => "Csv",
+        SynParse { .. } => "SynParse",
+        Invariant { .. } => "Invariant",
+        ArtifactMissing { .. } => "ArtifactMissing",
+        Artifact(_) => "Artifact",
+    }
+}
