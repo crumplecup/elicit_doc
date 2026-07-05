@@ -140,6 +140,35 @@ The impl summary distinguishes:
 The shadow summary uses the full public API surface as its denominator and also
 surfaces matched shadow types that still fail verification readiness.
 
+### Quality reports (`verif/quality/`)
+
+Static analysis of project source (no rustdoc). The first quality pass inventories
+every function and method under crate `src/` trees and reports missing
+`#[instrument]` attributes.
+
+| File | Meaning |
+| --- | --- |
+| `tracing-instrument.csv` | Full inventory with an `instrumented` column |
+| `tracing-instrument.checklist.md` | Gap-only review queue grouped by module |
+| `summary.md` | Per-crate totals and workspace coverage percentage |
+
+Bulk scan JSON is cached under `verif/cache/quality/` (gitignored). Regenerate
+with:
+
+```sh
+elicit_doc quality tracing
+just quality-tracing              # elicit_doc + elicitation workspace when present
+just quality-derives              # manual builders/getters/setters/new() scan
+just quality-panics               # panic/unreachable/expect/compile_error inventory
+just quality-antipatterns         # antipattern probes (Box<dyn Error>, …)
+just quality-error-sites          # error-site intermediate inventory
+elicit_doc quality tracing --crate-name elicit_doc
+elicit_doc quality derives --crate-name elicit_doc
+elicit_doc quality panics --crate-name elicit_doc
+elicit_doc quality antipatterns --crate-name elicit_doc
+elicit_doc quality error-sites --crate-name elicit_doc
+```
+
 ---
 
 ## Usage
@@ -181,9 +210,10 @@ Progress and status go to the terminal via **indicatif** (stage banners, `build 
 cache hits, spinners while `cargo rustdoc` runs). Structured diagnostics go to a log file
 only — nothing from `tracing` is written to stderr, so spinners stay readable.
 
-Default log path: `verif/cache/elicit_doc.log` (override with `--log-file`). Filter with
-`RUST_LOG` (defaults to `debug` when unset). On failure the CLI prints one error line plus
-the log path.
+Default log path: `verif/cache/elicit_doc.log` (override with `--log-file`). The file
+rotates at 10 MiB; five previous files are kept. Filter with `RUST_LOG` (defaults to
+`info` when unset; use `RUST_LOG=debug` for troubleshooting). On failure the CLI prints
+a miette diagnostic plus the log path hint.
 
 ### Pipeline cache and snapshots
 
