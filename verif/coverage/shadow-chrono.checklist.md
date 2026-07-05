@@ -19,9 +19,12 @@ _All missing concrete types are intentionally skipped._
 
 Shadow types must implement these upstream traits to serve as drop-in replacements in generic bounds. Do not create a shadow trait — implement the upstream trait directly.
 
-- [ ] `chrono::SubsecRound`
 - [ ] `serde_core::de::Deserializer`
 - [ ] `serde_core::ser::Serializer`
+
+### Intentionally skipped
+
+- `chrono::SubsecRound` — blanket impl for T: Timelike + Add<TimeDelta, Output=T> + Sub<TimeDelta, Output=T>; shadow DateTime, NaiveDateTime, and NaiveTime satisfy all bounds and receive it automatically
 
 ## Free functions, constants, and macros to expose
 

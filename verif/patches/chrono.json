@@ -14,5 +14,9 @@
   {
     "path": "chrono::MappedLocalTime",
     "reason": "type alias for chrono::LocalResult<T>; covered by LocalResultWrap<T> which wraps the underlying enum"
+  },
+  {
+    "path": "chrono::SubsecRound",
+    "reason": "blanket impl for T: Timelike + Add<TimeDelta, Output=T> + Sub<TimeDelta, Output=T>; shadow DateTime, NaiveDateTime, and NaiveTime satisfy all bounds and receive it automatically"
   }
 ]
