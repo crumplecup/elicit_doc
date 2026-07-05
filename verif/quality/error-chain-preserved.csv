@@ -1,0 +1,247 @@
+crate,rule_id,foreign_error_type,context,file,line,snippet
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,cli::own_root,src/cli.rs,22,cargo_metadata::MetadataCommand::new(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::cargo::run_cargo_rustdoc,src/collect/cargo.rs,86,cmd.status(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::dep::run_dep_cargo_rustdoc,src/collect/dep.rs,177,cmd.status(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,collect::dep::resolve_resolved_dependency_package,src/collect/dep.rs,211,cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::dep::materialize_dep_probe_workspace,src/collect/dep.rs,275,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::dep::materialize_dep_probe_workspace,src/collect/dep.rs,276,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::dep::materialize_dep_probe_workspace,src/collect/dep.rs,277,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::dep::materialize_dep_probe_workspace,src/collect/dep.rs,284,std::fs::copy(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::dep::materialize_dep_probe_workspace,src/collect/dep.rs,289,update_cmd.status(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::dep::materialize_dep_probe_workspace,src/collect/dep.rs,297,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,collect::dep::resolve_probe_package_spec,src/collect/dep.rs,368,cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,collect::dep::collect_member_dep_build_config,src/collect/dep.rs,404,cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,collect::dep::collect_dep_serde_features,src/collect/dep.rs,475,cargo_metadata::MetadataCommand::new(…).manifest_path(…).features(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,collect::dep::find_dep_manifest,src/collect/dep.rs,610,cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::elicit_complete::collect_elicit_complete_paths,src/collect/elicit_complete.rs,37,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,collect::elicit_complete::collect_elicit_complete_paths,src/collect/elicit_complete.rs,40,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::inventory::parse_rustdoc_json,src/collect/inventory.rs,16,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,collect::inventory::parse_rustdoc_json,src/collect/inventory.rs,19,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::methods::collect_type_methods,src/collect/methods.rs,48,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,collect::methods::collect_type_methods,src/collect/methods.rs,50,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::methods::collect_trait_impl_map,src/collect/methods.rs,130,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,collect::methods::collect_trait_impl_map,src/collect/methods.rs,132,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::prereqs::collect_trait_prereqs_for_inventory,src/collect/prereqs.rs,49,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,collect::prereqs::collect_trait_prereqs_for_inventory,src/collect/prereqs.rs,51,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::prereqs::collect_trait_prereqs_matching,src/collect/prereqs.rs,152,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,collect::prereqs::collect_trait_prereqs_matching,src/collect/prereqs.rs,154,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::proof_harness::collect_proof_harness,src/collect/proof_harness.rs,17,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,collect::trenchcoat::collect_trenchcoat_pairs,src/collect/trenchcoat.rs,10,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,collect::trenchcoat::collect_trenchcoat_pairs,src/collect/trenchcoat.rs,12,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::write_inventory_digest,src/digest/mod.rs,59,snapshots.ensure_dirs(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::write_inventory_digest,src/digest/mod.rs,62,fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::write_shadow_mirror_compare_digest,src/digest/mod.rs,87,snapshots.ensure_dirs(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::write_shadow_mirror_compare_digest,src/digest/mod.rs,90,fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::write_trenchcoat_overlay_digest,src/digest/mod.rs,107,snapshots.ensure_dirs(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::write_trenchcoat_overlay_digest,src/digest/mod.rs,110,fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::refresh_shadow_core_support_digests,src/digest/mod.rs,238,snapshots.ensure_dirs(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::refresh_shadow_core_support_digests,src/digest/mod.rs,242,fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::refresh_shadow_core_support_digests,src/digest/mod.rs,245,fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::refresh_shadow_core_support_digests,src/digest/mod.rs,249,fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::write_snapshot_index,src/digest/mod.rs,411,snapshots.ensure_dirs(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,digest::write_snapshot_index,src/digest/mod.rs,496,fs::write(…)?
+elicit_doc,ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001,RustdocParseSource,error::kind,src/error/kind.rs,38,enum ElicitDocErrorKind { RustdocParse(RustdocParseSource) }
+elicit_doc,ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001,CargoMetadataError,error::kind,src/error/kind.rs,42,enum ElicitDocErrorKind { CargoMetadata(CargoMetadataError) }
+elicit_doc,ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001,IoSource,error::kind,src/error/kind.rs,46,enum ElicitDocErrorKind { Io(IoSource) }
+elicit_doc,ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001,CsvSource,error::kind,src/error/kind.rs,50,enum ElicitDocErrorKind { Csv(CsvSource) }
+elicit_doc,ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001,SynSource,error::kind,src/error/kind.rs,54,enum ElicitDocErrorKind { SynParse(SynSource) }
+elicit_doc,ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001,ArtifactError,error::kind,src/error/kind.rs,66,enum ElicitDocErrorKind { Artifact(ArtifactError) }
+elicit_doc,ERROR-CHAIN-WRAPPER-SOURCE-001,std::io::Error,error::sources,src/error/sources.rs,9,struct IoSource { source: std::io::Error }
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,std::io::Error,error::sources,src/error/sources.rs,12,impl From<std::io::Error> for IoSource
+elicit_doc,ERROR-CHAIN-WRAPPER-SOURCE-001,csv::Error,error::sources,src/error/sources.rs,23,struct CsvSource { source: csv::Error }
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,csv::Error,error::sources,src/error/sources.rs,26,impl From<csv::Error> for CsvSource
+elicit_doc,ERROR-CHAIN-WRAPPER-SOURCE-001,serde_json::Error,error::sources,src/error/sources.rs,37,struct JsonSource { source: serde_json::Error }
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,serde_json::Error,error::sources,src/error/sources.rs,40,impl From<serde_json::Error> for JsonSource
+elicit_doc,ERROR-CHAIN-WRAPPER-SOURCE-001,JsonSource,error::sources,src/error/sources.rs,51,struct RustdocParseSource { source: JsonSource }
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,serde_json::Error,error::sources,src/error/sources.rs,54,impl From<serde_json::Error> for RustdocParseSource
+elicit_doc,ERROR-CHAIN-WRAPPER-SOURCE-001,JsonSource,error::sources,src/error/sources.rs,74,struct ArtifactJsonSource { source: JsonSource }
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,serde_json::Error,error::sources,src/error/sources.rs,77,impl From<serde_json::Error> for ArtifactJsonSource
+elicit_doc,ERROR-CHAIN-WRAPPER-SOURCE-001,cargo_metadata::Error,error::sources,src/error/sources.rs,97,struct CargoMetadataSource { source: cargo_metadata::Error }
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,cargo_metadata::Error,error::sources,src/error/sources.rs,100,impl From<cargo_metadata::Error> for CargoMetadataSource
+elicit_doc,ERROR-CHAIN-WRAPPER-SOURCE-001,syn::Error,error::sources,src/error/sources.rs,111,struct SynSource { source: syn::Error }
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,syn::Error,error::sources,src/error/sources.rs,114,impl From<syn::Error> for SynSource
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,std::io::Error,error::wrapper,src/error/wrapper.rs,99,impl From<std::io::Error> for ElicitDocErrorKind
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,csv::Error,error::wrapper,src/error/wrapper.rs,113,impl From<csv::Error> for ElicitDocErrorKind
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,cargo_metadata::Error,error::wrapper,src/error/wrapper.rs,141,impl From<cargo_metadata::Error> for ElicitDocErrorKind
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,syn::Error,error::wrapper,src/error/wrapper.rs,155,impl From<syn::Error> for ElicitDocErrorKind
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,std::io::Error,error::wrapper,src/error/wrapper.rs,169,impl From<std::io::Error> for ElicitDocError
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,csv::Error,error::wrapper,src/error/wrapper.rs,183,impl From<csv::Error> for ElicitDocError
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,cargo_metadata::Error,error::wrapper,src/error/wrapper.rs,211,impl From<cargo_metadata::Error> for ElicitDocError
+elicit_doc,ERROR-CHAIN-FROM-BRIDGE-001,syn::Error,error::wrapper,src/error/wrapper.rs,225,impl From<syn::Error> for ElicitDocError
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,logging::init_file_logging,src/logging.rs,46,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::artifacts::write_json,src/pipeline/artifacts.rs,31,fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,pipeline::artifacts::write_json,src/pipeline/artifacts.rs,34,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::artifacts::write_json,src/pipeline/artifacts.rs,35,fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::artifacts::read_json,src/pipeline/artifacts.rs,44,fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,pipeline::artifacts::read_json,src/pipeline/artifacts.rs,45,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,pipeline::config::list_elicit_workspace_members,src/pipeline/config.rs,312,cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::fingerprint::read_inventory_cache,src/pipeline/fingerprint.rs,264,fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,pipeline::fingerprint::read_inventory_cache,src/pipeline/fingerprint.rs,269,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::fingerprint::persist_rustdoc_to_cache,src/pipeline/fingerprint.rs,290,fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::fingerprint::persist_rustdoc_to_cache,src/pipeline/fingerprint.rs,292,fs::copy(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::fingerprint::resolve_dependency_identity,src/pipeline/fingerprint.rs,343,fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,pipeline::fingerprint::workspace_metadata,src/pipeline/fingerprint.rs,380,cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::fingerprint::workspace_identity,src/pipeline/fingerprint.rs,393,fs::read(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::fingerprint::read_rustdoc_crate_version,src/pipeline/fingerprint.rs,408,fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,pipeline::fingerprint::read_rustdoc_crate_version,src/pipeline/fingerprint.rs,410,serde_json::from_str(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::fingerprint::hash_file_sha256,src/pipeline/fingerprint.rs,415,fs::read(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::fingerprint::collect_rs_files,src/pipeline/fingerprint.rs,457,fs::read_dir(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::layout::CacheLayout::ensure_dirs,src/pipeline/layout.rs,277,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::snapshot::write_fingerprint_snapshot,src/pipeline/snapshot.rs,105,snapshots.ensure_dirs(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::stages::build::rehydrate_manifest_builds,src/pipeline/stages/build.rs,184,std::fs::read_dir(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::stages::context::PipelineContext::new,src/pipeline/stages/context.rs,40,cache.ensure_dirs(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::stages::context::PipelineContext::new,src/pipeline/stages/context.rs,43,snapshots.ensure_dirs(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,pipeline::stages::context::PipelineContext::new,src/pipeline/stages/context.rs,45,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::antipatterns::report::write_antipatterns_csv,src/quality/antipatterns/report.rs,21,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::antipatterns::report::write_antipatterns_csv,src/quality/antipatterns/report.rs,25,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::antipatterns::report::write_antipatterns_csv,src/quality/antipatterns/report.rs,26,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::antipatterns::report::write_antipatterns_csv,src/quality/antipatterns/report.rs,31,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::antipatterns::report::write_antipatterns_csv,src/quality/antipatterns/report.rs,43,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::antipatterns::report::write_antipatterns_checklist,src/quality/antipatterns/report.rs,56,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::antipatterns::report::write_antipatterns_checklist,src/quality/antipatterns/report.rs,82,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::antipatterns::report::write_antipatterns_quality_summary,src/quality/antipatterns/report.rs,119,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::antipatterns::report::write_antipatterns_quality_summary,src/quality/antipatterns/report.rs,152,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,syn::Error,quality::antipatterns::scan::scan_rust_source,src/quality/antipatterns/scan.rs,74,syn::parse_file(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::antipatterns::scan::scan_rust_file,src/quality/antipatterns/scan.rs,94,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::antipatterns::scan::write_antipatterns_scan_cache,src/quality/antipatterns/scan.rs,322,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,quality::antipatterns::scan::write_antipatterns_scan_cache,src/quality/antipatterns/scan.rs,324,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::antipatterns::scan::write_antipatterns_scan_cache,src/quality/antipatterns/scan.rs,326,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::derives::report::write_derives_csv,src/quality/derives/report.rs,16,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::derives::report::write_derives_csv,src/quality/derives/report.rs,20,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::derives::report::write_derives_csv,src/quality/derives/report.rs,21,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::derives::report::write_derives_csv,src/quality/derives/report.rs,36,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::derives::report::write_derives_csv,src/quality/derives/report.rs,51,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::derives::report::write_derives_checklist,src/quality/derives/report.rs,61,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::derives::report::write_derives_checklist,src/quality/derives/report.rs,88,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::derives::report::write_derives_quality_summary,src/quality/derives/report.rs,131,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::derives::report::write_derives_quality_summary,src/quality/derives/report.rs,184,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,syn::Error,quality::derives::scan::scan_rust_source,src/quality/derives/scan.rs,74,syn::parse_file(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::derives::scan::scan_rust_file,src/quality/derives/scan.rs,93,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::derives::scan::write_derives_scan_cache,src/quality/derives/scan.rs,672,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,quality::derives::scan::write_derives_scan_cache,src/quality/derives/scan.rs,674,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::derives::scan::write_derives_scan_cache,src/quality/derives/scan.rs,676,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_attenuator::report::write_foreign_error_attenuation_csv,src/quality/error_attenuator/report.rs,21,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_attenuator::report::write_foreign_error_attenuation_csv,src/quality/error_attenuator/report.rs,25,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_attenuator::report::write_foreign_error_attenuation_csv,src/quality/error_attenuator/report.rs,26,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_attenuator::report::write_foreign_error_attenuation_csv,src/quality/error_attenuator/report.rs,47,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_attenuator::report::write_foreign_error_attenuation_csv,src/quality/error_attenuator/report.rs,68,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_attenuator::report::write_foreign_error_attenuation_checklist,src/quality/error_attenuator/report.rs,81,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_attenuator::report::write_foreign_error_attenuation_checklist,src/quality/error_attenuator/report.rs,121,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_attenuator::report::write_foreign_error_attenuation_summary,src/quality/error_attenuator/report.rs,190,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_attenuator::report::write_foreign_error_attenuation_summary,src/quality/error_attenuator/report.rs,256,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_chain::report::write_error_chain_csv,src/quality/error_chain/report.rs,21,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_chain::report::write_error_chain_csv,src/quality/error_chain/report.rs,25,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_chain::report::write_error_chain_csv,src/quality/error_chain/report.rs,26,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_chain::report::write_error_chain_csv,src/quality/error_chain/report.rs,39,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_chain::report::write_error_chain_csv,src/quality/error_chain/report.rs,52,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_chain::report::write_error_chain_checklist,src/quality/error_chain/report.rs,65,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_chain::report::write_error_chain_checklist,src/quality/error_chain/report.rs,101,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_chain::report::write_error_chain_summary,src/quality/error_chain/report.rs,142,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_chain::report::write_error_chain_summary,src/quality/error_chain/report.rs,176,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,syn::Error,quality::error_chain::scan::scan_rust_source,src/quality/error_chain/scan.rs,75,syn::parse_file(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_chain::scan::scan_rust_file,src/quality/error_chain/scan.rs,96,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_chain::scan::write_error_chain_scan_cache,src/quality/error_chain/scan.rs,680,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,quality::error_chain::scan::write_error_chain_scan_cache,src/quality/error_chain/scan.rs,682,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_chain::scan::write_error_chain_scan_cache,src/quality/error_chain/scan.rs,684,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_error_sites_csv,src/quality/error_sites/report.rs,23,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_error_sites_csv,src/quality/error_sites/report.rs,27,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_error_sites_csv,src/quality/error_sites/report.rs,28,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_error_sites_csv,src/quality/error_sites/report.rs,41,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_error_sites_csv,src/quality/error_sites/report.rs,54,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_error_sites_checklist,src/quality/error_sites/report.rs,67,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_error_sites_checklist,src/quality/error_sites/report.rs,95,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_error_sites_quality_summary,src/quality/error_sites/report.rs,135,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_error_sites_quality_summary,src/quality/error_sites/report.rs,194,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_error_sites_partitioned_csv,src/quality/error_sites/report.rs,206,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_error_sites_partitioned_csv,src/quality/error_sites/report.rs,210,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_error_sites_partitioned_csv,src/quality/error_sites/report.rs,211,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_error_sites_partitioned_csv,src/quality/error_sites/report.rs,227,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_error_sites_partitioned_csv,src/quality/error_sites/report.rs,243,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_foreign_errors_checklist,src/quality/error_sites/report.rs,256,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_foreign_errors_checklist,src/quality/error_sites/report.rs,298,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_error_sites_partition_summary,src/quality/error_sites/report.rs,351,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_error_sites_partition_summary,src/quality/error_sites/report.rs,401,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_foreign_error_types_csv,src/quality/error_sites/report.rs,413,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_foreign_error_types_csv,src/quality/error_sites/report.rs,417,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_foreign_error_types_csv,src/quality/error_sites/report.rs,418,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_foreign_error_types_csv,src/quality/error_sites/report.rs,435,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::error_sites::report::write_foreign_error_types_csv,src/quality/error_sites/report.rs,452,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_foreign_error_types_checklist,src/quality/error_sites/report.rs,465,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_foreign_error_types_checklist,src/quality/error_sites/report.rs,516,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_foreign_error_types_summary,src/quality/error_sites/report.rs,528,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::report::write_foreign_error_types_summary,src/quality/error_sites/report.rs,564,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,syn::Error,quality::error_sites::scan::scan_rust_source,src/quality/error_sites/scan.rs,75,syn::parse_file(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::scan::scan_rust_file,src/quality/error_sites/scan.rs,95,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::scan::write_error_sites_scan_cache,src/quality/error_sites/scan.rs,427,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,quality::error_sites::scan::write_error_sites_scan_cache,src/quality/error_sites/scan.rs,429,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::scan::write_error_sites_scan_cache,src/quality/error_sites/scan.rs,431,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::scan::write_error_sites_partition_cache,src/quality/error_sites/scan.rs,441,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,quality::error_sites::scan::write_error_sites_partition_cache,src/quality/error_sites/scan.rs,443,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::error_sites::scan::write_error_sites_partition_cache,src/quality/error_sites/scan.rs,445,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::panics::report::write_panics_csv,src/quality/panics/report.rs,16,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::panics::report::write_panics_csv,src/quality/panics/report.rs,20,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::panics::report::write_panics_csv,src/quality/panics/report.rs,21,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::panics::report::write_panics_csv,src/quality/panics/report.rs,26,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::panics::report::write_panics_csv,src/quality/panics/report.rs,38,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::panics::report::write_panics_checklist,src/quality/panics/report.rs,48,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::panics::report::write_panics_checklist,src/quality/panics/report.rs,74,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::panics::report::write_panics_quality_summary,src/quality/panics/report.rs,111,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::panics::report::write_panics_quality_summary,src/quality/panics/report.rs,161,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,syn::Error,quality::panics::scan::scan_rust_source,src/quality/panics/scan.rs,69,syn::parse_file(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::panics::scan::scan_rust_file,src/quality/panics/scan.rs,89,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::panics::scan::write_panics_scan_cache,src/quality/panics/scan.rs,321,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,quality::panics::scan::write_panics_scan_cache,src/quality/panics/scan.rs,323,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::panics::scan::write_panics_scan_cache,src/quality/panics/scan.rs,325,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::report::write_tracing_instrument_csv,src/quality/report.rs,16,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::report::write_tracing_instrument_csv,src/quality/report.rs,20,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::report::write_tracing_instrument_csv,src/quality/report.rs,21,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::report::write_tracing_instrument_csv,src/quality/report.rs,35,writer.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,quality::report::write_tracing_instrument_csv,src/quality/report.rs,48,writer.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::report::write_tracing_instrument_checklist,src/quality/report.rs,61,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::report::write_tracing_instrument_checklist,src/quality/report.rs,86,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::report::write_tracing_quality_summary,src/quality/report.rs,133,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::report::write_tracing_quality_summary,src/quality/report.rs,169,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,syn::Error,quality::scan::scan_rust_source,src/quality/scan.rs,77,syn::parse_file(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::scan::scan_rust_file,src/quality/scan.rs,100,std::fs::read_to_string(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,cargo_metadata::Error,quality::targets::workspace_metadata,src/quality/targets.rs,95,cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::targets::write_scan_cache,src/quality/targets.rs,147,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,quality::targets::write_scan_cache,src/quality/targets.rs,149,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,quality::targets::write_scan_cache,src/quality/targets.rs,151,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::checklist::write_impl_checklist_md,src/report/checklist.rs,133,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::checklist::write_impl_checklist_md,src/report/checklist.rs,300,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::checklist::write_shadow_checklist_md,src/report/checklist.rs,336,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::checklist::write_shadow_checklist_md,src/report/checklist.rs,776,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::csv::write_impl_coverage_csv,src/report/csv.rs,61,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_impl_coverage_csv,src/report/csv.rs,64,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_impl_coverage_csv,src/report/csv.rs,66,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_impl_coverage_csv,src/report/csv.rs,132,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_impl_coverage_csv,src/report/csv.rs,174,wtr.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::csv::write_shadow_csv,src/report/csv.rs,183,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_shadow_csv,src/report/csv.rs,186,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_shadow_csv,src/report/csv.rs,188,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_shadow_csv,src/report/csv.rs,230,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_shadow_csv,src/report/csv.rs,254,wtr.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::csv::write_impl_gaps_csv,src/report/csv.rs,300,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_impl_gaps_csv,src/report/csv.rs,303,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_impl_gaps_csv,src/report/csv.rs,305,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_impl_gaps_csv,src/report/csv.rs,326,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_impl_gaps_csv,src/report/csv.rs,347,wtr.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::csv::write_shadow_gaps_csv,src/report/csv.rs,359,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_shadow_gaps_csv,src/report/csv.rs,362,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_shadow_gaps_csv,src/report/csv.rs,364,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_shadow_gaps_csv,src/report/csv.rs,381,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_shadow_gaps_csv,src/report/csv.rs,398,wtr.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,report::csv::write_trenchcoats_csv,src/report/csv.rs,410,std::fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_trenchcoats_csv,src/report/csv.rs,413,csv::Writer::from_path(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_trenchcoats_csv,src/report/csv.rs,415,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_trenchcoats_csv,src/report/csv.rs,425,wtr.write_record(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,csv::Error,report::csv::write_trenchcoats_csv,src/report/csv.rs,435,wtr.flush(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,summary::write_summary_md,src/summary.rs,68,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,testing::collect_fixtures::write_rustdoc_crate_json,src/testing/collect_fixtures.rs,17,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,testing::collect_fixtures::write_rustdoc_crate_json,src/testing/collect_fixtures.rs,19,std::fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,testing::fixtures::PipelineFixture::write_rustdoc,src/testing/fixtures.rs,113,fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-MAP-ERR-001,serde_json::Error,testing::fixtures::write_minimal_rustdoc,src/testing/fixtures.rs,333,serde_json::to_string_pretty(…).map_err(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,testing::fixtures::write_minimal_rustdoc,src/testing/fixtures.rs,335,fs::write(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,testing::fixtures::copy_dir,src/testing/fixtures.rs,346,fs::create_dir_all(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,testing::fixtures::copy_dir,src/testing/fixtures.rs,347,fs::read_dir(…)?
+elicit_doc,ERROR-CHAIN-PRESERVED-QUESTION-MARK-001,std::io::Error,testing::fixtures::copy_dir,src/testing/fixtures.rs,353,fs::copy(…)?

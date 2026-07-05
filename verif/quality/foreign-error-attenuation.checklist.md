@@ -1,0 +1,696 @@
+# Foreign error handling attenuation
+
+Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-types.*` chain breaks). Each row pairs **bad code** at the site with **good code** and a baked-in **resolution** strategy.
+
+## `elicit_doc`
+
+### Chain preserved (good code)
+
+#### `cargo_metadata::Error`
+
+- [x] `cli::own_root` — `src/cli.rs:22` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::resolve_resolved_dependency_package` — `src/collect/dep.rs:211` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::resolve_probe_package_spec` — `src/collect/dep.rs:368` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::collect_member_dep_build_config` — `src/collect/dep.rs:404` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::collect_dep_serde_features` — `src/collect/dep.rs:475` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).manifest_path(…).features(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:610` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::config::list_elicit_workspace_members` — `src/pipeline/config.rs:312` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::workspace_metadata` — `src/pipeline/fingerprint.rs:380` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::targets::workspace_metadata` — `src/quality/targets.rs:95` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+
+#### `csv::Error`
+
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:25` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:26` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:31` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:43` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:20` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:21` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:36` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:51` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:25` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:26` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:47` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:68` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:25` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:26` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:39` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:52` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:27` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:28` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:41` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:54` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:210` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:211` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:227` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:243` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:417` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:418` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:435` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:452` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:20` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:21` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:26` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:38` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:20` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:21` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:35` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:48` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:64` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:66` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:132` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:174` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:186` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:188` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:230` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:254` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:303` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:305` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:326` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:347` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:362` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:364` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:381` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:398` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:413` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:415` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:425` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:435` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `wtr.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+
+#### `serde_json::Error`
+
+- [x] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:40` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:19` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::methods::collect_type_methods` — `src/collect/methods.rs:50` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:132` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:51` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:154` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:12` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:34` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:45` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:269` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:410` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_str(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:324` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:674` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:682` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:429` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:443` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:333` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+
+#### `std::io::Error`
+
+- [x] `collect::cargo::run_cargo_rustdoc` — `src/collect/cargo.rs:86` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cmd.status(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::run_dep_cargo_rustdoc` — `src/collect/dep.rs:177` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cmd.status(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:275` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:276` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:277` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:284` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::copy(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:289` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `update_cmd.status(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:297` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:37` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:16` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::methods::collect_type_methods` — `src/collect/methods.rs:48` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:130` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:49` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:152` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::proof_harness::collect_proof_harness` — `src/collect/proof_harness.rs:17` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:10` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::write_inventory_digest` — `src/digest/mod.rs:59` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `snapshots.ensure_dirs(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::write_inventory_digest` — `src/digest/mod.rs:62` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::write_shadow_mirror_compare_digest` — `src/digest/mod.rs:87` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `snapshots.ensure_dirs(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::write_shadow_mirror_compare_digest` — `src/digest/mod.rs:90` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::write_trenchcoat_overlay_digest` — `src/digest/mod.rs:107` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `snapshots.ensure_dirs(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::write_trenchcoat_overlay_digest` — `src/digest/mod.rs:110` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::refresh_shadow_core_support_digests` — `src/digest/mod.rs:238` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `snapshots.ensure_dirs(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::refresh_shadow_core_support_digests` — `src/digest/mod.rs:242` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::refresh_shadow_core_support_digests` — `src/digest/mod.rs:245` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::refresh_shadow_core_support_digests` — `src/digest/mod.rs:249` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::write_snapshot_index` — `src/digest/mod.rs:411` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `snapshots.ensure_dirs(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `digest::write_snapshot_index` — `src/digest/mod.rs:496` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `logging::init_file_logging` — `src/logging.rs:46` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:31` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:35` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:264` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::persist_rustdoc_to_cache` — `src/pipeline/fingerprint.rs:290` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::persist_rustdoc_to_cache` — `src/pipeline/fingerprint.rs:292` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::copy(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::resolve_dependency_identity` — `src/pipeline/fingerprint.rs:343` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::workspace_identity` — `src/pipeline/fingerprint.rs:393` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::read(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:408` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:415` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::read(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:457` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::read_dir(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::layout::CacheLayout::ensure_dirs` — `src/pipeline/layout.rs:277` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::snapshot::write_fingerprint_snapshot` — `src/pipeline/snapshot.rs:105` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `snapshots.ensure_dirs(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::stages::build::rehydrate_manifest_builds` — `src/pipeline/stages/build.rs:184` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_dir(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:40` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `cache.ensure_dirs(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:43` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `snapshots.ensure_dirs(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:45` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:21` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::report::write_antipatterns_checklist` — `src/quality/antipatterns/report.rs:56` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::report::write_antipatterns_checklist` — `src/quality/antipatterns/report.rs:82` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::report::write_antipatterns_quality_summary` — `src/quality/antipatterns/report.rs:119` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::report::write_antipatterns_quality_summary` — `src/quality/antipatterns/report.rs:152` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::scan::scan_rust_file` — `src/quality/antipatterns/scan.rs:94` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:322` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:326` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:16` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_checklist` — `src/quality/derives/report.rs:61` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_checklist` — `src/quality/derives/report.rs:88` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_quality_summary` — `src/quality/derives/report.rs:131` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::report::write_derives_quality_summary` — `src/quality/derives/report.rs:184` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::scan::scan_rust_file` — `src/quality/derives/scan.rs:93` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:672` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:676` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:21` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_checklist` — `src/quality/error_attenuator/report.rs:81` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_checklist` — `src/quality/error_attenuator/report.rs:121` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_summary` — `src/quality/error_attenuator/report.rs:190` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_summary` — `src/quality/error_attenuator/report.rs:256` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:21` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_checklist` — `src/quality/error_chain/report.rs:65` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_checklist` — `src/quality/error_chain/report.rs:101` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_summary` — `src/quality/error_chain/report.rs:142` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::report::write_error_chain_summary` — `src/quality/error_chain/report.rs:176` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::scan::scan_rust_file` — `src/quality/error_chain/scan.rs:96` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:680` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:684` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:23` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_checklist` — `src/quality/error_sites/report.rs:67` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_checklist` — `src/quality/error_sites/report.rs:95` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_quality_summary` — `src/quality/error_sites/report.rs:135` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_quality_summary` — `src/quality/error_sites/report.rs:194` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:206` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_errors_checklist` — `src/quality/error_sites/report.rs:256` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_errors_checklist` — `src/quality/error_sites/report.rs:298` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_partition_summary` — `src/quality/error_sites/report.rs:351` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_error_sites_partition_summary` — `src/quality/error_sites/report.rs:401` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:413` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_checklist` — `src/quality/error_sites/report.rs:465` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_checklist` — `src/quality/error_sites/report.rs:516` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_summary` — `src/quality/error_sites/report.rs:528` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::report::write_foreign_error_types_summary` — `src/quality/error_sites/report.rs:564` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::scan::scan_rust_file` — `src/quality/error_sites/scan.rs:95` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:427` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:431` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:441` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:445` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:16` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_checklist` — `src/quality/panics/report.rs:48` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_checklist` — `src/quality/panics/report.rs:74` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_quality_summary` — `src/quality/panics/report.rs:111` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::report::write_panics_quality_summary` — `src/quality/panics/report.rs:161` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::scan::scan_rust_file` — `src/quality/panics/scan.rs:89` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:321` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:325` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:16` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_instrument_checklist` — `src/quality/report.rs:61` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_instrument_checklist` — `src/quality/report.rs:86` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_quality_summary` — `src/quality/report.rs:133` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::report::write_tracing_quality_summary` — `src/quality/report.rs:169` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::scan::scan_rust_file` — `src/quality/scan.rs:100` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:147` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:151` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::checklist::write_impl_checklist_md` — `src/report/checklist.rs:133` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::checklist::write_impl_checklist_md` — `src/report/checklist.rs:300` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::checklist::write_shadow_checklist_md` — `src/report/checklist.rs:336` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::checklist::write_shadow_checklist_md` — `src/report/checklist.rs:776` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:61` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:183` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:300` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:359` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:410` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `summary::write_summary_md` — `src/summary.rs:68` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:19` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `testing::fixtures::PipelineFixture::write_rustdoc` — `src/testing/fixtures.rs:113` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:335` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:346` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:347` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::read_dir(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:353` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `fs::copy(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+
+#### `syn::Error`
+
+- [x] `quality::antipatterns::scan::scan_rust_source` — `src/quality/antipatterns/scan.rs:74` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::derives::scan::scan_rust_source` — `src/quality/derives/scan.rs:74` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_chain::scan::scan_rust_source` — `src/quality/error_chain/scan.rs:75` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::error_sites::scan::scan_rust_source` — `src/quality/error_sites/scan.rs:75` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::panics::scan::scan_rust_source` — `src/quality/panics/scan.rs:69` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::scan::scan_rust_source` — `src/quality/scan.rs:77` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+
+### Neutral (manual review)
+
+#### `std::io::Error`
+
+- [ ] `collect::cargo::resolve_nightly_cargo_binary` — `src/collect/cargo.rs:39` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `std::fs::read_dir(…).ok(…)?`
+  - resolution: Option propagation (`.ok()?`) — not a foreign `Result` chain boundary.
+- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:446` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `fs::read(…).ok(…)?`
+  - resolution: Option propagation (`.ok()?`) — not a foreign `Result` chain boundary.
+- [ ] `skip_list::load_skip_map` — `src/skip_list.rs:38` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `match std::fs::read(…) { Err(…) => … }`
+  - good: `std::fs::read(…).map_err(IoSource::from)?`
+  - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
+- [ ] `skip_list::load_method_skip_map` — `src/skip_list.rs:93` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `match std::fs::read(…) { Err(…) => … }`
+  - good: `std::fs::read(…).map_err(IoSource::from)?`
+  - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
+

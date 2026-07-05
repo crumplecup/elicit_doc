@@ -1,0 +1,271 @@
+# Error chain preserved checklist
+
+_Generated: 2026-07-05_
+
+**Items:** 246 (**218** propagation sites via `?`)
+
+Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `ErrorKind` payload, and propagated with `?` (directly or after chain-preserving `map_err`). These are **reference patterns** for error-chain preservation. Contrast with `foreign-error-types.checklist.md` (chain breaks).
+
+## `elicit_doc`
+
+### ERROR-CHAIN-FROM-BRIDGE-001
+
+- [x] `error::sources` — `src/error/sources.rs:12` — foreign `std::io::Error` — `impl From<std::io::Error> for IoSource`
+- [x] `error::sources` — `src/error/sources.rs:26` — foreign `csv::Error` — `impl From<csv::Error> for CsvSource`
+- [x] `error::sources` — `src/error/sources.rs:40` — foreign `serde_json::Error` — `impl From<serde_json::Error> for JsonSource`
+- [x] `error::sources` — `src/error/sources.rs:54` — foreign `serde_json::Error` — `impl From<serde_json::Error> for RustdocParseSource`
+- [x] `error::sources` — `src/error/sources.rs:77` — foreign `serde_json::Error` — `impl From<serde_json::Error> for ArtifactJsonSource`
+- [x] `error::sources` — `src/error/sources.rs:100` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for CargoMetadataSource`
+- [x] `error::sources` — `src/error/sources.rs:114` — foreign `syn::Error` — `impl From<syn::Error> for SynSource`
+- [x] `error::wrapper` — `src/error/wrapper.rs:99` — foreign `std::io::Error` — `impl From<std::io::Error> for ElicitDocErrorKind`
+- [x] `error::wrapper` — `src/error/wrapper.rs:113` — foreign `csv::Error` — `impl From<csv::Error> for ElicitDocErrorKind`
+- [x] `error::wrapper` — `src/error/wrapper.rs:141` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for ElicitDocErrorKind`
+- [x] `error::wrapper` — `src/error/wrapper.rs:155` — foreign `syn::Error` — `impl From<syn::Error> for ElicitDocErrorKind`
+- [x] `error::wrapper` — `src/error/wrapper.rs:169` — foreign `std::io::Error` — `impl From<std::io::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:183` — foreign `csv::Error` — `impl From<csv::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:211` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:225` — foreign `syn::Error` — `impl From<syn::Error> for ElicitDocError`
+
+### ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001
+
+- [x] `error::kind` — `src/error/kind.rs:38` — foreign `RustdocParseSource` — `enum ElicitDocErrorKind { RustdocParse(RustdocParseSource) }`
+- [x] `error::kind` — `src/error/kind.rs:42` — foreign `CargoMetadataError` — `enum ElicitDocErrorKind { CargoMetadata(CargoMetadataError) }`
+- [x] `error::kind` — `src/error/kind.rs:46` — foreign `IoSource` — `enum ElicitDocErrorKind { Io(IoSource) }`
+- [x] `error::kind` — `src/error/kind.rs:50` — foreign `CsvSource` — `enum ElicitDocErrorKind { Csv(CsvSource) }`
+- [x] `error::kind` — `src/error/kind.rs:54` — foreign `SynSource` — `enum ElicitDocErrorKind { SynParse(SynSource) }`
+- [x] `error::kind` — `src/error/kind.rs:66` — foreign `ArtifactError` — `enum ElicitDocErrorKind { Artifact(ArtifactError) }`
+
+### ERROR-CHAIN-PRESERVED-MAP-ERR-001
+
+- [x] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:40` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:19` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `collect::methods::collect_type_methods` — `src/collect/methods.rs:50` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:132` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:51` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:154` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:12` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:34` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:45` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:269` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:410` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
+- [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:324` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:674` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:682` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:429` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:443` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:333` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+
+### ERROR-CHAIN-PRESERVED-QUESTION-MARK-001
+
+- [x] `cli::own_root` — `src/cli.rs:22` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).exec(…)?`
+- [x] `collect::cargo::run_cargo_rustdoc` — `src/collect/cargo.rs:86` — foreign `std::io::Error` — `cmd.status(…)?`
+- [x] `collect::dep::run_dep_cargo_rustdoc` — `src/collect/dep.rs:177` — foreign `std::io::Error` — `cmd.status(…)?`
+- [x] `collect::dep::resolve_resolved_dependency_package` — `src/collect/dep.rs:211` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:275` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:276` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:277` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:284` — foreign `std::io::Error` — `std::fs::copy(…)?`
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:289` — foreign `std::io::Error` — `update_cmd.status(…)?`
+- [x] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:297` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `collect::dep::resolve_probe_package_spec` — `src/collect/dep.rs:368` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+- [x] `collect::dep::collect_member_dep_build_config` — `src/collect/dep.rs:404` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+- [x] `collect::dep::collect_dep_serde_features` — `src/collect/dep.rs:475` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).manifest_path(…).features(…).exec(…)?`
+- [x] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:610` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+- [x] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:37` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:16` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::methods::collect_type_methods` — `src/collect/methods.rs:48` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:130` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:49` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:152` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::proof_harness::collect_proof_harness` — `src/collect/proof_harness.rs:17` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:10` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `digest::write_inventory_digest` — `src/digest/mod.rs:59` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
+- [x] `digest::write_inventory_digest` — `src/digest/mod.rs:62` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `digest::write_shadow_mirror_compare_digest` — `src/digest/mod.rs:87` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
+- [x] `digest::write_shadow_mirror_compare_digest` — `src/digest/mod.rs:90` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `digest::write_trenchcoat_overlay_digest` — `src/digest/mod.rs:107` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
+- [x] `digest::write_trenchcoat_overlay_digest` — `src/digest/mod.rs:110` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `digest::refresh_shadow_core_support_digests` — `src/digest/mod.rs:238` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
+- [x] `digest::refresh_shadow_core_support_digests` — `src/digest/mod.rs:242` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `digest::refresh_shadow_core_support_digests` — `src/digest/mod.rs:245` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `digest::refresh_shadow_core_support_digests` — `src/digest/mod.rs:249` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `digest::write_snapshot_index` — `src/digest/mod.rs:411` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
+- [x] `digest::write_snapshot_index` — `src/digest/mod.rs:496` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `logging::init_file_logging` — `src/logging.rs:46` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:31` — foreign `std::io::Error` — `fs::create_dir_all(…)?`
+- [x] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:35` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — foreign `std::io::Error` — `fs::read_to_string(…)?`
+- [x] `pipeline::config::list_elicit_workspace_members` — `src/pipeline/config.rs:312` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?`
+- [x] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:264` — foreign `std::io::Error` — `fs::read_to_string(…)?`
+- [x] `pipeline::fingerprint::persist_rustdoc_to_cache` — `src/pipeline/fingerprint.rs:290` — foreign `std::io::Error` — `fs::create_dir_all(…)?`
+- [x] `pipeline::fingerprint::persist_rustdoc_to_cache` — `src/pipeline/fingerprint.rs:292` — foreign `std::io::Error` — `fs::copy(…)?`
+- [x] `pipeline::fingerprint::resolve_dependency_identity` — `src/pipeline/fingerprint.rs:343` — foreign `std::io::Error` — `fs::read_to_string(…)?`
+- [x] `pipeline::fingerprint::workspace_metadata` — `src/pipeline/fingerprint.rs:380` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
+- [x] `pipeline::fingerprint::workspace_identity` — `src/pipeline/fingerprint.rs:393` — foreign `std::io::Error` — `fs::read(…)?`
+- [x] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:408` — foreign `std::io::Error` — `fs::read_to_string(…)?`
+- [x] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:415` — foreign `std::io::Error` — `fs::read(…)?`
+- [x] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:457` — foreign `std::io::Error` — `fs::read_dir(…)?`
+- [x] `pipeline::layout::CacheLayout::ensure_dirs` — `src/pipeline/layout.rs:277` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `pipeline::snapshot::write_fingerprint_snapshot` — `src/pipeline/snapshot.rs:105` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
+- [x] `pipeline::stages::build::rehydrate_manifest_builds` — `src/pipeline/stages/build.rs:184` — foreign `std::io::Error` — `std::fs::read_dir(…)?`
+- [x] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:40` — foreign `std::io::Error` — `cache.ensure_dirs(…)?`
+- [x] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:43` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
+- [x] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:45` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:21` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:25` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:26` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:31` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:43` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_checklist` — `src/quality/antipatterns/report.rs:56` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_checklist` — `src/quality/antipatterns/report.rs:82` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_quality_summary` — `src/quality/antipatterns/report.rs:119` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::antipatterns::report::write_antipatterns_quality_summary` — `src/quality/antipatterns/report.rs:152` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::antipatterns::scan::scan_rust_source` — `src/quality/antipatterns/scan.rs:74` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::antipatterns::scan::scan_rust_file` — `src/quality/antipatterns/scan.rs:94` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:322` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:326` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:16` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:20` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:21` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:36` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:51` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::derives::report::write_derives_checklist` — `src/quality/derives/report.rs:61` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::derives::report::write_derives_checklist` — `src/quality/derives/report.rs:88` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::derives::report::write_derives_quality_summary` — `src/quality/derives/report.rs:131` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::derives::report::write_derives_quality_summary` — `src/quality/derives/report.rs:184` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::derives::scan::scan_rust_source` — `src/quality/derives/scan.rs:74` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::derives::scan::scan_rust_file` — `src/quality/derives/scan.rs:93` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:672` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:676` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:21` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:25` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:26` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:47` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:68` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_checklist` — `src/quality/error_attenuator/report.rs:81` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_checklist` — `src/quality/error_attenuator/report.rs:121` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_summary` — `src/quality/error_attenuator/report.rs:190` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_attenuator::report::write_foreign_error_attenuation_summary` — `src/quality/error_attenuator/report.rs:256` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:21` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:25` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:26` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:39` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_chain::report::write_error_chain_csv` — `src/quality/error_chain/report.rs:52` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::error_chain::report::write_error_chain_checklist` — `src/quality/error_chain/report.rs:65` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_chain::report::write_error_chain_checklist` — `src/quality/error_chain/report.rs:101` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_chain::report::write_error_chain_summary` — `src/quality/error_chain/report.rs:142` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_chain::report::write_error_chain_summary` — `src/quality/error_chain/report.rs:176` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_chain::scan::scan_rust_source` — `src/quality/error_chain/scan.rs:75` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::error_chain::scan::scan_rust_file` — `src/quality/error_chain/scan.rs:96` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:680` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:684` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:23` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:27` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:28` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:41` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:54` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::error_sites::report::write_error_sites_checklist` — `src/quality/error_sites/report.rs:67` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_error_sites_checklist` — `src/quality/error_sites/report.rs:95` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_sites::report::write_error_sites_quality_summary` — `src/quality/error_sites/report.rs:135` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_error_sites_quality_summary` — `src/quality/error_sites/report.rs:194` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:206` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:210` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:211` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:227` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:243` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::error_sites::report::write_foreign_errors_checklist` — `src/quality/error_sites/report.rs:256` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_foreign_errors_checklist` — `src/quality/error_sites/report.rs:298` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_sites::report::write_error_sites_partition_summary` — `src/quality/error_sites/report.rs:351` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_error_sites_partition_summary` — `src/quality/error_sites/report.rs:401` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:413` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:417` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:418` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:435` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:452` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_checklist` — `src/quality/error_sites/report.rs:465` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_checklist` — `src/quality/error_sites/report.rs:516` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_summary` — `src/quality/error_sites/report.rs:528` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::report::write_foreign_error_types_summary` — `src/quality/error_sites/report.rs:564` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_sites::scan::scan_rust_source` — `src/quality/error_sites/scan.rs:75` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::error_sites::scan::scan_rust_file` — `src/quality/error_sites/scan.rs:95` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:427` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:431` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:441` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:445` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:16` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:20` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:21` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:26` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:38` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::panics::report::write_panics_checklist` — `src/quality/panics/report.rs:48` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::panics::report::write_panics_checklist` — `src/quality/panics/report.rs:74` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::panics::report::write_panics_quality_summary` — `src/quality/panics/report.rs:111` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::panics::report::write_panics_quality_summary` — `src/quality/panics/report.rs:161` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::panics::scan::scan_rust_source` — `src/quality/panics/scan.rs:69` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::panics::scan::scan_rust_file` — `src/quality/panics/scan.rs:89` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:321` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:325` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:16` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:20` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:21` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:35` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:48` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::report::write_tracing_instrument_checklist` — `src/quality/report.rs:61` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::report::write_tracing_instrument_checklist` — `src/quality/report.rs:86` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::report::write_tracing_quality_summary` — `src/quality/report.rs:133` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::report::write_tracing_quality_summary` — `src/quality/report.rs:169` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::scan::scan_rust_source` — `src/quality/scan.rs:77` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::scan::scan_rust_file` — `src/quality/scan.rs:100` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `quality::targets::workspace_metadata` — `src/quality/targets.rs:95` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?`
+- [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:147` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:151` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `report::checklist::write_impl_checklist_md` — `src/report/checklist.rs:133` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `report::checklist::write_impl_checklist_md` — `src/report/checklist.rs:300` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `report::checklist::write_shadow_checklist_md` — `src/report/checklist.rs:336` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `report::checklist::write_shadow_checklist_md` — `src/report/checklist.rs:776` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:61` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:64` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:66` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:132` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:174` — foreign `csv::Error` — `wtr.flush(…)?`
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:183` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:186` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:188` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:230` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_shadow_csv` — `src/report/csv.rs:254` — foreign `csv::Error` — `wtr.flush(…)?`
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:300` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:303` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:305` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:326` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_impl_gaps_csv` — `src/report/csv.rs:347` — foreign `csv::Error` — `wtr.flush(…)?`
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:359` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:362` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:364` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:381` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_shadow_gaps_csv` — `src/report/csv.rs:398` — foreign `csv::Error` — `wtr.flush(…)?`
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:410` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:413` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:415` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:425` — foreign `csv::Error` — `wtr.write_record(…)?`
+- [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:435` — foreign `csv::Error` — `wtr.flush(…)?`
+- [x] `summary::write_summary_md` — `src/summary.rs:68` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:19` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `testing::fixtures::PipelineFixture::write_rustdoc` — `src/testing/fixtures.rs:113` — foreign `std::io::Error` — `fs::create_dir_all(…)?`
+- [x] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:335` — foreign `std::io::Error` — `fs::write(…)?`
+- [x] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:346` — foreign `std::io::Error` — `fs::create_dir_all(…)?`
+- [x] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:347` — foreign `std::io::Error` — `fs::read_dir(…)?`
+- [x] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:353` — foreign `std::io::Error` — `fs::copy(…)?`
+
+### ERROR-CHAIN-WRAPPER-SOURCE-001
+
+- [x] `error::sources` — `src/error/sources.rs:9` — foreign `std::io::Error` — `struct IoSource { source: std::io::Error }`
+- [x] `error::sources` — `src/error/sources.rs:23` — foreign `csv::Error` — `struct CsvSource { source: csv::Error }`
+- [x] `error::sources` — `src/error/sources.rs:37` — foreign `serde_json::Error` — `struct JsonSource { source: serde_json::Error }`
+- [x] `error::sources` — `src/error/sources.rs:51` — foreign `JsonSource` — `struct RustdocParseSource { source: JsonSource }`
+- [x] `error::sources` — `src/error/sources.rs:74` — foreign `JsonSource` — `struct ArtifactJsonSource { source: JsonSource }`
+- [x] `error::sources` — `src/error/sources.rs:97` — foreign `cargo_metadata::Error` — `struct CargoMetadataSource { source: cargo_metadata::Error }`
+- [x] `error::sources` — `src/error/sources.rs:111` — foreign `syn::Error` — `struct SynSource { source: syn::Error }`
+
