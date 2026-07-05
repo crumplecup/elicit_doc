@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_chrono`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `7299bb235f839dabe1411668ee9e9a39855f6ad4ff186a81a8652f5536eb9bdc` (rustdoc `fd526b46f5bb…`)
+- Doc fingerprint: `057f00220d7f00f78f7a15ed0bf07b6cb4fa8ed1346c47016a9ba785736920eb` (rustdoc `dcdbe3c20cd0…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 
