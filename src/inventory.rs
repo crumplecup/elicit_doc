@@ -4,6 +4,7 @@
 //! rustdoc JSON. It is the input to all coverage and drift analyses.
 
 use serde::{Deserialize, Serialize};
+use tracing::instrument;
 
 /// All public items from one crate.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -15,11 +16,13 @@ pub struct Inventory {
 
 impl Inventory {
     /// All items of a specific kind.
+    #[instrument(skip(self))]
     pub fn items_of_kind(&self, kind: ItemKind) -> impl Iterator<Item = &Item> {
         self.items.iter().filter(move |i| i.kind == kind)
     }
 
     /// All type-like items (Struct, Enum, TypeAlias).
+    #[instrument(skip(self))]
     pub fn type_items(&self) -> impl Iterator<Item = &Item> {
         self.items.iter().filter(|i| i.kind.is_type())
     }
@@ -47,6 +50,7 @@ pub struct Item {
 
 impl Item {
     /// Dot-joined path string, e.g. `"std::collections::HashMap"`.
+    #[instrument(skip(self))]
     pub fn path_str(&self) -> String {
         self.path.join("::")
     }
@@ -69,11 +73,13 @@ pub enum ItemKind {
 
 impl ItemKind {
     /// True for Struct, Enum, TypeAlias — the "type" items.
+    #[instrument]
     pub fn is_type(self) -> bool {
         matches!(self, Self::Struct | Self::Enum | Self::TypeAlias)
     }
 
     /// True when this item counts toward shadow/API surface coverage (modules excluded).
+    #[instrument]
     pub fn counts_toward_api_surface(self) -> bool {
         !matches!(self, Self::Module)
     }
@@ -81,12 +87,14 @@ impl ItemKind {
 
 impl Item {
     /// Whether this item is part of the assessable public API surface.
+    #[instrument(skip(self))]
     pub fn counts_toward_api_surface(&self) -> bool {
         self.kind.counts_toward_api_surface()
     }
 }
 
 impl std::fmt::Display for ItemKind {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Struct => write!(f, "Struct"),

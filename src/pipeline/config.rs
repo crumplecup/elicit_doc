@@ -311,8 +311,7 @@ pub fn tracked_upstream_crates() -> HashSet<&'static str> {
 pub fn list_elicit_workspace_members(workspace: &Path) -> ElicitDocResult<Vec<String>> {
     let meta = cargo_metadata::MetadataCommand::new()
         .current_dir(workspace)
-        .exec()
-        .map_err(|e| crate::error::ElicitDocError::cargo_metadata(e.to_string()))?;
+        .exec()?;
 
     let mut members: Vec<String> = meta
         .packages

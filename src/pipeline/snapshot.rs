@@ -103,8 +103,7 @@ pub fn write_fingerprint_snapshot(
     manifest: &RunManifest,
 ) -> ElicitDocResult<()> {
     snapshots
-        .ensure_dirs()
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        .ensure_dirs()?;
 
     let mut builds = Vec::with_capacity(manifest.builds.len());
     for record in &manifest.builds {
@@ -114,7 +113,7 @@ pub fn write_fingerprint_snapshot(
             let key = CacheKey::from_stem(&record.cache_key);
             let artifact: BuildArtifact = read_json(&cache.build_artifact(&key))?;
             artifact.fingerprint.ok_or_else(|| {
-                crate::error::ElicitDocError::artifact(format!(
+                crate::error::ElicitDocError::artifact_detail(format!(
                     "build {} missing doc fingerprint",
                     record.cache_key
                 ))

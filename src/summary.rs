@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use tracing::instrument;
 
 use crate::digest::{ShadowCoreSupportDigest, ShadowCoreSupportStatus};
-use crate::error::{ElicitDocError, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::gaps::{ImplGapEntry, ImplGapKind, ShadowGapEntry, ShadowGapKind, assess_impl_entry};
 use crate::impl_coverage::ImplCoverageReport;
 use crate::shadow::ShadowReport;
@@ -65,8 +65,7 @@ pub fn write_summary_md(inputs: &SummaryInputs<'_>, output_path: &Path) -> Elici
         write_shadow_core_support_section(&mut out, core_support);
     }
 
-    std::fs::write(output_path, out)
-        .map_err(|e| ElicitDocError::io(format!("writing {}: {}", output_path.display(), e)))?;
+    std::fs::write(output_path, out)?;
 
     tracing::info!("wrote summary");
     Ok(())
@@ -423,6 +422,12 @@ fn write_skipped_shadow_section(out: &mut String, skipped_shadow_pairs: &[Shadow
         ));
     }
     out.push('\n');
+}
+
+/// Returns today's date as `YYYY-MM-DD` without any external dependency.
+#[instrument]
+pub fn today_string_for_reports() -> String {
+    today_string()
 }
 
 /// Returns today's date as `YYYY-MM-DD` without any external dependency.

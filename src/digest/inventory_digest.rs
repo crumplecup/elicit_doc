@@ -1,7 +1,10 @@
 //! Per-crate inventory digest markdown rendering.
 
+use tracing::instrument;
+
 use crate::digest::stats::InventorySurfaceStats;
 
+#[instrument(skip(stats))]
 pub fn render_inventory_digest_markdown(stats: &InventorySurfaceStats) -> String {
     let mut out = String::new();
     out.push_str(&format!(

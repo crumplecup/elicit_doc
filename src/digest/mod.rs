@@ -57,11 +57,9 @@ pub fn write_inventory_digest(
 
     write_json(&cache.inventory_digest_json(&stem), &stats)?;
     snapshots
-        .ensure_dirs()
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        .ensure_dirs()?;
     let markdown = render_inventory_digest_markdown(&stats);
-    fs::write(snapshots.inventory_digest_md(&stem), markdown)
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+    fs::write(snapshots.inventory_digest_md(&stem), markdown)?;
 
     let _ = build;
     Ok(stats)
@@ -87,11 +85,9 @@ pub fn write_shadow_mirror_compare_digest(
 
     write_json(&cache.shadow_compare_json(target), &compare)?;
     snapshots
-        .ensure_dirs()
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        .ensure_dirs()?;
     let markdown = render_shadow_mirror_compare_markdown(&compare);
-    fs::write(snapshots.shadow_compare_md(target), markdown)
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+    fs::write(snapshots.shadow_compare_md(target), markdown)?;
 
     Ok(compare)
 }
@@ -109,11 +105,9 @@ pub fn write_trenchcoat_overlay_digest(
         build_trenchcoat_overlay_digest(report_crate, inventory, prereqs, wrapper_coverage);
     write_json(&cache.trenchcoat_overlay_json(report_crate), &digest)?;
     snapshots
-        .ensure_dirs()
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        .ensure_dirs()?;
     let markdown = render_trenchcoat_overlay_markdown(&digest);
-    fs::write(snapshots.trenchcoat_overlay_md(report_crate), markdown)
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+    fs::write(snapshots.trenchcoat_overlay_md(report_crate), markdown)?;
     Ok(digest)
 }
 
@@ -242,24 +236,20 @@ pub fn refresh_shadow_core_support_digests(
 
     write_json(&cache.shadow_core_support_json(), &digest)?;
     snapshots
-        .ensure_dirs()
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        .ensure_dirs()?;
 
     let combined_md = render_shadow_core_support_markdown(&digest);
-    fs::write(snapshots.shadow_core_support_md(), combined_md)
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+    fs::write(snapshots.shadow_core_support_md(), combined_md)?;
 
     let roster_md = render_shadow_target_roster_markdown(&digest.roster);
-    fs::write(snapshots.shadow_target_roster_md(), roster_md)
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+    fs::write(snapshots.shadow_target_roster_md(), roster_md)?;
 
     for summary in &digest.summaries {
         let md = render_single_shadow_core_support_md(summary);
         fs::write(
             snapshots.shadow_core_support_target_md(&summary.target_crate),
             md,
-        )
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        )?;
     }
 
     Ok(digest)
@@ -419,8 +409,7 @@ pub fn write_snapshot_index(
     trenchcoat_overlays: &[TrenchcoatOverlayDigest],
 ) -> ElicitDocResult<()> {
     snapshots
-        .ensure_dirs()
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        .ensure_dirs()?;
 
     let mut out = String::from("# Pipeline snapshot index\n\n");
     out.push_str("_Human-readable digests and links to committed fingerprint baselines._\n\n");
@@ -504,8 +493,7 @@ pub fn write_snapshot_index(
         ));
     }
 
-    fs::write(snapshots.index_md(), out)
-        .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+    fs::write(snapshots.index_md(), out)?;
     Ok(())
 }
 

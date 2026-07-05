@@ -7,7 +7,7 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use tracing::instrument;
 
-use crate::error::{ElicitDocError, ElicitDocResult};
+use crate::error::{ArtifactJsonSource, ElicitDocError, ElicitDocResult, RustdocParseSource};
 use crate::inventory::Inventory;
 use crate::pipeline::layout::{CacheKey, CacheLayout};
 use crate::pipeline::manifest::BuildKind;
@@ -233,7 +233,7 @@ pub fn resolve_build_inputs(
         }
         BuildKind::MemberDependency => {
             let member = reference_member.ok_or_else(|| {
-                ElicitDocError::artifact(
+                ElicitDocError::artifact_detail(
                     "member dependency build missing reference_member".to_string(),
                 )
             })?;
@@ -261,14 +261,14 @@ pub fn short_hash(full: &str) -> String {
 }
 
 pub fn read_inventory_cache(path: &Path) -> ElicitDocResult<InventoryCache> {
-    let body = fs::read_to_string(path).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    let body = fs::read_to_string(path)?;
     if let Ok(cache) = serde_json::from_str::<InventoryCache>(&body) {
         return Ok(cache);
     }
     let inventory: Inventory =
-        serde_json::from_str(&body).map_err(|e| ElicitDocError::artifact(e.to_string()))?;
+        serde_json::from_str(&body).map_err(ArtifactJsonSource::from)?;
     let _ = inventory;
-    Err(ElicitDocError::artifact(format!(
+    Err(ElicitDocError::artifact_detail(format!(
         "legacy inventory cache without fingerprint at {}",
         path.display()
     )))
@@ -287,9 +287,9 @@ pub fn persist_rustdoc_to_cache(
 ) -> ElicitDocResult<PathBuf> {
     let destination = cache.rustdoc_artifact(key);
     if let Some(parent) = destination.parent() {
-        fs::create_dir_all(parent).map_err(|e| ElicitDocError::io(e.to_string()))?;
+        fs::create_dir_all(parent)?;
     }
-    fs::copy(source, &destination).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    fs::copy(source, &destination)?;
     Ok(destination)
 }
 
@@ -327,7 +327,7 @@ fn resolve_workspace_package_identity(
         .iter()
         .find(|pkg| pkg.name == crate_name)
         .ok_or_else(|| {
-            ElicitDocError::cargo_metadata(format!("package `{crate_name}` not found in workspace"))
+            ElicitDocError::cargo_metadata_detail(format!("package `{crate_name}` not found in workspace"))
         })?;
     identity_from_package(package)
 }
@@ -340,7 +340,7 @@ fn resolve_dependency_identity(
     let manifest = crate::collect::find_dep_manifest(workspace, member_crate_name, crate_name)?;
     let meta = workspace_metadata(workspace)?;
     let manifest_text =
-        fs::read_to_string(&manifest).map_err(|e| ElicitDocError::io(e.to_string()))?;
+        fs::read_to_string(&manifest)?;
     let manifest_sha256 = Some(hash_bytes(manifest_text.as_bytes()));
 
     if let Some(package) = meta
@@ -377,10 +377,9 @@ fn identity_from_package(package: &cargo_metadata::Package) -> ElicitDocResult<R
 }
 
 fn workspace_metadata(workspace: &Path) -> ElicitDocResult<cargo_metadata::Metadata> {
-    cargo_metadata::MetadataCommand::new()
+    Ok(cargo_metadata::MetadataCommand::new()
         .manifest_path(workspace.join("Cargo.toml"))
-        .exec()
-        .map_err(|e| ElicitDocError::cargo_metadata(e.to_string()))
+        .exec()?)
 }
 
 /// Stable hash of the elicitation workspace lockfile/manifest.
@@ -391,12 +390,12 @@ pub fn workspace_identity(workspace: &Path) -> ElicitDocResult<String> {
         if path.is_file() {
             material.extend_from_slice(name.as_bytes());
             material.extend_from_slice(
-                &fs::read(&path).map_err(|e| ElicitDocError::io(e.to_string()))?,
+                &fs::read(&path)?,
             );
         }
     }
     if material.is_empty() {
-        return Err(ElicitDocError::artifact(format!(
+        return Err(ElicitDocError::artifact_detail(format!(
             "could not fingerprint workspace at {}",
             workspace.display()
         )));
@@ -406,14 +405,14 @@ pub fn workspace_identity(workspace: &Path) -> ElicitDocResult<String> {
 
 fn read_rustdoc_crate_version(rustdoc_json: &Path) -> ElicitDocResult<String> {
     let content =
-        fs::read_to_string(rustdoc_json).map_err(|e| ElicitDocError::io(e.to_string()))?;
+        fs::read_to_string(rustdoc_json)?;
     let krate: rustdoc_types::Crate =
-        serde_json::from_str(&content).map_err(|e| ElicitDocError::rustdoc_parse(e.to_string()))?;
+        serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
     Ok(krate.crate_version.unwrap_or_else(|| "unknown".to_string()))
 }
 
 fn hash_file_sha256(path: &Path) -> ElicitDocResult<String> {
-    let bytes = fs::read(path).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    let bytes = fs::read(path)?;
     Ok(hash_bytes(&bytes))
 }
 
@@ -455,8 +454,8 @@ fn hash_src_tree(src_dir: &Path) -> Option<String> {
 
 #[instrument(skip(out), fields(dir = %dir.display()))]
 fn collect_rs_files(dir: &Path, out: &mut Vec<PathBuf>) -> ElicitDocResult<()> {
-    for entry in fs::read_dir(dir).map_err(|e| ElicitDocError::io(e.to_string()))? {
-        let entry = entry.map_err(|e| ElicitDocError::io(e.to_string()))?;
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
         let path = entry.path();
         if path.is_dir() {
             collect_rs_files(&path, out)?;

@@ -10,7 +10,7 @@ use rustdoc_types::{
 };
 use tempfile::TempDir;
 
-use crate::error::ElicitDocResult;
+use crate::error::{ArtifactJsonSource, ElicitDocResult};
 use crate::pipeline::{
     BuildArtifact, BuildInputs, BuildKind, BuildRecord, CacheKey, CacheLayout, PipelineContext,
     PipelineUi, ReportKind, StageOptions, fingerprint_rustdoc_json, persist_rustdoc_to_cache,
@@ -53,15 +53,15 @@ impl PipelineFixture {
     /// Copy the checked-in minimal workspace and initialize empty cache/output dirs.
     pub fn new() -> ElicitDocResult<Self> {
         let workspace =
-            tempfile::tempdir().map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+            tempfile::tempdir()?;
         copy_dir(&fixture_root().join("minimal-workspace"), workspace.path())?;
 
         let cache =
-            tempfile::tempdir().map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+            tempfile::tempdir()?;
         let snapshots =
-            tempfile::tempdir().map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+            tempfile::tempdir()?;
         let output =
-            tempfile::tempdir().map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+            tempfile::tempdir()?;
 
         let ctx = PipelineContext::new(
             workspace.path().to_path_buf(),
@@ -110,8 +110,7 @@ impl PipelineFixture {
     /// Write a minimal public struct into `{workspace}/target/doc/{crate}.json`.
     pub fn write_rustdoc(&self, crate_name: &str, type_name: &str) -> ElicitDocResult<PathBuf> {
         let doc_dir = self.workspace().join("target/doc");
-        fs::create_dir_all(&doc_dir)
-            .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        fs::create_dir_all(&doc_dir)?;
         let path = doc_dir.join(format!("{crate_name}.json"));
         write_minimal_rustdoc(&path, crate_name, type_name)?;
         Ok(path)
@@ -332,27 +331,26 @@ fn write_minimal_rustdoc(path: &Path, crate_name: &str, type_name: &str) -> Elic
     };
 
     let body = serde_json::to_string_pretty(&krate)
-        .map_err(|e| crate::error::ElicitDocError::artifact(e.to_string()))?;
-    fs::write(path, body).map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+        .map_err(ArtifactJsonSource::from)?;
+    fs::write(path, body)?;
     Ok(())
 }
 
 fn copy_dir(from: &Path, to: &Path) -> ElicitDocResult<()> {
     if !from.is_dir() {
-        return Err(crate::error::ElicitDocError::io(format!(
+        return Err(crate::error::ElicitDocError::io_detail(format!(
             "fixture directory missing: {}",
             from.display()
         )));
     }
-    fs::create_dir_all(to).map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
-    for entry in fs::read_dir(from).map_err(|e| crate::error::ElicitDocError::io(e.to_string()))? {
-        let entry = entry.map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+    fs::create_dir_all(to)?;
+    for entry in fs::read_dir(from)? {
+        let entry = entry?;
         let target = to.join(entry.file_name());
         if entry.file_type().map(|t| t.is_dir()).unwrap_or(false) {
             copy_dir(&entry.path(), &target)?;
         } else {
-            fs::copy(entry.path(), target)
-                .map_err(|e| crate::error::ElicitDocError::io(e.to_string()))?;
+            fs::copy(entry.path(), target)?;
         }
     }
     Ok(())

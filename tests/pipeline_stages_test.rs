@@ -147,6 +147,40 @@ fn report_stage_writes_csv_outputs() {
 }
 
 #[test]
+fn scoped_report_skips_aggregate_gap_csvs() {
+    let mut fixture = PipelineFixture::new().expect("fixture setup");
+    fixture
+        .prepare(StageFixtureSet::Assess)
+        .expect("prepare through assess with full fixture");
+
+    stage_report(fixture.ctx(), &url_only_options(), &PipelineFixture::ui())
+        .expect("scoped report");
+
+    let gaps_impl = fixture.output_dir().join("gaps-impl.csv");
+    assert!(
+        !gaps_impl.is_file(),
+        "scoped run should not write {gaps_impl:?}"
+    );
+
+    stage_report(
+        fixture.ctx(),
+        &full_impl_fixture_options(),
+        &PipelineFixture::ui(),
+    )
+    .expect("full report");
+
+    assert!(
+        gaps_impl.is_file(),
+        "full run should write aggregate gaps at {gaps_impl:?}"
+    );
+    let body = fs::read_to_string(&gaps_impl).expect("read gaps-impl.csv");
+    assert!(
+        body.contains("gap_kind"),
+        "gaps-impl.csv should include header row:\n{body}"
+    );
+}
+
+#[test]
 fn summarize_stage_writes_executive_summary() {
     let mut fixture = PipelineFixture::new().expect("fixture setup");
     fixture.prepare(StageFixtureSet::Assess).expect("prepare");

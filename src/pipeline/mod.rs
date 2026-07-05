@@ -27,7 +27,9 @@ pub use layout::{CacheKey, CacheLayout};
 pub use manifest::{BuildKind, BuildRecord, MANIFEST_VERSION, RunManifest};
 pub use snapshot::{SnapshotLayout, write_fingerprint_snapshot};
 pub use stages::{
-    PipelineContext, ReportKind, StageOptions, run_all, stage_assess, stage_build, stage_extract,
-    stage_inventory, stage_report, stage_summarize, summarize_from_cache,
+    PipelineContext, ReportKind, StageOptions, crate_selected, full_run, run_all,
+    shadow_pair_selected, should_write_impl_gaps, should_write_shadow_gaps, stage_assess,
+    stage_build, stage_extract, stage_inventory, stage_report, stage_summarize,
+    summarize_from_cache,
 };
 pub use ui::PipelineUi;
