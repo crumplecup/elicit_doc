@@ -564,7 +564,7 @@ fn write_section(
 /// Types are grouped into tiers by how much work remains before a trenchcoat
 /// can be made `ElicitComplete`.  Covered types are omitted.  Types listed in
 /// `skip` are excluded from both the coverage count and the open-task sections,
-/// and instead appear in a dedicated "Intentionally skipped" section.
+/// and instead appear in a dedicated "Exceptions" section.
 #[instrument(skip(report, wrapper_coverage, skip, path), fields(path = %path.display(), crate_name = %report.source_crate))]
 pub fn write_impl_checklist_md(
     report: &ImplCoverageReport,
@@ -727,7 +727,7 @@ pub fn write_impl_checklist_md(
     if !skip.is_empty() {
         let mut sorted: Vec<(&String, &String)> = skip.iter().collect();
         sorted.sort_by_key(|(k, _)| k.as_str());
-        let _ = writeln!(out, "## Intentionally skipped");
+        let _ = writeln!(out, "## Exceptions");
         let _ = writeln!(out);
         let _ = writeln!(
             out,
@@ -752,7 +752,7 @@ pub fn write_impl_checklist_md(
 /// Sections (in order):
 /// 1. **Types to shadow** — upstream Struct/Enum items with no shadow at all, drawn from
 ///    `report.rows` where `status == Missing`.  Types present in `type_skip` are excluded
-///    and listed in a separate "Intentionally skipped" subsection.
+///    and listed in a separate "Exceptions" subsection.
 /// 2. **Methods to add** — per-type method gaps for already-shadowed types.
 /// 3. **Complete types** — already-shadowed types with full method coverage.
 ///
@@ -921,7 +921,7 @@ pub fn write_shadow_checklist_md(
             if actionable.is_empty() {
                 let _ = writeln!(
                     out,
-                    "_All missing concrete types are intentionally skipped._"
+                    "_All missing concrete types have documented exceptions in the patch set._"
                 );
                 let _ = writeln!(out);
             } else {
@@ -951,7 +951,7 @@ pub fn write_shadow_checklist_md(
                 let _ = writeln!(out);
             }
             if !intentionally_skipped.is_empty() {
-                let _ = writeln!(out, "### Intentionally skipped");
+                let _ = writeln!(out, "### Exceptions");
                 let _ = writeln!(out);
                 for (row, reason) in &intentionally_skipped {
                     let _ = writeln!(out, "- `{}` — {}", row.item_path, reason);
@@ -1061,7 +1061,7 @@ pub fn write_shadow_checklist_md(
             }
 
             if !intentionally_skipped.is_empty() {
-                let _ = writeln!(out, "### Intentionally skipped");
+                let _ = writeln!(out, "### Exceptions");
                 let _ = writeln!(out);
                 for (row, reason) in &intentionally_skipped {
                     let _ = writeln!(out, "- `{}` — {}", row.item_path, reason);
@@ -1112,7 +1112,7 @@ pub fn write_shadow_checklist_md(
                     let _ = writeln!(out);
                 }
                 if !intentionally_skipped.is_empty() {
-                    let _ = writeln!(out, "### Intentionally skipped");
+                    let _ = writeln!(out, "### Exceptions");
                     let _ = writeln!(out);
                     for (row, reason) in &intentionally_skipped {
                         let _ = writeln!(out, "- `{}` — {}", row.item_path, reason);
@@ -1187,7 +1187,7 @@ pub fn write_shadow_checklist_md(
             }
             if n_skipped > 0 {
                 let _ = writeln!(out);
-                let reason_str = reason.unwrap_or("intentionally skipped");
+                let reason_str = reason.unwrap_or("exception documented in patch set");
                 let _ = writeln!(out, "_Skipped ({reason_str}):_");
                 for name in skipped.iter() {
                     let _ = writeln!(out, "- `{name}`");

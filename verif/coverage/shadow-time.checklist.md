@@ -130,14 +130,23 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
   - [ ] `fmt`
   - [ ] `from`
   - [ ] `source`
-- [ ] `time::Month` — Enum — 7 methods
+- [ ] `time::Month` — Enum — 16 methods
   - [ ] `clone`
-  - [ ] `default`
+  - [ ] `cmp`
+  - [ ] `deserialize`
   - [ ] `eq`
   - [ ] `fmt`
-  - [ ] `with_case_sensitive`
-  - [ ] `with_padding`
-  - [ ] `with_repr`
+  - [ ] `from_str`
+  - [ ] `hash`
+  - [ ] `length`
+  - [ ] `metadata`
+  - [ ] `next`
+  - [ ] `nth_next`
+  - [ ] `nth_prev`
+  - [ ] `partial_cmp`
+  - [ ] `previous`
+  - [ ] `serialize`
+  - [ ] `try_from`
 - [ ] `time::Result` — TypeAlias
 - [ ] `time::Time` — Struct — 45 methods
   - [ ] `add`
@@ -286,23 +295,14 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
   - [ ] `whole_hours`
   - [ ] `whole_minutes`
   - [ ] `whole_seconds`
-- [ ] `time::Weekday` — Enum — 16 methods
+- [ ] `time::Weekday` — Enum — 7 methods
   - [ ] `clone`
-  - [ ] `deserialize`
+  - [ ] `default`
   - [ ] `eq`
   - [ ] `fmt`
-  - [ ] `from_str`
-  - [ ] `hash`
-  - [ ] `metadata`
-  - [ ] `next`
-  - [ ] `nth_next`
-  - [ ] `nth_prev`
-  - [ ] `number_days_from_monday`
-  - [ ] `number_days_from_sunday`
-  - [ ] `number_from_monday`
-  - [ ] `number_from_sunday`
-  - [ ] `previous`
-  - [ ] `serialize`
+  - [ ] `with_case_sensitive`
+  - [ ] `with_one_indexed`
+  - [ ] `with_repr`
 - [ ] `time::error::ComponentRange` — Struct — 7 methods
   - [ ] `clone`
   - [ ] `eq`

@@ -6,9 +6,9 @@ Methods are matched by name only (signatures are type-mapped in the shadow crate
 
 ## Types to shadow
 
-_All missing concrete types are intentionally skipped._
+_All missing concrete types have documented exceptions in the patch set._
 
-### Intentionally skipped
+### Exceptions
 
 - `chrono::Date` — deprecated since chrono 0.4.23; upstream recommends NaiveDate or DateTime<Tz> instead
 - `chrono::MappedLocalTime` — type alias for chrono::LocalResult<T>; covered by LocalResultWrap<T> which wraps the underlying enum
@@ -19,7 +19,7 @@ _All missing concrete types are intentionally skipped._
 
 Shadow types must implement these upstream traits to serve as drop-in replacements in generic bounds. Do not create a shadow trait — implement the upstream trait directly.
 
-### Intentionally skipped
+### Exceptions
 
 - `chrono::SubsecRound` — blanket impl for T: Timelike + Add<TimeDelta, Output=T> + Sub<TimeDelta, Output=T>; shadow DateTime, NaiveDateTime, and NaiveTime satisfy all bounds and receive it automatically
 - `serde_core::de::Deserializer` — format-side serde trait (for reading serde backends such as JSON/TOML deserializers); appears in the inventory because chrono's serde module has functions with D: Deserializer bounds. Shadow types implement serde::Deserialize via #[derive] and delegate deserialize() to the inner chrono type — the factory/delegation pattern guarantees correct deserialization from any format D without shadow types implementing Deserializer themselves.
@@ -29,7 +29,7 @@ Shadow types must implement these upstream traits to serve as drop-in replacemen
 
 These upstream items have no shadow equivalent.
 
-### Intentionally skipped
+### Exceptions
 
 - `chrono::MAX_DATE` — deprecated since chrono 0.4.x; type is Date<Utc> which is itself deprecated; use DateTime::MAX_UTC instead
 - `chrono::MAX_DATETIME` — deprecated; superseded by the associated constant DateTime::MAX_UTC
