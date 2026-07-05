@@ -9,8 +9,9 @@ use super::ui::PipelineUi;
 use crate::collect::{
     DepBuildConfig, TypeFeatureProbe, collect_dep_serde_features, collect_elicit_complete_paths,
     collect_inventory_with_json_path, collect_member_dep_build_config,
-    collect_member_dep_inventory_with_json_path, collect_proof_harness, collect_trait_prereqs,
-    collect_trait_prereqs_for_inventory, collect_trenchcoat_pairs, collect_type_methods,
+    collect_member_dep_inventory_with_json_path, collect_proof_harness, collect_trait_impl_map,
+    collect_trait_prereqs, collect_trait_prereqs_for_inventory, collect_trenchcoat_pairs,
+    collect_type_methods,
 };
 use crate::error::ElicitDocResult;
 use crate::gaps::{ImplGapEntry, ShadowGapEntry, build_impl_gaps, build_shadow_gaps};
@@ -1076,14 +1077,20 @@ fn stage_assess_shadow(
             resolve_rustdoc_json_path(&ctx.cache, &shadow_key, &shadow_build.rustdoc_json);
         let target_methods = collect_type_methods(&target_rustdoc).unwrap_or_default();
         let shadow_methods = collect_type_methods(&shadow_rustdoc).unwrap_or_default();
+        let target_trait_impls = collect_trait_impl_map(&target_rustdoc).unwrap_or_default();
+        let shadow_trait_impls = collect_trait_impl_map(&shadow_rustdoc).unwrap_or_default();
 
         let report = build_shadow_report(
             &target_inv,
             &shadow_inv,
             &shadow_complete,
             &shadow_prereqs,
-            &target_methods,
-            &shadow_methods,
+            &crate::shadow::ShadowBuildMaps {
+                target_methods: &target_methods,
+                shadow_methods: &shadow_methods,
+                target_trait_impls: &target_trait_impls,
+                shadow_trait_impls: &shadow_trait_impls,
+            },
         );
         write_json(&ctx.cache.shadow_report_artifact(target.upstream), &report)?;
         all_shadow.push((
