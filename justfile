@@ -56,3 +56,23 @@ report *ARGS:
 
 summarize *ARGS:
     cargo run -- summarize {{ARGS}}
+
+# Regenerate tracing instrument quality reports
+quality-tracing *ARGS:
+    cargo run -- quality tracing {{ARGS}}
+
+# Regenerate derive-pattern quality reports
+quality-derives *ARGS:
+    cargo run -- quality derives {{ARGS}}
+
+# Regenerate panic-source quality reports
+quality-panics *ARGS:
+    cargo run -- quality panics {{ARGS}}
+
+# Regenerate antipattern probe quality reports
+quality-antipatterns *ARGS:
+    cargo run -- quality antipatterns {{ARGS}}
+
+# Regenerate error-site intermediate inventory
+quality-error-sites *ARGS:
+    cargo run -- quality error-sites {{ARGS}}

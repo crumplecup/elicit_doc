@@ -24,6 +24,14 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 csv = "1.4"
 sha2 = "0.10"
 tempfile = "3"
+file-rotate = "0.7"
+syn = { version = "2", features = ["full", "visit", "extra-traits"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+walkdir = "2"
+derive-new = "0.7"
+derive-getters = "0.5"
+derive_setters = "0.1"
+derive_builder = "0.20"
 
 [dependencies.clap]
 version = "4"
@@ -32,3 +40,16 @@ features = ["derive", "env"]
 [dependencies.indicatif]
 version = "0.17"
 features = ["improved_unicode"]
+
+[dependencies.miette]
+version = "7"
+optional = true
+features = ["fancy"]
+
+[dev-dependencies.miette]
+version = "7"
+features = ["fancy"]
+
+[features]
+default = ["cli"]
+cli = ["dep:miette"]
