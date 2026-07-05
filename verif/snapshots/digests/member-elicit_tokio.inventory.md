@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_tokio`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `98a150a994c422b8b4ac65daf209b0e16a8a340d068410ffafd6a25da7376837` (rustdoc `30f74e8bf696…`)
+- Doc fingerprint: `326aff75dda4628087ca53bcd36fd7a1083d2cfaf6c36ea601200e6ec4ca3422` (rustdoc `30f74e8bf696…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

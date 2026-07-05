@@ -65,7 +65,7 @@ _Generated: 2026-07-04_
 | `accesskit` | 0.24.1 | `elicit_accesskit` | 31 | 0 | 38 | 31 | 81.6% |
 | `axum` | 0.8.9 | `elicit_axum` | 0 | 0 | 190 | 0 | 0.0% |
 | `bevy` | 0.19.0 | `elicit_bevy` | 10 | 3 | 172 | 12 | 7.6% |
-| `chrono` | 0.4.41 | `elicit_chrono` | 6 | 0 | 62 | 6 | 9.7% |
+| `chrono` | 0.4.41 | `elicit_chrono` | 38 | 0 | 62 | 38 | 61.3% |
 | `clap` | 4.6.1 | `elicit_clap` | 0 | 0 | 4 | 0 | 0.0% |
 | `csv` | 1.4.0 | `elicit_csv` | 2 | 2 | 33 | 0 | 12.1% |
 | `egui` | 0.35.0 | `elicit_egui` | 5 | 1 | 310 | 6 | 1.9% |
@@ -99,12 +99,12 @@ _Generated: 2026-07-04_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| Missing | 6270 | Upstream public item not yet shadowed |
+| Missing | 6238 | Upstream public item not yet shadowed |
 | Drifted | 23 | Probable rename or naming drift in the shadow crate |
-| PossiblyStale | 1149 | Shadow item with no matching upstream — needs audit |
-| InfrastructureExtra | 1107 | Shadow-only infrastructure item — expected |
-| ShadowVerificationGap | 195 | Matched shadow type exists but is not yet `ElicitComplete`-ready |
-| **Total** | **8744** | |
+| PossiblyStale | 1150 | Shadow item with no matching upstream — needs audit |
+| InfrastructureExtra | 1112 | Shadow-only infrastructure item — expected |
+| ShadowVerificationGap | 227 | Matched shadow type exists but is not yet `ElicitComplete`-ready |
+| **Total** | **8750** | |
 
 ### Skipped Shadow Crates
 

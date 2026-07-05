@@ -56,7 +56,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | `shadow-dep-elicit_toml-toml` | toml | 31 | 39 | [view](digests/shadow-dep-elicit_toml-toml.inventory.md) |
 | `member-elicit_csv` | elicit_csv | 2 | 7 | [view](digests/member-elicit_csv.inventory.md) |
 | `shadow-dep-elicit_csv-csv` | csv | 28 | 33 | [view](digests/shadow-dep-elicit_csv-csv.inventory.md) |
-| `member-elicit_chrono` | elicit_chrono | 44 | 44 | [view](digests/member-elicit_chrono.inventory.md) |
+| `member-elicit_chrono` | elicit_chrono | 82 | 82 | [view](digests/member-elicit_chrono.inventory.md) |
 | `shadow-dep-elicit_chrono-chrono` | chrono | 42 | 62 | [view](digests/shadow-dep-elicit_chrono-chrono.inventory.md) |
 | `member-elicit_time` | elicit_time | 24 | 30 | [view](digests/member-elicit_time.inventory.md) |
 | `shadow-dep-elicit_time-time` | time | 60 | 117 | [view](digests/shadow-dep-elicit_time-time.inventory.md) |
@@ -112,7 +112,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | accesskit | elicit_accesskit | 31 | 7 | 81.6% | [view](digests/shadow-accesskit.compare.md) |
 | axum | elicit_axum | 0 | 190 | 0.0% | [view](digests/shadow-axum.compare.md) |
 | bevy | elicit_bevy | 10 | 162 | 5.8% | [view](digests/shadow-bevy.compare.md) |
-| chrono | elicit_chrono | 6 | 56 | 9.7% | [view](digests/shadow-chrono.compare.md) |
+| chrono | elicit_chrono | 38 | 24 | 61.3% | [view](digests/shadow-chrono.compare.md) |
 | clap | elicit_clap | 0 | 4 | 0.0% | [view](digests/shadow-clap.compare.md) |
 | csv | elicit_csv | 2 | 31 | 6.1% | [view](digests/shadow-csv.compare.md) |
 | egui | elicit_egui | 5 | 305 | 1.6% | [view](digests/shadow-egui.compare.md) |

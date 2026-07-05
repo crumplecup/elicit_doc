@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_chrono`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `85a2248f4914c852b8722edcbab3dec395aa5a08ef229fb09e4fdea4a379827c` (rustdoc `b09ed1f1280b…`)
+- Doc fingerprint: `7299bb235f839dabe1411668ee9e9a39855f6ad4ff186a81a8652f5536eb9bdc` (rustdoc `fd526b46f5bb…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 
@@ -10,17 +10,17 @@ _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace.
 
 | Kind | Count |
 |------|------:|
-| Struct | 42 |
-| Enum | 0 |
+| Struct | 78 |
+| Enum | 2 |
 | TypeAlias | 2 |
-| **Types total** | **44** |
+| **Types total** | **82** |
 | Trait | 0 |
 | Function | 0 |
 | Macro | 0 |
 | Constant | 0 |
 | Module | 2 |
 | Other | 0 |
-| **Assessable total** | **44** |
+| **Assessable total** | **82** |
 
 ## Function breakdown
 
@@ -36,5 +36,5 @@ _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace.
 |--------|------:|
 | Generic types | 0 |
 | Lifetime-bound types | 0 |
-| Unique bare names (assessable) | 42 |
+| Unique bare names (assessable) | 80 |
 | Bare-name kind collisions (within crate) | 0 |

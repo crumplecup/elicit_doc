@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicitation`
 - Paradigm: **elicitation core**
-- Doc fingerprint: `529cf55bd429d6e0d0a5d80b268eea2a038466bcb88c31a675866a63d30aee84` (rustdoc `cb60a48494d2…`)
+- Doc fingerprint: `f4ae56e487afd5312872205a4fc73640c066651a164bc446f4883e7b68d61c11` (rustdoc `f1af5971b106…`)
 
 _Elicitation core: trenchcoat wrappers use distinct names; do not expect bare-name matches to foreign types._
 
