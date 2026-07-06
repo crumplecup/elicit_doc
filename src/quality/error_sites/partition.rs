@@ -48,11 +48,19 @@ fn classify_origin(
     let source = finding.source_snippet.as_str();
     let site = finding.site_snippet.as_str();
 
-    if source.contains("ElicitDocError") || site.contains("ElicitDocError") {
+    if mentions_crate_error(source, site) {
         return (
             ErrorOriginClass::Internal,
             "ElicitDocError".to_string(),
             "explicit crate error constructor".to_string(),
+        );
+    }
+
+    if is_internal_propagation(source, site, crate_name) {
+        return (
+            ErrorOriginClass::Internal,
+            crate_name.to_string(),
+            "same-crate error propagation or Option-to-domain-error conversion".to_string(),
         );
     }
 
@@ -126,7 +134,7 @@ fn classify_call_source(
         );
     }
 
-    if source.contains(&format!("{crate_name}::")) {
+    if source.contains("crate::") || source.contains(&format!("{crate_name}::")) {
         return (
             ErrorOriginClass::Internal,
             crate_name.to_string(),
@@ -170,6 +178,42 @@ fn classify_call_source(
         "unknown".to_string(),
         format!("{context_label}; could not classify from snippet"),
     )
+}
+
+#[instrument]
+fn mentions_crate_error(source: &str, site: &str) -> bool {
+    for snippet in [source, site] {
+        if snippet.contains("ElicitDocError") {
+            return true;
+        }
+        for constructor in [
+            "::invariant(",
+            "::cargo_invocation(",
+            "::artifact_detail(",
+            "::cargo_metadata_detail(",
+            "::artifact_missing(",
+            "::rustdoc_missing(",
+        ] {
+            if snippet.contains(constructor) {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+#[instrument]
+fn is_internal_propagation(source: &str, site: &str, crate_name: &str) -> bool {
+    if site.contains("ok_or(") || site.contains("ok_or_else(") {
+        return true;
+    }
+    if source.contains("ok_or(") || source.contains("ok_or_else(") {
+        return true;
+    }
+    if source.contains("crate::") || source.contains(&format!("{crate_name}::")) {
+        return true;
+    }
+    false
 }
 
 #[instrument]

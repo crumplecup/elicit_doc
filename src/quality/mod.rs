@@ -4,6 +4,7 @@ mod derives;
 mod error_attenuator;
 mod error_chain;
 mod error_sites;
+mod internal_error_chain;
 mod inventory;
 mod panics;
 mod report;
@@ -36,6 +37,15 @@ pub use error_chain::{
     build_workspace_error_chain_summary, scan_crate_error_chain, scan_error_chain_rust_source,
     write_error_chain_checklist, write_error_chain_csv, write_error_chain_scan_cache,
     write_error_chain_summary,
+};
+pub use internal_error_chain::{
+    InternalErrorChainScanReport, InternalErrorComplianceId, InternalErrorComplianceReport,
+    InternalErrorNodeClass, InternalErrorTypeGraphReport, InternalErrorTypeProbeId,
+    build_workspace_internal_error_chain_summary, scan_compliance_rust_source,
+    scan_crate_internal_error_chain, scan_internal_error_type_rust_source,
+    write_internal_error_chain_checklist, write_internal_error_chain_scan_cache,
+    write_internal_error_chain_summary, write_internal_error_compliance_csv,
+    write_internal_error_type_graph_csv,
 };
 pub use error_sites::{
     ErrorOriginClass, ErrorSiteFinding, ErrorSiteKind, ErrorSitePartitionReport,

@@ -10,7 +10,8 @@ use crate::quality::{
     build_foreign_error_type_report, build_workspace_error_chain_summary,
     build_workspace_error_site_partition_summary, build_workspace_error_sites_summary,
     build_workspace_foreign_error_attenuation_summary, build_workspace_foreign_error_type_summary,
-    list_scan_targets, resolve_quality_cache_dir, scan_crate_error_chain, scan_crate_error_sites,
+    build_workspace_internal_error_chain_summary, list_scan_targets, resolve_quality_cache_dir,
+    scan_crate_error_chain, scan_crate_error_sites, scan_crate_internal_error_chain,
     write_error_chain_checklist, write_error_chain_csv, write_error_chain_scan_cache,
     write_error_chain_summary, write_error_sites_checklist, write_error_sites_csv,
     write_error_sites_partition_cache, write_error_sites_partition_summary,
@@ -19,6 +20,9 @@ use crate::quality::{
     write_foreign_error_attenuation_csv, write_foreign_error_attenuation_summary,
     write_foreign_error_types_checklist, write_foreign_error_types_csv,
     write_foreign_error_types_summary, write_foreign_errors_checklist,
+    write_internal_error_chain_checklist, write_internal_error_chain_scan_cache,
+    write_internal_error_chain_summary, write_internal_error_compliance_csv,
+    write_internal_error_type_graph_csv,
 };
 
 /// Scan selected crates and write committed + cache artifacts.
@@ -36,6 +40,7 @@ pub fn run_quality_error_sites(
     let mut partition_reports = Vec::with_capacity(targets.len());
     let mut foreign_type_reports = Vec::with_capacity(targets.len());
     let mut error_chain_reports = Vec::with_capacity(targets.len());
+    let mut internal_error_chain_reports = Vec::with_capacity(targets.len());
     let mut attenuation_reports = Vec::with_capacity(targets.len());
 
     for target in &targets {
@@ -46,12 +51,16 @@ pub fn run_quality_error_sites(
         let foreign_type_report = build_foreign_error_type_report(&partition_report);
         let error_chain_report = scan_crate_error_chain(&target.crate_root, &target.crate_name)?;
         write_error_chain_scan_cache(&quality_cache, &error_chain_report)?;
+        let internal_error_chain_report =
+            scan_crate_internal_error_chain(&target.crate_root, &target.crate_name)?;
+        write_internal_error_chain_scan_cache(&quality_cache, &internal_error_chain_report)?;
         let attenuation_report =
             build_foreign_error_attenuation_report(&foreign_type_report, &error_chain_report);
         reports.push(report);
         partition_reports.push(partition_report);
         foreign_type_reports.push(foreign_type_report);
         error_chain_reports.push(error_chain_report);
+        internal_error_chain_reports.push(internal_error_chain_report);
         attenuation_reports.push(attenuation_report);
     }
 
@@ -59,6 +68,8 @@ pub fn run_quality_error_sites(
     let partition_summary = build_workspace_error_site_partition_summary(&partition_reports);
     let foreign_type_summary = build_workspace_foreign_error_type_summary(&foreign_type_reports);
     let error_chain_summary = build_workspace_error_chain_summary(&error_chain_reports);
+    let internal_error_chain_summary =
+        build_workspace_internal_error_chain_summary(&internal_error_chain_reports);
     let attenuation_summary =
         build_workspace_foreign_error_attenuation_summary(&attenuation_reports);
 
@@ -101,6 +112,22 @@ pub fn run_quality_error_sites(
         &error_chain_summary,
         &output_dir.join("error-chain-preserved-summary.md"),
     )?;
+    write_internal_error_type_graph_csv(
+        &internal_error_chain_reports,
+        &output_dir.join("internal-error-type-graph.csv"),
+    )?;
+    write_internal_error_compliance_csv(
+        &internal_error_chain_reports,
+        &output_dir.join("internal-error-compliance.csv"),
+    )?;
+    write_internal_error_chain_checklist(
+        &internal_error_chain_reports,
+        &output_dir.join("internal-error-chain.checklist.md"),
+    )?;
+    write_internal_error_chain_summary(
+        &internal_error_chain_summary,
+        &output_dir.join("internal-error-chain-summary.md"),
+    )?;
     write_foreign_error_attenuation_csv(
         &attenuation_reports,
         &output_dir.join("foreign-error-attenuation.csv"),
@@ -121,6 +148,8 @@ pub fn run_quality_error_sites(
         foreign_pool = partition_summary.foreign_pool,
         chain_breaks = foreign_type_summary.chain_breaks,
         chain_preserved = error_chain_summary.preserved_propagation,
+        internal_type_nodes = internal_error_chain_summary.type_nodes,
+        internal_compliance = internal_error_chain_summary.compliance_findings,
         attenuation_preserved = attenuation_summary.chain_preserved,
         migration_backlog = attenuation_summary.migration_backlog,
         preservation_rate = ?attenuation_summary.preservation_rate,
