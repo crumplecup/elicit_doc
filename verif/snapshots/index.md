@@ -8,7 +8,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 
 | Cache key | Crate | Types | Assessable | Digest |
 |-----------|-------|------:|-----------:|--------|
-| `member-elicitation` | elicitation | 1107 | 1309 | [view](digests/member-elicitation.inventory.md) |
+| `member-elicitation` | elicitation | 1125 | 1327 | [view](digests/member-elicitation.inventory.md) |
 | `impl-dep-url` | url | 13 | 15 | [view](digests/impl-dep-url.inventory.md) |
 | `impl-dep-geo-types` | geo-types | 16 | 24 | [view](digests/impl-dep-geo-types.inventory.md) |
 | `impl-dep-geo` | geo | 74 | 199 | [view](digests/impl-dep-geo.inventory.md) |
@@ -170,7 +170,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | serde_json | elicit_serde_json | 26 | CoreTracked | 3.8% | [view](digests/shadow-serde_json.core-support.md) |
 | sqlx | elicit_sqlx | 36 | CoreTracked | 0.0% | [view](digests/shadow-sqlx.core-support.md) |
 | surrealdb-types | elicit_surrealdb | 0 | Missing | 0.0% | [view](digests/shadow-surrealdb-types.core-support.md) |
-| time | elicit_time | 60 | CoreTracked | 3.3% | [view](digests/shadow-time.core-support.md) |
+| time | elicit_time | 60 | CoreTracked | 15.0% | [view](digests/shadow-time.core-support.md) |
 | tokio | elicit_tokio | 147 | CoreTracked | 0.0% | [view](digests/shadow-tokio.core-support.md) |
 | toml | elicit_toml | 31 | CoreTracked | 0.0% | [view](digests/shadow-toml.core-support.md) |
 | tower | elicit_tower | 108 | CoreTracked | 0.0% | [view](digests/shadow-tower.core-support.md) |
@@ -208,7 +208,7 @@ Roster gaps: [view](digests/shadow-target-roster.md) · Combined report: [view](
 | serde | 0 | 0 | 0 | [view](digests/impl-dep-serde.trenchcoat.md) |
 | serde_json | 4 | 4 | 0 | [view](digests/impl-dep-serde_json.trenchcoat.md) |
 | sqlx | 0 | 0 | 0 | [view](digests/impl-dep-sqlx.trenchcoat.md) |
-| time | 7 | 7 | 0 | [view](digests/impl-dep-time.trenchcoat.md) |
+| time | 9 | 9 | 0 | [view](digests/impl-dep-time.trenchcoat.md) |
 | tokio | 0 | 0 | 0 | [view](digests/impl-dep-tokio.trenchcoat.md) |
 | toml | 1 | 1 | 0 | [view](digests/impl-dep-toml.trenchcoat.md) |
 | tower | 0 | 0 | 0 | [view](digests/impl-dep-tower.trenchcoat.md) |

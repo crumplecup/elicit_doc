@@ -86,7 +86,7 @@ Core trenchcoats use distinct wrapper names; shadow crates reuse upstream bare n
 | `serde_json` | `elicit_serde_json` | yes | 26 | CoreTracked | 1 | 0 | 3.8% |
 | `sqlx` | `elicit_sqlx` | yes | 36 | CoreTracked | 0 | 0 | 0.0% |
 | `surrealdb-types` | `elicit_surrealdb` | no | 0 | Missing | — | 0 | 0.0% |
-| `time` | `elicit_time` | yes | 60 | CoreTracked | 2 | 0 | 3.3% |
+| `time` | `elicit_time` | yes | 60 | CoreTracked | 9 | 0 | 15.0% |
 | `tokio` | `elicit_tokio` | yes | 147 | CoreTracked | 0 | 0 | 0.0% |
 | `toml` | `elicit_toml` | yes | 31 | CoreTracked | 0 | 0 | 0.0% |
 | `tower` | `elicit_tower` | yes | 108 | CoreTracked | 0 | 0 | 0.0% |

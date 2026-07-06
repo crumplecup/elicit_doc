@@ -7,11 +7,11 @@ _Paradigm: distinct-name wrappers in elicitation core (`*Select`, hand-written n
 | Metric | Count |
 |--------|------:|
 | Foreign types in inventory | 60 |
-| Orphan-blocked (missing serde/schema) | 7 |
+| Orphan-blocked (missing serde/schema) | 9 |
 | Direct-eligible | 0 |
 | With trenchcoat wrapper | 0 |
 | With complete trenchcoat | 0 |
-| Orphan-blocked & unwrapped | 7 |
+| Orphan-blocked & unwrapped | 9 |
 
 ## Foreign types
 
@@ -24,12 +24,12 @@ _Paradigm: distinct-name wrappers in elicitation core (`*Select`, hand-written n
 | `time::Time` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
 | `time::UtcDateTime` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
 | `time::UtcOffset` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
+| `time::error::ComponentRange` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
+| `time::error::ConversionRange` | orphan-blocked, unwrapped | 0 (—) | 0 | yes |
 | `time::Error` | unknown | 0 (—) | 0 | no |
 | `time::Month` | unknown | 0 (—) | 0 | no |
 | `time::Result` | unknown | 0 (—) | 0 | no |
 | `time::Weekday` | unknown | 0 (—) | 0 | no |
-| `time::error::ComponentRange` | unknown | 0 (—) | 0 | no |
-| `time::error::ConversionRange` | unknown | 0 (—) | 0 | no |
 | `time::error::DifferentVariant` | unknown | 0 (—) | 0 | no |
 | `time::error::Format` | unknown | 0 (—) | 0 | no |
 | `time::error::InvalidFormatDescription` | unknown | 0 (—) | 0 | no |

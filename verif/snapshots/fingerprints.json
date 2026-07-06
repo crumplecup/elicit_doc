@@ -13,8 +13,8 @@
       ],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "8f80eca664ab0c63d22155591b2db438ee8a8b2d5f1a89e03be3282451bac9cf",
-        "rustdoc_sha256": "f8b72d2be237bb4f3584d1caee05feb903f74e47dff0c6ea061f26a2450aea7f",
+        "build_inputs_hash": "95115365f6fbd192bce46732c534d2f8880e3825dbffde54605d1a41ce8679e1",
+        "rustdoc_sha256": "1cbc1f2159c1a8a19565e365b3a2f978e0a3e4348673ce827001cfc2c5e1fcdd",
         "crate_version": "0.11.1"
       }
     },
@@ -1423,7 +1423,7 @@
       "upstream_crate": "polars",
       "shadow_crate": "elicit_polars",
       "cache_key": "member-elicit_polars",
-      "error": "elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect.rs:1548"
+      "error": "elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect/cargo.rs:90"
     },
     {
       "upstream_crate": "clap",
@@ -1435,13 +1435,13 @@
       "upstream_crate": "leptos",
       "shadow_crate": "elicit_leptos",
       "cache_key": "shadow-dep-elicit_leptos-leptos",
-      "error": "elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect.rs:1452"
+      "error": "elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect/dep.rs:642"
     },
     {
       "upstream_crate": "surrealdb-types",
       "shadow_crate": "elicit_surrealdb",
       "cache_key": "member-elicit_surrealdb",
-      "error": "elicit_doc: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:330"
+      "error": "elicit_doc: cargo metadata error: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:330"
     }
   ]
 }
