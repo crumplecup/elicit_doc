@@ -6,9 +6,10 @@ use std::path::Path;
 
 use tracing::instrument;
 
-use crate::error::{ElicitDocError, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::quality::error_attenuator::{
-    ForeignErrorAttenuationReport, ForeignErrorHandlingClass, WorkspaceForeignErrorAttenuationSummary,
+    ForeignErrorAttenuationReport, ForeignErrorHandlingClass,
+    WorkspaceForeignErrorAttenuationSummary,
 };
 
 /// Write the attenuation inventory CSV (good vs bad + resolution per site).
@@ -21,52 +22,48 @@ pub fn write_foreign_error_attenuation_csv(
         std::fs::create_dir_all(parent)?;
     }
 
-    let mut writer =
-        csv::Writer::from_path(path)?;
-    writer
-        .write_record([
-            "crate",
-            "handling_class",
-            "resolution_id",
-            "foreign_error_type",
-            "inference_rule_id",
-            "confidence",
-            "context",
-            "file",
-            "line",
-            "site_kind",
-            "source_snippet",
-            "site_snippet",
-            "resolution",
-            "good_pattern",
-            "bad_pattern",
-        ])?;
+    let mut writer = csv::Writer::from_path(path)?;
+    writer.write_record([
+        "crate",
+        "handling_class",
+        "resolution_id",
+        "foreign_error_type",
+        "inference_rule_id",
+        "confidence",
+        "context",
+        "file",
+        "line",
+        "site_kind",
+        "source_snippet",
+        "site_snippet",
+        "resolution",
+        "good_pattern",
+        "bad_pattern",
+    ])?;
 
     for report in reports {
         for finding in &report.findings {
-            writer
-                .write_record([
-                    &finding.crate_name,
-                    &finding.handling_class.to_string(),
-                    &finding.resolution_id.to_string(),
-                    &finding.foreign_error_type,
-                    &finding.inference_rule_id,
-                    &finding.confidence.to_string(),
-                    &finding.context,
-                    &finding.file.display().to_string(),
-                    &finding.line.to_string(),
-                    &finding.kind.to_string(),
-                    &finding.source_snippet,
-                    &finding.site_snippet,
-                    &finding.resolution,
-                    &finding.good_pattern,
-                    &finding.bad_pattern,
-                ])?;
+            writer.write_record([
+                &finding.crate_name,
+                &finding.handling_class.to_string(),
+                &finding.resolution_id.to_string(),
+                &finding.foreign_error_type,
+                &finding.inference_rule_id,
+                &finding.confidence.to_string(),
+                &finding.context,
+                &finding.file.display().to_string(),
+                &finding.line.to_string(),
+                &finding.kind.to_string(),
+                &finding.source_snippet,
+                &finding.site_snippet,
+                &finding.resolution,
+                &finding.good_pattern,
+                &finding.bad_pattern,
+            ])?;
         }
     }
 
-    writer
-        .flush()?;
+    writer.flush()?;
     tracing::info!(path = %path.display(), "wrote foreign-error-attenuation CSV");
     Ok(())
 }
@@ -82,16 +79,16 @@ pub fn write_foreign_error_attenuation_checklist(
     }
 
     let mut out = String::new();
-    writeln!(out, "# Foreign error handling attenuation\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "# Foreign error handling attenuation\n")?;
     writeln!(
         out,
         "Positive probe (`error-chain-preserved.*`) vs negative probe \
          (`foreign-error-types.*` chain breaks). Each row pairs **bad code** at the site with \
          **good code** and a baked-in **resolution** strategy.\n"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
     for report in reports {
-        writeln!(out, "## `{}`\n", report.crate_name).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out, "## `{}`\n", report.crate_name)?;
         write_class_section(
             &mut out,
             report,
@@ -110,12 +107,7 @@ pub fn write_foreign_error_attenuation_checklist(
             ForeignErrorHandlingClass::PendingInfrastructure,
             false,
         )?;
-        write_class_section(
-            &mut out,
-            report,
-            ForeignErrorHandlingClass::Neutral,
-            false,
-        )?;
+        write_class_section(&mut out, report, ForeignErrorHandlingClass::Neutral, false)?;
     }
 
     std::fs::write(path, out)?;
@@ -147,15 +139,18 @@ fn write_class_section(
         }
         ForeignErrorHandlingClass::Neutral => "Neutral (manual review)",
     };
-    writeln!(out, "### {title}\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "### {title}\n")?;
 
     let mut by_type: BTreeMap<&str, Vec<_>> = BTreeMap::new();
     for row in rows {
-        by_type.entry(row.foreign_error_type.as_str()).or_default().push(row);
+        by_type
+            .entry(row.foreign_error_type.as_str())
+            .or_default()
+            .push(row);
     }
 
     for (foreign_type, type_rows) in by_type {
-        writeln!(out, "#### `{foreign_type}`\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out, "#### `{foreign_type}`\n")?;
         for row in type_rows {
             let mark = if checked { 'x' } else { ' ' };
             writeln!(
@@ -165,16 +160,16 @@ fn write_class_section(
                 file = row.file.display(),
                 line = row.line,
                 resolution_id = row.resolution_id,
-            ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            )?;
             if !row.bad_pattern.is_empty() {
-                writeln!(out, "  - bad: `{}`", row.bad_pattern).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+                writeln!(out, "  - bad: `{}`", row.bad_pattern)?;
             }
             if !row.good_pattern.is_empty() {
-                writeln!(out, "  - good: `{}`", row.good_pattern).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+                writeln!(out, "  - good: `{}`", row.good_pattern)?;
             }
-            writeln!(out, "  - resolution: {}", row.resolution).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            writeln!(out, "  - resolution: {}", row.resolution)?;
         }
-        writeln!(out).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out)?;
     }
 
     Ok(())
@@ -191,13 +186,13 @@ pub fn write_foreign_error_attenuation_summary(
     }
 
     let mut out = String::new();
-    writeln!(out, "# Foreign error handling attenuation summary\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "# Foreign error handling attenuation summary\n")?;
     writeln!(
         out,
         "_Generated: {}_\n",
         crate::summary::today_string_for_reports()
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "---\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "---\n")?;
 
     let rate = summary
         .preservation_rate
@@ -212,29 +207,26 @@ pub fn write_foreign_error_attenuation_summary(
         summary.chain_breaks,
         summary.pending_infrastructure,
         summary.neutral,
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
     writeln!(
         out,
         "**Preservation rate** (preserved / (preserved + chain breaks)): **{rate}**. \
          **Migration backlog** (chain breaks + pending infra): **{}**.\n",
         summary.migration_backlog,
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
-    writeln!(out, "## Resolution strategies\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "## Resolution strategies\n")?;
     for (resolution_id, count) in &summary.resolutions {
-        writeln!(out, "- `{resolution_id}`: {count}").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out, "- `{resolution_id}`: {count}")?;
     }
-    writeln!(out).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out)?;
 
-    writeln!(out, "## By foreign error type\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "## By foreign error type\n")?;
     writeln!(
         out,
         "| Foreign error type | Preserved | Chain breaks | Pending infra | Total | Preservation rate | Primary resolution |"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(
-        out,
-        "| --- | ---: | ---: | ---: | ---: | ---: | --- |"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "| --- | ---: | ---: | ---: | ---: | ---: | --- |")?;
     for row in &summary.types {
         let rate = row
             .preservation_rate
@@ -250,7 +242,7 @@ pub fn write_foreign_error_attenuation_summary(
             row.total,
             rate,
             row.primary_resolution_id,
-        ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        )?;
     }
 
     std::fs::write(path, out)?;

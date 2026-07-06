@@ -11,9 +11,7 @@ use tracing::instrument;
 use walkdir::WalkDir;
 
 use crate::error::{ArtifactJsonSource, ElicitDocResult};
-use crate::quality::antipatterns::{
-    AntipatternFinding, AntipatternRuleId, AntipatternScanReport,
-};
+use crate::quality::antipatterns::{AntipatternFinding, AntipatternRuleId, AntipatternScanReport};
 
 /// Scan every `src/**/*.rs` file under `crate_root`.
 #[instrument(fields(crate_name, crate_root = %crate_root.display()))]
@@ -253,11 +251,7 @@ fn trait_object_has_error_bound(trait_obj: &TypeTraitObject) -> bool {
 
 #[instrument]
 fn box_dyn_error_snippet(trait_obj: &TypeTraitObject) -> String {
-    let bounds: Vec<String> = trait_obj
-        .bounds
-        .iter()
-        .map(trait_bound_label)
-        .collect();
+    let bounds: Vec<String> = trait_obj.bounds.iter().map(trait_bound_label).collect();
     let snippet = format!("Box<dyn {}>", bounds.join(" + "));
     truncate_snippet(&snippet, 96)
 }
@@ -321,8 +315,7 @@ pub fn write_antipatterns_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.antipatterns.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report)
-        .map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

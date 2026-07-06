@@ -19,8 +19,8 @@ pub use partition::{
 pub use report::{
     write_error_sites_checklist, write_error_sites_csv, write_error_sites_partition_summary,
     write_error_sites_partitioned_csv, write_error_sites_quality_summary,
-    write_foreign_error_types_checklist, write_foreign_error_types_csv, write_foreign_error_types_summary,
-    write_foreign_errors_checklist,
+    write_foreign_error_types_checklist, write_foreign_error_types_csv,
+    write_foreign_error_types_summary, write_foreign_errors_checklist,
 };
 pub use run::run_quality_error_sites;
 pub use scan::{

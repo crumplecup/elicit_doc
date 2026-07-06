@@ -63,7 +63,7 @@ impl Diagnostic for CliError {
 
 fn error_kind_code(kind: &elicit_doc::ElicitDocErrorKind) -> &'static str {
     use elicit_doc::ElicitDocErrorKind::{
-        Artifact, ArtifactMissing, CargoInvocation, CargoMetadata, Csv, Invariant, Io,
+        Artifact, ArtifactMissing, CargoInvocation, CargoMetadata, Csv, Fmt, Invariant, Io,
         RustdocOutputMissing, RustdocParse, SynParse,
     };
     match kind {
@@ -72,6 +72,7 @@ fn error_kind_code(kind: &elicit_doc::ElicitDocErrorKind) -> &'static str {
         RustdocParse { .. } => "RustdocParse",
         CargoMetadata(_) => "CargoMetadata",
         Io { .. } => "Io",
+        Fmt { .. } => "Fmt",
         Csv { .. } => "Csv",
         SynParse { .. } => "SynParse",
         Invariant { .. } => "Invariant",

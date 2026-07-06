@@ -6,7 +6,7 @@ use std::path::Path;
 
 use tracing::instrument;
 
-use crate::error::{ElicitDocError, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::quality::panics::{PanicFinding, PanicScanReport, WorkspacePanicsSummary};
 
 /// Write the full panic-source inventory CSV.
@@ -16,27 +16,23 @@ pub fn write_panics_csv(reports: &[PanicScanReport], path: &Path) -> ElicitDocRe
         std::fs::create_dir_all(parent)?;
     }
 
-    let mut writer =
-        csv::Writer::from_path(path)?;
-    writer
-        .write_record(["crate", "kind", "context", "file", "line", "snippet"])?;
+    let mut writer = csv::Writer::from_path(path)?;
+    writer.write_record(["crate", "kind", "context", "file", "line", "snippet"])?;
 
     for report in reports {
         for finding in &report.findings {
-            writer
-                .write_record([
-                    &finding.crate_name,
-                    &finding.kind.to_string(),
-                    &finding.context,
-                    &finding.file.display().to_string(),
-                    &finding.line.to_string(),
-                    &finding.snippet,
-                ])?;
+            writer.write_record([
+                &finding.crate_name,
+                &finding.kind.to_string(),
+                &finding.context,
+                &finding.file.display().to_string(),
+                &finding.line.to_string(),
+                &finding.snippet,
+            ])?;
         }
     }
 
-    writer
-        .flush()?;
+    writer.flush()?;
     tracing::info!(path = %path.display(), "wrote panics CSV");
     Ok(())
 }
@@ -50,24 +46,24 @@ pub fn write_panics_checklist(reports: &[PanicScanReport], path: &Path) -> Elici
 
     let total: usize = reports.iter().map(|report| report.findings.len()).sum();
     let mut out = String::new();
-    writeln!(out, "# Panic sources checklist").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "# Panic sources checklist")?;
     writeln!(
         out,
         "\n_Generated: {}_\n",
         crate::summary::today_string_for_reports()
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "**Open items:** {total}\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "**Open items:** {total}\n")?;
     writeln!(
         out,
         "Inventory of `panic!`, `unreachable!`, `.expect(…)`, and `compile_error!` \
          sites. Resolution strategies are out of scope for this checklist.\n"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
     for report in reports {
         if report.findings.is_empty() {
             continue;
         }
-        writeln!(out, "## `{}`\n", report.crate_name).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out, "## `{}`\n", report.crate_name)?;
         write_finding_sections(&mut out, &report.findings)?;
     }
 
@@ -87,16 +83,16 @@ fn write_finding_sections(out: &mut String, findings: &[PanicFinding]) -> Elicit
     }
 
     for (kind, entries) in by_kind {
-        writeln!(out, "### {kind}\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out, "### {kind}\n")?;
         for entry in entries {
             let file = entry.file.display();
             writeln!(
                 out,
                 "- [ ] `{}` — `{file}:{}` — `{}`",
                 entry.context, entry.line, entry.snippet
-            ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            )?;
         }
-        writeln!(out).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out)?;
     }
     Ok(())
 }
@@ -112,51 +108,38 @@ pub fn write_panics_quality_summary(
     }
 
     let mut out = String::new();
-    writeln!(out, "# Panic sources summary").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "# Panic sources summary")?;
     writeln!(
         out,
         "\n_Generated: {}_\n",
         crate::summary::today_string_for_reports()
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "---\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "---\n")?;
     writeln!(
         out,
         "Workspace totals: **{}** sites — panic **{}**, unreachable **{}**, \
          expect **{}**, compile_error **{}**.\n",
-        summary.total,
-        summary.panic,
-        summary.unreachable,
-        summary.expect,
-        summary.compile_error
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        summary.total, summary.panic, summary.unreachable, summary.expect, summary.compile_error
+    )?;
 
     writeln!(
         out,
         "| Crate | Total | Panic | Unreachable | Expect | Compile error |"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "| --- | ---: | ---: | ---: | ---: | ---: |").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "| --- | ---: | ---: | ---: | ---: | ---: |")?;
     for row in &summary.crates {
         writeln!(
             out,
             "| `{}` | {} | {} | {} | {} | {} |",
-            row.crate_name,
-            row.total,
-            row.panic,
-            row.unreachable,
-            row.expect,
-            row.compile_error
-        ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            row.crate_name, row.total, row.panic, row.unreachable, row.expect, row.compile_error
+        )?;
     }
-    writeln!(out).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out)?;
     writeln!(
         out,
         "| **Total** | **{}** | **{}** | **{}** | **{}** | **{}** |",
-        summary.total,
-        summary.panic,
-        summary.unreachable,
-        summary.expect,
-        summary.compile_error
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        summary.total, summary.panic, summary.unreachable, summary.expect, summary.compile_error
+    )?;
 
     std::fs::write(path, out)?;
     tracing::info!(path = %path.display(), "wrote panics quality summary");

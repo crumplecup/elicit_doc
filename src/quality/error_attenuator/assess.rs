@@ -237,14 +237,11 @@ fn good_pattern_template(foreign_error_type: &str, source_snippet: &str) -> Stri
 fn wrapper_label(foreign_error_type: &str) -> String {
     match foreign_error_type {
         "std::io::Error" => "Io".to_string(),
+        "std::fmt::Error" => "Fmt".to_string(),
         "serde_json::Error" => "Json".to_string(),
         "cargo_metadata::Error" => "CargoMetadata".to_string(),
         "csv::Error" => "Csv".to_string(),
         "syn::Error" => "Syn".to_string(),
-        other => other
-            .rsplit("::")
-            .nth(1)
-            .unwrap_or("Foreign")
-            .to_string(),
+        other => other.rsplit("::").nth(1).unwrap_or("Foreign").to_string(),
     }
 }

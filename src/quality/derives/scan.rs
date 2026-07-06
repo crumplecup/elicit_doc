@@ -6,7 +6,8 @@ use std::path::{Path, PathBuf};
 use syn::spanned::Spanned;
 use syn::visit::Visit;
 use syn::{
-    Attribute, Block, Expr, Fields, FieldsNamed, Item, ItemImpl, ItemMod, ItemStruct, ReturnType, Signature, Stmt, Type, Visibility,
+    Attribute, Block, Expr, Fields, FieldsNamed, Item, ItemImpl, ItemMod, ItemStruct, ReturnType,
+    Signature, Stmt, Type, Visibility,
 };
 use tracing::instrument;
 use walkdir::WalkDir;
@@ -192,12 +193,7 @@ impl DeriveScanVisitor {
                     if let Some(ident) = &field.ident {
                         let field_name = ident.to_string();
                         let exposed = field_is_exposed(&field.vis);
-                        fields.insert(
-                            field_name.clone(),
-                            FieldMeta {
-                                is_public: exposed,
-                            },
-                        );
+                        fields.insert(field_name.clone(), FieldMeta { is_public: exposed });
                         if exposed {
                             exposed_fields.push(field_name);
                         }
@@ -253,7 +249,10 @@ impl DeriveScanVisitor {
         }
         let self_ty = type_label(&item_impl.self_ty);
         let struct_info = self.structs.get(&self_ty).cloned();
-        if struct_info.as_ref().is_some_and(|info| has_derive(&info.attrs, "Builder")) {
+        if struct_info
+            .as_ref()
+            .is_some_and(|info| has_derive(&info.attrs, "Builder"))
+        {
             return;
         }
 
@@ -671,8 +670,7 @@ pub fn write_derives_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.derives.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report)
-        .map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

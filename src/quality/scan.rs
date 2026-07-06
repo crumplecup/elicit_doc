@@ -12,7 +12,9 @@ use tracing::instrument;
 use walkdir::WalkDir;
 
 use crate::error::ElicitDocResult;
-use crate::quality::{FunctionKind, FunctionRecord, FunctionRecordBuilder, ScanOptions, ScanReport, VisibilityLabel};
+use crate::quality::{
+    FunctionKind, FunctionRecord, FunctionRecordBuilder, ScanOptions, ScanReport, VisibilityLabel,
+};
 
 /// Scan every `src/**/*.rs` file under `crate_root`.
 #[instrument(skip(options, binary_entry_files), fields(crate_name, crate_root = %crate_root.display()))]

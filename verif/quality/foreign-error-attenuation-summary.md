@@ -1,24 +1,27 @@
 # Foreign error handling attenuation summary
 
-_Generated: 2026-07-05_
+_Generated: 2026-07-06_
 
 ---
 
-Typed foreign sites: **222** — preserved **218**, chain breaks **0**, pending infra **0**, neutral **4**.
+Typed foreign sites: **588** — preserved **433**, chain breaks **75**, pending infra **2**, neutral **78**.
 
-**Preservation rate** (preserved / (preserved + chain breaks)): **100.0%**. **Migration backlog** (chain breaks + pending infra): **0**.
+**Preservation rate** (preserved / (preserved + chain breaks)): **85.2%**. **Migration backlog** (chain breaks + pending infra): **77**.
 
 ## Resolution strategies
 
-- `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`: 218
-- `ERROR-RESOLUTION-MANUAL-REVIEW`: 4
+- `ERROR-RESOLUTION-ADD-INFRA-THEN-QUESTION-MARK`: 2
+- `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`: 433
+- `ERROR-RESOLUTION-MANUAL-REVIEW`: 78
+- `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`: 75
 
 ## By foreign error type
 
 | Foreign error type | Preserved | Chain breaks | Pending infra | Total | Preservation rate | Primary resolution |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `std::io::Error` | 127 | 0 | 0 | 131 | 100% | `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR` |
-| `csv::Error` | 56 | 0 | 0 | 56 | 100% | `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR` |
-| `serde_json::Error` | 20 | 0 | 0 | 20 | 100% | `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR` |
+| `serde_json::Error` | 21 | 41 | 0 | 111 | 34% | `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR` |
+| `syn::Error` | 16 | 22 | 0 | 45 | 42% | `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR` |
+| `std::io::Error` | 149 | 10 | 1 | 180 | 94% | `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR` |
+| `csv::Error` | 64 | 2 | 1 | 69 | 97% | `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR` |
+| `std::fmt::Error` | 174 | 0 | 0 | 174 | 100% | `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR` |
 | `cargo_metadata::Error` | 9 | 0 | 0 | 9 | 100% | `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR` |
-| `syn::Error` | 6 | 0 | 0 | 6 | 100% | `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR` |

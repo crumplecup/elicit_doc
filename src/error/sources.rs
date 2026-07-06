@@ -16,6 +16,20 @@ impl From<std::io::Error> for IoSource {
     }
 }
 
+/// Preserved `std::fmt::Error` source.
+#[derive(Debug, derive_more::Display, derive_more::Error)]
+#[display("{source}")]
+pub struct FmtSource {
+    pub source: std::fmt::Error,
+}
+
+impl From<std::fmt::Error> for FmtSource {
+    #[instrument]
+    fn from(source: std::fmt::Error) -> Self {
+        Self { source }
+    }
+}
+
 /// Preserved `csv::Error` source.
 #[derive(Debug, derive_more::Display, derive_more::Error)]
 #[display("{source}")]

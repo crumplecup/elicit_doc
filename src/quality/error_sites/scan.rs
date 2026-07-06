@@ -140,13 +140,7 @@ impl ErrorSiteScanVisitor {
     }
 
     #[instrument(skip(self, kind, source, site))]
-    fn push_finding(
-        &mut self,
-        kind: ErrorSiteKind,
-        line: u32,
-        source: &Expr,
-        site: String,
-    ) {
+    fn push_finding(&mut self, kind: ErrorSiteKind, line: u32, source: &Expr, site: String) {
         self.findings.push(ErrorSiteFinding {
             crate_name: self.crate_name.clone(),
             kind,
@@ -334,12 +328,11 @@ fn match_has_err_arm(arms: &[syn::Arm]) -> bool {
 #[instrument]
 fn expr_snippet(expr: &Expr) -> String {
     let raw = match expr {
+        Expr::Macro(mac) => format!("{}!(…)", macro_path_label(&mac.mac.path)),
         Expr::Call(call) => format!("{}(…)", expr_path_label(&call.func)),
-        Expr::MethodCall(method) => format!(
-            "{}.{}(…)",
-            expr_snippet(&method.receiver),
-            method.method
-        ),
+        Expr::MethodCall(method) => {
+            format!("{}.{}(…)", expr_snippet(&method.receiver), method.method)
+        }
         Expr::Path(path) => path
             .path
             .segments
@@ -347,7 +340,11 @@ fn expr_snippet(expr: &Expr) -> String {
             .map(|segment| segment.ident.to_string())
             .collect::<Vec<_>>()
             .join("::"),
-        Expr::Field(field) => format!("{}.{}", expr_snippet(&field.base), member_label(&field.member)),
+        Expr::Field(field) => format!(
+            "{}.{}",
+            expr_snippet(&field.base),
+            member_label(&field.member)
+        ),
         Expr::Try(try_expr) => format!("{}?", expr_snippet(&try_expr.expr)),
         _ => "…".to_string(),
     };
@@ -364,9 +361,20 @@ fn expr_path_label(expr: &Expr) -> String {
             .map(|segment| segment.ident.to_string())
             .collect::<Vec<_>>()
             .join("::"),
-        Expr::Field(field) => format!("{}.{}", expr_snippet(&field.base), member_label(&field.member)),
+        Expr::Field(field) => format!(
+            "{}.{}",
+            expr_snippet(&field.base),
+            member_label(&field.member)
+        ),
         _ => "…".to_string(),
     }
+}
+
+#[instrument]
+fn macro_path_label(path: &syn::Path) -> String {
+    path.get_ident()
+        .map(syn::Ident::to_string)
+        .unwrap_or_else(|| path_label(path))
 }
 
 #[instrument]
@@ -426,8 +434,7 @@ pub fn write_error_sites_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.error-sites.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report)
-        .map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }
@@ -440,8 +447,7 @@ pub fn write_error_sites_partition_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.error-sites.partition.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report)
-        .map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

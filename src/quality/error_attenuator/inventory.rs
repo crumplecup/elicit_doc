@@ -171,12 +171,10 @@ pub fn build_workspace_foreign_error_attenuation_summary(
 
     for report in reports {
         for finding in &report.findings {
-            chain_preserved += usize::from(
-                finding.handling_class == ForeignErrorHandlingClass::ChainPreserved,
-            );
-            chain_breaks += usize::from(
-                finding.handling_class == ForeignErrorHandlingClass::ChainBreak,
-            );
+            chain_preserved +=
+                usize::from(finding.handling_class == ForeignErrorHandlingClass::ChainPreserved);
+            chain_breaks +=
+                usize::from(finding.handling_class == ForeignErrorHandlingClass::ChainBreak);
             pending_infrastructure += usize::from(
                 finding.handling_class == ForeignErrorHandlingClass::PendingInfrastructure,
             );

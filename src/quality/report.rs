@@ -6,7 +6,7 @@ use std::path::Path;
 
 use tracing::instrument;
 
-use crate::error::{ElicitDocError, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::quality::{FunctionRecord, GapReport, ScanReport, WorkspaceTracingSummary};
 
 /// Write the full tracing instrument inventory CSV.
@@ -16,37 +16,33 @@ pub fn write_tracing_instrument_csv(reports: &[ScanReport], path: &Path) -> Elic
         std::fs::create_dir_all(parent)?;
     }
 
-    let mut writer =
-        csv::Writer::from_path(path)?;
-    writer
-        .write_record([
-            "crate",
-            "qualified_name",
-            "kind",
-            "visibility",
-            "file",
-            "line",
-            "instrumented",
-        ])?;
+    let mut writer = csv::Writer::from_path(path)?;
+    writer.write_record([
+        "crate",
+        "qualified_name",
+        "kind",
+        "visibility",
+        "file",
+        "line",
+        "instrumented",
+    ])?;
 
     for report in reports {
         for record in &report.records {
             let instrumented = if record.instrumented { "yes" } else { "no" };
-            writer
-                .write_record([
-                    &record.crate_name,
-                    &record.qualified_name,
-                    &record.kind.to_string(),
-                    &record.visibility.to_string(),
-                    &record.file.display().to_string(),
-                    &record.line.to_string(),
-                    instrumented,
-                ])?;
+            writer.write_record([
+                &record.crate_name,
+                &record.qualified_name,
+                &record.kind.to_string(),
+                &record.visibility.to_string(),
+                &record.file.display().to_string(),
+                &record.line.to_string(),
+                instrumented,
+            ])?;
         }
     }
 
-    writer
-        .flush()?;
+    writer.flush()?;
     tracing::info!(path = %path.display(), "wrote tracing instrument CSV");
     Ok(())
 }
@@ -63,23 +59,23 @@ pub fn write_tracing_instrument_checklist(
 
     let total_gaps: usize = gap_reports.iter().map(|report| report.gaps.len()).sum();
     let mut out = String::new();
-    writeln!(out, "# Tracing instrument checklist").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "# Tracing instrument checklist")?;
     writeln!(
         out,
         "\n_Generated: {}_\n",
         crate::summary::today_string_for_reports()
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "**Open gaps:** {total_gaps}\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "**Open gaps:** {total_gaps}\n")?;
     writeln!(
         out,
         "Add `#[instrument]` (or `#[tracing::instrument]`) to each item below.\n"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
     for gap_report in gap_reports {
         if gap_report.gaps.is_empty() {
             continue;
         }
-        writeln!(out, "## `{}`\n", gap_report.crate_name).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out, "## `{}`\n", gap_report.crate_name)?;
         write_gap_sections(&mut out, &gap_report.gaps)?;
     }
 
@@ -98,9 +94,9 @@ fn write_gap_sections(out: &mut String, gaps: &[FunctionRecord]) -> ElicitDocRes
 
     for (module, entries) in by_module {
         if module.is_empty() {
-            writeln!(out, "### crate root\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            writeln!(out, "### crate root\n")?;
         } else {
-            writeln!(out, "### `{module}`\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            writeln!(out, "### `{module}`\n")?;
         }
         for entry in entries {
             let file = entry.file.display();
@@ -108,9 +104,9 @@ fn write_gap_sections(out: &mut String, gaps: &[FunctionRecord]) -> ElicitDocRes
                 out,
                 "- [ ] `{}` — `{file}:{}` ({})",
                 entry.qualified_name, entry.line, entry.visibility
-            ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            )?;
         }
-        writeln!(out).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out)?;
     }
     Ok(())
 }
@@ -134,37 +130,37 @@ pub fn write_tracing_quality_summary(
     }
 
     let mut out = String::new();
-    writeln!(out, "# Tracing instrument summary").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "# Tracing instrument summary")?;
     writeln!(
         out,
         "\n_Generated: {}_\n",
         crate::summary::today_string_for_reports()
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "---\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "---\n")?;
     writeln!(
         out,
         "Workspace totals: **{}** functions, **{}** instrumented, **{}** gaps ({:.1}% coverage).\n",
         summary.total, summary.instrumented, summary.gaps, summary.coverage_pct
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
     writeln!(
         out,
         "| Crate | Functions | Instrumented | Gaps | Coverage |"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "| --- | ---: | ---: | ---: | ---: |").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "| --- | ---: | ---: | ---: | ---: |")?;
     for row in &summary.crates {
         writeln!(
             out,
             "| `{}` | {} | {} | {} | {:.1}% |",
             row.crate_name, row.total, row.instrumented, row.gaps, row.coverage_pct
-        ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        )?;
     }
-    writeln!(out).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out)?;
     writeln!(
         out,
         "| **Total** | **{}** | **{}** | **{}** | **{:.1}%** |",
         summary.total, summary.instrumented, summary.gaps, summary.coverage_pct
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
     std::fs::write(path, out)?;
     tracing::info!(path = %path.display(), "wrote tracing quality summary");

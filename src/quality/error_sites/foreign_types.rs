@@ -51,9 +51,7 @@ fn infer_foreign_error_type_finding(
 }
 
 #[instrument]
-pub fn infer_foreign_error_type(
-    source: &str,
-) -> Option<(String, String, ForeignTypeConfidence)> {
+pub fn infer_foreign_error_type(source: &str) -> Option<(String, String, ForeignTypeConfidence)> {
     for rule in FOREIGN_TYPE_RULES {
         if (rule.matches)(source) {
             return Some((
@@ -74,6 +72,12 @@ struct ForeignTypeRule {
 }
 
 const FOREIGN_TYPE_RULES: &[ForeignTypeRule] = &[
+    ForeignTypeRule {
+        rule_id: "FOREIGN-ERROR-TYPE-STD-FMT-001",
+        error_type: "std::fmt::Error",
+        confidence: ForeignTypeConfidence::High,
+        matches: matches_std_fmt,
+    },
     ForeignTypeRule {
         rule_id: "FOREIGN-ERROR-TYPE-STD-IO-STATUS-001",
         error_type: "std::io::Error",
@@ -137,6 +141,11 @@ const FOREIGN_TYPE_RULES: &[ForeignTypeRule] = &[
 ];
 
 #[instrument]
+fn matches_std_fmt(source: &str) -> bool {
+    source.contains("writeln!(…)") || source.contains("write!(…)")
+}
+
+#[instrument]
 fn matches_process_status(source: &str) -> bool {
     source.contains(".status(…)")
 }
@@ -175,9 +184,7 @@ fn matches_cargo_metadata(source: &str) -> bool {
 
 #[instrument]
 fn matches_csv_writer(source: &str) -> bool {
-    source.contains("csv::Writer")
-        || source.contains("csv::Reader")
-        || source.starts_with("csv::")
+    source.contains("csv::Writer") || source.contains("csv::Reader") || source.starts_with("csv::")
 }
 
 #[instrument]

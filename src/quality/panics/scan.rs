@@ -320,8 +320,7 @@ pub fn write_panics_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.panics.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report)
-        .map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

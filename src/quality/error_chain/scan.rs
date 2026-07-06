@@ -12,9 +12,7 @@ use tracing::instrument;
 use walkdir::WalkDir;
 
 use crate::error::{ArtifactJsonSource, ElicitDocResult};
-use crate::quality::error_chain::{
-    ErrorChainFinding, ErrorChainProbeId, ErrorChainScanReport,
-};
+use crate::quality::error_chain::{ErrorChainFinding, ErrorChainProbeId, ErrorChainScanReport};
 use crate::quality::error_sites::infer_foreign_error_type;
 
 /// Scan every `src/**/*.rs` file under `crate_root`.
@@ -453,10 +451,7 @@ fn map_err_preserves_chain(expr: &Expr) -> bool {
 #[instrument]
 fn path_is_into_or_from(path: &ExprPath) -> bool {
     let segments = &path.path.segments;
-    if segments.len() == 2
-        && segments[0].ident == "Into"
-        && segments[1].ident == "into"
-    {
+    if segments.len() == 2 && segments[0].ident == "Into" && segments[1].ident == "into" {
         return true;
     }
     segments
@@ -467,12 +462,11 @@ fn path_is_into_or_from(path: &ExprPath) -> bool {
 #[instrument]
 fn path_is_into_or_from_fn(func: &Expr) -> bool {
     match func {
-        Expr::Path(path) => {
-            path.path
-                .segments
-                .last()
-                .is_some_and(|segment| segment.ident == "from")
-        }
+        Expr::Path(path) => path
+            .path
+            .segments
+            .last()
+            .is_some_and(|segment| segment.ident == "from"),
         _ => false,
     }
 }
@@ -496,9 +490,10 @@ fn expr_contains_to_string(expr: &Expr) -> bool {
             expr_contains_to_string(&call.receiver) || call.args.iter().any(expr_contains_to_string)
         }
         Expr::Closure(closure) => expr_contains_to_string(&closure.body),
-        Expr::Struct(item) => item.fields.iter().any(|field| {
-            expr_contains_to_string(&field.expr)
-        }),
+        Expr::Struct(item) => item
+            .fields
+            .iter()
+            .any(|field| expr_contains_to_string(&field.expr)),
         Expr::Field(field) => expr_contains_to_string(&field.base),
         Expr::Paren(paren) => expr_contains_to_string(&paren.expr),
         Expr::Group(group) => expr_contains_to_string(&group.expr),
@@ -516,7 +511,8 @@ fn expr_contains_source_field(expr: &Expr) -> bool {
             )
         }),
         Expr::Call(call) => {
-            expr_contains_source_field(&call.func) || call.args.iter().any(expr_contains_source_field)
+            expr_contains_source_field(&call.func)
+                || call.args.iter().any(expr_contains_source_field)
         }
         Expr::MethodCall(call) => {
             expr_contains_source_field(&call.receiver)
@@ -551,12 +547,11 @@ fn expr_contains_map_err(expr: &Expr) -> bool {
 #[instrument]
 fn expr_snippet(expr: &Expr) -> String {
     let raw = match expr {
+        Expr::Macro(mac) => format!("{}!(…)", macro_path_label(&mac.mac.path)),
         Expr::Call(call) => format!("{}(…)", expr_path_label(&call.func)),
-        Expr::MethodCall(method) => format!(
-            "{}.{}(…)",
-            expr_snippet(&method.receiver),
-            method.method
-        ),
+        Expr::MethodCall(method) => {
+            format!("{}.{}(…)", expr_snippet(&method.receiver), method.method)
+        }
         Expr::Path(path) => path
             .path
             .segments
@@ -585,6 +580,17 @@ fn expr_path_label(expr: &Expr) -> String {
 }
 
 #[instrument]
+fn macro_path_label(path: &syn::Path) -> String {
+    path.get_ident().map(syn::Ident::to_string).unwrap_or_else(|| {
+        path.segments
+            .iter()
+            .map(|segment| segment.ident.to_string())
+            .collect::<Vec<_>>()
+            .join("::")
+    })
+}
+
+#[instrument]
 fn is_foreign_rust_type(ty: &Type) -> bool {
     let label = type_label(ty);
     [
@@ -602,9 +608,7 @@ fn is_foreign_rust_type(ty: &Type) -> bool {
     ]
     .iter()
     .any(|prefix| label.starts_with(prefix))
-        || label.ends_with("Error")
-            && label.contains("::")
-            && !label.ends_with("ErrorKind")
+        || label.ends_with("Error") && label.contains("::") && !label.ends_with("ErrorKind")
 }
 
 #[instrument]
@@ -679,8 +683,7 @@ pub fn write_error_chain_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.error-chain.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report)
-        .map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

@@ -7,8 +7,8 @@ use tracing::instrument;
 use crate::error::ElicitDocResult;
 use crate::quality::{
     build_workspace_derives_summary, list_scan_targets, resolve_quality_cache_dir,
-    scan_crate_derives, write_derives_checklist, write_derives_csv,
-    write_derives_quality_summary, write_derives_scan_cache,
+    scan_crate_derives, write_derives_checklist, write_derives_csv, write_derives_quality_summary,
+    write_derives_scan_cache,
 };
 
 /// Scan selected crates and write committed + cache artifacts.

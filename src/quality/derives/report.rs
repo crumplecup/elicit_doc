@@ -6,7 +6,7 @@ use std::path::Path;
 
 use tracing::instrument;
 
-use crate::error::{ElicitDocError, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::quality::derives::{DeriveFinding, DeriveScanReport, WorkspaceDerivesSummary};
 
 /// Write the full derive-pattern inventory CSV.
@@ -16,40 +16,36 @@ pub fn write_derives_csv(reports: &[DeriveScanReport], path: &Path) -> ElicitDoc
         std::fs::create_dir_all(parent)?;
     }
 
-    let mut writer =
-        csv::Writer::from_path(path)?;
-    writer
-        .write_record([
-            "crate",
-            "rule_id",
-            "struct_name",
-            "method_name",
-            "qualified_name",
-            "recommendation",
-            "file",
-            "line",
-            "evidence",
-        ])?;
+    let mut writer = csv::Writer::from_path(path)?;
+    writer.write_record([
+        "crate",
+        "rule_id",
+        "struct_name",
+        "method_name",
+        "qualified_name",
+        "recommendation",
+        "file",
+        "line",
+        "evidence",
+    ])?;
 
     for report in reports {
         for finding in &report.findings {
-            writer
-                .write_record([
-                    &finding.crate_name,
-                    &finding.rule_id.to_string(),
-                    &finding.struct_name,
-                    &finding.method_name.clone().unwrap_or_default(),
-                    &finding.qualified_name,
-                    &finding.recommendation,
-                    &finding.file.display().to_string(),
-                    &finding.line.to_string(),
-                    &finding.evidence,
-                ])?;
+            writer.write_record([
+                &finding.crate_name,
+                &finding.rule_id.to_string(),
+                &finding.struct_name,
+                &finding.method_name.clone().unwrap_or_default(),
+                &finding.qualified_name,
+                &finding.recommendation,
+                &finding.file.display().to_string(),
+                &finding.line.to_string(),
+                &finding.evidence,
+            ])?;
         }
     }
 
-    writer
-        .flush()?;
+    writer.flush()?;
     tracing::info!(path = %path.display(), "wrote derives CSV");
     Ok(())
 }
@@ -63,25 +59,25 @@ pub fn write_derives_checklist(reports: &[DeriveScanReport], path: &Path) -> Eli
 
     let total: usize = reports.iter().map(|report| report.findings.len()).sum();
     let mut out = String::new();
-    writeln!(out, "# Derive patterns checklist").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "# Derive patterns checklist")?;
     writeln!(
         out,
         "\n_Generated: {}_\n",
         crate::summary::today_string_for_reports()
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "**Open items:** {total}\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "**Open items:** {total}\n")?;
     writeln!(
         out,
         "Replace manual builders, getters, setters, simple `new()`, and public \
          struct fields with `derive_builder`, `derive_getters`, `derive_setters`, \
          or `derive_new`.\n"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
     for report in reports {
         if report.findings.is_empty() {
             continue;
         }
-        writeln!(out, "## `{}`\n", report.crate_name).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out, "## `{}`\n", report.crate_name)?;
         write_finding_sections(&mut out, &report.findings)?;
     }
 
@@ -101,7 +97,7 @@ fn write_finding_sections(out: &mut String, findings: &[DeriveFinding]) -> Elici
     }
 
     for (rule_id, entries) in by_rule {
-        writeln!(out, "### {rule_id}\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out, "### {rule_id}\n")?;
         for entry in entries {
             let file = entry.file.display();
             let method = entry
@@ -113,10 +109,10 @@ fn write_finding_sections(out: &mut String, findings: &[DeriveFinding]) -> Elici
                 out,
                 "- [ ] `{}`{method} — `{file}:{}` — {}",
                 entry.qualified_name, entry.line, entry.recommendation
-            ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-            writeln!(out, "  - _{evidence}_", evidence = entry.evidence).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            )?;
+            writeln!(out, "  - _{evidence}_", evidence = entry.evidence)?;
         }
-        writeln!(out).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+        writeln!(out)?;
     }
     Ok(())
 }
@@ -132,13 +128,13 @@ pub fn write_derives_quality_summary(
     }
 
     let mut out = String::new();
-    writeln!(out, "# Derive patterns summary").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out, "# Derive patterns summary")?;
     writeln!(
         out,
         "\n_Generated: {}_\n",
         crate::summary::today_string_for_reports()
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "---\n").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "---\n")?;
     writeln!(
         out,
         "Workspace totals: **{}** findings — builder **{}**, getter **{}**, \
@@ -149,27 +145,21 @@ pub fn write_derives_quality_summary(
         summary.setter,
         summary.new,
         summary.pub_field
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
     writeln!(
         out,
         "| Crate | Total | Builder | Getter | Setter | New | Pub field |"
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
-    writeln!(out, "| --- | ---: | ---: | ---: | ---: | ---: | ---: |").map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
+    writeln!(out, "| --- | ---: | ---: | ---: | ---: | ---: | ---: |")?;
     for row in &summary.crates {
         writeln!(
             out,
             "| `{}` | {} | {} | {} | {} | {} | {} |",
-            row.crate_name,
-            row.total,
-            row.builder,
-            row.getter,
-            row.setter,
-            row.new,
-            row.pub_field
-        ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+            row.crate_name, row.total, row.builder, row.getter, row.setter, row.new, row.pub_field
+        )?;
     }
-    writeln!(out).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    writeln!(out)?;
     writeln!(
         out,
         "| **Total** | **{}** | **{}** | **{}** | **{}** | **{}** | **{}** |",
@@ -179,7 +169,7 @@ pub fn write_derives_quality_summary(
         summary.setter,
         summary.new,
         summary.pub_field
-    ).map_err(|e| ElicitDocError::io_detail(e.to_string()))?;
+    )?;
 
     std::fs::write(path, out)?;
     tracing::info!(path = %path.display(), "wrote derives quality summary");

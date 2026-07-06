@@ -52,16 +52,12 @@ pub struct PipelineFixture {
 impl PipelineFixture {
     /// Copy the checked-in minimal workspace and initialize empty cache/output dirs.
     pub fn new() -> ElicitDocResult<Self> {
-        let workspace =
-            tempfile::tempdir()?;
+        let workspace = tempfile::tempdir()?;
         copy_dir(&fixture_root().join("minimal-workspace"), workspace.path())?;
 
-        let cache =
-            tempfile::tempdir()?;
-        let snapshots =
-            tempfile::tempdir()?;
-        let output =
-            tempfile::tempdir()?;
+        let cache = tempfile::tempdir()?;
+        let snapshots = tempfile::tempdir()?;
+        let output = tempfile::tempdir()?;
 
         let ctx = PipelineContext::new(
             workspace.path().to_path_buf(),
@@ -330,15 +326,14 @@ fn write_minimal_rustdoc(path: &Path, crate_name: &str, type_name: &str) -> Elic
         format_version: rustdoc_types::FORMAT_VERSION,
     };
 
-    let body = serde_json::to_string_pretty(&krate)
-        .map_err(ArtifactJsonSource::from)?;
+    let body = serde_json::to_string_pretty(&krate).map_err(ArtifactJsonSource::from)?;
     fs::write(path, body)?;
     Ok(())
 }
 
 fn copy_dir(from: &Path, to: &Path) -> ElicitDocResult<()> {
     if !from.is_dir() {
-        return Err(crate::error::ElicitDocError::io_detail(format!(
+        return Err(crate::error::ElicitDocError::invariant(format!(
             "fixture directory missing: {}",
             from.display()
         )));

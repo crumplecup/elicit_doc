@@ -7,17 +7,18 @@ use tracing::instrument;
 use crate::error::ElicitDocResult;
 use crate::quality::{
     build_error_site_partition_report, build_foreign_error_attenuation_report,
-    build_foreign_error_type_report, build_workspace_error_site_partition_summary,
-    build_workspace_error_sites_summary, build_workspace_foreign_error_attenuation_summary,
-    build_workspace_foreign_error_type_summary, build_workspace_error_chain_summary,
+    build_foreign_error_type_report, build_workspace_error_chain_summary,
+    build_workspace_error_site_partition_summary, build_workspace_error_sites_summary,
+    build_workspace_foreign_error_attenuation_summary, build_workspace_foreign_error_type_summary,
     list_scan_targets, resolve_quality_cache_dir, scan_crate_error_chain, scan_crate_error_sites,
-    write_error_sites_checklist, write_error_sites_csv, write_error_sites_partition_summary,
-    write_error_sites_partitioned_csv, write_error_sites_quality_summary, write_error_sites_scan_cache,
-    write_foreign_error_types_checklist, write_foreign_error_types_csv, write_foreign_error_types_summary,
-    write_foreign_errors_checklist, write_error_sites_partition_cache, write_error_chain_checklist,
-    write_error_chain_csv, write_error_chain_scan_cache, write_error_chain_summary,
-    write_foreign_error_attenuation_checklist, write_foreign_error_attenuation_csv,
-    write_foreign_error_attenuation_summary,
+    write_error_chain_checklist, write_error_chain_csv, write_error_chain_scan_cache,
+    write_error_chain_summary, write_error_sites_checklist, write_error_sites_csv,
+    write_error_sites_partition_cache, write_error_sites_partition_summary,
+    write_error_sites_partitioned_csv, write_error_sites_quality_summary,
+    write_error_sites_scan_cache, write_foreign_error_attenuation_checklist,
+    write_foreign_error_attenuation_csv, write_foreign_error_attenuation_summary,
+    write_foreign_error_types_checklist, write_foreign_error_types_csv,
+    write_foreign_error_types_summary, write_foreign_errors_checklist,
 };
 
 /// Scan selected crates and write committed + cache artifacts.
@@ -62,14 +63,8 @@ pub fn run_quality_error_sites(
         build_workspace_foreign_error_attenuation_summary(&attenuation_reports);
 
     write_error_sites_csv(&reports, &output_dir.join("error-sites.csv"))?;
-    write_error_sites_checklist(
-        &reports,
-        &output_dir.join("error-sites.checklist.md"),
-    )?;
-    write_error_sites_quality_summary(
-        &summary,
-        &output_dir.join("error-sites-summary.md"),
-    )?;
+    write_error_sites_checklist(&reports, &output_dir.join("error-sites.checklist.md"))?;
+    write_error_sites_quality_summary(&summary, &output_dir.join("error-sites-summary.md"))?;
     write_error_sites_partitioned_csv(
         &partition_reports,
         &output_dir.join("error-sites-partitioned.csv"),
@@ -94,7 +89,10 @@ pub fn run_quality_error_sites(
         &foreign_type_summary,
         &output_dir.join("foreign-error-types-summary.md"),
     )?;
-    write_error_chain_csv(&error_chain_reports, &output_dir.join("error-chain-preserved.csv"))?;
+    write_error_chain_csv(
+        &error_chain_reports,
+        &output_dir.join("error-chain-preserved.csv"),
+    )?;
     write_error_chain_checklist(
         &error_chain_reports,
         &output_dir.join("error-chain-preserved.checklist.md"),

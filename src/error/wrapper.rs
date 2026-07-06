@@ -4,7 +4,8 @@ use tracing::instrument;
 
 use crate::error::kind::{ArtifactError, CargoMetadataError, ElicitDocErrorKind};
 use crate::error::sources::{
-    ArtifactJsonSource, CargoMetadataSource, CsvSource, IoSource, RustdocParseSource, SynSource,
+    ArtifactJsonSource, CargoMetadataSource, CsvSource, FmtSource, IoSource, RustdocParseSource,
+    SynSource,
 };
 
 /// Crate-level result alias.
@@ -34,51 +35,41 @@ impl ElicitDocError {
     #[track_caller]
     #[instrument(skip(msg))]
     pub fn cargo_invocation(msg: impl Into<String>) -> Self {
-        Self::new(ElicitDocErrorKind::CargoInvocation {
-            detail: msg.into(),
-        })
+        Self::new(ElicitDocErrorKind::CargoInvocation { detail: msg.into() })
     }
 
     #[track_caller]
     #[instrument(skip(path))]
     pub fn rustdoc_missing(path: impl Into<String>) -> Self {
-        Self::new(ElicitDocErrorKind::RustdocOutputMissing {
-            path: path.into(),
-        })
+        Self::new(ElicitDocErrorKind::RustdocOutputMissing { path: path.into() })
     }
 
     #[track_caller]
     #[instrument(skip(msg))]
     pub fn cargo_metadata_detail(msg: impl Into<String>) -> Self {
-        Self::new(ElicitDocErrorKind::CargoMetadata(CargoMetadataError::Detail { detail: msg.into() }))
+        Self::new(ElicitDocErrorKind::CargoMetadata(
+            CargoMetadataError::Detail { detail: msg.into() },
+        ))
     }
 
     #[track_caller]
     #[instrument(skip(msg))]
     pub fn invariant(msg: impl Into<String>) -> Self {
-        Self::new(ElicitDocErrorKind::Invariant {
-            detail: msg.into(),
-        })
+        Self::new(ElicitDocErrorKind::Invariant { detail: msg.into() })
     }
 
     #[track_caller]
     #[instrument(skip(path))]
     pub fn artifact_missing(path: impl Into<String>) -> Self {
-        Self::new(ElicitDocErrorKind::ArtifactMissing {
-            path: path.into(),
-        })
+        Self::new(ElicitDocErrorKind::ArtifactMissing { path: path.into() })
     }
 
     #[track_caller]
     #[instrument(skip(msg))]
     pub fn artifact_detail(msg: impl Into<String>) -> Self {
-        Self::new(ElicitDocErrorKind::Artifact(ArtifactError::Detail { detail: msg.into() }))
-    }
-
-    #[track_caller]
-    #[instrument(skip(msg))]
-    pub fn io_detail(msg: impl Into<String>) -> Self {
-        Self::invariant(format!("IO error: {}", msg.into()))
+        Self::new(ElicitDocErrorKind::Artifact(ArtifactError::Detail {
+            detail: msg.into(),
+        }))
     }
 }
 
@@ -100,6 +91,20 @@ impl From<std::io::Error> for ElicitDocErrorKind {
     #[track_caller]
     fn from(source: std::io::Error) -> Self {
         Self::from_io(IoSource::from(source))
+    }
+}
+
+impl From<FmtSource> for ElicitDocErrorKind {
+    #[track_caller]
+    fn from(source: FmtSource) -> Self {
+        Self::from_fmt(source)
+    }
+}
+
+impl From<std::fmt::Error> for ElicitDocErrorKind {
+    #[track_caller]
+    fn from(source: std::fmt::Error) -> Self {
+        Self::from_fmt(FmtSource::from(source))
     }
 }
 
@@ -170,6 +175,20 @@ impl From<std::io::Error> for ElicitDocError {
     #[track_caller]
     fn from(source: std::io::Error) -> Self {
         Self::from(IoSource::from(source))
+    }
+}
+
+impl From<FmtSource> for ElicitDocError {
+    #[track_caller]
+    fn from(source: FmtSource) -> Self {
+        Self::new(source.into())
+    }
+}
+
+impl From<std::fmt::Error> for ElicitDocError {
+    #[track_caller]
+    fn from(source: std::fmt::Error) -> Self {
+        Self::from(FmtSource::from(source))
     }
 }
 

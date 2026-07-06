@@ -33,14 +33,8 @@ pub fn run_quality_antipatterns(
     let summary = build_workspace_antipatterns_summary(&reports);
 
     write_antipatterns_csv(&reports, &output_dir.join("antipatterns.csv"))?;
-    write_antipatterns_checklist(
-        &reports,
-        &output_dir.join("antipatterns.checklist.md"),
-    )?;
-    write_antipatterns_quality_summary(
-        &summary,
-        &output_dir.join("antipatterns-summary.md"),
-    )?;
+    write_antipatterns_checklist(&reports, &output_dir.join("antipatterns.checklist.md"))?;
+    write_antipatterns_quality_summary(&summary, &output_dir.join("antipatterns-summary.md"))?;
 
     tracing::info!(
         crates = targets.len(),

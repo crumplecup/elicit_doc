@@ -120,9 +120,7 @@ pub fn build_workspace_error_chain_summary(
     for report in reports {
         let counts = report.probe_counts();
         let preserved = report.preserved_propagation_count();
-        let infra = counts.wrapper_source
-            + counts.kind_wrapper_payload
-            + counts.from_bridge;
+        let infra = counts.wrapper_source + counts.kind_wrapper_payload + counts.from_bridge;
         total += report.findings.len();
         preserved_propagation += preserved;
         infrastructure += infra;

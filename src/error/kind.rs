@@ -3,7 +3,8 @@
 use tracing::instrument;
 
 use crate::error::sources::{
-    ArtifactJsonSource, CargoMetadataSource, CsvSource, IoSource, RustdocParseSource, SynSource,
+    ArtifactJsonSource, CargoMetadataSource, CsvSource, FmtSource, IoSource, RustdocParseSource,
+    SynSource,
 };
 
 /// Non-foreign artifact failure detail (invariant / layout messages).
@@ -47,6 +48,10 @@ pub enum ElicitDocErrorKind {
     #[display("IO error: {source}")]
     Io { source: IoSource },
 
+    /// Formatting error (`write!` / `writeln!` on `Write` targets).
+    #[display("format error: {source}")]
+    Fmt { source: FmtSource },
+
     /// CSV serialization error.
     #[display("CSV error: {source}")]
     Csv { source: CsvSource },
@@ -72,6 +77,11 @@ impl ElicitDocErrorKind {
     #[instrument]
     pub(crate) fn from_io(source: IoSource) -> Self {
         Self::Io { source }
+    }
+
+    #[instrument]
+    pub(crate) fn from_fmt(source: FmtSource) -> Self {
+        Self::Fmt { source }
     }
 
     #[instrument]

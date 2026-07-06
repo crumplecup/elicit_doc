@@ -2,8 +2,8 @@
 
 use std::path::PathBuf;
 
-use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use tracing::instrument;
 
 /// Partition bucket for a Phase 1 error site row.
@@ -372,7 +372,9 @@ pub fn build_workspace_foreign_error_type_summary(
             if finding.chain_break {
                 chain_breaks += 1;
             }
-            let entry = by_type.entry(finding.foreign_error_type.clone()).or_default();
+            let entry = by_type
+                .entry(finding.foreign_error_type.clone())
+                .or_default();
             entry.1 += 1;
             if finding.chain_break {
                 entry.0 += 1;
@@ -382,11 +384,13 @@ pub fn build_workspace_foreign_error_type_summary(
 
     let mut types: Vec<ForeignErrorTypeSummaryRow> = by_type
         .into_iter()
-        .map(|(foreign_error_type, (chain_break_count, total))| ForeignErrorTypeSummaryRow {
-            foreign_error_type,
-            chain_breaks: chain_break_count,
-            total,
-        })
+        .map(
+            |(foreign_error_type, (chain_break_count, total))| ForeignErrorTypeSummaryRow {
+                foreign_error_type,
+                chain_breaks: chain_break_count,
+                total,
+            },
+        )
         .collect();
     types.sort_by(|a, b| {
         b.chain_breaks

@@ -90,10 +90,10 @@ fn classify_origin(
             "ElicitDocResult".to_string(),
             "propagation after map_err conversion".to_string(),
         ),
-        ErrorSiteKind::MapErr => classify_call_source(source, crate_name, "foreign Result before map_err"),
-        ErrorSiteKind::QuestionMark
-        | ErrorSiteKind::IfLetErr
-        | ErrorSiteKind::MatchErr => {
+        ErrorSiteKind::MapErr => {
+            classify_call_source(source, crate_name, "foreign Result before map_err")
+        }
+        ErrorSiteKind::QuestionMark | ErrorSiteKind::IfLetErr | ErrorSiteKind::MatchErr => {
             classify_call_source(source, crate_name, "Result-bearing expression")
         }
     }
@@ -105,6 +105,18 @@ fn classify_call_source(
     crate_name: &str,
     context_label: &str,
 ) -> (ErrorOriginClass, String, String) {
+    if source.starts_with("writeln!(…)")
+        || source.starts_with("write!(…)")
+        || source.contains("writeln!(…)")
+        || source.contains("write!(…)")
+    {
+        return (
+            ErrorOriginClass::Other,
+            "std".to_string(),
+            format!("{context_label}; std formatting macro"),
+        );
+    }
+
     if source.contains("std::") {
         let detail = extract_path_root(source).unwrap_or_else(|| "std".to_string());
         return (
@@ -171,7 +183,7 @@ fn is_bare_local_call(source: &str) -> bool {
         return false;
     };
     let head = head.trim();
-    if head.contains("::") || head.contains('.') {
+    if head.contains("::") || head.contains('.') || head.ends_with('!') {
         return false;
     }
     head.chars()
