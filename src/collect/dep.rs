@@ -174,8 +174,7 @@ fn run_dep_cargo_rustdoc(
         features = ?dep_config.activated_features,
         "running cargo rustdoc on dep via lockfile-seeded probe"
     );
-    let status = cmd
-        .status()?;
+    let status = cmd.status()?;
 
     if !status.success() {
         return Err(ElicitDocError::cargo_invocation(format!(
@@ -286,8 +285,7 @@ fn materialize_dep_probe_workspace(
 
     let mut update_cmd = nightly_cargo();
     update_cmd.current_dir(probe_dir).arg("update");
-    let update_status = update_cmd
-        .status()?;
+    let update_status = update_cmd.status()?;
     if !update_status.success() {
         return Err(ElicitDocError::cargo_invocation(format!(
             "cargo update for dep probe `{member_crate_name}/{crate_name}` exited with {update_status}"

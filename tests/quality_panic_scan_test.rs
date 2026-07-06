@@ -27,13 +27,17 @@ fn scan_fixture(name: &str) -> miette::Result<Vec<elicit_doc::PanicFinding>> {
 fn panic_sources_are_detected() -> miette::Result<()> {
     let findings = scan_fixture("panic_sources.rs")?;
     assert!(findings.iter().any(|f| f.kind == PanicSourceKind::Panic));
-    assert!(findings
-        .iter()
-        .any(|f| f.kind == PanicSourceKind::Unreachable));
+    assert!(
+        findings
+            .iter()
+            .any(|f| f.kind == PanicSourceKind::Unreachable)
+    );
     assert!(findings.iter().any(|f| f.kind == PanicSourceKind::Expect));
-    assert!(findings
-        .iter()
-        .any(|f| f.kind == PanicSourceKind::CompileError));
+    assert!(
+        findings
+            .iter()
+            .any(|f| f.kind == PanicSourceKind::CompileError)
+    );
     Ok(())
 }
 

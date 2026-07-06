@@ -2,13 +2,9 @@
 
 use std::path::{Path, PathBuf};
 
-use file_rotate::{
-    compression::Compression,
-    suffix::AppendCount,
-    ContentLimit, FileRotate,
-};
-use tracing_subscriber::{EnvFilter, fmt, prelude::*};
+use file_rotate::{ContentLimit, FileRotate, compression::Compression, suffix::AppendCount};
 use tracing::instrument;
+use tracing_subscriber::{EnvFilter, fmt, prelude::*};
 
 use crate::error::ElicitDocResult;
 

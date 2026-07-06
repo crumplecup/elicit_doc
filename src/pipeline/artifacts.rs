@@ -30,8 +30,7 @@ pub fn write_json<T: Serialize>(path: &Path, value: &T) -> ElicitDocResult<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
     }
-    let body =
-        serde_json::to_string_pretty(value).map_err(ArtifactJsonSource::from)?;
+    let body = serde_json::to_string_pretty(value).map_err(ArtifactJsonSource::from)?;
     fs::write(path, body)?;
     Ok(())
 }

@@ -102,8 +102,7 @@ pub fn write_fingerprint_snapshot(
     cache: &CacheLayout,
     manifest: &RunManifest,
 ) -> ElicitDocResult<()> {
-    snapshots
-        .ensure_dirs()?;
+    snapshots.ensure_dirs()?;
 
     let mut builds = Vec::with_capacity(manifest.builds.len());
     for record in &manifest.builds {

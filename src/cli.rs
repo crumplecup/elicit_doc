@@ -12,15 +12,14 @@ use crate::pipeline::{
     stage_extract, stage_inventory, stage_report, summarize_from_cache,
 };
 use crate::quality::{
-    resolve_quality_output_dir, run_quality_antipatterns, run_quality_derives, run_quality_error_sites,
-    run_quality_panics, run_quality_tracing,
+    resolve_quality_output_dir, run_quality_antipatterns, run_quality_derives,
+    run_quality_error_sites, run_quality_panics, run_quality_tracing,
 };
 
 /// Determine elicit_doc's own repo root via `cargo metadata`.
 #[instrument]
 fn own_root() -> ElicitDocResult<PathBuf> {
-    let meta = cargo_metadata::MetadataCommand::new()
-        .exec()?;
+    let meta = cargo_metadata::MetadataCommand::new().exec()?;
     Ok(meta.workspace_root.into())
 }
 

@@ -3,7 +3,7 @@ use std::path::Path;
 
 use tracing::instrument;
 
-use crate::error::{ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::impl_coverage::ProofHarness;
 
 /// Scan a proof harness test file and return a [`ProofHarness`] containing the

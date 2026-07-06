@@ -37,11 +37,9 @@ impl PipelineContext {
         output_dir: PathBuf,
     ) -> ElicitDocResult<Self> {
         let cache = CacheLayout::new(cache_dir);
-        cache
-            .ensure_dirs()?;
+        cache.ensure_dirs()?;
         let snapshots = SnapshotLayout::new(snapshots_dir);
-        snapshots
-            .ensure_dirs()?;
+        snapshots.ensure_dirs()?;
         std::fs::create_dir_all(&output_dir)?;
 
         let manifest = if artifact_exists(&cache.manifest()) {

@@ -44,8 +44,7 @@ fn is_user_facing_method(name: &str) -> bool {
 pub fn collect_type_methods(
     json_path: &Path,
 ) -> ElicitDocResult<HashMap<String, BTreeSet<String>>> {
-    let content =
-        std::fs::read_to_string(json_path)?;
+    let content = std::fs::read_to_string(json_path)?;
     let krate: rustdoc_types::Crate =
         serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
 
@@ -126,8 +125,7 @@ pub fn collect_type_methods(
 pub fn collect_trait_impl_map(
     json_path: &Path,
 ) -> ElicitDocResult<HashMap<String, BTreeSet<String>>> {
-    let content =
-        std::fs::read_to_string(json_path)?;
+    let content = std::fs::read_to_string(json_path)?;
     let krate: rustdoc_types::Crate =
         serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
 

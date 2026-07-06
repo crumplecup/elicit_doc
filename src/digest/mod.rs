@@ -56,8 +56,7 @@ pub fn write_inventory_digest(
     stats.doc_fingerprint = build.fingerprint.clone();
 
     write_json(&cache.inventory_digest_json(&stem), &stats)?;
-    snapshots
-        .ensure_dirs()?;
+    snapshots.ensure_dirs()?;
     let markdown = render_inventory_digest_markdown(&stats);
     fs::write(snapshots.inventory_digest_md(&stem), markdown)?;
 
@@ -84,8 +83,7 @@ pub fn write_shadow_mirror_compare_digest(
     );
 
     write_json(&cache.shadow_compare_json(target), &compare)?;
-    snapshots
-        .ensure_dirs()?;
+    snapshots.ensure_dirs()?;
     let markdown = render_shadow_mirror_compare_markdown(&compare);
     fs::write(snapshots.shadow_compare_md(target), markdown)?;
 
@@ -104,8 +102,7 @@ pub fn write_trenchcoat_overlay_digest(
     let digest =
         build_trenchcoat_overlay_digest(report_crate, inventory, prereqs, wrapper_coverage);
     write_json(&cache.trenchcoat_overlay_json(report_crate), &digest)?;
-    snapshots
-        .ensure_dirs()?;
+    snapshots.ensure_dirs()?;
     let markdown = render_trenchcoat_overlay_markdown(&digest);
     fs::write(snapshots.trenchcoat_overlay_md(report_crate), markdown)?;
     Ok(digest)
@@ -235,8 +232,7 @@ pub fn refresh_shadow_core_support_digests(
     let digest = build_shadow_core_support_digest(&workspace_members, &pair_refs, wrapper_coverage);
 
     write_json(&cache.shadow_core_support_json(), &digest)?;
-    snapshots
-        .ensure_dirs()?;
+    snapshots.ensure_dirs()?;
 
     let combined_md = render_shadow_core_support_markdown(&digest);
     fs::write(snapshots.shadow_core_support_md(), combined_md)?;
@@ -408,8 +404,7 @@ pub fn write_snapshot_index(
     shadow_core_support: Option<&ShadowCoreSupportDigest>,
     trenchcoat_overlays: &[TrenchcoatOverlayDigest],
 ) -> ElicitDocResult<()> {
-    snapshots
-        .ensure_dirs()?;
+    snapshots.ensure_dirs()?;
 
     let mut out = String::from("# Pipeline snapshot index\n\n");
     out.push_str("_Human-readable digests and links to committed fingerprint baselines._\n\n");

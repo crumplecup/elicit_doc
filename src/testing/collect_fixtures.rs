@@ -9,13 +9,12 @@ use rustdoc_types::{
     WherePredicate,
 };
 
+use crate::error::ArtifactJsonSource;
 use crate::error::ElicitDocResult;
-use crate::error::{ArtifactJsonSource};
 
 /// Serialize a synthetic crate to JSON for [`crate::parse_rustdoc_json`] tests.
 pub fn write_rustdoc_crate_json(path: &FsPath, krate: &Crate) -> ElicitDocResult<()> {
-    let body = serde_json::to_string_pretty(krate)
-        .map_err(ArtifactJsonSource::from)?;
+    let body = serde_json::to_string_pretty(krate).map_err(ArtifactJsonSource::from)?;
     std::fs::write(path, body)?;
     Ok(())
 }

@@ -265,8 +265,7 @@ pub fn read_inventory_cache(path: &Path) -> ElicitDocResult<InventoryCache> {
     if let Ok(cache) = serde_json::from_str::<InventoryCache>(&body) {
         return Ok(cache);
     }
-    let inventory: Inventory =
-        serde_json::from_str(&body).map_err(ArtifactJsonSource::from)?;
+    let inventory: Inventory = serde_json::from_str(&body).map_err(ArtifactJsonSource::from)?;
     let _ = inventory;
     Err(ElicitDocError::artifact_detail(format!(
         "legacy inventory cache without fingerprint at {}",
@@ -327,7 +326,9 @@ fn resolve_workspace_package_identity(
         .iter()
         .find(|pkg| pkg.name == crate_name)
         .ok_or_else(|| {
-            ElicitDocError::cargo_metadata_detail(format!("package `{crate_name}` not found in workspace"))
+            ElicitDocError::cargo_metadata_detail(format!(
+                "package `{crate_name}` not found in workspace"
+            ))
         })?;
     identity_from_package(package)
 }
@@ -339,8 +340,7 @@ fn resolve_dependency_identity(
 ) -> ElicitDocResult<ResolvedIdentity> {
     let manifest = crate::collect::find_dep_manifest(workspace, member_crate_name, crate_name)?;
     let meta = workspace_metadata(workspace)?;
-    let manifest_text =
-        fs::read_to_string(&manifest)?;
+    let manifest_text = fs::read_to_string(&manifest)?;
     let manifest_sha256 = Some(hash_bytes(manifest_text.as_bytes()));
 
     if let Some(package) = meta
@@ -389,9 +389,7 @@ pub fn workspace_identity(workspace: &Path) -> ElicitDocResult<String> {
         let path = workspace.join(name);
         if path.is_file() {
             material.extend_from_slice(name.as_bytes());
-            material.extend_from_slice(
-                &fs::read(&path)?,
-            );
+            material.extend_from_slice(&fs::read(&path)?);
         }
     }
     if material.is_empty() {
@@ -404,8 +402,7 @@ pub fn workspace_identity(workspace: &Path) -> ElicitDocResult<String> {
 }
 
 fn read_rustdoc_crate_version(rustdoc_json: &Path) -> ElicitDocResult<String> {
-    let content =
-        fs::read_to_string(rustdoc_json)?;
+    let content = fs::read_to_string(rustdoc_json)?;
     let krate: rustdoc_types::Crate =
         serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
     Ok(krate.crate_version.unwrap_or_else(|| "unknown".to_string()))

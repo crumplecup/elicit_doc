@@ -3,10 +3,11 @@ mod support;
 use std::path::Path;
 
 use elicit_doc::{
-    ErrorOriginClass, ErrorSiteKind, build_error_site_partition_report, build_foreign_error_type_report,
-    partition_error_site_finding, scan_crate_error_sites, scan_error_sites_rust_source,
-    write_error_sites_checklist, write_error_sites_csv, write_error_sites_partitioned_csv,
-    write_foreign_error_types_checklist, write_foreign_error_types_csv, write_foreign_errors_checklist,
+    ErrorOriginClass, ErrorSiteKind, build_error_site_partition_report,
+    build_foreign_error_type_report, partition_error_site_finding, scan_crate_error_sites,
+    scan_error_sites_rust_source, write_error_sites_checklist, write_error_sites_csv,
+    write_error_sites_partitioned_csv, write_foreign_error_types_checklist,
+    write_foreign_error_types_csv, write_foreign_errors_checklist,
 };
 
 fn fixture(name: &str) -> String {
@@ -28,21 +29,15 @@ fn scan_fixture(name: &str) -> miette::Result<Vec<elicit_doc::ErrorSiteFinding>>
 #[test]
 fn error_site_kinds_are_detected() -> miette::Result<()> {
     let findings = scan_fixture("error_sites.rs")?;
-    assert!(findings
-        .iter()
-        .any(|f| f.kind == ErrorSiteKind::MapErr));
-    assert!(findings
-        .iter()
-        .any(|f| f.kind == ErrorSiteKind::QuestionMark));
-    assert!(findings
-        .iter()
-        .any(|f| f.kind == ErrorSiteKind::ReturnErr));
-    assert!(findings
-        .iter()
-        .any(|f| f.kind == ErrorSiteKind::IfLetErr));
-    assert!(findings
-        .iter()
-        .any(|f| f.kind == ErrorSiteKind::MatchErr));
+    assert!(findings.iter().any(|f| f.kind == ErrorSiteKind::MapErr));
+    assert!(
+        findings
+            .iter()
+            .any(|f| f.kind == ErrorSiteKind::QuestionMark)
+    );
+    assert!(findings.iter().any(|f| f.kind == ErrorSiteKind::ReturnErr));
+    assert!(findings.iter().any(|f| f.kind == ErrorSiteKind::IfLetErr));
+    assert!(findings.iter().any(|f| f.kind == ErrorSiteKind::MatchErr));
     assert!(findings.iter().any(|f| f.kind == ErrorSiteKind::OkOr));
     Ok(())
 }
@@ -109,7 +104,10 @@ fn foreign_error_type_report_writers_emit_expected_files() -> miette::Result<()>
     let temp = tempfile::tempdir().expect("tempdir");
     let csv_path = temp.path().join("foreign-error-types.csv");
     let checklist_path = temp.path().join("foreign-error-types.checklist.md");
-    support::library(write_foreign_error_types_csv(&[foreign_types.clone()], &csv_path))?;
+    support::library(write_foreign_error_types_csv(
+        &[foreign_types.clone()],
+        &csv_path,
+    ))?;
     support::library(write_foreign_error_types_checklist(
         &[foreign_types],
         &checklist_path,
@@ -131,18 +129,16 @@ fn scan_elicit_doc_foreign_errors_preserve_chain() -> miette::Result<()> {
     let chain = support::library(elicit_doc::scan_crate_error_chain(own, "elicit_doc"))?;
     let attenuation = elicit_doc::build_foreign_error_attenuation_report(&foreign_types, &chain);
     assert_eq!(attenuation.handling_counts().chain_break, 0);
-    assert!(foreign_types
-        .findings
-        .iter()
-        .any(|f| f.foreign_error_type == "std::io::Error"));
+    assert!(
+        foreign_types
+            .findings
+            .iter()
+            .any(|f| f.foreign_error_type == "std::io::Error")
+    );
     Ok(())
 }
 
-fn sample_finding(
-    kind: ErrorSiteKind,
-    source: &str,
-    site: &str,
-) -> elicit_doc::ErrorSiteFinding {
+fn sample_finding(kind: ErrorSiteKind, source: &str, site: &str) -> elicit_doc::ErrorSiteFinding {
     elicit_doc::ErrorSiteFinding {
         crate_name: "fixture".to_string(),
         kind,
@@ -204,7 +200,10 @@ fn partition_report_writers_emit_expected_files() -> miette::Result<()> {
     let temp = tempfile::tempdir().expect("tempdir");
     let csv_path = temp.path().join("error-sites-partitioned.csv");
     let foreign_path = temp.path().join("foreign-errors.checklist.md");
-    support::library(write_error_sites_partitioned_csv(&[partition.clone()], &csv_path))?;
+    support::library(write_error_sites_partitioned_csv(
+        &[partition.clone()],
+        &csv_path,
+    ))?;
     support::library(write_foreign_errors_checklist(&[partition], &foreign_path))?;
     let csv = std::fs::read_to_string(csv_path).expect("read csv");
     assert!(csv.contains("ERROR-ORIGIN-OTHER"));

@@ -3,8 +3,8 @@ mod support;
 use std::path::Path;
 
 use elicit_doc::{
-    ErrorChainProbeId, scan_crate_error_chain, scan_error_chain_rust_source, write_error_chain_checklist,
-    write_error_chain_csv,
+    ErrorChainProbeId, scan_crate_error_chain, scan_error_chain_rust_source,
+    write_error_chain_checklist, write_error_chain_csv,
 };
 
 fn fixture(name: &str) -> String {
@@ -35,9 +35,11 @@ fn wrapper_source_field_is_detected() -> miette::Result<()> {
 #[test]
 fn from_bridge_is_detected() -> miette::Result<()> {
     let findings = scan_fixture("preserved.rs")?;
-    assert!(findings
-        .iter()
-        .any(|f| f.rule_id == ErrorChainProbeId::FromBridge001));
+    assert!(
+        findings
+            .iter()
+            .any(|f| f.rule_id == ErrorChainProbeId::FromBridge001)
+    );
     Ok(())
 }
 
@@ -68,7 +70,11 @@ fn preserved_map_err_propagation_is_detected() -> miette::Result<()> {
 #[test]
 fn stringifying_map_err_is_not_preserved() -> miette::Result<()> {
     let findings = scan_fixture("preserved.rs")?;
-    assert!(!findings.iter().any(|f| f.context.contains("broken_stringify")));
+    assert!(
+        !findings
+            .iter()
+            .any(|f| f.context.contains("broken_stringify"))
+    );
     Ok(())
 }
 

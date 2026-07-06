@@ -45,8 +45,7 @@ pub fn collect_trait_prereqs_for_inventory(
     json_path: &Path,
     inventory: &Inventory,
 ) -> ElicitDocResult<HashMap<String, TraitPrereqs>> {
-    let content =
-        std::fs::read_to_string(json_path)?;
+    let content = std::fs::read_to_string(json_path)?;
     let krate: rustdoc_types::Crate =
         serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
 
@@ -148,8 +147,7 @@ fn collect_trait_prereqs_matching<F>(
 where
     F: FnMut(&[String]) -> bool,
 {
-    let content =
-        std::fs::read_to_string(json_path)?;
+    let content = std::fs::read_to_string(json_path)?;
     let krate: rustdoc_types::Crate =
         serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
     Ok(scan_krate_for_prereqs(&krate, include_path, |p| p))

@@ -33,8 +33,7 @@ pub fn collect_elicit_complete_paths(
     json_path: &Path,
     local_crate_name: &str,
 ) -> ElicitDocResult<ElicitCompleteSet> {
-    let content =
-        std::fs::read_to_string(json_path)?;
+    let content = std::fs::read_to_string(json_path)?;
 
     let krate: rustdoc_types::Crate =
         serde_json::from_str(&content).map_err(RustdocParseSource::from)?;

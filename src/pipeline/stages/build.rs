@@ -181,9 +181,7 @@ pub(crate) fn rehydrate_manifest_builds(ctx: &mut PipelineContext) -> ElicitDocR
     if !builds_dir.is_dir() {
         return Ok(());
     }
-    for entry in std::fs::read_dir(&builds_dir)
-        ?
-    {
+    for entry in std::fs::read_dir(&builds_dir)? {
         let entry = entry?;
         let path = entry.path();
         if path.extension().is_none_or(|ext| ext != "json") {

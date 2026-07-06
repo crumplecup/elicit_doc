@@ -3,11 +3,11 @@ mod support;
 use std::path::Path;
 
 use elicit_doc::{
-    ForeignErrorHandlingClass, build_error_site_partition_report, build_foreign_error_attenuation_report,
-    build_foreign_error_type_report, build_workspace_foreign_error_attenuation_summary,
-    scan_crate_error_chain, scan_crate_error_sites, scan_error_chain_rust_source,
-    scan_error_sites_rust_source, write_foreign_error_attenuation_checklist,
-    write_foreign_error_attenuation_csv,
+    ForeignErrorHandlingClass, build_error_site_partition_report,
+    build_foreign_error_attenuation_report, build_foreign_error_type_report,
+    build_workspace_foreign_error_attenuation_summary, scan_crate_error_chain,
+    scan_crate_error_sites, scan_error_chain_rust_source, scan_error_sites_rust_source,
+    write_foreign_error_attenuation_checklist, write_foreign_error_attenuation_csv,
 };
 
 fn chain_fixture(name: &str) -> String {

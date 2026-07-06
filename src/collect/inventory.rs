@@ -12,8 +12,7 @@ pub fn parse_rustdoc_json(
     crate_name: &str,
     prefix_match: bool,
 ) -> ElicitDocResult<Inventory> {
-    let content =
-        std::fs::read_to_string(json_path)?;
+    let content = std::fs::read_to_string(json_path)?;
 
     let krate: rustdoc_types::Crate =
         serde_json::from_str(&content).map_err(RustdocParseSource::from)?;

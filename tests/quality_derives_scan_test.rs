@@ -31,9 +31,11 @@ fn trivial_getters_are_flagged() -> miette::Result<()> {
         .filter(|finding| finding.rule_id == DeriveRuleId::Getter001)
         .collect();
     assert_eq!(getters.len(), 2);
-    assert!(getters
-        .iter()
-        .any(|finding| finding.method_name.as_deref() == Some("name")));
+    assert!(
+        getters
+            .iter()
+            .any(|finding| finding.method_name.as_deref() == Some("name"))
+    );
     Ok(())
 }
 
@@ -56,9 +58,11 @@ fn simple_new_is_flagged() -> miette::Result<()> {
 #[test]
 fn manual_builder_is_flagged() -> miette::Result<()> {
     let findings = scan_fixture("manual_builder.rs")?;
-    assert!(findings
-        .iter()
-        .any(|finding| finding.rule_id == DeriveRuleId::Builder001));
+    assert!(
+        findings
+            .iter()
+            .any(|finding| finding.rule_id == DeriveRuleId::Builder001)
+    );
     Ok(())
 }
 
@@ -70,15 +74,21 @@ fn pub_fields_are_flagged() -> miette::Result<()> {
         .filter(|finding| finding.rule_id == DeriveRuleId::PubField001)
         .collect();
     assert_eq!(pub_fields.len(), 2);
-    assert!(pub_fields
-        .iter()
-        .any(|finding| finding.struct_name == "OpenDto"));
-    assert!(pub_fields
-        .iter()
-        .any(|finding| finding.struct_name == "TupleOpen"));
-    assert!(pub_fields
-        .iter()
-        .all(|finding| finding.evidence.contains("non-private fields")));
+    assert!(
+        pub_fields
+            .iter()
+            .any(|finding| finding.struct_name == "OpenDto")
+    );
+    assert!(
+        pub_fields
+            .iter()
+            .any(|finding| finding.struct_name == "TupleOpen")
+    );
+    assert!(
+        pub_fields
+            .iter()
+            .all(|finding| finding.evidence.contains("non-private fields"))
+    );
     Ok(())
 }
 

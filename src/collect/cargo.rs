@@ -83,8 +83,7 @@ pub(crate) fn run_cargo_rustdoc(
         .arg("unstable-options");
 
     tracing::debug!("running cargo rustdoc");
-    let status = cmd
-        .status()?;
+    let status = cmd.status()?;
 
     if !status.success() {
         return Err(ElicitDocError::cargo_invocation(format!(
