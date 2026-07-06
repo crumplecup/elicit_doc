@@ -2,7 +2,7 @@
 
 _Generated: 2026-07-06_
 
-**Chain breaks:** 95
+**Chain breaks:** 97
 
 Sites where a std / third-party `Result` error is converted via `.map_err(…)` — the point where error-chain preservation is lost. Grouped by inferred foreign type. Full inferred inventory (including non-chain-break sites) is in `foreign-error-types.csv`. Resolution strategies live in `foreign-error-attenuation.*`.
 
@@ -37,6 +37,7 @@ Sites where a std / third-party `Result` error is converted via `.map_err(…)` 
 - [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
+- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
@@ -58,6 +59,7 @@ Sites where a std / third-party `Result` error is converted via `.map_err(…)` 
 - [ ] `reactive::ok_json` — `src/reactive.rs:27` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…).map(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `backend::encode_value` — `src/backend.rs:75` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `backend::decode_value` — `src/backend.rs:79` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
+- [ ] `response::Response::json` — `src/response.rs:263` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_slice(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `factory::serialize_success` — `src/factory.rs:417` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `trait_factories::T::to_json` — `src/trait_factories.rs:49` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `trait_factories::T::from_json` — `src/trait_factories.rs:66` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`

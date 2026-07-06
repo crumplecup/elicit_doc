@@ -2,7 +2,7 @@
 
 _Generated: 2026-07-06_
 
-**Items:** 545 (**433** propagation sites via `?`)
+**Items:** 594 (**477** propagation sites via `?`)
 
 Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `ErrorKind` payload, and propagated with `?` (directly or after chain-preserving `map_err`). These are **reference patterns** for error-chain preservation. Contrast with `foreign-error-types.checklist.md` (chain breaks).
 
@@ -13,21 +13,24 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `error::sources` — `src/error/sources.rs:12` — foreign `std::io::Error` — `impl From<std::io::Error> for IoSource`
 - [x] `error::sources` — `src/error/sources.rs:26` — foreign `std::fmt::Error` — `impl From<std::fmt::Error> for FmtSource`
 - [x] `error::sources` — `src/error/sources.rs:40` — foreign `csv::Error` — `impl From<csv::Error> for CsvSource`
-- [x] `error::sources` — `src/error/sources.rs:54` — foreign `serde_json::Error` — `impl From<serde_json::Error> for JsonSource`
-- [x] `error::sources` — `src/error/sources.rs:68` — foreign `serde_json::Error` — `impl From<serde_json::Error> for RustdocParseSource`
-- [x] `error::sources` — `src/error/sources.rs:91` — foreign `serde_json::Error` — `impl From<serde_json::Error> for ArtifactJsonSource`
-- [x] `error::sources` — `src/error/sources.rs:114` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for CargoMetadataSource`
-- [x] `error::sources` — `src/error/sources.rs:128` — foreign `syn::Error` — `impl From<syn::Error> for SynSource`
+- [x] `error::sources` — `src/error/sources.rs:54` — foreign `serde_json::Error` — `impl From<serde_json::Error> for SerdeSource`
+- [x] `error::sources` — `src/error/sources.rs:68` — foreign `serde_json::Error` — `impl From<serde_json::Error> for JsonSource`
+- [x] `error::sources` — `src/error/sources.rs:91` — foreign `serde_json::Error` — `impl From<serde_json::Error> for RustdocParseSource`
+- [x] `error::sources` — `src/error/sources.rs:114` — foreign `serde_json::Error` — `impl From<serde_json::Error> for ArtifactJsonSource`
+- [x] `error::sources` — `src/error/sources.rs:137` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for CargoMetadataSource`
+- [x] `error::sources` — `src/error/sources.rs:151` — foreign `syn::Error` — `impl From<syn::Error> for SynSource`
 - [x] `error::wrapper` — `src/error/wrapper.rs:90` — foreign `std::io::Error` — `impl From<std::io::Error> for ElicitDocErrorKind`
 - [x] `error::wrapper` — `src/error/wrapper.rs:104` — foreign `std::fmt::Error` — `impl From<std::fmt::Error> for ElicitDocErrorKind`
 - [x] `error::wrapper` — `src/error/wrapper.rs:118` — foreign `csv::Error` — `impl From<csv::Error> for ElicitDocErrorKind`
-- [x] `error::wrapper` — `src/error/wrapper.rs:146` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for ElicitDocErrorKind`
-- [x] `error::wrapper` — `src/error/wrapper.rs:160` — foreign `syn::Error` — `impl From<syn::Error> for ElicitDocErrorKind`
-- [x] `error::wrapper` — `src/error/wrapper.rs:174` — foreign `std::io::Error` — `impl From<std::io::Error> for ElicitDocError`
-- [x] `error::wrapper` — `src/error/wrapper.rs:188` — foreign `std::fmt::Error` — `impl From<std::fmt::Error> for ElicitDocError`
-- [x] `error::wrapper` — `src/error/wrapper.rs:202` — foreign `csv::Error` — `impl From<csv::Error> for ElicitDocError`
-- [x] `error::wrapper` — `src/error/wrapper.rs:230` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for ElicitDocError`
-- [x] `error::wrapper` — `src/error/wrapper.rs:244` — foreign `syn::Error` — `impl From<syn::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:132` — foreign `serde_json::Error` — `impl From<serde_json::Error> for ElicitDocErrorKind`
+- [x] `error::wrapper` — `src/error/wrapper.rs:160` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for ElicitDocErrorKind`
+- [x] `error::wrapper` — `src/error/wrapper.rs:174` — foreign `syn::Error` — `impl From<syn::Error> for ElicitDocErrorKind`
+- [x] `error::wrapper` — `src/error/wrapper.rs:188` — foreign `std::io::Error` — `impl From<std::io::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:202` — foreign `std::fmt::Error` — `impl From<std::fmt::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:216` — foreign `csv::Error` — `impl From<csv::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:230` — foreign `serde_json::Error` — `impl From<serde_json::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:258` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for ElicitDocError`
+- [x] `error::wrapper` — `src/error/wrapper.rs:272` — foreign `syn::Error` — `impl From<syn::Error> for ElicitDocError`
 
 ### ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001
 
@@ -36,8 +39,9 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `error::kind` — `src/error/kind.rs:47` — foreign `IoSource` — `enum ElicitDocErrorKind { Io(IoSource) }`
 - [x] `error::kind` — `src/error/kind.rs:51` — foreign `FmtSource` — `enum ElicitDocErrorKind { Fmt(FmtSource) }`
 - [x] `error::kind` — `src/error/kind.rs:55` — foreign `CsvSource` — `enum ElicitDocErrorKind { Csv(CsvSource) }`
-- [x] `error::kind` — `src/error/kind.rs:59` — foreign `SynSource` — `enum ElicitDocErrorKind { SynParse(SynSource) }`
-- [x] `error::kind` — `src/error/kind.rs:71` — foreign `ArtifactError` — `enum ElicitDocErrorKind { Artifact(ArtifactError) }`
+- [x] `error::kind` — `src/error/kind.rs:59` — foreign `SerdeSource` — `enum ElicitDocErrorKind { Serde(SerdeSource) }`
+- [x] `error::kind` — `src/error/kind.rs:63` — foreign `SynSource` — `enum ElicitDocErrorKind { SynParse(SynSource) }`
+- [x] `error::kind` — `src/error/kind.rs:75` — foreign `ArtifactError` — `enum ElicitDocErrorKind { Artifact(ArtifactError) }`
 
 ### ERROR-CHAIN-PRESERVED-MAP-ERR-001
 
@@ -57,6 +61,7 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
 - [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
 - [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
 - [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
 - [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
 - [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
@@ -324,6 +329,48 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:438` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:448` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:451` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::internal_error_chain::compliance::scan_compliance_rust_source` — `src/quality/internal_error_chain/compliance.rs:72` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::internal_error_chain::compliance::scan_compliance_rust_file` — `src/quality/internal_error_chain/compliance.rs:92` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:22` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:25` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:26` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:41` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:56` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:68` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:71` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:72` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:85` — foreign `csv::Error` — `writer.write_record(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:98` — foreign `csv::Error` — `writer.flush(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:110` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:117` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:118` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:123` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:127` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:137` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:139` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:143` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:148` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:163` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:166` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:176` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:194` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:198` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:207` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:219` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:223` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:224` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:229` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:230` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:243` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:247` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:249` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:262` — foreign `std::fmt::Error` — `writeln!(…)?`
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:264` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `quality::internal_error_chain::type_graph::scan_error_rust_source` — `src/quality/internal_error_chain/type_graph.rs:67` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:95` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:96` — foreign `syn::Error` — `syn::parse_file(…)?`
+- [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:501` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:507` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:16` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:19` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
 - [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:20` — foreign `csv::Error` — `writer.write_record(…)?`
@@ -428,11 +475,12 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `error::sources` — `src/error/sources.rs:9` — foreign `std::io::Error` — `struct IoSource { source: std::io::Error }`
 - [x] `error::sources` — `src/error/sources.rs:23` — foreign `std::fmt::Error` — `struct FmtSource { source: std::fmt::Error }`
 - [x] `error::sources` — `src/error/sources.rs:37` — foreign `csv::Error` — `struct CsvSource { source: csv::Error }`
-- [x] `error::sources` — `src/error/sources.rs:51` — foreign `serde_json::Error` — `struct JsonSource { source: serde_json::Error }`
-- [x] `error::sources` — `src/error/sources.rs:65` — foreign `JsonSource` — `struct RustdocParseSource { source: JsonSource }`
-- [x] `error::sources` — `src/error/sources.rs:88` — foreign `JsonSource` — `struct ArtifactJsonSource { source: JsonSource }`
-- [x] `error::sources` — `src/error/sources.rs:111` — foreign `cargo_metadata::Error` — `struct CargoMetadataSource { source: cargo_metadata::Error }`
-- [x] `error::sources` — `src/error/sources.rs:125` — foreign `syn::Error` — `struct SynSource { source: syn::Error }`
+- [x] `error::sources` — `src/error/sources.rs:51` — foreign `serde_json::Error` — `struct SerdeSource { source: serde_json::Error }`
+- [x] `error::sources` — `src/error/sources.rs:65` — foreign `SerdeSource` — `struct JsonSource { source: SerdeSource }`
+- [x] `error::sources` — `src/error/sources.rs:88` — foreign `JsonSource` — `struct RustdocParseSource { source: JsonSource }`
+- [x] `error::sources` — `src/error/sources.rs:111` — foreign `JsonSource` — `struct ArtifactJsonSource { source: JsonSource }`
+- [x] `error::sources` — `src/error/sources.rs:134` — foreign `cargo_metadata::Error` — `struct CargoMetadataSource { source: cargo_metadata::Error }`
+- [x] `error::sources` — `src/error/sources.rs:148` — foreign `syn::Error` — `struct SynSource { source: syn::Error }`
 
 ## `elicit_gis`
 
@@ -589,6 +637,7 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `cli::handle_generate::emit_content` — `src/cli/mod.rs:749` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `cli::handle_generate::emit_content` — `src/cli/mod.rs:751` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `cli::handle_generate::emit_content` — `src/cli/mod.rs:775` — foreign `std::io::Error` — `std::io::stdout(…).write_all(…)?`
+- [x] `cli::prove::find_package_dir` — `src/cli/prove.rs:583` — foreign `serde_json::Error` — `serde_json::from_slice(…).context(…)?`
 - [x] `cli::prove::load_passed_harnesses` — `src/cli/prove.rs:621` — foreign `std::io::Error` — `fs::read_to_string(…).with_context(…)?`
 - [x] `cli::prove::write_csv_header` — `src/cli/prove.rs:646` — foreign `std::io::Error` — `fs::File::create(…).with_context(…)?`
 - [x] `cli::prove::write_csv_header` — `src/cli/prove.rs:648` — foreign `std::fmt::Error` — `writeln!(…)?`

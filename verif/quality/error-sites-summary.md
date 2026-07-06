@@ -4,7 +4,7 @@ _Generated: 2026-07-06_
 
 ---
 
-Workspace totals: **9089** sites — `?` **6303**, map_err **1225**, return Err **441**, if let Err **16**, match Err **469**, ok_or **635**.
+Workspace totals: **9146** sites — `?` **6359**, map_err **1226**, return Err **441**, if let Err **16**, match Err **469**, ok_or **635**.
 
 | Crate | Total | `?` | map_err | return Err | if let Err | match Err | ok_or |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,7 +15,7 @@ Workspace totals: **9089** sites — `?` **6303**, map_err **1225**, return Err 
 | `elicit_clap` | 59 | 48 | 0 | 5 | 0 | 0 | 6 |
 | `elicit_csv` | 54 | 42 | 1 | 0 | 1 | 10 | 0 |
 | `elicit_db` | 9 | 6 | 3 | 0 | 0 | 0 | 0 |
-| `elicit_doc` | 773 | 711 | 21 | 11 | 4 | 9 | 17 |
+| `elicit_doc` | 830 | 767 | 22 | 11 | 4 | 9 | 17 |
 | `elicit_egui` | 71 | 38 | 9 | 0 | 0 | 11 | 13 |
 | `elicit_geo` | 27 | 17 | 10 | 0 | 0 | 0 | 0 |
 | `elicit_geo_types` | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -56,4 +56,4 @@ Workspace totals: **9089** sites — `?` **6303**, map_err **1225**, return Err 
 | `elicitation_kani` | 53 | 0 | 0 | 0 | 3 | 50 | 0 |
 | `elicitation_rand` | 13 | 9 | 3 | 1 | 0 | 0 | 0 |
 
-| **Total** | **9089** | **6303** | **1225** | **441** | **16** | **469** | **635** |
+| **Total** | **9146** | **6359** | **1226** | **441** | **16** | **469** | **635** |

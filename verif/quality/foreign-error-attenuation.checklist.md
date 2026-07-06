@@ -12,19 +12,19 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `handler::json_result` — `src/handler.rs:184` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `response::json_result` — `src/response.rs:161` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `router::json_result` — `src/router.rs:239` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `serve::json_result` — `src/serve.rs:128` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_bevy`
@@ -124,27 +124,27 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `app_plugin::json_result` — `src/app_plugin.rs:212` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `render_atmosphere_workflow_plugin::json_result` — `src/render_atmosphere_workflow_plugin.rs:173` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `render_mesh_workflow_plugin::json_result` — `src/render_mesh_workflow_plugin.rs:157` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `render_workflow_plugin::json_result` — `src/render_workflow_plugin.rs:189` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `scene_plugin::json_result` — `src/scene_plugin.rs:133` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `transform_plugin::transform_result` — `src/transform_plugin.rs:52` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_chrono`
@@ -155,36 +155,36 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `date_time_registry::chrono_utc_create` — `src/date_time_registry.rs:130` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `naive_date_iter::chrono_date_iter_iter_days` — `src/naive_date_iter.rs:149` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `naive_date_iter::chrono_date_iter_iter_weeks` — `src/naive_date_iter.rs:177` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `naive_date_registry::chrono_date_create` — `src/naive_date_registry.rs:128` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `naive_date_time_registry::chrono_dt_create` — `src/naive_date_time_registry.rs:134` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `naive_time_registry::chrono_time_create` — `src/naive_time_registry.rs:128` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `strftime_registry::chrono_strftime_create` — `src/strftime_registry.rs:106` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `strftime_registry::chrono_strftime_next` — `src/strftime_registry.rs:128` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ## `elicit_clap`
 
@@ -207,7 +207,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `plugin::ok_json` — `src/plugin.rs:121` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_db`
@@ -330,6 +330,30 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
   - good: `writer.write_record(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:426` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:25` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:26` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:41` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:56` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.flush(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:71` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `csv::Writer::from_path(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:72` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:85` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writer.write_record(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:98` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `writer.flush(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:19` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
@@ -465,6 +489,9 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
   - good: `serde_json::to_string_pretty(…).map_err(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `serde_json::to_string_pretty(…).map_err(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
@@ -855,6 +882,69 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
   - good: `writeln!(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::error_sites::report::write_foreign_error_types_summary` — `src/quality/error_sites/report.rs:531` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:117` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:118` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:123` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:127` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:137` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:139` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:143` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:163` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:166` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:176` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:194` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:198` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:207` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:223` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:224` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:229` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:230` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:243` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:247` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:249` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `writeln!(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:262` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `writeln!(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::panics::report::write_panics_checklist` — `src/quality/panics/report.rs:49` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
@@ -1250,6 +1340,36 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 - [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:451` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `std::fs::write(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::compliance::scan_compliance_rust_file` — `src/quality/internal_error_chain/compliance.rs:92` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:22` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:68` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:110` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:148` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:219` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:264` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:95` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::read_to_string(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:501` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::create_dir_all(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:507` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `std::fs::write(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:16` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `std::fs::create_dir_all(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
@@ -1361,6 +1481,15 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 - [x] `quality::error_sites::scan::scan_rust_source` — `src/quality/error_sites/scan.rs:75` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `syn::parse_file(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::compliance::scan_compliance_rust_source` — `src/quality/internal_error_chain/compliance.rs:72` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::type_graph::scan_error_rust_source` — `src/quality/internal_error_chain/type_graph.rs:67` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
+- [x] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:96` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `syn::parse_file(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::panics::scan::scan_rust_source` — `src/quality/panics/scan.rs:69` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `syn::parse_file(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
@@ -1369,6 +1498,17 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 
 ### Neutral (manual review)
+
+#### `serde_json::Error`
+
+- [ ] `skip_list::load_skip_map` — `src/skip_list.rs:45` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `match serde_json::from_slice(…) { Err(…) => … }`
+  - good: `serde_json::from_slice(…).map_err(SerdeSource::from)?`
+  - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
+- [ ] `skip_list::load_method_skip_map` — `src/skip_list.rs:100` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `match serde_json::from_slice(…) { Err(…) => … }`
+  - good: `serde_json::from_slice(…).map_err(SerdeSource::from)?`
+  - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 #### `std::io::Error`
 
@@ -1395,12 +1535,12 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `runtime::context_list` — `src/runtime.rs:224` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `runtime::context_run_frame` — `src/runtime.rs:306` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ### Neutral (manual review)
 
@@ -1408,43 +1548,43 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `container_tools::container_result` — `src/container_tools.rs:21` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `fragment_tools::code_result` — `src/fragment_tools.rs:20` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `fragment_tools::egui_fragment_native_app` — `src/fragment_tools.rs:135` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `input_tools::input_result` — `src/input_tools.rs:95` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `layout_tools::layout_result` — `src/layout_tools.rs:20` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `menu_tools::menu_result` — `src/menu_tools.rs:112` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `response_tools::query_result` — `src/response_tools.rs:109` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `style_tools::style_result` — `src/style_tools.rs:307` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `widget_tools::widget_result` — `src/widget_tools.rs:24` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `winit_plugin::json_result` — `src/winit_plugin.rs:203` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string_pretty(…) { Err(…) => … }`
-  - good: `serde_json::to_string_pretty(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string_pretty(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 #### `std::io::Error`
@@ -1462,44 +1602,44 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `workflow::boolean_ops_plugin::wrap_multipolygon` — `src/workflow/boolean_ops_plugin.rs:105` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map(…).map_err(…)`
-  - good: `serde_json::to_string(…).map(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::calculations_plugin::polygon_centroid` — `src/workflow/calculations_plugin.rs:112` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::calculations_plugin::linestring_centroid` — `src/workflow/calculations_plugin.rs:134` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::calculations_plugin::multipoint_centroid` — `src/workflow/calculations_plugin.rs:156` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::calculations_plugin::multipolygon_centroid` — `src/workflow/calculations_plugin.rs:179` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::calculations_plugin::polygon_bounding_rect` — `src/workflow/calculations_plugin.rs:201` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::calculations_plugin::linestring_bounding_rect` — `src/workflow/calculations_plugin.rs:225` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::calculations_plugin::multipoint_bounding_rect` — `src/workflow/calculations_plugin.rs:249` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::workflow_plugin::line_interpolate_point` — `src/workflow/workflow_plugin.rs:168` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `workflow::workflow_plugin::polygon_interior_point` — `src/workflow/workflow_plugin.rs:306` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ## `elicit_geo_types`
 
@@ -1511,8 +1651,8 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `helpers::json_number` — `src/helpers.rs:56` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ## `elicit_georaster`
 
@@ -1537,12 +1677,12 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `code::ok_json` — `src/code.rs:32` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map(…).map_err(…)`
-  - good: `serde_json::to_string(…).map(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `reactive::ok_json` — `src/reactive.rs:27` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map(…).map_err(…)`
-  - good: `serde_json::to_string(…).map(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ### Neutral (manual review)
 
@@ -1550,7 +1690,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `axum_ssr::json_result` — `src/axum_ssr.rs:242` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_polars`
@@ -1590,19 +1730,19 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `dataframe::json_result` — `src/dataframe.rs:107` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `expr::json_result` — `src/expr.rs:98` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `pipeline::json_result` — `src/pipeline.rs:248` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `sql::json_result` — `src/sql.rs:97` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_proj`
@@ -1630,11 +1770,11 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `plugin::ok_json` — `src/plugin.rs:147` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `terminal_tools::json_result` — `src/terminal_tools.rs:43` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_redb`
@@ -1645,12 +1785,12 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `backend::encode_value` — `src/backend.rs:75` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `backend::decode_value` — `src/backend.rs:79` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ### Neutral (manual review)
 
@@ -1658,7 +1798,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `plugin::ok_json` — `src/plugin.rs:144` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_regex`
@@ -1669,14 +1809,23 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `workflow::find_all` — `src/workflow.rs:232` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `workflow::capture_groups` — `src/workflow.rs:286` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_reqwest`
+
+### Chain break (bad code → migrate)
+
+#### `serde_json::Error`
+
+- [ ] `response::Response::json` — `src/response.rs:263` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
+  - bad: `serde_json::from_slice(…).map_err(…)`
+  - good: `serde_json::from_slice(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ### Neutral (manual review)
 
@@ -1684,7 +1833,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `request_builder::RequestBuilder::json` — `src/request_builder.rs:486` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_vec(…) { Err(…) => … }`
-  - good: `serde_json::to_vec(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_vec(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_rstar`
@@ -1695,8 +1844,8 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `factory::serialize_success` — `src/factory.rs:417` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ## `elicit_serde`
 
@@ -1706,12 +1855,12 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `trait_factories::T::to_json` — `src/trait_factories.rs:49` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `trait_factories::T::from_json` — `src/trait_factories.rs:66` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ## `elicit_serde_json`
 
@@ -1721,7 +1870,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `workflow::RawJson::parse` — `src/workflow.rs:164` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::from_str(…) { Err(…) => … }`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_server`
@@ -1732,16 +1881,16 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `archive::types::ExplainPlan::parse_explain_output` — `src/archive/types.rs:711` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `fetch_and_parse::fetch_and_extract` — `src/fetch_and_parse.rs:82` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `fetch_and_parse::fetch_and_validate` — `src/fetch_and_parse.rs:108` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 #### `std::io::Error`
 
@@ -1766,11 +1915,11 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `drivers::json_result` — `src/drivers/mod.rs:142` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `workflow::json_result` — `src/workflow.rs:543` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_std`
@@ -1787,8 +1936,8 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `runtime::runtime_inspect_flavor` — `src/runtime.rs:311` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ### Neutral (manual review)
 
@@ -1796,15 +1945,15 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `fs::json_result` — `src/fs.rs:322` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `sync::json_result` — `src/sync.rs:314` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `time::json_result` — `src/time.rs:238` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_toml`
@@ -1815,16 +1964,16 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `datetime_tools::datetime_to_string` — `src/datetime_tools.rs:321` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `parse_tools::value_to_string` — `src/parse_tools.rs:56` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `value_tools::toml_value_from_json` — `src/value_tools.rs:51` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ### Neutral (manual review)
 
@@ -1832,7 +1981,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `plugin::ok_json` — `src/plugin.rs:99` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_tower`
@@ -1843,31 +1992,31 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `balance::json_result` — `src/balance.rs:176` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `builder::json_result` — `src/builder.rs:195` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `http::json_result` — `src/http.rs:253` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `limit::json_result` — `src/limit.rs:205` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `retry::json_result` — `src/retry.rs:230` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `steer::json_result` — `src/steer.rs:110` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `util::json_result` — `src/util.rs:235` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_ui`
@@ -1906,12 +2055,12 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `code::ok_json` — `src/code.rs:29` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map(…).map_err(…)`
-  - good: `serde_json::to_string(…).map(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `quantity::ok_json` — `src/quantity.rs:31` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map(…).map_err(…)`
-  - good: `serde_json::to_string(…).map(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 ## `elicit_url`
 
@@ -1927,7 +2076,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `plugin::ok_json` — `src/plugin.rs:64` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::to_string(…) { Err(…) => … }`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 ## `elicit_wkb`
@@ -1967,6 +2116,9 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 #### `serde_json::Error`
 
+- [x] `cli::prove::find_package_dir` — `src/cli/prove.rs:583` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::from_slice(…).context(…)?`
+  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `verification::verus_runner::parse_verus_json_for_proof` — `src/verification/verus_runner.rs:680` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `serde_json::from_str(…).context(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
@@ -2076,20 +2228,20 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `dynamic::DynamicToolRegistry::register_convert` — `src/dynamic/mod.rs:251` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string(…).map_err(…)`
-  - good: `serde_json::to_string(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `elicit_json::T::elicit_json` — `src/elicit_json.rs:57` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::to_string_pretty(…).map_err(…)`
-  - good: `serde_json::to_string_pretty(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::to_string_pretty(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `primitives::geojson_types::id::GeoJsonId::elicit` — `src/primitives/geojson_types/id.rs:69` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 - [ ] `primitives::tower_types::builder_types::TowerLayerKind::elicit` — `src/primitives/tower_types/builder_types.rs:140` — `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR`
   - bad: `serde_json::from_str(…).map_err(…)`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
-  - resolution: Add `JsonSource { source: serde_json::Error }`, umbrella `ErrorKind::Json(JsonSource)`, `impl From<serde_json::Error> for JsonSource`, then replace stringifying `.map_err` with `.map_err(JsonSource::from)?` (or direct `?` once `From` chain is wired).
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Add `SerdeSource { source: serde_json::Error }`, umbrella `ErrorKind::Serde(SerdeSource)`, `impl From<serde_json::Error> for SerdeSource`, then replace stringifying `.map_err` with `.map_err(SerdeSource::from)?` (or direct `?` once `From` chain is wired).
 
 #### `std::io::Error`
 
@@ -2104,11 +2256,11 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 - [ ] `elicit_json::T::elicit_json` — `src/elicit_json.rs:78` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::from_str(…) { Err(…) => … }`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `verification::creusot_runner::parse_proof_goals` — `src/verification/creusot_runner.rs:609` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::from_str(…) { Err(…) => … }`
-  - good: `serde_json::from_str(…).map_err(JsonSource::from)?`
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
   - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 
 #### `std::io::Error`

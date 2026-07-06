@@ -2,7 +2,7 @@
 
 _Generated: 2026-07-06_
 
-**Open items:** 6473
+**Open items:** 5865
 
 Derived from Phase 2 partition of error sites. Rows classified **other** (std / third-party before conversion) or **edge** (unresolved callee) form the pool for foreign-error typing. Resolution strategies are out of scope.
 
@@ -13,35 +13,11 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 #### `method-call`
 
 - [ ] `handler::parse_handler_id` — `src/handler.rs:191` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `handler::add_extractor` — `src/handler.rs:320` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `handler::set_body` — `src/handler.rs:348` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `handler::describe` — `src/handler.rs:368` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `handler::emit` — `src/handler.rs:384` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
 - [ ] `response::parse_response_id` — `src/response.rs:168` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `response::describe` — `src/response.rs:375` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `response::emit` — `src/response.rs:394` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
 - [ ] `router::parse_router_id` — `src/router.rs:246` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `router::add_route` — `src/router.rs:341` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `router::add_layer` — `src/router.rs:367` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `router::set_fallback` — `src/router.rs:388` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `router::set_db_slot` — `src/router.rs:413` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `router::set_custom_state` — `src/router.rs:441` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `router::describe` — `src/router.rs:464` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `router::emit` — `src/router.rs:480` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
 - [ ] `serve::parse_serve_id` — `src/serve.rs:135` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `serve::with_graceful_shutdown` — `src/serve.rs:207` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `serve::describe` — `src/serve.rs:227` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `serve::emit_main_tool` — `src/serve.rs:246` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
 
 ### ERROR-ORIGIN-OTHER
-
-#### `elicitation`
-
-- [ ] `handler::AxumHandlerPlugin::call_tool` — `src/handler.rs:436` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `response::AxumResponsePlugin::call_tool` — `src/response.rs:446` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `router::AxumRouterPlugin::invoke_tool` — `src/router.rs:525` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `router::AxumRouterPlugin::call_tool` — `src/router.rs:569` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `serve::AxumServePlugin::call_tool` — `src/serve.rs:298` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
 
 #### `serde_json`
 
@@ -76,23 +52,16 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `app::AppExitVisitor::deserialize::visit_map` — `src/app.rs:226` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `app::AppExitVisitor::deserialize::visit_map` — `src/app.rs:227` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `app::AppExitVisitor::deserialize::visit_map` — `src/app.rs:229` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `app::AppExitVisitor::deserialize::visit_map` — `src/app.rs:233` — `ERROR-SITE-QUESTION-MARK` — source `ty.ok_or_else(…)`
 - [ ] `app_plugin::BevyAppCtx::lock_items` — `src/app_plugin.rs:81` — `ERROR-SITE-MAP-ERR` — source `self.items.lock(…)`
 - [ ] `app_plugin::parse_id` — `src/app_plugin.rs:225` — `ERROR-SITE-MAP-ERR` — source `id.parse(…)`
 - [ ] `app_plugin::parse_tokens` — `src/app_plugin.rs:250` — `ERROR-SITE-MAP-ERR` — source `src.parse(…).map(…)`
 - [ ] `app_plugin::new_app` — `src/app_plugin.rs:478` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
 - [ ] `app_plugin::add_default_plugins` — `src/app_plugin.rs:508` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `app_plugin::add_default_plugins` — `src/app_plugin.rs:509` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `app_plugin::add_plugin` — `src/app_plugin.rs:531` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `app_plugin::add_plugin` — `src/app_plugin.rs:532` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `app_plugin::add_schedule` — `src/app_plugin.rs:552` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `app_plugin::add_schedule` — `src/app_plugin.rs:553` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `app_plugin::set_runner` — `src/app_plugin.rs:578` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `app_plugin::set_runner` — `src/app_plugin.rs:579` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `app_plugin::describe` — `src/app_plugin.rs:598` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `app_plugin::describe` — `src/app_plugin.rs:599` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
 - [ ] `app_plugin::emit` — `src/app_plugin.rs:614` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `app_plugin::emit` — `src/app_plugin.rs:615` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
 - [ ] `asset::LoadState::serialize` — `src/asset.rs:28` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `asset::LoadState::serialize` — `src/asset.rs:31` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `asset::LoadState::serialize` — `src/asset.rs:34` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -102,7 +71,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `asset::LoadStateVisitor::deserialize::visit_map` — `src/asset.rs:62` — `ERROR-SITE-QUESTION-MARK` — source `map.next_key(…)`
 - [ ] `asset::LoadStateVisitor::deserialize::visit_map` — `src/asset.rs:64` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `asset::LoadStateVisitor::deserialize::visit_map` — `src/asset.rs:66` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `asset::LoadStateVisitor::deserialize::visit_map` — `src/asset.rs:70` — `ERROR-SITE-QUESTION-MARK` — source `variant.ok_or_else(…)`
 - [ ] `asset::RecursiveDependencyLoadState::serialize` — `src/asset.rs:173` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `asset::RecursiveDependencyLoadState::serialize` — `src/asset.rs:176` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `asset::RecursiveDependencyLoadState::serialize` — `src/asset.rs:179` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -112,7 +80,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `asset::Vis::deserialize::visit_map` — `src/asset.rs:210` — `ERROR-SITE-QUESTION-MARK` — source `map.next_key(…)`
 - [ ] `asset::Vis::deserialize::visit_map` — `src/asset.rs:212` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `asset::Vis::deserialize::visit_map` — `src/asset.rs:214` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `asset::Vis::deserialize::visit_map` — `src/asset.rs:218` — `ERROR-SITE-QUESTION-MARK` — source `variant.ok_or_else(…)`
 - [ ] `audio::Volume::serialize` — `src/audio.rs:115` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `audio::Volume::serialize` — `src/audio.rs:118` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `audio::Volume::serialize` — `src/audio.rs:119` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -122,7 +89,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `audio::V::deserialize::visit_map` — `src/audio.rs:147` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `audio::V::deserialize::visit_map` — `src/audio.rs:148` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `audio::V::deserialize::visit_map` — `src/audio.rs:150` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `audio::V::deserialize::visit_map` — `src/audio.rs:154` — `ERROR-SITE-QUESTION-MARK` — source `variant.ok_or_else(…)`
 - [ ] `audio::PlaybackSettings::serialize` — `src/audio.rs:269` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `audio::PlaybackSettings::serialize` — `src/audio.rs:270` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `audio::PlaybackSettings::serialize` — `src/audio.rs:271` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -318,7 +284,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `mesh::V::deserialize::visit_map` — `src/mesh.rs:150` — `ERROR-SITE-QUESTION-MARK` — source `map.next_key(…)`
 - [ ] `mesh::V::deserialize::visit_map` — `src/mesh.rs:152` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `mesh::V::deserialize::visit_map` — `src/mesh.rs:154` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `mesh::V::deserialize::visit_map` — `src/mesh.rs:158` — `ERROR-SITE-QUESTION-MARK` — source `ty.ok_or_else(…)`
 - [ ] `pbr::AlphaMode::serialize` — `src/pbr.rs:27` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `pbr::AlphaMode::serialize` — `src/pbr.rs:30` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `pbr::AlphaMode::serialize` — `src/pbr.rs:33` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -340,7 +305,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `pbr::V::deserialize::visit_map` — `src/pbr.rs:457` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `pbr::V::deserialize::visit_map` — `src/pbr.rs:458` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `pbr::V::deserialize::visit_map` — `src/pbr.rs:460` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `pbr::V::deserialize::visit_map` — `src/pbr.rs:464` — `ERROR-SITE-QUESTION-MARK` — source `variant.ok_or_else(…)`
 - [ ] `pbr::StandardMaterial::serialize` — `src/pbr.rs:639` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `pbr::StandardMaterial::serialize` — `src/pbr.rs:640` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `pbr::StandardMaterial::serialize` — `src/pbr.rs:641` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -380,13 +344,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:931` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:932` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:934` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:938` — `ERROR-SITE-QUESTION-MARK` — source `variant.ok_or_else(…)`
-- [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:941` — `ERROR-SITE-QUESTION-MARK` — source `start.ok_or_else(…)`
-- [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:942` — `ERROR-SITE-QUESTION-MARK` — source `end.ok_or_else(…)`
-- [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:945` — `ERROR-SITE-QUESTION-MARK` — source `density.ok_or_else(…)`
-- [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:948` — `ERROR-SITE-QUESTION-MARK` — source `density.ok_or_else(…)`
-- [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:951` — `ERROR-SITE-QUESTION-MARK` — source `extinction.ok_or_else(…)`
-- [ ] `pbr::FogFalloffVisitor::deserialize::visit_map` — `src/pbr.rs:953` — `ERROR-SITE-QUESTION-MARK` — source `inscattering.ok_or_else(…)`
 - [ ] `pbr::DistanceFog::serialize` — `src/pbr.rs:1455` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `pbr::DistanceFog::serialize` — `src/pbr.rs:1456` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `pbr::DistanceFog::serialize` — `src/pbr.rs:1457` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -473,42 +430,26 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `render_atmosphere_workflow_plugin::emit_code_tool` — `src/render_atmosphere_workflow_plugin.rs:506` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
 - [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowCtx::lock_items` — `src/render_mesh_workflow_plugin.rs:72` — `ERROR-SITE-MAP-ERR` — source `self.items.lock(…)`
 - [ ] `render_mesh_workflow_plugin::parse_id` — `src/render_mesh_workflow_plugin.rs:170` — `ERROR-SITE-MAP-ERR` — source `id.parse(…)`
-- [ ] `render_mesh_workflow_plugin::emit_mesh_spawn_tuple` — `src/render_mesh_workflow_plugin.rs:218` — `ERROR-SITE-QUESTION-MARK` — source `mesh.mesh_expr.as_ref(…).ok_or_else(…)`
 - [ ] `render_mesh_workflow_plugin::new_mesh_3d` — `src/render_mesh_workflow_plugin.rs:290` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
 - [ ] `render_mesh_workflow_plugin::new_mesh_2d` — `src/render_mesh_workflow_plugin.rs:318` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
 - [ ] `render_mesh_workflow_plugin::set_mesh` — `src/render_mesh_workflow_plugin.rs:347` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_mesh_workflow_plugin::set_mesh` — `src/render_mesh_workflow_plugin.rs:348` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_mesh_workflow_plugin::set_material` — `src/render_mesh_workflow_plugin.rs:368` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_mesh_workflow_plugin::set_material` — `src/render_mesh_workflow_plugin.rs:369` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_mesh_workflow_plugin::set_wireframe_material` — `src/render_mesh_workflow_plugin.rs:389` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_mesh_workflow_plugin::set_wireframe_material` — `src/render_mesh_workflow_plugin.rs:390` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_mesh_workflow_plugin::set_transform` — `src/render_mesh_workflow_plugin.rs:410` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_mesh_workflow_plugin::set_transform` — `src/render_mesh_workflow_plugin.rs:411` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_mesh_workflow_plugin::describe` — `src/render_mesh_workflow_plugin.rs:430` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_mesh_workflow_plugin::describe` — `src/render_mesh_workflow_plugin.rs:431` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
 - [ ] `render_mesh_workflow_plugin::emit_spawn_code_tool` — `src/render_mesh_workflow_plugin.rs:450` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_mesh_workflow_plugin::emit_spawn_code_tool` — `src/render_mesh_workflow_plugin.rs:451` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
-- [ ] `render_plugin::validate_render_target` — `src/render_plugin.rs:2381` — `ERROR-SITE-QUESTION-MARK` — source `params.fields.target_expr.as_deref(…).ok_or_else(…)`
 - [ ] `render_workflow_plugin::BevyRenderWorkflowCtx::lock_items` — `src/render_workflow_plugin.rs:86` — `ERROR-SITE-MAP-ERR` — source `self.items.lock(…)`
 - [ ] `render_workflow_plugin::parse_id` — `src/render_workflow_plugin.rs:202` — `ERROR-SITE-MAP-ERR` — source `id.parse(…)`
 - [ ] `render_workflow_plugin::new_camera_3d` — `src/render_workflow_plugin.rs:346` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
 - [ ] `render_workflow_plugin::new_camera_2d` — `src/render_workflow_plugin.rs:376` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
 - [ ] `render_workflow_plugin::set_transform` — `src/render_workflow_plugin.rs:407` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_workflow_plugin::set_transform` — `src/render_workflow_plugin.rs:408` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_workflow_plugin::set_hdr` — `src/render_workflow_plugin.rs:427` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_workflow_plugin::set_hdr` — `src/render_workflow_plugin.rs:428` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_workflow_plugin::set_render_target` — `src/render_workflow_plugin.rs:448` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_workflow_plugin::set_render_target` — `src/render_workflow_plugin.rs:449` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_workflow_plugin::set_tonemapping` — `src/render_workflow_plugin.rs:469` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_workflow_plugin::set_tonemapping` — `src/render_workflow_plugin.rs:470` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_workflow_plugin::set_perspective_projection` — `src/render_workflow_plugin.rs:490` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_workflow_plugin::set_perspective_projection` — `src/render_workflow_plugin.rs:491` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_workflow_plugin::set_orthographic_projection` — `src/render_workflow_plugin.rs:519` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_workflow_plugin::set_orthographic_projection` — `src/render_workflow_plugin.rs:520` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `render_workflow_plugin::describe` — `src/render_workflow_plugin.rs:544` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_workflow_plugin::describe` — `src/render_workflow_plugin.rs:545` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
 - [ ] `render_workflow_plugin::emit_spawn_code_tool` — `src/render_workflow_plugin.rs:564` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `render_workflow_plugin::emit_spawn_code_tool` — `src/render_workflow_plugin.rs:565` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
 - [ ] `scene::WorldInstanceReady::serialize` — `src/scene.rs:37` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `scene::WorldInstanceReady::serialize` — `src/scene.rs:38` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `scene::WorldInstanceReady::serialize` — `src/scene.rs:40` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -516,13 +457,9 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `scene_plugin::parse_id` — `src/scene_plugin.rs:146` — `ERROR-SITE-MAP-ERR` — source `id.parse(…)`
 - [ ] `scene_plugin::new_scene` — `src/scene_plugin.rs:289` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
 - [ ] `scene_plugin::add_entity` — `src/scene_plugin.rs:308` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `scene_plugin::add_entity` — `src/scene_plugin.rs:309` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `scene_plugin::add_resource` — `src/scene_plugin.rs:332` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `scene_plugin::add_resource` — `src/scene_plugin.rs:333` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
 - [ ] `scene_plugin::emit_ron` — `src/scene_plugin.rs:352` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `scene_plugin::emit_ron` — `src/scene_plugin.rs:353` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
 - [ ] `scene_plugin::emit_spawn_code_tool` — `src/scene_plugin.rs:372` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_items(…)`
-- [ ] `scene_plugin::emit_spawn_code_tool` — `src/scene_plugin.rs:373` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
 - [ ] `sprite::Anchor::serialize` — `src/sprite.rs:30` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `sprite::Anchor::serialize` — `src/sprite.rs:31` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `sprite::Anchor::serialize` — `src/sprite.rs:32` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -530,8 +467,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:51` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:52` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:54` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:58` — `ERROR-SITE-QUESTION-MARK` — source `x.ok_or_else(…)`
-- [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:59` — `ERROR-SITE-QUESTION-MARK` — source `y.ok_or_else(…)`
 - [ ] `sprite::Sprite::serialize` — `src/sprite.rs:174` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `sprite::Sprite::serialize` — `src/sprite.rs:175` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `sprite::Sprite::serialize` — `src/sprite.rs:176` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -549,7 +484,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:347` — `ERROR-SITE-QUESTION-MARK` — source `map.next_key(…)`
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:349` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:351` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:354` — `ERROR-SITE-QUESTION-MARK` — source `variant.ok_or_else(…)`
 - [ ] `sprite::SpriteImageMode::serialize` — `src/sprite.rs:452` — `ERROR-SITE-QUESTION-MARK` — source `s.serialize_map(…)`
 - [ ] `sprite::SpriteImageMode::serialize` — `src/sprite.rs:453` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `sprite::SpriteImageMode::serialize` — `src/sprite.rs:457` — `ERROR-SITE-QUESTION-MARK` — source `s.serialize_map(…)`
@@ -569,11 +503,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:503` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:504` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:506` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:510` — `ERROR-SITE-QUESTION-MARK` — source `variant.ok_or_else(…)`
-- [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:514` — `ERROR-SITE-QUESTION-MARK` — source `mode.ok_or_else(…)`
-- [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:520` — `ERROR-SITE-QUESTION-MARK` — source `tile_x.ok_or_else(…)`
-- [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:521` — `ERROR-SITE-QUESTION-MARK` — source `tile_y.ok_or_else(…)`
-- [ ] `sprite::V::deserialize::visit_map` — `src/sprite.rs:522` — `ERROR-SITE-QUESTION-MARK` — source `stretch_value.ok_or_else(…)`
 - [ ] `sprite::SliceScaleMode::serialize` — `src/sprite.rs:629` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `sprite::SliceScaleMode::serialize` — `src/sprite.rs:630` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `sprite::SliceScaleMode::serialize` — `src/sprite.rs:631` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -700,15 +629,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `window::V::deserialize::visit_map` — `src/window.rs:1309` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `window::V::deserialize::visit_map` — `src/window.rs:1311` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `window::V::deserialize::visit_map` — `src/window.rs:1314` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-
-#### `opaque`
-
-- [ ] `gizmos::GizmoLineStyle::deserialize` — `src/gizmos.rs:54` — `ERROR-SITE-OK-OR` — source `….as_f64(…)`
-- [ ] `gizmos::GizmoLineStyle::deserialize` — `src/gizmos.rs:54` — `ERROR-SITE-QUESTION-MARK` — source `….as_f64(…).ok_or_else(…)`
-- [ ] `gizmos::GizmoLineStyle::deserialize` — `src/gizmos.rs:58` — `ERROR-SITE-OK-OR` — source `….as_f64(…)`
-- [ ] `gizmos::GizmoLineStyle::deserialize` — `src/gizmos.rs:58` — `ERROR-SITE-QUESTION-MARK` — source `….as_f64(…).ok_or_else(…)`
-- [ ] `gizmos::GizmoLineJoint::deserialize` — `src/gizmos.rs:160` — `ERROR-SITE-OK-OR` — source `….as_u64(…)`
-- [ ] `gizmos::GizmoLineJoint::deserialize` — `src/gizmos.rs:160` — `ERROR-SITE-QUESTION-MARK` — source `….as_u64(…).ok_or_else(…)`
 
 #### `unknown-return`
 
@@ -940,14 +860,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `camera::InheritedVisibility::deserialize` — `src/camera.rs:569` — `ERROR-SITE-QUESTION-MARK` — source `bool::deserialize(…)`
 - [ ] `camera::ViewVisibility::deserialize` — `src/camera.rs:639` — `ERROR-SITE-QUESTION-MARK` — source `bool::deserialize(…)`
 
-#### `elicitation`
-
-- [ ] `app_plugin::BevyAppPlugin::invoke_tool` — `src/app_plugin.rs:690` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowPlugin::invoke_tool` — `src/render_atmosphere_workflow_plugin.rs:545` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowPlugin::invoke_tool` — `src/render_mesh_workflow_plugin.rs:490` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `render_workflow_plugin::BevyRenderWorkflowPlugin::invoke_tool` — `src/render_workflow_plugin.rs:604` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `scene_plugin::BevyScenePlugin::invoke_tool` — `src/scene_plugin.rs:412` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-
 #### `i32`
 
 - [ ] `ui::ZIndex::deserialize` — `src/ui.rs:1583` — `ERROR-SITE-QUESTION-MARK` — source `i32::deserialize(…)`
@@ -1028,27 +940,14 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `date_time::DateTime::from_str` — `src/date_time.rs:530` — `ERROR-SITE-MAP-ERR` — source `s.parse(…).map(…)`
 - [ ] `date_time_registry::parse_uuid` — `src/date_time_registry.rs:55` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
 - [ ] `date_time_registry::parse_utc` — `src/date_time_registry.rs:60` — `ERROR-SITE-MAP-ERR` — source `s.parse(…).or_else(…)`
-- [ ] `date_time_registry::chrono_utc_get` — `src/date_time_registry.rs:151` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `date_time_registry::chrono_utc_add_assign` — `src/date_time_registry.rs:171` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `date_time_registry::chrono_utc_sub_assign` — `src/date_time_registry.rs:192` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `fixed_offset::FixedOffset::from_str` — `src/fixed_offset.rs:35` — `ERROR-SITE-MAP-ERR` — source `s.parse(…).map(…)`
 - [ ] `naive_date::NaiveDate::week` — `src/naive_date.rs:225` — `ERROR-SITE-QUESTION-MARK` — source `start.parse(…).ok(…)`
 - [ ] `naive_date::NaiveDate::from_isoywd_opt` — `src/naive_date.rs:323` — `ERROR-SITE-QUESTION-MARK` — source `weekday.parse(…).ok(…)`
 - [ ] `naive_date::NaiveDate::from_weekday_of_month_opt` — `src/naive_date.rs:330` — `ERROR-SITE-QUESTION-MARK` — source `weekday.parse(…).ok(…)`
 - [ ] `naive_date_iter::parse_uuid` — `src/naive_date_iter.rs:81` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `naive_date_iter::chrono_date_iter_next` — `src/naive_date_iter.rs:198` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `naive_date_registry::parse_uuid` — `src/naive_date_registry.rs:55` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `naive_date_registry::chrono_date_get` — `src/naive_date_registry.rs:149` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `naive_date_registry::chrono_date_add_assign` — `src/naive_date_registry.rs:169` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `naive_date_registry::chrono_date_sub_assign` — `src/naive_date_registry.rs:190` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `naive_date_time_registry::parse_uuid` — `src/naive_date_time_registry.rs:55` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `naive_date_time_registry::chrono_dt_get` — `src/naive_date_time_registry.rs:155` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `naive_date_time_registry::chrono_dt_add_assign` — `src/naive_date_time_registry.rs:175` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `naive_date_time_registry::chrono_dt_sub_assign` — `src/naive_date_time_registry.rs:196` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `naive_time_registry::parse_uuid` — `src/naive_time_registry.rs:55` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `naive_time_registry::chrono_time_get` — `src/naive_time_registry.rs:149` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `naive_time_registry::chrono_time_add_assign` — `src/naive_time_registry.rs:169` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
-- [ ] `naive_time_registry::chrono_time_sub_assign` — `src/naive_time_registry.rs:190` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `parsed::Parsed::set_year` — `src/parsed.rs:65` — `ERROR-SITE-MAP-ERR` — source `p.set_year(…).map(…)`
 - [ ] `parsed::Parsed::set_year_div_100` — `src/parsed.rs:74` — `ERROR-SITE-MAP-ERR` — source `p.set_year_div_100(…).map(…)`
 - [ ] `parsed::Parsed::set_year_mod_100` — `src/parsed.rs:83` — `ERROR-SITE-MAP-ERR` — source `p.set_year_mod_100(…).map(…)`
@@ -1078,7 +977,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `parsed::Parsed::to_datetime` — `src/parsed.rs:424` — `ERROR-SITE-MAP-ERR` — source `self.0.to_datetime(…).map(…)`
 - [ ] `parsed::Parsed::to_datetime_with_timezone` — `src/parsed.rs:437` — `ERROR-SITE-MAP-ERR` — source `self.0.to_datetime_with_timezone(…).map(…)`
 - [ ] `strftime_registry::parse_uuid` — `src/strftime_registry.rs:57` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `strftime_registry::chrono_strftime_next` — `src/strftime_registry.rs:124` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `workflow::UnvalidatedDateStr::parse` — `src/workflow.rs:102` — `ERROR-SITE-MAP-ERR` — source `self.src.parse(…).map(…)`
 - [ ] `workflow::parse_rfc3339` — `src/workflow.rs:175` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
 - [ ] `workflow::ChronoWorkflowPlugin::assert_future` — `src/workflow.rs:242` — `ERROR-SITE-MAP-ERR` — source `parsed.assert_future(…)`
@@ -1113,18 +1011,8 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `naive_date_time_registry::parse_dt` — `src/naive_date_time_registry.rs:60` — `ERROR-SITE-MAP-ERR` — source `chrono::NaiveDateTime::parse_from_str(…).or_else(…).or_else(…).or_else(……`
 - [ ] `naive_time::NaiveTime::from_str` — `src/naive_time.rs:178` — `ERROR-SITE-MAP-ERR` — source `chrono::NaiveTime::parse_from_str(…).or_else(…).map(…)`
 - [ ] `naive_time_registry::parse_time` — `src/naive_time_registry.rs:60` — `ERROR-SITE-MAP-ERR` — source `chrono::NaiveTime::parse_from_str(…).or_else(…)`
-- [ ] `parsed::Parsed::to_datetime_with_timezone` — `src/parsed.rs:435` — `ERROR-SITE-QUESTION-MARK` — source `chrono::FixedOffset::east_opt(…).ok_or_else(…)`
 - [ ] `strftime_items::StrftimeItems::parse` — `src/strftime_items.rs:76` — `ERROR-SITE-MAP-ERR` — source `chrono::format::StrftimeItems::new(…).parse(…)`
 - [ ] `strftime_items::StrftimeItems::parse_to_owned` — `src/strftime_items.rs:89` — `ERROR-SITE-MAP-ERR` — source `chrono::format::StrftimeItems::new(…).parse_to_owned(…)`
-
-#### `elicitation`
-
-- [ ] `date_time_registry::DateTimeRegistryPlugin::call_tool` — `src/date_time_registry.rs:267` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `naive_date_iter::NaiveDateIterPlugin::call_tool` — `src/naive_date_iter.rs:274` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `naive_date_registry::NaiveDateRegistryPlugin::call_tool` — `src/naive_date_registry.rs:265` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `naive_date_time_registry::NaiveDateTimeRegistryPlugin::call_tool` — `src/naive_date_time_registry.rs:272` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `naive_time_registry::NaiveTimeRegistryPlugin::call_tool` — `src/naive_time_registry.rs:265` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `strftime_registry::StrftimeItemsPlugin::call_tool` — `src/strftime_registry.rs:199` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
 
 #### `i64`
 
@@ -1155,7 +1043,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `arg::ArgVisitor::deserialize::visit_map` — `src/arg.rs:39` — `ERROR-SITE-QUESTION-MARK` — source `map.next_key(…)`
 - [ ] `arg::ArgVisitor::deserialize::visit_map` — `src/arg.rs:41` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `arg::ArgVisitor::deserialize::visit_map` — `src/arg.rs:43` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `arg::ArgVisitor::deserialize::visit_map` — `src/arg.rs:46` — `ERROR-SITE-QUESTION-MARK` — source `id.ok_or_else(…)`
 - [ ] `arg_group::ArgGroup::serialize` — `src/arg_group.rs:13` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `arg_group::ArgGroup::serialize` — `src/arg_group.rs:14` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `arg_group::ArgGroup::serialize` — `src/arg_group.rs:15` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -1163,7 +1050,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `arg_group::ArgGroupVisitor::deserialize::visit_map` — `src/arg_group.rs:33` — `ERROR-SITE-QUESTION-MARK` — source `map.next_key(…)`
 - [ ] `arg_group::ArgGroupVisitor::deserialize::visit_map` — `src/arg_group.rs:35` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `arg_group::ArgGroupVisitor::deserialize::visit_map` — `src/arg_group.rs:37` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `arg_group::ArgGroupVisitor::deserialize::visit_map` — `src/arg_group.rs:40` — `ERROR-SITE-QUESTION-MARK` — source `id.ok_or_else(…)`
 - [ ] `command::Command::serialize` — `src/command.rs:24` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `command::Command::serialize` — `src/command.rs:25` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `command::Command::serialize` — `src/command.rs:27` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -1171,7 +1057,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `command::CommandVisitor::deserialize::visit_map` — `src/command.rs:47` — `ERROR-SITE-QUESTION-MARK` — source `map.next_key(…)`
 - [ ] `command::CommandVisitor::deserialize::visit_map` — `src/command.rs:49` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `command::CommandVisitor::deserialize::visit_map` — `src/command.rs:51` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `command::CommandVisitor::deserialize::visit_map` — `src/command.rs:54` — `ERROR-SITE-QUESTION-MARK` — source `name.ok_or_else(…)`
 - [ ] `possible_value::PossibleValue::serialize` — `src/possible_value.rs:20` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `possible_value::PossibleValue::serialize` — `src/possible_value.rs:21` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `possible_value::PossibleValue::serialize` — `src/possible_value.rs:23` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -1179,7 +1064,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `possible_value::PossibleValueVisitor::deserialize::visit_map` — `src/possible_value.rs:43` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `possible_value::PossibleValueVisitor::deserialize::visit_map` — `src/possible_value.rs:44` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `possible_value::PossibleValueVisitor::deserialize::visit_map` — `src/possible_value.rs:46` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `possible_value::PossibleValueVisitor::deserialize::visit_map` — `src/possible_value.rs:50` — `ERROR-SITE-QUESTION-MARK` — source `name.ok_or_else(…)`
 - [ ] `value_range::ValueRange::serialize` — `src/value_range.rs:12` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `value_range::ValueRange::serialize` — `src/value_range.rs:13` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `value_range::ValueRange::serialize` — `src/value_range.rs:14` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -1187,8 +1071,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `value_range::ValueRangeVisitor::deserialize::visit_map` — `src/value_range.rs:33` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `value_range::ValueRangeVisitor::deserialize::visit_map` — `src/value_range.rs:34` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
 - [ ] `value_range::ValueRangeVisitor::deserialize::visit_map` — `src/value_range.rs:36` — `ERROR-SITE-QUESTION-MARK` — source `map.next_value(…)`
-- [ ] `value_range::ValueRangeVisitor::deserialize::visit_map` — `src/value_range.rs:40` — `ERROR-SITE-QUESTION-MARK` — source `min.ok_or_else(…)`
-- [ ] `value_range::ValueRangeVisitor::deserialize::visit_map` — `src/value_range.rs:41` — `ERROR-SITE-QUESTION-MARK` — source `max.ok_or_else(…)`
 
 #### `unknown-return`
 
@@ -1274,17 +1156,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 - [ ] `collect::cargo::run_cargo_rustdoc` — `src/collect/cargo.rs:86` — `ERROR-SITE-QUESTION-MARK` — source `cmd.status(…)`
 - [ ] `collect::dep::run_dep_cargo_rustdoc` — `src/collect/dep.rs:177` — `ERROR-SITE-QUESTION-MARK` — source `cmd.status(…)`
-- [ ] `collect::dep::resolve_resolved_dependency_package` — `src/collect/dep.rs:214` — `ERROR-SITE-QUESTION-MARK` — source `meta.packages.iter(…).find(…).ok_or_else(…)`
 - [ ] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:288` — `ERROR-SITE-QUESTION-MARK` — source `update_cmd.status(…)`
-- [ ] `collect::dep::resolve_probe_package_spec` — `src/collect/dep.rs:370` — `ERROR-SITE-QUESTION-MARK` — source `meta.packages.iter(…).find(…).ok_or_else(…)`
-- [ ] `collect::dep::collect_member_dep_build_config` — `src/collect/dep.rs:406` — `ERROR-SITE-QUESTION-MARK` — source `meta.packages.iter(…).find(…).ok_or_else(…)`
-- [ ] `collect::dep::collect_member_dep_build_config` — `src/collect/dep.rs:417` — `ERROR-SITE-QUESTION-MARK` — source `member_pkg.dependencies.iter(…).find(…).ok_or_else(…)`
-- [ ] `collect::dep::collect_dep_serde_features` — `src/collect/dep.rs:479` — `ERROR-SITE-QUESTION-MARK` — source `meta.packages.iter(…).find(…).ok_or_else(…)`
-- [ ] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:612` — `ERROR-SITE-QUESTION-MARK` — source `meta.packages.iter(…).find(…).ok_or_else(…)`
-- [ ] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:621` — `ERROR-SITE-QUESTION-MARK` — source `meta.resolve.as_ref(…).ok_or_else(…)`
-- [ ] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:626` — `ERROR-SITE-QUESTION-MARK` — source `resolve.nodes.iter(…).find(…).ok_or_else(…)`
-- [ ] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:635` — `ERROR-SITE-QUESTION-MARK` — source `member_pkg.dependencies.iter(…).find(…).ok_or_else(…)`
-- [ ] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:645` — `ERROR-SITE-QUESTION-MARK` — source `member_node.deps.iter(…).find(…).map(…).or_else(…).ok_or_else(…)`
 - [ ] `collect::inventory::collect_public_module_paths` — `src/collect/inventory.rs:379` — `ERROR-SITE-QUESTION-MARK` — source `krate.index.get(…)`
 - [ ] `collect::proof_harness::extract_turbofish_arg` — `src/collect/proof_harness.rs:53` — `ERROR-SITE-QUESTION-MARK` — source `line.find(…)`
 - [ ] `collect::proof_harness::extract_kani_contains` — `src/collect/proof_harness.rs:65` — `ERROR-SITE-QUESTION-MARK` — source `line.find(…)`
@@ -1296,10 +1168,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `digest::shadow_compare::find_mirror_match` — `src/digest/shadow_compare.rs:101` — `ERROR-SITE-QUESTION-MARK` — source `shadow_by_name.get(…)`
 - [ ] `digest::shadow_compare::count_bare_name_kind_mismatches` — `src/digest/shadow_compare.rs:116` — `ERROR-SITE-QUESTION-MARK` — source `shadow_kinds.get(…)`
 - [ ] `gaps::impl::classify_impl_gap` — `src/gaps/impl.rs:398` — `ERROR-SITE-QUESTION-MARK` — source `assessment.primary_gap_kind.clone(…)`
-- [ ] `pipeline::fingerprint::resolve_build_inputs` — `src/pipeline/fingerprint.rs:235` — `ERROR-SITE-QUESTION-MARK` — source `reference_member.ok_or_else(…)`
-- [ ] `pipeline::fingerprint::resolve_workspace_package_identity` — `src/pipeline/fingerprint.rs:324` — `ERROR-SITE-QUESTION-MARK` — source `meta.packages.iter(…).find(…).ok_or_else(…)`
 - [ ] `pipeline::snapshot::write_fingerprint_snapshot` — `src/pipeline/snapshot.rs:105` — `ERROR-SITE-QUESTION-MARK` — source `snapshots.ensure_dirs(…)`
-- [ ] `pipeline::snapshot::write_fingerprint_snapshot` — `src/pipeline/snapshot.rs:114` — `ERROR-SITE-QUESTION-MARK` — source `artifact.fingerprint.ok_or_else(…)`
 - [ ] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:40` — `ERROR-SITE-QUESTION-MARK` — source `cache.ensure_dirs(…)`
 - [ ] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:42` — `ERROR-SITE-QUESTION-MARK` — source `snapshots.ensure_dirs(…)`
 - [ ] `pipeline::stages::orchestration::stage_build` — `src/pipeline/stages/orchestration.rs:91` — `ERROR-SITE-QUESTION-MARK` — source `ctx.persist_manifest(…)`
@@ -1322,9 +1191,9 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `quality::error_chain::scan::preserved_map_err_conversion` — `src/quality/error_chain/scan.rs:409` — `ERROR-SITE-QUESTION-MARK` — source `call.args.first(…)`
 - [ ] `quality::error_chain::scan::extract_from_source_type` — `src/quality/error_chain/scan.rs:423` — `ERROR-SITE-QUESTION-MARK` — source `trait_path.segments.last(…)`
 - [ ] `quality::error_chain::scan::extract_from_source_type` — `src/quality/error_chain/scan.rs:430` — `ERROR-SITE-QUESTION-MARK` — source `args.args.first(…)`
-- [ ] `quality::error_sites::partition::extract_path_root` — `src/quality/error_sites/partition.rs:196` — `ERROR-SITE-QUESTION-MARK` — source `source.split(…).next(…)`
-- [ ] `quality::error_sites::partition::extract_path_root` — `src/quality/error_sites/partition.rs:197` — `ERROR-SITE-QUESTION-MARK` — source `before_paren.split(…).next(…)`
-- [ ] `quality::error_sites::partition::extract_path_root` — `src/quality/error_sites/partition.rs:198` — `ERROR-SITE-QUESTION-MARK` — source `path_prefix.find(…)`
+- [ ] `quality::error_sites::partition::extract_path_root` — `src/quality/error_sites/partition.rs:240` — `ERROR-SITE-QUESTION-MARK` — source `source.split(…).next(…)`
+- [ ] `quality::error_sites::partition::extract_path_root` — `src/quality/error_sites/partition.rs:241` — `ERROR-SITE-QUESTION-MARK` — source `before_paren.split(…).next(…)`
+- [ ] `quality::error_sites::partition::extract_path_root` — `src/quality/error_sites/partition.rs:242` — `ERROR-SITE-QUESTION-MARK` — source `path_prefix.find(…)`
 - [ ] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:25` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
 - [ ] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:37` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
 - [ ] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:49` — `ERROR-SITE-QUESTION-MARK` — source `writer.flush(…)`
@@ -1334,6 +1203,13 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:394` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
 - [ ] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:410` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
 - [ ] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:426` — `ERROR-SITE-QUESTION-MARK` — source `writer.flush(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:26` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:41` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:56` — `ERROR-SITE-QUESTION-MARK` — source `writer.flush(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:72` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:85` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:98` — `ERROR-SITE-QUESTION-MARK` — source `writer.flush(…)`
+- [ ] `quality::internal_error_chain::type_graph::extract_source_return_type` — `src/quality/internal_error_chain/type_graph.rs:401` — `ERROR-SITE-QUESTION-MARK` — source `method.block.stmts.first(…)`
 - [ ] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:20` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
 - [ ] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:24` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
 - [ ] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:35` — `ERROR-SITE-QUESTION-MARK` — source `writer.flush(…)`
@@ -1341,9 +1217,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:20` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
 - [ ] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:33` — `ERROR-SITE-QUESTION-MARK` — source `writer.write_record(…)`
 - [ ] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:45` — `ERROR-SITE-QUESTION-MARK` — source `writer.flush(…)`
-- [ ] `quality::targets::list_scan_targets` — `src/quality/targets.rs:51` — `ERROR-SITE-QUESTION-MARK` — source `meta.packages.iter(…).find(…).ok_or_else(…)`
-- [ ] `quality::targets::list_scan_targets` — `src/quality/targets.rs:64` — `ERROR-SITE-QUESTION-MARK` — source `pkg.manifest_path.parent(…).ok_or_else(…)`
-- [ ] `quality::targets::scan_target_for_package` — `src/quality/targets.rs:106` — `ERROR-SITE-QUESTION-MARK` — source `meta.packages.iter(…).find(…).ok_or_else(…)`
 - [ ] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:66` — `ERROR-SITE-QUESTION-MARK` — source `wtr.write_record(…)`
 - [ ] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:132` — `ERROR-SITE-QUESTION-MARK` — source `wtr.write_record(…)`
 - [ ] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:174` — `ERROR-SITE-QUESTION-MARK` — source `wtr.flush(…)`
@@ -1393,16 +1266,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `pipeline::fingerprint::workspace_metadata` — `src/pipeline/fingerprint.rs:380` — `ERROR-SITE-QUESTION-MARK` — source `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)`
 - [ ] `quality::targets::workspace_metadata` — `src/quality/targets.rs:95` — `ERROR-SITE-QUESTION-MARK` — source `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)`
 
-#### `crate`
-
-- [ ] `pipeline::fingerprint::resolve_dependency_identity` — `src/pipeline/fingerprint.rs:341` — `ERROR-SITE-QUESTION-MARK` — source `crate::collect::find_dep_manifest(…)`
-- [ ] `pipeline::stages::context::PipelineContext::new` — `src/pipeline/stages/context.rs:46` — `ERROR-SITE-QUESTION-MARK` — source `crate::pipeline::artifacts::read_manifest(…)`
-- [ ] `pipeline::stages::inventory_stage::inventory_from_build` — `src/pipeline/stages/inventory_stage.rs:57` — `ERROR-SITE-QUESTION-MARK` — source `crate::collect::parse_rustdoc_json(…)`
-- [ ] `pipeline::stages::inventory_stage::inventory_from_build` — `src/pipeline/stages/inventory_stage.rs:81` — `ERROR-SITE-QUESTION-MARK` — source `crate::digest::write_inventory_digest(…)`
-- [ ] `pipeline::stages::inventory_stage::ensure_inventory_digest` — `src/pipeline/stages/inventory_stage.rs:100` — `ERROR-SITE-QUESTION-MARK` — source `crate::digest::write_inventory_digest(…)`
-- [ ] `pipeline::stages::inventory_stage::finalize_cache_digests` — `src/pipeline/stages/inventory_stage.rs:110` — `ERROR-SITE-QUESTION-MARK` — source `crate::digest::finalize_cache_digests(…)`
-- [ ] `pipeline::stages::summarize::stage_summarize` — `src/pipeline/stages/summarize.rs:46` — `ERROR-SITE-QUESTION-MARK` — source `crate::digest::load_or_build_shadow_core_support_digest(…)`
-
 #### `csv`
 
 - [ ] `quality::antipatterns::report::write_antipatterns_csv` — `src/quality/antipatterns/report.rs:24` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
@@ -1412,6 +1275,8 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:24` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
 - [ ] `quality::error_sites::report::write_error_sites_partitioned_csv` — `src/quality/error_sites/report.rs:203` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
 - [ ] `quality::error_sites::report::write_foreign_error_types_csv` — `src/quality/error_sites/report.rs:393` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:25` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:71` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
 - [ ] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:19` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
 - [ ] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:19` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
 - [ ] `report::csv::write_impl_coverage_csv` — `src/report/csv.rs:64` — `ERROR-SITE-QUESTION-MARK` — source `csv::Writer::from_path(…)`
@@ -1465,6 +1330,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
 - [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
 - [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
+- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
 - [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
 - [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
 - [ ] `skip_list::load_skip_map` — `src/skip_list.rs:45` — `ERROR-SITE-MATCH-ERR` — source `serde_json::from_slice(…)`
@@ -1667,6 +1533,37 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:438` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
 - [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:448` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
 - [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:451` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
+- [ ] `quality::internal_error_chain::compliance::scan_compliance_rust_file` — `src/quality/internal_error_chain/compliance.rs:92` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_type_graph_csv` — `src/quality/internal_error_chain/report.rs:22` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_compliance_csv` — `src/quality/internal_error_chain/report.rs:68` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:110` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:117` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:118` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:123` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:127` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:137` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:139` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:143` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_checklist` — `src/quality/internal_error_chain/report.rs:148` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
+- [ ] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:163` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:166` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_type_graph_section` — `src/quality/internal_error_chain/report.rs:176` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:194` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:198` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_compliance_section` — `src/quality/internal_error_chain/report.rs:207` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:219` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:223` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:224` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:229` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:230` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:243` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:247` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:249` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:262` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
+- [ ] `quality::internal_error_chain::report::write_internal_error_chain_summary` — `src/quality/internal_error_chain/report.rs:264` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
+- [ ] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:95` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
+- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:501` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
+- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:507` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
 - [ ] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:16` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
 - [ ] `quality::panics::report::write_panics_checklist` — `src/quality/panics/report.rs:44` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
 - [ ] `quality::panics::report::write_panics_checklist` — `src/quality/panics/report.rs:49` — `ERROR-SITE-QUESTION-MARK` — source `writeln!(…)`
@@ -1732,12 +1629,19 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `summary::write_summary_md` — `src/summary.rs:68` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
 - [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:18` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
 
+#### `super`
+
+- [ ] `quality::internal_error_chain::type_graph::scan_crate_internal_error_chain` — `src/quality/internal_error_chain/type_graph.rs:85` — `ERROR-SITE-QUESTION-MARK` — source `super::compliance::scan_crate_internal_error_compliance(…)`
+
 #### `syn`
 
 - [ ] `quality::antipatterns::scan::scan_rust_source` — `src/quality/antipatterns/scan.rs:72` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
 - [ ] `quality::derives::scan::scan_rust_source` — `src/quality/derives/scan.rs:75` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
 - [ ] `quality::error_chain::scan::scan_rust_source` — `src/quality/error_chain/scan.rs:73` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
 - [ ] `quality::error_sites::scan::scan_rust_source` — `src/quality/error_sites/scan.rs:75` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
+- [ ] `quality::internal_error_chain::compliance::scan_compliance_rust_source` — `src/quality/internal_error_chain/compliance.rs:72` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
+- [ ] `quality::internal_error_chain::type_graph::scan_error_rust_source` — `src/quality/internal_error_chain/type_graph.rs:67` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
+- [ ] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:96` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
 - [ ] `quality::panics::scan::scan_rust_source` — `src/quality/panics/scan.rs:69` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
 - [ ] `quality::scan::scan_rust_source` — `src/quality/scan.rs:79` — `ERROR-SITE-QUESTION-MARK` — source `syn::parse_file(…)`
 
@@ -1764,38 +1668,11 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `runtime::context_destroy` — `src/runtime.rs:181` — `ERROR-SITE-MAP-ERR` — source `ctx.sessions.lock(…)`
 - [ ] `runtime::context_list` — `src/runtime.rs:216` — `ERROR-SITE-MAP-ERR` — source `ctx.sessions.lock(…)`
 - [ ] `runtime::context_run_frame` — `src/runtime.rs:257` — `ERROR-SITE-MAP-ERR` — source `ctx.sessions.lock(…)`
-- [ ] `runtime::context_run_frame` — `src/runtime.rs:261` — `ERROR-SITE-QUESTION-MARK` — source `sessions.get(…).cloned(…).ok_or_else(…)`
 - [ ] `runtime::context_apply_style` — `src/runtime.rs:339` — `ERROR-SITE-MAP-ERR` — source `ctx.sessions.lock(…)`
-- [ ] `runtime::context_apply_style` — `src/runtime.rs:343` — `ERROR-SITE-QUESTION-MARK` — source `sessions.get(…).cloned(…).ok_or_else(…)`
 - [ ] `runtime::parse_uuid` — `src/runtime.rs:1112` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
 - [ ] `winit_plugin::parse_id` — `src/winit_plugin.rs:198` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `winit_plugin::set_size` — `src/winit_plugin.rs:688` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-
-#### `opaque`
-
-- [ ] `winit_plugin::set_title` — `src/winit_plugin.rs:664` — `ERROR-SITE-OK-OR` — source `….get_mut(…)`
-- [ ] `winit_plugin::set_title` — `src/winit_plugin.rs:664` — `ERROR-SITE-QUESTION-MARK` — source `….get_mut(…).ok_or_else(…)`
-- [ ] `winit_plugin::set_renderer` — `src/winit_plugin.rs:708` — `ERROR-SITE-OK-OR` — source `….get_mut(…)`
-- [ ] `winit_plugin::set_renderer` — `src/winit_plugin.rs:708` — `ERROR-SITE-QUESTION-MARK` — source `….get_mut(…).ok_or_else(…)`
-- [ ] `winit_plugin::set_theme` — `src/winit_plugin.rs:731` — `ERROR-SITE-OK-OR` — source `….get_mut(…)`
-- [ ] `winit_plugin::set_theme` — `src/winit_plugin.rs:731` — `ERROR-SITE-QUESTION-MARK` — source `….get_mut(…).ok_or_else(…)`
-- [ ] `winit_plugin::set_vsync` — `src/winit_plugin.rs:755` — `ERROR-SITE-OK-OR` — source `….get_mut(…)`
-- [ ] `winit_plugin::set_vsync` — `src/winit_plugin.rs:755` — `ERROR-SITE-QUESTION-MARK` — source `….get_mut(…).ok_or_else(…)`
-- [ ] `winit_plugin::set_decorations` — `src/winit_plugin.rs:779` — `ERROR-SITE-OK-OR` — source `….get_mut(…)`
-- [ ] `winit_plugin::set_decorations` — `src/winit_plugin.rs:779` — `ERROR-SITE-QUESTION-MARK` — source `….get_mut(…).ok_or_else(…)`
-- [ ] `winit_plugin::set_resizable` — `src/winit_plugin.rs:802` — `ERROR-SITE-OK-OR` — source `….get_mut(…)`
-- [ ] `winit_plugin::set_resizable` — `src/winit_plugin.rs:802` — `ERROR-SITE-QUESTION-MARK` — source `….get_mut(…).ok_or_else(…)`
-- [ ] `winit_plugin::describe` — `src/winit_plugin.rs:825` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `winit_plugin::describe` — `src/winit_plugin.rs:825` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `winit_plugin::emit` — `src/winit_plugin.rs:843` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `winit_plugin::emit` — `src/winit_plugin.rs:843` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 
 ### ERROR-ORIGIN-OTHER
-
-#### `elicitation`
-
-- [ ] `winit_plugin::EguiWinitPlugin::invoke_tool` — `src/winit_plugin.rs:896` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `winit_plugin::EguiWinitPlugin::call_tool` — `src/winit_plugin.rs:942` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
 
 #### `serde_json`
 
@@ -1984,63 +1861,39 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 #### `method-call`
 
 - [ ] `axum_ssr::parse_id` — `src/axum_ssr.rs:253` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `axum_ssr::add_route` — `src/axum_ssr.rs:621` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-- [ ] `axum_ssr::add_response_header` — `src/axum_ssr.rs:647` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-- [ ] `axum_ssr::set_server_fn_route` — `src/axum_ssr.rs:672` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-- [ ] `axum_ssr::set_static_handler` — `src/axum_ssr.rs:695` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-- [ ] `axum_ssr::set_pkg_dir` — `src/axum_ssr.rs:717` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-- [ ] `axum_ssr::describe_config` — `src/axum_ssr.rs:738` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
-- [ ] `axum_ssr::emit_config_tool` — `src/axum_ssr.rs:761` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
-- [ ] `axum_ssr::set_pkg_name` — `src/axum_ssr.rs:783` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-- [ ] `axum_ssr::set_app_title` — `src/axum_ssr.rs:805` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-- [ ] `axum_ssr::set_client_mode` — `src/axum_ssr.rs:829` — `ERROR-SITE-QUESTION-MARK` — source `items.get_mut(…).ok_or_else(…)`
-- [ ] `axum_ssr::emit_client_tool` — `src/axum_ssr.rs:853` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
-- [ ] `axum_ssr::emit_index_html_tool` — `src/axum_ssr.rs:875` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
-- [ ] `axum_ssr::emit_client_cargo_toml_tool` — `src/axum_ssr.rs:898` — `ERROR-SITE-QUESTION-MARK` — source `items.get(…).ok_or_else(…)`
 - [ ] `bridge::from_config_impl` — `src/bridge.rs:282` — `ERROR-SITE-MAP-ERR` — source `p.config_id.parse(…)`
 - [ ] `code::component_new` — `src/code.rs:640` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
 - [ ] `code::component_add_prop` — `src/code.rs:653` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::component_add_prop` — `src/code.rs:655` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
-- [ ] `code::component_add_prop` — `src/code.rs:659` — `ERROR-SITE-QUESTION-MARK` — source `comps.get_mut(…).ok_or_else(…)`
 - [ ] `code::component_set_body` — `src/code.rs:678` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::component_set_body` — `src/code.rs:680` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
-- [ ] `code::component_set_body` — `src/code.rs:684` — `ERROR-SITE-QUESTION-MARK` — source `comps.get_mut(…).ok_or_else(…)`
 - [ ] `code::component_set_island` — `src/code.rs:697` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::component_set_island` — `src/code.rs:699` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
-- [ ] `code::component_set_island` — `src/code.rs:703` — `ERROR-SITE-QUESTION-MARK` — source `comps.get_mut(…).ok_or_else(…)`
 - [ ] `code::component_get` — `src/code.rs:716` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::component_get` — `src/code.rs:718` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
-- [ ] `code::component_get` — `src/code.rs:722` — `ERROR-SITE-QUESTION-MARK` — source `comps.get(…).ok_or_else(…)`
 - [ ] `code::component_delete` — `src/code.rs:734` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::component_delete` — `src/code.rs:736` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
 - [ ] `code::component_list` — `src/code.rs:747` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
 - [ ] `code::component_emit` — `src/code.rs:771` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::component_emit` — `src/code.rs:773` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
-- [ ] `code::component_emit` — `src/code.rs:777` — `ERROR-SITE-QUESTION-MARK` — source `comps.get(…).ok_or_else(…)`
 - [ ] `code::component_file_emit` — `src/code.rs:812` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::component_file_emit` — `src/code.rs:814` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
-- [ ] `code::component_file_emit` — `src/code.rs:818` — `ERROR-SITE-QUESTION-MARK` — source `comps.get(…).ok_or_else(…)`
 - [ ] `code::server_fn_new` — `src/code.rs:998` — `ERROR-SITE-MAP-ERR` — source `ctx.server_fns.lock(…)`
 - [ ] `code::server_fn_add_arg` — `src/code.rs:1011` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::server_fn_add_arg` — `src/code.rs:1013` — `ERROR-SITE-MAP-ERR` — source `ctx.server_fns.lock(…)`
-- [ ] `code::server_fn_add_arg` — `src/code.rs:1017` — `ERROR-SITE-QUESTION-MARK` — source `fns.get_mut(…).ok_or_else(…)`
 - [ ] `code::server_fn_get` — `src/code.rs:1030` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::server_fn_get` — `src/code.rs:1032` — `ERROR-SITE-MAP-ERR` — source `ctx.server_fns.lock(…)`
-- [ ] `code::server_fn_get` — `src/code.rs:1036` — `ERROR-SITE-QUESTION-MARK` — source `fns.get(…).ok_or_else(…)`
 - [ ] `code::server_fn_delete` — `src/code.rs:1054` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::server_fn_delete` — `src/code.rs:1056` — `ERROR-SITE-MAP-ERR` — source `ctx.server_fns.lock(…)`
 - [ ] `code::server_fn_list` — `src/code.rs:1067` — `ERROR-SITE-MAP-ERR` — source `ctx.server_fns.lock(…)`
 - [ ] `code::server_fn_emit` — `src/code.rs:1090` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::server_fn_emit` — `src/code.rs:1092` — `ERROR-SITE-MAP-ERR` — source `ctx.server_fns.lock(…)`
-- [ ] `code::server_fn_emit` — `src/code.rs:1096` — `ERROR-SITE-QUESTION-MARK` — source `fns.get(…).ok_or_else(…)`
 - [ ] `code::route_new` — `src/code.rs:1175` — `ERROR-SITE-MAP-ERR` — source `ctx.routes.lock(…)`
 - [ ] `code::route_add_nested` — `src/code.rs:1191` — `ERROR-SITE-MAP-ERR` — source `p.parent_id.parse(…)`
 - [ ] `code::route_add_nested` — `src/code.rs:1195` — `ERROR-SITE-MAP-ERR` — source `p.child_id.parse(…)`
 - [ ] `code::route_add_nested` — `src/code.rs:1199` — `ERROR-SITE-MAP-ERR` — source `ctx.routes.lock(…)`
-- [ ] `code::route_add_nested` — `src/code.rs:1206` — `ERROR-SITE-QUESTION-MARK` — source `routes.get_mut(…).ok_or_else(…)`
 - [ ] `code::route_get` — `src/code.rs:1218` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::route_get` — `src/code.rs:1220` — `ERROR-SITE-MAP-ERR` — source `ctx.routes.lock(…)`
-- [ ] `code::route_get` — `src/code.rs:1224` — `ERROR-SITE-QUESTION-MARK` — source `routes.get(…).ok_or_else(…)`
 - [ ] `code::route_delete` — `src/code.rs:1241` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::route_delete` — `src/code.rs:1243` — `ERROR-SITE-MAP-ERR` — source `ctx.routes.lock(…)`
 - [ ] `code::route_list` — `src/code.rs:1254` — `ERROR-SITE-MAP-ERR` — source `ctx.routes.lock(…)`
@@ -2048,39 +1901,30 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `code::router_emit` — `src/code.rs:1282` — `ERROR-SITE-MAP-ERR` — source `id_str.parse(…)`
 - [ ] `code::route_emit` — `src/code.rs:1302` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::route_emit` — `src/code.rs:1304` — `ERROR-SITE-MAP-ERR` — source `ctx.routes.lock(…)`
-- [ ] `code::route_emit` — `src/code.rs:1308` — `ERROR-SITE-QUESTION-MARK` — source `routes.get(…).ok_or_else(…)`
 - [ ] `code::app_new` — `src/code.rs:1404` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
 - [ ] `code::app_add_component` — `src/code.rs:1416` — `ERROR-SITE-MAP-ERR` — source `p.app_id.parse(…)`
 - [ ] `code::app_add_component` — `src/code.rs:1420` — `ERROR-SITE-MAP-ERR` — source `p.component_id.parse(…)`
 - [ ] `code::app_add_component` — `src/code.rs:1424` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
-- [ ] `code::app_add_component` — `src/code.rs:1428` — `ERROR-SITE-QUESTION-MARK` — source `apps.get_mut(…).ok_or_else(…)`
 - [ ] `code::app_add_route` — `src/code.rs:1440` — `ERROR-SITE-MAP-ERR` — source `p.app_id.parse(…)`
 - [ ] `code::app_add_route` — `src/code.rs:1444` — `ERROR-SITE-MAP-ERR` — source `p.route_id.parse(…)`
 - [ ] `code::app_add_route` — `src/code.rs:1448` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
-- [ ] `code::app_add_route` — `src/code.rs:1452` — `ERROR-SITE-QUESTION-MARK` — source `apps.get_mut(…).ok_or_else(…)`
 - [ ] `code::app_get` — `src/code.rs:1462` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::app_get` — `src/code.rs:1464` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
-- [ ] `code::app_get` — `src/code.rs:1468` — `ERROR-SITE-QUESTION-MARK` — source `apps.get(…).ok_or_else(…)`
 - [ ] `code::app_delete` — `src/code.rs:1483` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `code::app_delete` — `src/code.rs:1485` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
 - [ ] `code::app_list` — `src/code.rs:1496` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
 - [ ] `code::app_emit_component` — `src/code.rs:1519` — `ERROR-SITE-MAP-ERR` — source `p.app_id.parse(…)`
 - [ ] `code::app_emit_component` — `src/code.rs:1523` — `ERROR-SITE-MAP-ERR` — source `p.component_id.parse(…)`
 - [ ] `code::app_emit_component` — `src/code.rs:1528` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
-- [ ] `code::app_emit_component` — `src/code.rs:1532` — `ERROR-SITE-QUESTION-MARK` — source `apps.get(…).ok_or_else(…)`
 - [ ] `code::app_emit_component` — `src/code.rs:1539` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
-- [ ] `code::app_emit_component` — `src/code.rs:1543` — `ERROR-SITE-QUESTION-MARK` — source `comps.get(…).ok_or_else(…)`
 - [ ] `code::app_emit_main_rs` — `src/code.rs:1554` — `ERROR-SITE-MAP-ERR` — source `p.app_id.parse(…)`
 - [ ] `code::app_emit_main_rs` — `src/code.rs:1558` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
-- [ ] `code::app_emit_main_rs` — `src/code.rs:1562` — `ERROR-SITE-QUESTION-MARK` — source `apps.get(…).ok_or_else(…)`
 - [ ] `code::app_emit_lib_rs` — `src/code.rs:1582` — `ERROR-SITE-MAP-ERR` — source `p.app_id.parse(…)`
 - [ ] `code::app_emit_lib_rs` — `src/code.rs:1586` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
-- [ ] `code::app_emit_lib_rs` — `src/code.rs:1590` — `ERROR-SITE-QUESTION-MARK` — source `apps.get(…).ok_or_else(…)`
 - [ ] `code::app_emit_lib_rs` — `src/code.rs:1597` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
 - [ ] `code::app_emit_lib_rs` — `src/code.rs:1601` — `ERROR-SITE-MAP-ERR` — source `ctx.routes.lock(…)`
 - [ ] `code::app_emit_all` — `src/code.rs:1665` — `ERROR-SITE-MAP-ERR` — source `p.app_id.parse(…)`
 - [ ] `code::app_emit_all` — `src/code.rs:1671` — `ERROR-SITE-MAP-ERR` — source `ctx.apps.lock(…)`
-- [ ] `code::app_emit_all` — `src/code.rs:1675` — `ERROR-SITE-QUESTION-MARK` — source `apps.get(…).ok_or_else(…)`
 - [ ] `code::app_emit_all` — `src/code.rs:1686` — `ERROR-SITE-MAP-ERR` — source `ctx.components.lock(…)`
 - [ ] `code::app_emit_all` — `src/code.rs:1690` — `ERROR-SITE-MAP-ERR` — source `ctx.routes.lock(…)`
 - [ ] `leptos_accesskit_convert::render_node` — `src/leptos_accesskit_convert.rs:1228` — `ERROR-SITE-QUESTION-MARK` — source `it.next(…)`
@@ -2092,37 +1936,23 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `reactive::signal_new` — `src/reactive.rs:225` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
 - [ ] `reactive::signal_get` — `src/reactive.rs:238` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::signal_get` — `src/reactive.rs:240` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
-- [ ] `reactive::signal_get` — `src/reactive.rs:244` — `ERROR-SITE-QUESTION-MARK` — source `signals.get(…).ok_or_else(…)`
 - [ ] `reactive::signal_set` — `src/reactive.rs:256` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::signal_set` — `src/reactive.rs:258` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
-- [ ] `reactive::signal_set` — `src/reactive.rs:262` — `ERROR-SITE-QUESTION-MARK` — source `signals.get_mut(…).ok_or_else(…)`
 - [ ] `reactive::signal_update` — `src/reactive.rs:277` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::signal_update` — `src/reactive.rs:279` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
-- [ ] `reactive::signal_update` — `src/reactive.rs:283` — `ERROR-SITE-QUESTION-MARK` — source `signals.get_mut(…).ok_or_else(…)`
-- [ ] `reactive::signal_update` — `src/reactive.rs:302` — `ERROR-SITE-QUESTION-MARK` — source `entry.value.as_str(…).ok_or_else(…)`
 - [ ] `reactive::signal_describe` — `src/reactive.rs:343` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::signal_describe` — `src/reactive.rs:345` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
-- [ ] `reactive::signal_describe` — `src/reactive.rs:349` — `ERROR-SITE-QUESTION-MARK` — source `signals.get(…).ok_or_else(…)`
 - [ ] `reactive::signal_list` — `src/reactive.rs:362` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
 - [ ] `reactive::signal_delete` — `src/reactive.rs:385` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::signal_delete` — `src/reactive.rs:387` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
 - [ ] `reactive::signal_track` — `src/reactive.rs:402` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::signal_track` — `src/reactive.rs:404` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
-- [ ] `reactive::signal_track` — `src/reactive.rs:408` — `ERROR-SITE-QUESTION-MARK` — source `signals.get(…).ok_or_else(…)`
-- [ ] `reactive::compute_memo` — `src/reactive.rs:418` — `ERROR-SITE-QUESTION-MARK` — source `signals.get(…).ok_or_else(…)`
-- [ ] `reactive::compute_memo` — `src/reactive.rs:423` — `ERROR-SITE-QUESTION-MARK` — source `src.value.as_str(…).ok_or_else(…)`
-- [ ] `reactive::compute_memo` — `src/reactive.rs:430` — `ERROR-SITE-QUESTION-MARK` — source `src.value.as_str(…).ok_or_else(…)`
-- [ ] `reactive::compute_memo` — `src/reactive.rs:437` — `ERROR-SITE-QUESTION-MARK` — source `src.value.as_f64(…).ok_or_else(…)`
-- [ ] `reactive::compute_memo` — `src/reactive.rs:444` — `ERROR-SITE-QUESTION-MARK` — source `src.value.as_str(…).ok_or_else(…)`
 - [ ] `reactive::compute_memo` — `src/reactive.rs:448` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
-- [ ] `reactive::compute_memo` — `src/reactive.rs:472` — `ERROR-SITE-QUESTION-MARK` — source `src.value.as_f64(…).ok_or_else(…)`
-- [ ] `reactive::compute_memo` — `src/reactive.rs:479` — `ERROR-SITE-QUESTION-MARK` — source `src.value.as_bool(…).ok_or_else(…)`
 - [ ] `reactive::memo_new` — `src/reactive.rs:494` — `ERROR-SITE-MAP-ERR` — source `p.source_id.parse(…)`
 - [ ] `reactive::memo_new` — `src/reactive.rs:499` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
 - [ ] `reactive::memo_new` — `src/reactive.rs:516` — `ERROR-SITE-MAP-ERR` — source `ctx.memos.lock(…)`
 - [ ] `reactive::memo_get` — `src/reactive.rs:529` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::memo_get` — `src/reactive.rs:532` — `ERROR-SITE-MAP-ERR` — source `ctx.memos.lock(…)`
-- [ ] `reactive::memo_get` — `src/reactive.rs:536` — `ERROR-SITE-QUESTION-MARK` — source `memos.get(…).ok_or_else(…)`
 - [ ] `reactive::memo_get` — `src/reactive.rs:541` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
 - [ ] `reactive::memo_list` — `src/reactive.rs:552` — `ERROR-SITE-MAP-ERR` — source `ctx.memos.lock(…)`
 - [ ] `reactive::memo_list` — `src/reactive.rs:558` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
@@ -2135,10 +1965,8 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `reactive::action_new` — `src/reactive.rs:659` — `ERROR-SITE-MAP-ERR` — source `ctx.actions.lock(…)`
 - [ ] `reactive::action_dispatch` — `src/reactive.rs:672` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::action_dispatch` — `src/reactive.rs:674` — `ERROR-SITE-MAP-ERR` — source `ctx.actions.lock(…)`
-- [ ] `reactive::action_dispatch` — `src/reactive.rs:678` — `ERROR-SITE-QUESTION-MARK` — source `actions.get_mut(…).ok_or_else(…)`
 - [ ] `reactive::action_resolve` — `src/reactive.rs:692` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `reactive::action_resolve` — `src/reactive.rs:694` — `ERROR-SITE-MAP-ERR` — source `ctx.actions.lock(…)`
-- [ ] `reactive::action_resolve` — `src/reactive.rs:698` — `ERROR-SITE-QUESTION-MARK` — source `actions.get_mut(…).ok_or_else(…)`
 - [ ] `reactive::action_list` — `src/reactive.rs:708` — `ERROR-SITE-MAP-ERR` — source `ctx.actions.lock(…)`
 - [ ] `reactive::owner_reset` — `src/reactive.rs:727` — `ERROR-SITE-MAP-ERR` — source `ctx.signals.lock(…)`
 - [ ] `reactive::owner_reset` — `src/reactive.rs:731` — `ERROR-SITE-MAP-ERR` — source `ctx.memos.lock(…)`
@@ -2156,8 +1984,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 #### `opaque`
 
-- [ ] `bridge::build_axum_descriptor` — `src/bridge.rs:89` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `bridge::build_axum_descriptor` — `src/bridge.rs:89` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `bridge::from_config_impl` — `src/bridge.rs:304` — `ERROR-SITE-QUESTION-MARK` — source `…`
 
 #### `unknown-return`
@@ -2176,11 +2002,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `reactive::memo_new` — `src/reactive.rs:504` — `ERROR-SITE-RETURN-ERR` — source `tool_err(…)`
 
 ### ERROR-ORIGIN-OTHER
-
-#### `elicitation`
-
-- [ ] `axum_ssr::LeptosAxumPlugin::invoke_tool` — `src/axum_ssr.rs:942` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `axum_ssr::LeptosAxumPlugin::call_tool` — `src/axum_ssr.rs:988` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
 
 #### `serde_json`
 
@@ -2230,30 +2051,19 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `dataframe::df_drop_column` — `src/dataframe.rs:751` — `ERROR-SITE-MAP-ERR` — source `df.drop(…)`
 - [ ] `expr::get_pair` — `src/expr.rs:147` — `ERROR-SITE-MAP-ERR` — source `id_str.parse(…)`
 - [ ] `pipeline::pipeline_add_step` — `src/pipeline.rs:350` — `ERROR-SITE-MAP-ERR` — source `p.pipeline_id.parse(…)`
-- [ ] `pipeline::pipeline_add_step` — `src/pipeline.rs:357` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `pipeline::pipeline_remove_step` — `src/pipeline.rs:387` — `ERROR-SITE-MAP-ERR` — source `p.pipeline_id.parse(…)`
 - [ ] `pipeline::pipeline_remove_step` — `src/pipeline.rs:391` — `ERROR-SITE-MAP-ERR` — source `p.step_id.parse(…)`
-- [ ] `pipeline::pipeline_remove_step` — `src/pipeline.rs:396` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `pipeline::pipeline_clear` — `src/pipeline.rs:421` — `ERROR-SITE-MAP-ERR` — source `p.pipeline_id.parse(…)`
-- [ ] `pipeline::pipeline_clear` — `src/pipeline.rs:426` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `pipeline::pipeline_describe` — `src/pipeline.rs:446` — `ERROR-SITE-MAP-ERR` — source `p.pipeline_id.parse(…)`
-- [ ] `pipeline::pipeline_describe` — `src/pipeline.rs:451` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
 - [ ] `pipeline::pipeline_emit_main` — `src/pipeline.rs:469` — `ERROR-SITE-MAP-ERR` — source `p.pipeline_id.parse(…)`
-- [ ] `pipeline::pipeline_emit_main` — `src/pipeline.rs:474` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
 - [ ] `sql::sql_register` — `src/sql.rs:179` — `ERROR-SITE-MAP-ERR` — source `p.ctx_id.parse(…)`
 - [ ] `sql::sql_register` — `src/sql.rs:183` — `ERROR-SITE-MAP-ERR` — source `p.df_id.parse(…)`
-- [ ] `sql::sql_register` — `src/sql.rs:190` — `ERROR-SITE-QUESTION-MARK` — source `dfs.get(…).cloned(…).ok_or_else(…)`
-- [ ] `sql::sql_register` — `src/sql.rs:196` — `ERROR-SITE-QUESTION-MARK` — source `contexts.get_mut(…).ok_or_else(…)`
 - [ ] `sql::sql_execute` — `src/sql.rs:221` — `ERROR-SITE-MAP-ERR` — source `p.ctx_id.parse(…)`
-- [ ] `sql::sql_execute` — `src/sql.rs:228` — `ERROR-SITE-QUESTION-MARK` — source `contexts.get_mut(…).ok_or_else(…)`
 - [ ] `sql::sql_execute` — `src/sql.rs:231` — `ERROR-SITE-MAP-ERR` — source `sql_ctx.execute(…)`
 - [ ] `sql::sql_describe` — `src/sql.rs:259` — `ERROR-SITE-MAP-ERR` — source `p.ctx_id.parse(…)`
-- [ ] `sql::sql_describe` — `src/sql.rs:264` — `ERROR-SITE-QUESTION-MARK` — source `contexts.get(…).ok_or_else(…)`
 
 #### `opaque`
 
-- [ ] `dataframe::get_df` — `src/dataframe.rs:123` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `dataframe::get_expr` — `src/dataframe.rs:135` — `ERROR-SITE-OK-OR` — source `….get(…).map(…)`
 - [ ] `dataframe::df_schema` — `src/dataframe.rs:444` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `dataframe::df_shape` — `src/dataframe.rs:461` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `dataframe::df_head` — `src/dataframe.rs:479` — `ERROR-SITE-QUESTION-MARK` — source `…`
@@ -2276,7 +2086,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `dataframe::df_write_parquet` — `src/dataframe.rs:791` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `dataframe::df_write_json` — `src/dataframe.rs:814` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `dataframe::df_write_ipc` — `src/dataframe.rs:838` — `ERROR-SITE-QUESTION-MARK` — source `…`
-- [ ] `expr::get_pair` — `src/expr.rs:150` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
 - [ ] `expr::expr_eq` — `src/expr.rs:709` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `expr::expr_eq` — `src/expr.rs:710` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `expr::expr_neq` — `src/expr.rs:726` — `ERROR-SITE-QUESTION-MARK` — source `…`
@@ -2369,13 +2178,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `dataframe::df_head` — `src/dataframe.rs:486` — `ERROR-SITE-MAP-ERR` — source `String::from_utf8(…)`
 - [ ] `dataframe::df_to_json_string` — `src/dataframe.rs:512` — `ERROR-SITE-MAP-ERR` — source `String::from_utf8(…)`
 
-#### `elicitation`
-
-- [ ] `dataframe::PolarsDataFramePlugin::call_tool` — `src/dataframe.rs:936` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `expr::PolarsExprPlugin::call_tool` — `src/expr.rs:1516` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `pipeline::PolarsPipelinePlugin::call_tool` — `src/pipeline.rs:563` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `sql::PolarsSqlPlugin::call_tool` — `src/sql.rs:335` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-
 #### `serde_json`
 
 - [ ] `dataframe::json_result` — `src/dataframe.rs:107` — `ERROR-SITE-MATCH-ERR` — source `serde_json::to_string(…)`
@@ -2443,38 +2245,23 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `render_context::RatatuiRenderContext::colors_at` — `src/render_context.rs:60` — `ERROR-SITE-QUESTION-MARK` — source `self.buf.cell(…)`
 - [ ] `state::list_state::list_state_new` — `src/state/list_state.rs:44` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_list_states(…)`
 - [ ] `state::list_state::list_state_select` — `src/state/list_state.rs:55` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_list_states(…)`
-- [ ] `state::list_state::list_state_select` — `src/state/list_state.rs:56` — `ERROR-SITE-QUESTION-MARK` — source `states.get_mut(…).ok_or_else(…)`
 - [ ] `state::list_state::list_state_selected` — `src/state/list_state.rs:69` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_list_states(…)`
-- [ ] `state::list_state::list_state_selected` — `src/state/list_state.rs:70` — `ERROR-SITE-QUESTION-MARK` — source `states.get(…).ok_or_else(…)`
 - [ ] `state::list_state::list_state_offset` — `src/state/list_state.rs:82` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_list_states(…)`
-- [ ] `state::list_state::list_state_offset` — `src/state/list_state.rs:83` — `ERROR-SITE-QUESTION-MARK` — source `states.get(…).ok_or_else(…)`
 - [ ] `state::list_state::list_state_destroy` — `src/state/list_state.rs:95` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_list_states(…)`
 - [ ] `state::scrollbar_state::scrollbar_state_new` — `src/state/scrollbar_state.rs:43` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_scrollbar_states(…)`
 - [ ] `state::scrollbar_state::scrollbar_state_position` — `src/state/scrollbar_state.rs:54` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_scrollbar_states(…)`
-- [ ] `state::scrollbar_state::scrollbar_state_position` — `src/state/scrollbar_state.rs:55` — `ERROR-SITE-QUESTION-MARK` — source `states.get(…).ok_or_else(…)`
 - [ ] `state::scrollbar_state::scrollbar_state_set_position` — `src/state/scrollbar_state.rs:67` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_scrollbar_states(…)`
-- [ ] `state::scrollbar_state::scrollbar_state_set_position` — `src/state/scrollbar_state.rs:68` — `ERROR-SITE-QUESTION-MARK` — source `states.get_mut(…).ok_or_else(…)`
 - [ ] `state::scrollbar_state::scrollbar_state_destroy` — `src/state/scrollbar_state.rs:81` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_scrollbar_states(…)`
 - [ ] `state::table_state::table_state_new` — `src/state/table_state.rs:40` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_table_states(…)`
 - [ ] `state::table_state::table_state_select_row` — `src/state/table_state.rs:51` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_table_states(…)`
-- [ ] `state::table_state::table_state_select_row` — `src/state/table_state.rs:52` — `ERROR-SITE-QUESTION-MARK` — source `states.get_mut(…).ok_or_else(…)`
 - [ ] `state::table_state::table_state_select_column` — `src/state/table_state.rs:65` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_table_states(…)`
-- [ ] `state::table_state::table_state_select_column` — `src/state/table_state.rs:66` — `ERROR-SITE-QUESTION-MARK` — source `states.get_mut(…).ok_or_else(…)`
 - [ ] `state::table_state::table_state_selected_row` — `src/state/table_state.rs:79` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_table_states(…)`
-- [ ] `state::table_state::table_state_selected_row` — `src/state/table_state.rs:80` — `ERROR-SITE-QUESTION-MARK` — source `states.get(…).ok_or_else(…)`
 - [ ] `state::table_state::table_state_destroy` — `src/state/table_state.rs:92` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_table_states(…)`
-- [ ] `terminal_tools::terminal_destroy` — `src/terminal_tools.rs:141` — `ERROR-SITE-QUESTION-MARK` — source `guard.remove(…).ok_or_else(…)`
-- [ ] `terminal_tools::terminal_clear` — `src/terminal_tools.rs:185` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `terminal_tools::terminal_clear` — `src/terminal_tools.rs:188` — `ERROR-SITE-MAP-ERR` — source `terminal.clear(…)`
-- [ ] `terminal_tools::terminal_size` — `src/terminal_tools.rs:229` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `terminal_tools::terminal_size` — `src/terminal_tools.rs:232` — `ERROR-SITE-MAP-ERR` — source `terminal.size(…)`
-- [ ] `terminal_tools::terminal_hide_cursor` — `src/terminal_tools.rs:270` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `terminal_tools::terminal_hide_cursor` — `src/terminal_tools.rs:273` — `ERROR-SITE-MAP-ERR` — source `terminal.hide_cursor(…)`
-- [ ] `terminal_tools::terminal_show_cursor` — `src/terminal_tools.rs:312` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `terminal_tools::terminal_show_cursor` — `src/terminal_tools.rs:315` — `ERROR-SITE-MAP-ERR` — source `terminal.show_cursor(…)`
-- [ ] `terminal_tools::terminal_set_cursor` — `src/terminal_tools.rs:358` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `terminal_tools::terminal_set_cursor` — `src/terminal_tools.rs:361` — `ERROR-SITE-MAP-ERR` — source `terminal.set_cursor_position(…)`
-- [ ] `terminal_tools::terminal_draw` — `src/terminal_tools.rs:404` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `terminal_tools::terminal_draw` — `src/terminal_tools.rs:408` — `ERROR-SITE-MAP-ERR` — source `terminal.draw(…)`
 - [ ] `text::line::Line::serialize` — `src/text/line.rs:12` — `ERROR-SITE-QUESTION-MARK` — source `s.serialize_map(…)`
 - [ ] `text::line::Line::serialize` — `src/text/line.rs:14` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
@@ -2627,7 +2414,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `backend::RedbBackend::kv_insert` — `src/backend.rs:199` — `ERROR-SITE-MAP-ERR` — source `t.insert(…)`
 - [ ] `backend::RedbBackend::kv_insert` — `src/backend.rs:202` — `ERROR-SITE-MAP-ERR` — source `txn.commit(…)`
 - [ ] `backend::RedbBackend::kv_insert_in_txn` — `src/backend.rs:221` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_txns(…)`
-- [ ] `backend::RedbBackend::kv_insert_in_txn` — `src/backend.rs:222` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `backend::RedbBackend::kv_insert_in_txn` — `src/backend.rs:226` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `backend::RedbBackend::kv_insert_in_txn` — `src/backend.rs:227` — `ERROR-SITE-MAP-ERR` — source `t.insert(…)`
 - [ ] `backend::RedbBackend::kv_remove` — `src/backend.rs:242` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_db(…)`
@@ -2659,18 +2445,13 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `backend::RedbBackend::begin` — `src/backend.rs:390` — `ERROR-SITE-MAP-ERR` — source `db.begin_write(…)`
 - [ ] `backend::RedbBackend::begin` — `src/backend.rs:392` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_txns(…)`
 - [ ] `backend::RedbBackend::commit` — `src/backend.rs:400` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_txns(…)`
-- [ ] `backend::RedbBackend::commit` — `src/backend.rs:400` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_txns(…)?.remove(…).ok_or_else(…)`
 - [ ] `backend::RedbBackend::commit` — `src/backend.rs:405` — `ERROR-SITE-MAP-ERR` — source `txn.commit(…)`
 - [ ] `backend::RedbBackend::rollback` — `src/backend.rs:420` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_txns(…)`
-- [ ] `backend::RedbBackend::rollback` — `src/backend.rs:420` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_txns(…)?.remove(…).ok_or_else(…)`
 - [ ] `backend::RedbBackend::savepoint` — `src/backend.rs:438` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_txns(…)`
-- [ ] `backend::RedbBackend::savepoint` — `src/backend.rs:439` — `ERROR-SITE-QUESTION-MARK` — source `txns.get_mut(…).ok_or_else(…)`
 - [ ] `backend::RedbBackend::savepoint` — `src/backend.rs:442` — `ERROR-SITE-MAP-ERR` — source `txn.ephemeral_savepoint(…)`
 - [ ] `backend::RedbBackend::savepoint` — `src/backend.rs:445` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_savepoints(…)`
 - [ ] `backend::RedbBackend::rollback_to_savepoint` — `src/backend.rs:459` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_savepoints(…)`
-- [ ] `backend::RedbBackend::rollback_to_savepoint` — `src/backend.rs:459` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_savepoints(…)?.remove(…).ok_or_else(…)`
 - [ ] `backend::RedbBackend::rollback_to_savepoint` — `src/backend.rs:463` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_txns(…)`
-- [ ] `backend::RedbBackend::rollback_to_savepoint` — `src/backend.rs:464` — `ERROR-SITE-QUESTION-MARK` — source `txns.get_mut(…).ok_or_else(…)`
 - [ ] `backend::RedbBackend::rollback_to_savepoint` — `src/backend.rs:467` — `ERROR-SITE-MAP-ERR` — source `txn.restore_savepoint(…)`
 - [ ] `backend::RedbBackend::create_snapshot` — `src/backend.rs:485` — `ERROR-SITE-QUESTION-MARK` — source `self.lock_db(…)`
 - [ ] `backend::RedbBackend::create_snapshot` — `src/backend.rs:486` — `ERROR-SITE-MAP-ERR` — source `db.begin_write(…)`
@@ -2699,22 +2480,14 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `database::database_builder_open` — `src/database.rs:162` — `ERROR-SITE-MAP-ERR` — source `b.open(…)`
 - [ ] `database::database_builder_open` — `src/database.rs:166` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)`
 - [ ] `database::database_begin_write` — `src/database.rs:183` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)`
-- [ ] `database::database_begin_write` — `src/database.rs:184` — `ERROR-SITE-QUESTION-MARK` — source `dbs.get(…).ok_or_else(…)`
 - [ ] `database::database_begin_write` — `src/database.rs:187` — `ERROR-SITE-MAP-ERR` — source `db.begin_write(…)`
 - [ ] `database::database_begin_write` — `src/database.rs:191` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
 - [ ] `database::database_begin_read` — `src/database.rs:208` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)`
-- [ ] `database::database_begin_read` — `src/database.rs:209` — `ERROR-SITE-QUESTION-MARK` — source `dbs.get(…).ok_or_else(…)`
 - [ ] `database::database_begin_read` — `src/database.rs:212` — `ERROR-SITE-MAP-ERR` — source `db.begin_read(…)`
 - [ ] `database::database_begin_read` — `src/database.rs:216` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_read_txns(…)`
-- [ ] `database::database_compact` — `src/database.rs:232` — `ERROR-SITE-MAP-ERR` — source `ctx.lock_databases(…)?.get_mut(…).ok_or_else(…)?.compact(…)`
 - [ ] `database::database_compact` — `src/database.rs:232` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)`
-- [ ] `database::database_compact` — `src/database.rs:232` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)?.get_mut(…).ok_or_else(…)`
-- [ ] `database::database_check_integrity` — `src/database.rs:253` — `ERROR-SITE-MAP-ERR` — source `ctx.lock_databases(…)?.get_mut(…).ok_or_else(…)?.check_integrity(…)`
 - [ ] `database::database_check_integrity` — `src/database.rs:253` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)`
-- [ ] `database::database_check_integrity` — `src/database.rs:253` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)?.get_mut(…).ok_or_else(…)`
-- [ ] `database::database_check_integrity` — `src/database.rs:253` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)?.get_mut(…).ok_or_else(…)?.check_integrity(…).map_…`
 - [ ] `database::database_close` — `src/database.rs:274` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)`
-- [ ] `database::database_close` — `src/database.rs:274` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_databases(…)?.remove(…).ok_or_else(…)`
 - [ ] `plugin::RedbCtx::lock_databases` — `src/plugin.rs:42` — `ERROR-SITE-MAP-ERR` — source `self.databases.lock(…)`
 - [ ] `plugin::RedbCtx::lock_write_txns` — `src/plugin.rs:51` — `ERROR-SITE-MAP-ERR` — source `self.write_txns.lock(…)`
 - [ ] `plugin::RedbCtx::lock_read_txns` — `src/plugin.rs:60` — `ERROR-SITE-MAP-ERR` — source `self.read_txns.lock(…)`
@@ -2722,91 +2495,64 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `savepoint::Savepoint::deserialize` — `src/savepoint.rs:25` — `ERROR-SITE-MAP-ERR` — source `s.parse(…).map(…)`
 - [ ] `table_def::lock_table_map` — `src/table_def.rs:121` — `ERROR-SITE-MAP-ERR` — source `m.lock(…)`
 - [ ] `table_def::write_txn_open_table_u64_u64` — `src/table_def.rs:147` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `table_def::write_txn_open_table_u64_u64` — `src/table_def.rs:147` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)?.get(…).ok_or_else(…)`
 - [ ] `table_def::write_txn_open_table_u64_u64` — `src/table_def.rs:153` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
 - [ ] `table_def::write_txn_open_table_u64_u64` — `src/table_def.rs:156` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::table_u64_u64_insert` — `src/table_def.rs:194` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `table_def::table_u64_u64_insert` — `src/table_def.rs:195` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::table_u64_u64_insert` — `src/table_def.rs:199` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::table_u64_u64_insert` — `src/table_def.rs:202` — `ERROR-SITE-MAP-ERR` — source `tbl.insert(…)`
 - [ ] `table_def::table_u64_u64_get` — `src/table_def.rs:222` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `table_def::table_u64_u64_get` — `src/table_def.rs:223` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::table_u64_u64_get` — `src/table_def.rs:227` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::table_u64_u64_get` — `src/table_def.rs:230` — `ERROR-SITE-MAP-ERR` — source `tbl.get(…)`
 - [ ] `table_def::table_u64_u64_remove` — `src/table_def.rs:250` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `table_def::table_u64_u64_remove` — `src/table_def.rs:251` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::table_u64_u64_remove` — `src/table_def.rs:255` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::table_u64_u64_remove` — `src/table_def.rs:258` — `ERROR-SITE-MAP-ERR` — source `tbl.remove(…)`
 - [ ] `table_def::write_txn_open_table_str_str` — `src/table_def.rs:279` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `table_def::write_txn_open_table_str_str` — `src/table_def.rs:280` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::write_txn_open_table_str_str` — `src/table_def.rs:284` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::table_str_str_insert` — `src/table_def.rs:322` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `table_def::table_str_str_insert` — `src/table_def.rs:323` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::table_str_str_insert` — `src/table_def.rs:327` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::table_str_str_insert` — `src/table_def.rs:330` — `ERROR-SITE-MAP-ERR` — source `tbl.insert(…)`
 - [ ] `table_def::table_str_str_get` — `src/table_def.rs:350` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `table_def::table_str_str_get` — `src/table_def.rs:351` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::table_str_str_get` — `src/table_def.rs:355` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::table_str_str_get` — `src/table_def.rs:358` — `ERROR-SITE-MAP-ERR` — source `tbl.get(…)`
 - [ ] `table_def::table_str_str_remove` — `src/table_def.rs:378` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `table_def::table_str_str_remove` — `src/table_def.rs:379` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::table_str_str_remove` — `src/table_def.rs:383` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::table_str_str_remove` — `src/table_def.rs:386` — `ERROR-SITE-MAP-ERR` — source `tbl.remove(…)`
 - [ ] `table_def::read_txn_open_table_u64_u64` — `src/table_def.rs:407` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_read_txns(…)`
-- [ ] `table_def::read_txn_open_table_u64_u64` — `src/table_def.rs:408` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::read_txn_open_table_u64_u64` — `src/table_def.rs:412` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::read_table_u64_u64_get` — `src/table_def.rs:439` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_read_txns(…)`
-- [ ] `table_def::read_table_u64_u64_get` — `src/table_def.rs:440` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::read_table_u64_u64_get` — `src/table_def.rs:444` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::read_table_u64_u64_get` — `src/table_def.rs:447` — `ERROR-SITE-MAP-ERR` — source `tbl.get(…)`
 - [ ] `table_def::read_txn_open_table_str_str` — `src/table_def.rs:464` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_read_txns(…)`
-- [ ] `table_def::read_txn_open_table_str_str` — `src/table_def.rs:465` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::read_txn_open_table_str_str` — `src/table_def.rs:469` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::read_table_str_str_get` — `src/table_def.rs:496` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_read_txns(…)`
-- [ ] `table_def::read_table_str_str_get` — `src/table_def.rs:497` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `table_def::read_table_str_str_get` — `src/table_def.rs:501` — `ERROR-SITE-MAP-ERR` — source `txn.open_table(…)`
 - [ ] `table_def::read_table_str_str_get` — `src/table_def.rs:504` — `ERROR-SITE-MAP-ERR` — source `tbl.get(…)`
 - [ ] `transactions::write_txn_commit` — `src/transactions.rs:129` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_commit` — `src/transactions.rs:129` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)?.remove(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_commit` — `src/transactions.rs:133` — `ERROR-SITE-MAP-ERR` — source `txn.commit(…)`
 - [ ] `transactions::write_txn_abort` — `src/transactions.rs:150` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_abort` — `src/transactions.rs:150` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)?.remove(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_abort` — `src/transactions.rs:154` — `ERROR-SITE-MAP-ERR` — source `txn.abort(…)`
-- [ ] `transactions::write_txn_set_durability` — `src/transactions.rs:183` — `ERROR-SITE-MAP-ERR` — source `ctx.lock_write_txns(…)?.get_mut(…).ok_or_else(…)?.set_durability(…)`
 - [ ] `transactions::write_txn_set_durability` — `src/transactions.rs:183` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_set_durability` — `src/transactions.rs:183` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)?.get_mut(…).ok_or_else(…)`
-- [ ] `transactions::write_txn_set_durability` — `src/transactions.rs:183` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)?.get_mut(…).ok_or_else(…)?.set_durability(…).map_…`
 - [ ] `transactions::write_txn_list_tables` — `src/transactions.rs:203` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_list_tables` — `src/transactions.rs:204` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_list_tables` — `src/transactions.rs:207` — `ERROR-SITE-MAP-ERR` — source `txn.list_tables(…)`
 - [ ] `transactions::write_txn_delete_table` — `src/transactions.rs:227` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_delete_table` — `src/transactions.rs:228` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_delete_table` — `src/transactions.rs:233` — `ERROR-SITE-MAP-ERR` — source `txn.delete_table(…)`
 - [ ] `transactions::write_txn_rename_table` — `src/transactions.rs:251` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_rename_table` — `src/transactions.rs:252` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_rename_table` — `src/transactions.rs:258` — `ERROR-SITE-MAP-ERR` — source `txn.rename_table(…)`
 - [ ] `transactions::write_txn_persistent_savepoint` — `src/transactions.rs:276` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_persistent_savepoint` — `src/transactions.rs:277` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_persistent_savepoint` — `src/transactions.rs:280` — `ERROR-SITE-MAP-ERR` — source `txn.persistent_savepoint(…)`
 - [ ] `transactions::write_txn_persistent_savepoint` — `src/transactions.rs:285` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
 - [ ] `transactions::write_txn_persistent_savepoint` — `src/transactions.rs:287` — `ERROR-SITE-MAP-ERR` — source `txn.get_persistent_savepoint(…)`
 - [ ] `transactions::write_txn_persistent_savepoint` — `src/transactions.rs:292` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_savepoints(…)`
 - [ ] `transactions::write_txn_ephemeral_savepoint` — `src/transactions.rs:309` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_ephemeral_savepoint` — `src/transactions.rs:310` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_ephemeral_savepoint` — `src/transactions.rs:313` — `ERROR-SITE-MAP-ERR` — source `txn.ephemeral_savepoint(…)`
 - [ ] `transactions::write_txn_ephemeral_savepoint` — `src/transactions.rs:317` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_savepoints(…)`
 - [ ] `transactions::write_txn_restore_savepoint` — `src/transactions.rs:335` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_savepoints(…)`
-- [ ] `transactions::write_txn_restore_savepoint` — `src/transactions.rs:336` — `ERROR-SITE-QUESTION-MARK` — source `sps.get(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_restore_savepoint` — `src/transactions.rs:344` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_savepoints(…)`
-- [ ] `transactions::write_txn_restore_savepoint` — `src/transactions.rs:345` — `ERROR-SITE-QUESTION-MARK` — source `sps.get(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_restore_savepoint` — `src/transactions.rs:348` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_write_txns(…)`
-- [ ] `transactions::write_txn_restore_savepoint` — `src/transactions.rs:349` — `ERROR-SITE-QUESTION-MARK` — source `txns.get_mut(…).ok_or_else(…)`
 - [ ] `transactions::write_txn_restore_savepoint` — `src/transactions.rs:352` — `ERROR-SITE-MAP-ERR` — source `txn.restore_savepoint(…)`
 - [ ] `transactions::read_txn_list_tables` — `src/transactions.rs:373` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_read_txns(…)`
-- [ ] `transactions::read_txn_list_tables` — `src/transactions.rs:374` — `ERROR-SITE-QUESTION-MARK` — source `txns.get(…).ok_or_else(…)`
 - [ ] `transactions::read_txn_list_tables` — `src/transactions.rs:377` — `ERROR-SITE-MAP-ERR` — source `txn.list_tables(…)`
 - [ ] `transactions::read_txn_close` — `src/transactions.rs:397` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_read_txns(…)`
-- [ ] `transactions::read_txn_close` — `src/transactions.rs:397` — `ERROR-SITE-QUESTION-MARK` — source `ctx.lock_read_txns(…)?.remove(…).ok_or_else(…)`
 
 #### `unknown-return`
 
@@ -2876,7 +2622,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 #### `method-call`
 
-- [ ] `body::Body::try_from` — `src/body.rs:40` — `ERROR-SITE-QUESTION-MARK` — source `value.as_bytes(…).ok_or_else(…)`
 - [ ] `client_builder::ClientBuilder::build_reqwest_client` — `src/client_builder.rs:446` — `ERROR-SITE-QUESTION-MARK` — source `policy.build_raw(…)`
 - [ ] `client_builder::ClientBuilder::build_reqwest_client` — `src/client_builder.rs:449` — `ERROR-SITE-QUESTION-MARK` — source `proxy.build_raw(…)`
 - [ ] `client_builder::ClientBuilder::build_reqwest_client` — `src/client_builder.rs:488` — `ERROR-SITE-QUESTION-MARK` — source `cert.build_raw(…)`
@@ -2893,7 +2638,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `plugins::workflow::extract_link_next` — `src/plugins/workflow.rs:546` — `ERROR-SITE-QUESTION-MARK` — source `part.split(…).next(…)`
 - [ ] `request::Request::try_from` — `src/request.rs:81` — `ERROR-SITE-QUESTION-MARK` — source `value.body_mut(…).take(…).map(…).transpose(…)`
 - [ ] `request_builder::RequestBuilder::from_input` — `src/request_builder.rs:222` — `ERROR-SITE-MATCH-ERR` — source `url.into_url(…)`
-- [ ] `request_builder::RequestBuilder::rebuild_raw` — `src/request_builder.rs:266` — `ERROR-SITE-QUESTION-MARK` — source `self.snapshot.url.clone(…).ok_or_else(…)`
 - [ ] `request_builder::RequestBuilder::build` — `src/request_builder.rs:527` — `ERROR-SITE-QUESTION-MARK` — source `self.rebuild_raw(…)`
 - [ ] `request_builder::RequestBuilder::build` — `src/request_builder.rs:527` — `ERROR-SITE-QUESTION-MARK` — source `self.rebuild_raw(…)?.build(…)`
 - [ ] `request_builder::RequestBuilder::send` — `src/request_builder.rs:539` — `ERROR-SITE-QUESTION-MARK` — source `self.rebuild_raw(…)`
@@ -3097,13 +2841,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 ## `elicit_rstar`
 
-### ERROR-ORIGIN-EDGE
-
-#### `method-call`
-
-- [ ] `factory::RTreeObjectFactory::instantiate` — `src/factory.rs:175` — `ERROR-SITE-QUESTION-MARK` — source `primed.get(…).ok_or_else(…)`
-- [ ] `factory::PointDistanceFactory::instantiate` — `src/factory.rs:208` — `ERROR-SITE-QUESTION-MARK` — source `primed.get(…).ok_or_else(…)`
-
 ### ERROR-ORIGIN-OTHER
 
 #### `serde_json`
@@ -3161,8 +2898,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `archive::leptos_frontend::content_html` — `src/archive/leptos_frontend.rs:130` — `ERROR-SITE-MAP-ERR` — source `model.to_content_tree(…)`
 - [ ] `archive::leptos_frontend::nav_items_html` — `src/archive/leptos_frontend.rs:150` — `ERROR-SITE-MAP-ERR` — source `state.model.try_lock(…)`
 - [ ] `archive::leptos_frontend::nav_items_html` — `src/archive/leptos_frontend.rs:154` — `ERROR-SITE-MAP-ERR` — source `model.to_nav_tree(…)`
-- [ ] `archive::leptos_frontend::api_action` — `src/archive/leptos_frontend.rs:1249` — `ERROR-SITE-QUESTION-MARK` — source `body.get(…).and_then(…).ok_or_else(…)`
-- [ ] `archive::leptos_frontend::api_action` — `src/archive/leptos_frontend.rs:1258` — `ERROR-SITE-QUESTION-MARK` — source `keymap.entries(…).iter(…).find(…).map(…).ok_or_else(…)`
 - [ ] `archive::nav_model::ArchiveNavModel::toggle_expand` — `src/archive/nav_model.rs:558` — `ERROR-SITE-QUESTION-MARK` — source `self.flat.get(…)`
 - [ ] `archive::nav_model::ArchiveNavModel::selected_schema_table` — `src/archive/nav_model.rs:667` — `ERROR-SITE-QUESTION-MARK` — source `self.selected(…)`
 - [ ] `archive::nav_model::ArchiveNavModel::inspect_request` — `src/archive/nav_model.rs:683` — `ERROR-SITE-QUESTION-MARK` — source `self.selected(…)`
@@ -3180,7 +2915,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `archive::nav_tree::fetch_erd` — `src/archive/nav_tree.rs:606` — `ERROR-SITE-QUESTION-MARK` — source `r.try_get(…).ok(…)`
 - [ ] `archive::nav_tree::fetch_erd` — `src/archive/nav_tree.rs:607` — `ERROR-SITE-QUESTION-MARK` — source `r.try_get(…).ok(…)`
 - [ ] `archive::nav_tree::fetch_erd` — `src/archive/nav_tree.rs:608` — `ERROR-SITE-QUESTION-MARK` — source `r.try_get(…).ok(…)`
-- [ ] `archive::plugins::browse::describe_function` — `src/archive/plugins/browse.rs:503` — `ERROR-SITE-QUESTION-MARK` — source `rows.first(…).ok_or_else(…)`
 - [ ] `archive::plugins::inspect::query_foreign_keys` — `src/archive/plugins/inspect.rs:72` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
 - [ ] `archive::plugins::inspect::query_foreign_keys` — `src/archive/plugins/inspect.rs:75` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
 - [ ] `archive::plugins::inspect::query_foreign_keys` — `src/archive/plugins/inspect.rs:78` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
@@ -3193,15 +2927,11 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `archive::plugins::inspect::build_ddl` — `src/archive/plugins/inspect.rs:265` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
 - [ ] `archive::plugins::inspect::build_ddl` — `src/archive/plugins/inspect.rs:268` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
 - [ ] `archive::plugins::inspect::get_column_stats_direct` — `src/archive/plugins/inspect.rs:459` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
-- [ ] `archive::plugins::inspect::explain_sql_direct` — `src/archive/plugins/inspect.rs:495` — `ERROR-SITE-MAP-ERR` — source `rows.first(…).ok_or_else(…)?.try_get(…)`
-- [ ] `archive::plugins::inspect::explain_sql_direct` — `src/archive/plugins/inspect.rs:495` — `ERROR-SITE-QUESTION-MARK` — source `rows.first(…).ok_or_else(…)`
 - [ ] `archive::plugins::spatial::extract_geometry` — `src/archive/plugins/spatial.rs:73` — `ERROR-SITE-QUESTION-MARK` — source `row.get(…)`
 - [ ] `archive::ratatui_frontend::run_tui` — `src/archive/ratatui_frontend.rs:835` — `ERROR-SITE-MAP-ERR` — source `app.model.to_verified_tree(…)`
 - [ ] `archive::ratatui_frontend::run_tui` — `src/archive/ratatui_frontend.rs:839` — `ERROR-SITE-MAP-ERR` — source `app.backend.render(…)`
 - [ ] `archive::ratatui_frontend::run_tui` — `src/archive/ratatui_frontend.rs:843` — `ERROR-SITE-MAP-ERR` — source `terminal.draw(…)`
 - [ ] `emit_plugin::emit_binary` — `src/emit_plugin.rs:120` — `ERROR-SITE-MATCH-ERR` — source `scaffold.emit_to_disk(…)`
-- [ ] `fetch_and_parse::fetch_and_extract` — `src/fetch_and_parse.rs:85` — `ERROR-SITE-QUESTION-MARK` — source `value.pointer(…).ok_or_else(…)`
-- [ ] `fetch_and_parse::fetch_and_validate` — `src/fetch_and_parse.rs:111` — `ERROR-SITE-QUESTION-MARK` — source `value.as_object(…).ok_or_else(…)`
 
 #### `opaque`
 
@@ -3226,21 +2956,13 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `archive::frontend_utils::build_verified_tree` — `src/archive/frontend_utils.rs:193` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `archive::frontend_utils::build_verified_tree` — `src/archive/frontend_utils.rs:198` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::frontend_utils::build_verified_tree` — `src/archive/frontend_utils.rs:198` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `archive::leptos_frontend::api_preview` — `src/archive/leptos_frontend.rs:353` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_preview` — `src/archive/leptos_frontend.rs:353` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_preview` — `src/archive/leptos_frontend.rs:354` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_preview` — `src/archive/leptos_frontend.rs:354` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `archive::leptos_frontend::api_sql` — `src/archive/leptos_frontend.rs:395` — `ERROR-SITE-MATCH-ERR` — source `…`
-- [ ] `archive::leptos_frontend::api_inspect` — `src/archive/leptos_frontend.rs:462` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_inspect` — `src/archive/leptos_frontend.rs:462` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_inspect` — `src/archive/leptos_frontend.rs:463` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_inspect` — `src/archive/leptos_frontend.rs:463` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `archive::leptos_frontend::api_stats` — `src/archive/leptos_frontend.rs:481` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_stats` — `src/archive/leptos_frontend.rs:481` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_stats` — `src/archive/leptos_frontend.rs:482` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_stats` — `src/archive/leptos_frontend.rs:482` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `archive::leptos_frontend::api_explain` — `src/archive/leptos_frontend.rs:500` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_explain` — `src/archive/leptos_frontend.rs:500` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_explain` — `src/archive/leptos_frontend.rs:501` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_explain` — `src/archive/leptos_frontend.rs:501` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `archive::leptos_frontend::api_history_list` — `src/archive/leptos_frontend.rs:520` — `ERROR-SITE-MAP-ERR` — source `…`
@@ -3255,8 +2977,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `archive::leptos_frontend::api_saved_delete` — `src/archive/leptos_frontend.rs:597` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `archive::leptos_frontend::api_ddl_panel` — `src/archive/leptos_frontend.rs:741` — `ERROR-SITE-MATCH-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_explain_panel` — `src/archive/leptos_frontend.rs:786` — `ERROR-SITE-MATCH-ERR` — source `…`
-- [ ] `archive::leptos_frontend::api_monitor` — `src/archive/leptos_frontend.rs:915` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_monitor` — `src/archive/leptos_frontend.rs:915` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_monitor` — `src/archive/leptos_frontend.rs:916` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_monitor` — `src/archive/leptos_frontend.rs:916` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `archive::leptos_frontend::api_monitor` — `src/archive/leptos_frontend.rs:919` — `ERROR-SITE-MAP-ERR` — source `…`
@@ -3266,28 +2986,18 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `archive::leptos_frontend::fetch_monitor_snapshot` — `src/archive/leptos_frontend.rs:965` — `ERROR-SITE-QUESTION-MARK` — source `….ok(…)`
 - [ ] `archive::leptos_frontend::fetch_monitor_snapshot` — `src/archive/leptos_frontend.rs:966` — `ERROR-SITE-QUESTION-MARK` — source `….ok(…)`
 - [ ] `archive::leptos_frontend::fetch_monitor_snapshot` — `src/archive/leptos_frontend.rs:967` — `ERROR-SITE-QUESTION-MARK` — source `….ok(…)`
-- [ ] `archive::leptos_frontend::api_admin` — `src/archive/leptos_frontend.rs:1042` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_admin` — `src/archive/leptos_frontend.rs:1042` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_admin` — `src/archive/leptos_frontend.rs:1043` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_admin` — `src/archive/leptos_frontend.rs:1043` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `archive::leptos_frontend::api_admin` — `src/archive/leptos_frontend.rs:1046` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_admin` — `src/archive/leptos_frontend.rs:1046` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `archive::leptos_frontend::api_erd` — `src/archive/leptos_frontend.rs:1112` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_erd` — `src/archive/leptos_frontend.rs:1112` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_erd` — `src/archive/leptos_frontend.rs:1113` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_erd` — `src/archive/leptos_frontend.rs:1113` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `archive::leptos_frontend::api_erd` — `src/archive/leptos_frontend.rs:1116` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_erd` — `src/archive/leptos_frontend.rs:1116` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `archive::leptos_frontend::api_constraints` — `src/archive/leptos_frontend.rs:1143` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_constraints` — `src/archive/leptos_frontend.rs:1143` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_constraints` — `src/archive/leptos_frontend.rs:1144` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_constraints` — `src/archive/leptos_frontend.rs:1144` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `archive::leptos_frontend::api_indexes` — `src/archive/leptos_frontend.rs:1162` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_indexes` — `src/archive/leptos_frontend.rs:1162` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_indexes` — `src/archive/leptos_frontend.rs:1163` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_indexes` — `src/archive/leptos_frontend.rs:1163` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `archive::leptos_frontend::api_refresh` — `src/archive/leptos_frontend.rs:1184` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `archive::leptos_frontend::api_refresh` — `src/archive/leptos_frontend.rs:1184` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 - [ ] `archive::leptos_frontend::api_refresh` — `src/archive/leptos_frontend.rs:1185` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `archive::leptos_frontend::api_refresh` — `src/archive/leptos_frontend.rs:1185` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `archive::leptos_frontend::api_refresh` — `src/archive/leptos_frontend.rs:1188` — `ERROR-SITE-MAP-ERR` — source `…`
@@ -3641,11 +3351,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 - [ ] `archive::ratatui_frontend::run_tui` — `src/archive/ratatui_frontend.rs:790` — `ERROR-SITE-MAP-ERR` — source `Terminal::new(…)`
 
-#### `dirs`
-
-- [ ] `archive::plugins::history::history_db_path` — `src/archive/plugins/history.rs:178` — `ERROR-SITE-QUESTION-MARK` — source `dirs::config_dir(…).ok_or_else(…)`
-- [ ] `archive::plugins::saved::saved_db_path` — `src/archive/plugins/saved.rs:191` — `ERROR-SITE-QUESTION-MARK` — source `dirs::config_dir(…).ok_or_else(…)`
-
 #### `elicitation`
 
 - [ ] `emit_plugin::emit_binary` — `src/emit_plugin.rs:103` — `ERROR-SITE-MATCH-ERR` — source `elicitation::emit_code::dispatch_emit(…)`
@@ -3684,12 +3389,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `backend::SqlxDbBackend::list_databases` — `src/backend.rs:467` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
 - [ ] `backend::SqlxDbBackend::database_size` — `src/backend.rs:497` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
 - [ ] `backend::SqlxDbBackend::list_schemas` — `src/backend.rs:551` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
-- [ ] `backend::SqlxDbBackend::commit` — `src/backend.rs:916` — `ERROR-SITE-QUESTION-MARK` — source `conn_opt.as_mut(…).ok_or_else(…)`
-- [ ] `backend::SqlxDbBackend::rollback` — `src/backend.rs:939` — `ERROR-SITE-QUESTION-MARK` — source `conn_opt.as_mut(…).ok_or_else(…)`
-- [ ] `backend::SqlxDbBackend::savepoint` — `src/backend.rs:958` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `backend::SqlxDbBackend::savepoint` — `src/backend.rs:964` — `ERROR-SITE-QUESTION-MARK` — source `conn_opt.as_mut(…).ok_or_else(…)`
-- [ ] `backend::SqlxDbBackend::rollback_to_savepoint` — `src/backend.rs:986` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `backend::SqlxDbBackend::rollback_to_savepoint` — `src/backend.rs:992` — `ERROR-SITE-QUESTION-MARK` — source `conn_opt.as_mut(…).ok_or_else(…)`
 - [ ] `backend::SqlxDbBackend::list_indexes` — `src/backend.rs:1053` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
 - [ ] `backend::SqlxDbBackend::list_indexes` — `src/backend.rs:1054` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
 - [ ] `backend::SqlxDbBackend::list_roles` — `src/backend.rs:1133` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
@@ -3702,8 +3401,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `backend::SqlxDbBackend::list_procedures` — `src/backend.rs:1749` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
 - [ ] `backend::SqlxDbBackend::list_constraints` — `src/backend.rs:1996` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
 - [ ] `backend::SqlxDbBackend::list_constraints` — `src/backend.rs:1997` — `ERROR-SITE-MAP-ERR` — source `row.try_get(…)`
-- [ ] `backend::SqlxDbBackend::set_transaction_isolation` — `src/backend.rs:2254` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `backend::SqlxDbBackend::set_transaction_isolation` — `src/backend.rs:2260` — `ERROR-SITE-QUESTION-MARK` — source `conn_opt.as_mut(…).ok_or_else(…)`
 - [ ] `backend::SqlxDbBackend::idle_transaction_sessions` — `src/backend.rs:2480` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
 - [ ] `backend::SqlxDbBackend::security_settings` — `src/backend.rs:2502` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
 - [ ] `backend::SqlxDbBackend::security_settings` — `src/backend.rs:2503` — `ERROR-SITE-MAP-ERR` — source `r.try_get(…)`
@@ -3717,14 +3414,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `type_info::AnyTypeInfo::serialize` — `src/type_info.rs:35` — `ERROR-SITE-QUESTION-MARK` — source `serializer.serialize_map(…)`
 - [ ] `type_info::AnyTypeInfo::serialize` — `src/type_info.rs:36` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
 - [ ] `type_info::AnyTypeInfo::serialize` — `src/type_info.rs:37` — `ERROR-SITE-QUESTION-MARK` — source `map.serialize_entry(…)`
-- [ ] `workflow::wf_tx_execute` — `src/workflow.rs:882` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
-- [ ] `workflow::wf_tx_fetch_all` — `src/workflow.rs:913` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
-- [ ] `workflow::wf_tx_fetch_one` — `src/workflow.rs:942` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
-- [ ] `workflow::wf_tx_fetch_optional` — `src/workflow.rs:969` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_execute` — `src/workflow.rs:1746` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_all_data` — `src/workflow.rs:1782` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_one_data` — `src/workflow.rs:1815` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_optional_data` — `src/workflow.rs:1845` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
 
 #### `opaque`
 
@@ -3806,12 +3495,8 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `backend::SqlxDbBackend::begin` — `src/backend.rs:879` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `backend::SqlxDbBackend::begin` — `src/backend.rs:884` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `backend::SqlxDbBackend::begin` — `src/backend.rs:884` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `backend::SqlxDbBackend::commit` — `src/backend.rs:909` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `backend::SqlxDbBackend::commit` — `src/backend.rs:909` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `backend::SqlxDbBackend::commit` — `src/backend.rs:919` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `backend::SqlxDbBackend::commit` — `src/backend.rs:919` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `backend::SqlxDbBackend::rollback` — `src/backend.rs:932` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `backend::SqlxDbBackend::rollback` — `src/backend.rs:932` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `backend::SqlxDbBackend::rollback` — `src/backend.rs:942` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `backend::SqlxDbBackend::rollback` — `src/backend.rs:942` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `backend::SqlxDbBackend::savepoint` — `src/backend.rs:967` — `ERROR-SITE-MAP-ERR` — source `…`
@@ -3887,9 +3572,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `backend::SqlxDbBackend::list_procedures` — `src/backend.rs:1734` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `backend::SqlxDbBackend::list_procedures` — `src/backend.rs:1734` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `backend::SqlxDbBackend::routine_info` — `src/backend.rs:1777` — `ERROR-SITE-MAP-ERR` — source `…`
-- [ ] `backend::SqlxDbBackend::routine_info` — `src/backend.rs:1777` — `ERROR-SITE-OK-OR` — source `….map_err(…)?`
 - [ ] `backend::SqlxDbBackend::routine_info` — `src/backend.rs:1777` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `backend::SqlxDbBackend::routine_info` — `src/backend.rs:1777` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)?.ok_or_else(…)`
 - [ ] `backend::SqlxDbBackend::add_check_constraint` — `src/backend.rs:1836` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `backend::SqlxDbBackend::add_check_constraint` — `src/backend.rs:1836` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `backend::SqlxDbBackend::add_primary_key` — `src/backend.rs:1858` — `ERROR-SITE-MAP-ERR` — source `…`
@@ -3995,16 +3678,10 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `workflow::wf_fetch_one` — `src/workflow.rs:750` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `workflow::wf_fetch_optional` — `src/workflow.rs:773` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::wf_fetch_optional` — `src/workflow.rs:773` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::wf_begin` — `src/workflow.rs:794` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::wf_begin` — `src/workflow.rs:794` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::wf_begin` — `src/workflow.rs:806` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::wf_begin` — `src/workflow.rs:806` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::wf_commit` — `src/workflow.rs:831` — `ERROR-SITE-OK-OR` — source `….take(…)`
-- [ ] `workflow::wf_commit` — `src/workflow.rs:831` — `ERROR-SITE-QUESTION-MARK` — source `….take(…).ok_or_else(…)`
 - [ ] `workflow::wf_commit` — `src/workflow.rs:837` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::wf_commit` — `src/workflow.rs:837` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::wf_rollback` — `src/workflow.rs:858` — `ERROR-SITE-OK-OR` — source `….take(…)`
-- [ ] `workflow::wf_rollback` — `src/workflow.rs:858` — `ERROR-SITE-QUESTION-MARK` — source `….take(…).ok_or_else(…)`
 - [ ] `workflow::wf_rollback` — `src/workflow.rs:864` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::wf_rollback` — `src/workflow.rs:864` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `workflow::wf_tx_execute` — `src/workflow.rs:885` — `ERROR-SITE-MAP-ERR` — source `…`
@@ -4017,62 +3694,28 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `workflow::wf_tx_fetch_optional` — `src/workflow.rs:972` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::connect_with` — `src/workflow.rs:1534` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::connect_with` — `src/workflow.rs:1534` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::disconnect` — `src/workflow.rs:1542` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::disconnect` — `src/workflow.rs:1542` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::execute` — `src/workflow.rs:1560` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::execute` — `src/workflow.rs:1560` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::execute` — `src/workflow.rs:1568` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::execute` — `src/workflow.rs:1568` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::fetch_all_data` — `src/workflow.rs:1592` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::fetch_all_data` — `src/workflow.rs:1592` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::fetch_all_data` — `src/workflow.rs:1600` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::fetch_all_data` — `src/workflow.rs:1600` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::fetch_one_data` — `src/workflow.rs:1621` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::fetch_one_data` — `src/workflow.rs:1621` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::fetch_one_data` — `src/workflow.rs:1629` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::fetch_one_data` — `src/workflow.rs:1629` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::fetch_optional_data` — `src/workflow.rs:1647` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::fetch_optional_data` — `src/workflow.rs:1647` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::fetch_optional_data` — `src/workflow.rs:1655` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::fetch_optional_data` — `src/workflow.rs:1655` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::begin` — `src/workflow.rs:1671` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::begin` — `src/workflow.rs:1671` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::begin` — `src/workflow.rs:1679` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::begin` — `src/workflow.rs:1679` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::commit` — `src/workflow.rs:1691` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::commit` — `src/workflow.rs:1691` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::commit` — `src/workflow.rs:1698` — `ERROR-SITE-OK-OR` — source `….take(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::commit` — `src/workflow.rs:1698` — `ERROR-SITE-QUESTION-MARK` — source `….take(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::commit` — `src/workflow.rs:1704` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::commit` — `src/workflow.rs:1704` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::rollback` — `src/workflow.rs:1713` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::rollback` — `src/workflow.rs:1713` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::rollback` — `src/workflow.rs:1720` — `ERROR-SITE-OK-OR` — source `….take(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::rollback` — `src/workflow.rs:1720` — `ERROR-SITE-QUESTION-MARK` — source `….take(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::rollback` — `src/workflow.rs:1726` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::rollback` — `src/workflow.rs:1726` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_execute` — `src/workflow.rs:1737` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_execute` — `src/workflow.rs:1737` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::tx_execute` — `src/workflow.rs:1749` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::tx_execute` — `src/workflow.rs:1749` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_all_data` — `src/workflow.rs:1773` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_all_data` — `src/workflow.rs:1773` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_all_data` — `src/workflow.rs:1785` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_all_data` — `src/workflow.rs:1785` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_one_data` — `src/workflow.rs:1806` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_one_data` — `src/workflow.rs:1806` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_one_data` — `src/workflow.rs:1818` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_one_data` — `src/workflow.rs:1818` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_optional_data` — `src/workflow.rs:1836` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_optional_data` — `src/workflow.rs:1836` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_optional_data` — `src/workflow.rs:1848` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `workflow::SqlxWorkflowPlugin::tx_fetch_optional_data` — `src/workflow.rs:1848` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::call_tool` — `src/workflow.rs:1909` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::call_tool` — `src/workflow.rs:1909` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::call_tool` — `src/workflow.rs:1925` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::call_tool` — `src/workflow.rs:1925` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::call_tool` — `src/workflow.rs:1937` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `workflow::SqlxWorkflowPlugin::call_tool` — `src/workflow.rs:1937` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 
 #### `unknown-return`
 
@@ -4086,10 +3729,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 #### `QueryResultData`
 
 - [ ] `query_result::AnyQueryResult::deserialize` — `src/query_result.rs:55` — `ERROR-SITE-QUESTION-MARK` — source `QueryResultData::deserialize(…)`
-
-#### `elicitation`
-
-- [ ] `workflow::SqlxWorkflowPlugin::call_tool` — `src/workflow.rs:1896` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
 
 #### `serde_json`
 
@@ -4162,90 +3801,25 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 #### `method-call`
 
 - [ ] `channels::channel_mpsc_try_send` — `src/channels.rs:762` — `ERROR-SITE-MATCH-ERR` — source `sender.try_send(…)`
-- [ ] `channels::channel_mpsc_recv` — `src/channels.rs:798` — `ERROR-SITE-QUESTION-MARK` — source `receivers.get(…).ok_or_else(…)`
-- [ ] `channels::channel_mpsc_try_recv` — `src/channels.rs:824` — `ERROR-SITE-QUESTION-MARK` — source `receivers.get(…).ok_or_else(…)`
-- [ ] `channels::channel_oneshot_send` — `src/channels.rs:931` — `ERROR-SITE-QUESTION-MARK` — source `senders.get_mut(…).ok_or_else(…)`
-- [ ] `channels::channel_oneshot_send` — `src/channels.rs:934` — `ERROR-SITE-QUESTION-MARK` — source `slot.take(…).ok_or_else(…)`
 - [ ] `channels::channel_oneshot_send` — `src/channels.rs:937` — `ERROR-SITE-MAP-ERR` — source `tx.send(…)`
-- [ ] `channels::channel_oneshot_recv` — `src/channels.rs:957` — `ERROR-SITE-QUESTION-MARK` — source `receivers.get(…).ok_or_else(…)`
-- [ ] `channels::channel_oneshot_recv` — `src/channels.rs:961` — `ERROR-SITE-QUESTION-MARK` — source `guard.take(…).ok_or_else(…)`
-- [ ] `channels::channel_oneshot_try_recv` — `src/channels.rs:992` — `ERROR-SITE-QUESTION-MARK` — source `receivers.get(…).ok_or_else(…)`
-- [ ] `channels::channel_oneshot_try_recv` — `src/channels.rs:996` — `ERROR-SITE-QUESTION-MARK` — source `guard.as_mut(…).ok_or_else(…)`
 - [ ] `channels::channel_oneshot_try_recv` — `src/channels.rs:999` — `ERROR-SITE-MATCH-ERR` — source `rx.try_recv(…)`
-- [ ] `channels::channel_watch_borrow` — `src/channels.rs:1084` — `ERROR-SITE-QUESTION-MARK` — source `receivers.get(…).ok_or_else(…)`
-- [ ] `channels::channel_watch_changed` — `src/channels.rs:1105` — `ERROR-SITE-QUESTION-MARK` — source `receivers.get(…).ok_or_else(…)`
-- [ ] `channels::channel_broadcast_recv` — `src/channels.rs:1251` — `ERROR-SITE-QUESTION-MARK` — source `receivers.get(…).ok_or_else(…)`
-- [ ] `channels::channel_broadcast_try_recv` — `src/channels.rs:1288` — `ERROR-SITE-QUESTION-MARK` — source `receivers.get(…).ok_or_else(…)`
 - [ ] `channels::channel_mutex_try_lock` — `src/channels.rs:1478` — `ERROR-SITE-MATCH-ERR` — source `m.try_lock(…)`
 - [ ] `channels::channel_rwlock_try_read` — `src/channels.rs:1597` — `ERROR-SITE-MATCH-ERR` — source `rw.try_read(…)`
 - [ ] `channels::channel_rwlock_try_write` — `src/channels.rs:1628` — `ERROR-SITE-MATCH-ERR` — source `rw.try_write(…)`
 - [ ] `process::process_run` — `src/process.rs:369` — `ERROR-SITE-MAP-ERR` — source `cmd.spawn(…)`
 - [ ] `process::process_spawn` — `src/process.rs:428` — `ERROR-SITE-MAP-ERR` — source `cmd.spawn(…)`
-- [ ] `process::process_stdin_write` — `src/process.rs:469` — `ERROR-SITE-QUESTION-MARK` — source `stdin_guard.as_mut(…).ok_or_else(…)`
-- [ ] `process::process_stdout_read` — `src/process.rs:502` — `ERROR-SITE-QUESTION-MARK` — source `stdout_guard.as_mut(…).ok_or_else(…)`
-- [ ] `process::process_stderr_read` — `src/process.rs:540` — `ERROR-SITE-QUESTION-MARK` — source `stderr_guard.as_mut(…).ok_or_else(…)`
-- [ ] `signal::signal_unix_recv` — `src/signal.rs:332` — `ERROR-SITE-QUESTION-MARK` — source `signals.get(…).ok_or_else(…)`
-- [ ] `spawn::try_join_descriptor` — `src/spawn.rs:354` — `ERROR-SITE-QUESTION-MARK` — source `handles.get(…).ok_or_else(…)`
 - [ ] `sync::sync_semaphore_try_acquire` — `src/sync.rs:401` — `ERROR-SITE-MATCH-ERR` — source `sem.clone(…).try_acquire_owned(…)`
-- [ ] `time::time_timeout_check` — `src/time.rs:327` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).map(…).ok_or_else(…)`
-- [ ] `time::time_interval_tick` — `src/time.rs:430` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 
 #### `opaque`
 
-- [ ] `channels::channel_mpsc_send` — `src/channels.rs:727` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_mpsc_send` — `src/channels.rs:727` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `channels::channel_mpsc_send` — `src/channels.rs:734` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `channels::channel_mpsc_send` — `src/channels.rs:734` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `channels::channel_mpsc_try_send` — `src/channels.rs:755` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_mpsc_try_send` — `src/channels.rs:755` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `channels::channel_mpsc_try_recv` — `src/channels.rs:827` — `ERROR-SITE-MATCH-ERR` — source `….try_recv(…)`
-- [ ] `channels::channel_mpsc_sender_close` — `src/channels.rs:861` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `channels::channel_mpsc_sender_close` — `src/channels.rs:861` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `channels::channel_mpsc_receiver_close` — `src/channels.rs:882` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `channels::channel_mpsc_receiver_close` — `src/channels.rs:882` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `channels::channel_oneshot_recv` — `src/channels.rs:964` — `ERROR-SITE-MATCH-ERR` — source `…`
-- [ ] `channels::channel_watch_send` — `src/channels.rs:1060` — `ERROR-SITE-MAP-ERR` — source `….get(…).ok_or_else(…)?.send(…)`
-- [ ] `channels::channel_watch_send` — `src/channels.rs:1060` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `channels::channel_watch_send` — `src/channels.rs:1060` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `channels::channel_watch_send` — `src/channels.rs:1060` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)?.send(…).map_err(…)`
 - [ ] `channels::channel_watch_changed` — `src/channels.rs:1108` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `channels::channel_watch_changed` — `src/channels.rs:1108` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `channels::channel_watch_subscribe` — `src/channels.rs:1130` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `channels::channel_watch_subscribe` — `src/channels.rs:1130` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `channels::channel_watch_sender_close` — `src/channels.rs:1156` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `channels::channel_watch_sender_close` — `src/channels.rs:1156` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `channels::channel_watch_receiver_close` — `src/channels.rs:1176` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `channels::channel_watch_receiver_close` — `src/channels.rs:1176` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `channels::channel_broadcast_send` — `src/channels.rs:1225` — `ERROR-SITE-MAP-ERR` — source `….get(…).ok_or_else(…)?.send(…)`
-- [ ] `channels::channel_broadcast_send` — `src/channels.rs:1225` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `channels::channel_broadcast_send` — `src/channels.rs:1225` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `channels::channel_broadcast_send` — `src/channels.rs:1225` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)?.send(…).map_err(…)`
 - [ ] `channels::channel_broadcast_recv` — `src/channels.rs:1254` — `ERROR-SITE-MATCH-ERR` — source `…`
 - [ ] `channels::channel_broadcast_try_recv` — `src/channels.rs:1291` — `ERROR-SITE-MATCH-ERR` — source `….try_recv(…)`
-- [ ] `channels::channel_broadcast_subscribe` — `src/channels.rs:1336` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `channels::channel_broadcast_subscribe` — `src/channels.rs:1336` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `channels::channel_broadcast_sender_close` — `src/channels.rs:1362` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `channels::channel_broadcast_sender_close` — `src/channels.rs:1362` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `channels::channel_broadcast_receiver_close` — `src/channels.rs:1383` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `channels::channel_broadcast_receiver_close` — `src/channels.rs:1383` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `channels::channel_mutex_lock` — `src/channels.rs:1425` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_mutex_lock` — `src/channels.rs:1425` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `channels::channel_mutex_update` — `src/channels.rs:1447` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_mutex_update` — `src/channels.rs:1447` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `channels::channel_mutex_try_lock` — `src/channels.rs:1471` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_mutex_try_lock` — `src/channels.rs:1471` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `channels::channel_mutex_close` — `src/channels.rs:1501` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `channels::channel_mutex_close` — `src/channels.rs:1501` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `channels::channel_rwlock_read` — `src/channels.rs:1543` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_rwlock_read` — `src/channels.rs:1543` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `channels::channel_rwlock_write` — `src/channels.rs:1566` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_rwlock_write` — `src/channels.rs:1566` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `channels::channel_rwlock_try_read` — `src/channels.rs:1590` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_rwlock_try_read` — `src/channels.rs:1590` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `channels::channel_rwlock_try_write` — `src/channels.rs:1621` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `channels::channel_rwlock_try_write` — `src/channels.rs:1621` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `channels::channel_rwlock_close` — `src/channels.rs:1654` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `channels::channel_rwlock_close` — `src/channels.rs:1654` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `fs::fs_read_to_string` — `src/fs.rs:358` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `fs::fs_read_to_string` — `src/fs.rs:358` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `fs::fs_read_bytes` — `src/fs.rs:372` — `ERROR-SITE-MAP-ERR` — source `…`
@@ -4278,170 +3852,64 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `fs::fs_read_dir` — `src/fs.rs:537` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `fs::fs_canonicalize` — `src/fs.rs:557` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `fs::fs_canonicalize` — `src/fs.rs:557` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `io::io_duplex_read` — `src/io.rs:208` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `io::io_duplex_read` — `src/io.rs:208` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `io::io_duplex_read` — `src/io.rs:217` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `io::io_duplex_read` — `src/io.rs:217` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `io::io_duplex_write` — `src/io.rs:243` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `io::io_duplex_write` — `src/io.rs:243` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `io::io_duplex_write` — `src/io.rs:251` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `io::io_duplex_write` — `src/io.rs:251` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `io::io_duplex_close` — `src/io.rs:272` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `io::io_duplex_close` — `src/io.rs:272` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `io_copy::copy_handler` — `src/io_copy.rs:172` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `io_copy::copy_handler` — `src/io_copy.rs:172` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `io_copy::copy_handler` — `src/io_copy.rs:181` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `io_copy::copy_handler` — `src/io_copy.rs:181` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `io_copy::copy_handler` — `src/io_copy.rs:193` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `io_copy::copy_handler` — `src/io_copy.rs:193` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `net::net_tcp_listener_bind` — `src/net.rs:425` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `net::net_tcp_listener_bind` — `src/net.rs:425` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `net::net_tcp_listener_accept` — `src/net.rs:456` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `net::net_tcp_listener_accept` — `src/net.rs:456` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `net::net_tcp_listener_accept` — `src/net.rs:465` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `net::net_tcp_listener_accept` — `src/net.rs:465` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `net::net_tcp_listener_local_addr` — `src/net.rs:492` — `ERROR-SITE-MAP-ERR` — source `….get(…).ok_or_else(…)?.local_addr(…).map(…)`
-- [ ] `net::net_tcp_listener_local_addr` — `src/net.rs:492` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `net::net_tcp_listener_local_addr` — `src/net.rs:492` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `net::net_tcp_listener_local_addr` — `src/net.rs:492` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)?.local_addr(…).map(…).map_err(…)`
-- [ ] `net::net_tcp_listener_close` — `src/net.rs:517` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `net::net_tcp_listener_close` — `src/net.rs:517` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `net::net_tcp_stream_connect` — `src/net.rs:540` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `net::net_tcp_stream_connect` — `src/net.rs:540` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `net::net_tcp_stream_read` — `src/net.rs:578` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `net::net_tcp_stream_read` — `src/net.rs:578` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `net::net_tcp_stream_read` — `src/net.rs:589` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `net::net_tcp_stream_read` — `src/net.rs:589` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `net::net_tcp_stream_write` — `src/net.rs:619` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `net::net_tcp_stream_write` — `src/net.rs:619` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `net::net_tcp_stream_write` — `src/net.rs:629` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `net::net_tcp_stream_write` — `src/net.rs:629` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `net::net_tcp_stream_local_addr` — `src/net.rs:650` — `ERROR-SITE-MAP-ERR` — source `….get(…).ok_or_else(…)?.blocking_lock(…).local_addr(…).map(…)`
-- [ ] `net::net_tcp_stream_local_addr` — `src/net.rs:650` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `net::net_tcp_stream_local_addr` — `src/net.rs:650` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `net::net_tcp_stream_local_addr` — `src/net.rs:650` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)?.blocking_lock(…).local_addr(…).map(…).map_err(…)`
-- [ ] `net::net_tcp_stream_peer_addr` — `src/net.rs:677` — `ERROR-SITE-MAP-ERR` — source `….get(…).ok_or_else(…)?.blocking_lock(…).peer_addr(…).map(…)`
-- [ ] `net::net_tcp_stream_peer_addr` — `src/net.rs:677` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `net::net_tcp_stream_peer_addr` — `src/net.rs:677` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `net::net_tcp_stream_peer_addr` — `src/net.rs:677` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)?.blocking_lock(…).peer_addr(…).map(…).map_err(…)`
-- [ ] `net::net_tcp_stream_close` — `src/net.rs:704` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `net::net_tcp_stream_close` — `src/net.rs:704` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `net::net_udp_socket_bind` — `src/net.rs:727` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `net::net_udp_socket_bind` — `src/net.rs:727` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `net::net_udp_socket_send_to` — `src/net.rs:756` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `net::net_udp_socket_send_to` — `src/net.rs:756` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `net::net_udp_socket_send_to` — `src/net.rs:765` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `net::net_udp_socket_send_to` — `src/net.rs:765` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `net::net_udp_socket_recv_from` — `src/net.rs:785` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `net::net_udp_socket_recv_from` — `src/net.rs:785` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `net::net_udp_socket_recv_from` — `src/net.rs:796` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `net::net_udp_socket_recv_from` — `src/net.rs:796` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `net::net_udp_socket_local_addr` — `src/net.rs:822` — `ERROR-SITE-MAP-ERR` — source `….get(…).ok_or_else(…)?.local_addr(…).map(…)`
-- [ ] `net::net_udp_socket_local_addr` — `src/net.rs:822` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `net::net_udp_socket_local_addr` — `src/net.rs:822` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `net::net_udp_socket_local_addr` — `src/net.rs:822` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)?.local_addr(…).map(…).map_err(…)`
-- [ ] `net::net_udp_socket_close` — `src/net.rs:847` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `net::net_udp_socket_close` — `src/net.rs:847` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `process::process_run` — `src/process.rs:376` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `process::process_run` — `src/process.rs:376` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `process::process_run` — `src/process.rs:385` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `process::process_run` — `src/process.rs:385` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `process::process_stdin_write` — `src/process.rs:461` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `process::process_stdin_write` — `src/process.rs:461` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `process::process_stdin_write` — `src/process.rs:473` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `process::process_stdin_write` — `src/process.rs:473` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `process::process_stdout_read` — `src/process.rs:494` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `process::process_stdout_read` — `src/process.rs:494` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `process::process_stdout_read` — `src/process.rs:507` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `process::process_stdout_read` — `src/process.rs:507` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `process::process_stderr_read` — `src/process.rs:532` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `process::process_stderr_read` — `src/process.rs:532` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `process::process_stderr_read` — `src/process.rs:545` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `process::process_stderr_read` — `src/process.rs:545` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `process::process_wait` — `src/process.rs:569` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `process::process_wait` — `src/process.rs:569` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `process::process_wait` — `src/process.rs:575` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `process::process_wait` — `src/process.rs:575` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `process::process_try_wait` — `src/process.rs:601` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `process::process_try_wait` — `src/process.rs:601` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `process::process_try_wait` — `src/process.rs:608` — `ERROR-SITE-MAP-ERR` — source `….try_wait(…)`
 - [ ] `process::process_try_wait` — `src/process.rs:608` — `ERROR-SITE-QUESTION-MARK` — source `….try_wait(…).map_err(…)`
-- [ ] `process::process_kill` — `src/process.rs:633` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `process::process_kill` — `src/process.rs:633` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `process::process_kill` — `src/process.rs:639` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `process::process_kill` — `src/process.rs:639` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `process::process_id` — `src/process.rs:658` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `process::process_id` — `src/process.rs:658` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
 - [ ] `signal::signal_ctrl_c` — `src/signal.rs:273` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `signal::signal_ctrl_c` — `src/signal.rs:273` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `signal::signal_unix_close` — `src/signal.rs:356` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `signal::signal_unix_close` — `src/signal.rs:356` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `spawn::join_descriptor` — `src/spawn.rs:329` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `spawn::join_descriptor` — `src/spawn.rs:329` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `spawn::join_descriptor` — `src/spawn.rs:335` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `spawn::join_descriptor` — `src/spawn.rs:335` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
 - [ ] `spawn::try_join_descriptor` — `src/spawn.rs:361` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `spawn::try_join_descriptor` — `src/spawn.rs:361` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `spawn::abort_descriptor` — `src/spawn.rs:386` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `spawn::abort_descriptor` — `src/spawn.rs:386` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `sync::sync_semaphore_acquire` — `src/sync.rs:354` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `sync::sync_semaphore_acquire` — `src/sync.rs:354` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `sync::sync_semaphore_acquire` — `src/sync.rs:363` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `sync::sync_semaphore_acquire` — `src/sync.rs:363` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `sync::sync_semaphore_try_acquire` — `src/sync.rs:392` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `sync::sync_semaphore_try_acquire` — `src/sync.rs:392` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `sync::sync_semaphore_release` — `src/sync.rs:433` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `sync::sync_semaphore_release` — `src/sync.rs:433` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `sync::sync_semaphore_available` — `src/sync.rs:456` — `ERROR-SITE-OK-OR` — source `….get(…).map(…)`
-- [ ] `sync::sync_semaphore_available` — `src/sync.rs:456` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).map(…).ok_or_else(…)`
-- [ ] `sync::sync_semaphore_close` — `src/sync.rs:480` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `sync::sync_semaphore_close` — `src/sync.rs:480` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `sync::sync_notify_one` — `src/sync.rs:524` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `sync::sync_notify_one` — `src/sync.rs:524` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `sync::sync_notify_waiters` — `src/sync.rs:547` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `sync::sync_notify_waiters` — `src/sync.rs:547` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `sync::sync_notified` — `src/sync.rs:569` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `sync::sync_notified` — `src/sync.rs:569` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `sync::sync_barrier_wait` — `src/sync.rs:617` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `sync::sync_barrier_wait` — `src/sync.rs:617` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `time::time_timeout_await` — `src/time.rs:364` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `time::time_timeout_await` — `src/time.rs:364` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `unix::unix_listener_accept` — `src/unix.rs:481` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `unix::unix_listener_accept` — `src/unix.rs:481` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `unix::unix_listener_accept` — `src/unix.rs:488` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `unix::unix_listener_accept` — `src/unix.rs:488` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `unix::unix_listener_local_addr` — `src/unix.rs:515` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `unix::unix_listener_local_addr` — `src/unix.rs:515` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `unix::unix_listener_close` — `src/unix.rs:540` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `unix::unix_listener_close` — `src/unix.rs:540` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 - [ ] `unix::unix_stream_connect` — `src/unix.rs:561` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `unix::unix_stream_connect` — `src/unix.rs:561` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `unix::unix_stream_read` — `src/unix.rs:592` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `unix::unix_stream_read` — `src/unix.rs:592` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `unix::unix_stream_read` — `src/unix.rs:601` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `unix::unix_stream_read` — `src/unix.rs:601` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `unix::unix_stream_write` — `src/unix.rs:628` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `unix::unix_stream_write` — `src/unix.rs:628` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `unix::unix_stream_write` — `src/unix.rs:636` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `unix::unix_stream_write` — `src/unix.rs:636` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `unix::unix_stream_local_addr` — `src/unix.rs:657` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `unix::unix_stream_local_addr` — `src/unix.rs:657` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `unix::unix_stream_peer_addr` — `src/unix.rs:683` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `unix::unix_stream_peer_addr` — `src/unix.rs:683` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `unix::unix_stream_close` — `src/unix.rs:709` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `unix::unix_stream_close` — `src/unix.rs:709` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
-- [ ] `unix::unix_datagram_send_to` — `src/unix.rs:755` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `unix::unix_datagram_send_to` — `src/unix.rs:755` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `unix::unix_datagram_send_to` — `src/unix.rs:762` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `unix::unix_datagram_send_to` — `src/unix.rs:762` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `unix::unix_datagram_recv_from` — `src/unix.rs:782` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `unix::unix_datagram_recv_from` — `src/unix.rs:782` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
 - [ ] `unix::unix_datagram_recv_from` — `src/unix.rs:791` — `ERROR-SITE-MAP-ERR` — source `…`
 - [ ] `unix::unix_datagram_recv_from` — `src/unix.rs:791` — `ERROR-SITE-QUESTION-MARK` — source `….map_err(…)`
-- [ ] `unix::unix_datagram_local_addr` — `src/unix.rs:815` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `unix::unix_datagram_local_addr` — `src/unix.rs:815` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…)`
-- [ ] `unix::unix_datagram_close` — `src/unix.rs:840` — `ERROR-SITE-OK-OR` — source `….remove(…)`
-- [ ] `unix::unix_datagram_close` — `src/unix.rs:840` — `ERROR-SITE-QUESTION-MARK` — source `….remove(…).ok_or_else(…)`
 
 #### `unknown-return`
 
@@ -4456,17 +3924,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 #### `UnixListener`
 
 - [ ] `unix::unix_listener_bind` — `src/unix.rs:454` — `ERROR-SITE-MAP-ERR` — source `UnixListener::bind(…)`
-
-#### `elicitation`
-
-- [ ] `channels::TokioChannelPlugin::call_tool` — `src/channels.rs:1717` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `io::TokioIoPlugin::call_tool` — `src/io.rs:340` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `net::TokioNetPlugin::call_tool` — `src/net.rs:918` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `process::TokioProcessPlugin::call_tool` — `src/process.rs:741` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `signal::TokioSignalPlugin::call_tool` — `src/signal.rs:414` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `sync::TokioSyncPlugin::call_tool` — `src/sync.rs:687` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `time::TokioTimePlugin::call_tool` — `src/time.rs:501` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `unix::TokioUnixPlugin::call_tool` — `src/unix.rs:904` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
 
 #### `serde_json`
 
@@ -4538,7 +3995,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 - [ ] `balance::balance_describe` — `src/balance.rs:271` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `builder::parse_builder_id` — `src/builder.rs:202` — `ERROR-SITE-MAP-ERR` — source `raw.parse(…)`
-- [ ] `builder::builder_add_layer` — `src/builder.rs:245` — `ERROR-SITE-QUESTION-MARK` — source `guard.get_mut(…).ok_or_else(…)`
 - [ ] `http::layer_describe` — `src/http.rs:611` — `ERROR-SITE-MAP-ERR` — source `p.layer_id.parse(…)`
 - [ ] `limit::layer_describe` — `src/limit.rs:388` — `ERROR-SITE-MAP-ERR` — source `p.layer_id.parse(…)`
 - [ ] `retry::backoff_describe` — `src/retry.rs:349` — `ERROR-SITE-MAP-ERR` — source `p.backoff_id.parse(…)`
@@ -4547,34 +4003,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `util::layer_describe` — `src/util.rs:443` — `ERROR-SITE-MAP-ERR` — source `p.layer_id.parse(…)`
 - [ ] `util::box_service_describe` — `src/util.rs:491` — `ERROR-SITE-MAP-ERR` — source `p.service_id.parse(…)`
 
-#### `opaque`
-
-- [ ] `builder::builder_build` — `src/builder.rs:268` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `builder::builder_build` — `src/builder.rs:268` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `builder::builder_describe` — `src/builder.rs:291` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `builder::builder_describe` — `src/builder.rs:291` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `http::layer_describe` — `src/http.rs:615` — `ERROR-SITE-MAP-ERR` — source `….get(…).ok_or_else(…).map(…)?`
-- [ ] `http::layer_describe` — `src/http.rs:615` — `ERROR-SITE-OK-OR` — source `….get(…)`
-- [ ] `http::layer_describe` — `src/http.rs:615` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…).map(…)`
-- [ ] `http::layer_describe` — `src/http.rs:615` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).ok_or_else(…).map(…)?.map_err(…)`
-- [ ] `retry::backoff_describe` — `src/retry.rs:354` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `retry::backoff_describe` — `src/retry.rs:354` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `retry::budget_describe` — `src/retry.rs:375` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `retry::budget_describe` — `src/retry.rs:375` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-- [ ] `steer::steer_describe` — `src/steer.rs:158` — `ERROR-SITE-OK-OR` — source `….get(…).cloned(…)`
-- [ ] `steer::steer_describe` — `src/steer.rs:158` — `ERROR-SITE-QUESTION-MARK` — source `….get(…).cloned(…).ok_or_else(…)`
-
 ### ERROR-ORIGIN-OTHER
-
-#### `elicitation`
-
-- [ ] `balance::TowerBalancePlugin::call_tool` — `src/balance.rs:344` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `builder::TowerBuilderPlugin::call_tool` — `src/builder.rs:355` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `http::TowerHttpPlugin::call_tool` — `src/http.rs:680` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `limit::TowerLimitPlugin::call_tool` — `src/limit.rs:476` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `retry::TowerRetryPlugin::call_tool` — `src/retry.rs:439` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `steer::TowerSteerPlugin::call_tool` — `src/steer.rs:222` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
-- [ ] `util::TowerUtilPlugin::call_tool` — `src/util.rs:563` — `ERROR-SITE-QUESTION-MARK` — source `elicitation::inventory::iter(…).filter(…).find(…).map(…).ok_or_else(…)`
 
 #### `serde_json`
 
@@ -4592,21 +4021,11 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 #### `method-call`
 
-- [ ] `accesskit_backend::AccessKitUiBackend::build_language_element` — `src/accesskit_backend.rs:1065` — `ERROR-SITE-QUESTION-MARK` — source `input.element_lang.filter(…).ok_or_else(…)`
-- [ ] `accesskit_backend::AccessKitUiBackend::build_identified_error` — `src/accesskit_backend.rs:1102` — `ERROR-SITE-QUESTION-MARK` — source `input.error_text.filter(…).ok_or_else(…)`
-- [ ] `accesskit_backend::AccessKitUiBackend::build_error_suggestion` — `src/accesskit_backend.rs:1165` — `ERROR-SITE-QUESTION-MARK` — source `input.suggestion.filter(…).ok_or_else(…)`
-- [ ] `accesskit_backend::AccessKitUiBackend::element_role` — `src/accesskit_backend.rs:1282` — `ERROR-SITE-QUESTION-MARK` — source `state.nodes.get(…).ok_or_else(…)`
-- [ ] `accesskit_backend::AccessKitUiBackend::element_label` — `src/accesskit_backend.rs:1292` — `ERROR-SITE-QUESTION-MARK` — source `state.nodes.get(…).ok_or_else(…)`
-- [ ] `accesskit_backend::AccessKitUiBackend::element_description` — `src/accesskit_backend.rs:1302` — `ERROR-SITE-QUESTION-MARK` — source `state.nodes.get(…).ok_or_else(…)`
-- [ ] `accesskit_backend::AccessKitUiBackend::element_state` — `src/accesskit_backend.rs:1325` — `ERROR-SITE-QUESTION-MARK` — source `state.nodes.get(…).ok_or_else(…)`
-- [ ] `accesskit_backend::AccessKitUiBackend::widget_info` — `src/accesskit_backend.rs:1637` — `ERROR-SITE-QUESTION-MARK` — source `state.nodes.get(…).ok_or_else(…)`
-- [ ] `accesskit_backend::AccessKitUiBackend::children` — `src/accesskit_backend.rs:1660` — `ERROR-SITE-QUESTION-MARK` — source `state.nodes.get(…).ok_or_else(…)`
 - [ ] `constraints::ConstraintSet::verify_recursive` — `src/constraints/mod.rs:278` — `ERROR-SITE-IF-LET-ERR` — source `constraint.check(…)`
 - [ ] `constraints::ConstraintSet::verify_recursive` — `src/constraints/mod.rs:283` — `ERROR-SITE-IF-LET-ERR` — source `constraint.check(…)`
 - [ ] `constraints::ConstraintSet::verify_recursive` — `src/constraints/mod.rs:288` — `ERROR-SITE-IF-LET-ERR` — source `constraint.check(…)`
 - [ ] `css_units::CssLength::parse` — `src/css_units.rs:76` — `ERROR-SITE-MAP-ERR` — source `parser.try_parse(…)`
 - [ ] `css_units::CssLength::parse` — `src/css_units.rs:78` — `ERROR-SITE-QUESTION-MARK` — source `p.next(…)`
-- [ ] `layout_engine::TaffyBridge::build_node_recursive` — `src/layout_engine.rs:124` — `ERROR-SITE-QUESTION-MARK` — source `nodes.get(…).ok_or_else(…)`
 - [ ] `layout_engine::TaffyBridge::build_node_recursive` — `src/layout_engine.rs:138` — `ERROR-SITE-MAP-ERR` — source `self.tree.new_leaf(…)`
 - [ ] `layout_engine::TaffyBridge::build_node_recursive` — `src/layout_engine.rs:142` — `ERROR-SITE-MAP-ERR` — source `self.tree.new_with_children(…)`
 - [ ] `layout_engine::TaffyBridge::compute_layout` — `src/layout_engine.rs:185` — `ERROR-SITE-MAP-ERR` — source `self.tree.compute_layout(…)`
@@ -4727,22 +4146,15 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 - [ ] `code::emit_calculation` — `src/code.rs:194` — `ERROR-SITE-MAP-ERR` — source `p.lhs_id.parse(…)`
 - [ ] `code::emit_calculation` — `src/code.rs:198` — `ERROR-SITE-MAP-ERR` — source `p.rhs_id.parse(…)`
-- [ ] `code::emit_calculation` — `src/code.rs:202` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
-- [ ] `code::emit_calculation` — `src/code.rs:205` — `ERROR-SITE-QUESTION-MARK` — source `guard.get(…).ok_or_else(…)`
 - [ ] `code::emit_main` — `src/code.rs:328` — `ERROR-SITE-MAP-ERR` — source `id_str.parse(…)`
 - [ ] `code::emit_snippet` — `src/code.rs:373` — `ERROR-SITE-MAP-ERR` — source `id_str.parse(…)`
 - [ ] `quantity::handle_qty_emit` — `src/quantity.rs:1288` — `ERROR-SITE-MAP-ERR` — source `id_str.parse(…)`
 - [ ] `quantity::qty_value` — `src/quantity.rs:1309` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
-- [ ] `quantity::qty_value` — `src/quantity.rs:1312` — `ERROR-SITE-QUESTION-MARK` — source `bus.get(…).ok_or_else(…)`
 - [ ] `quantity::qty_describe` — `src/quantity.rs:1330` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
-- [ ] `quantity::qty_describe` — `src/quantity.rs:1333` — `ERROR-SITE-QUESTION-MARK` — source `bus.get(…).ok_or_else(…)`
 - [ ] `quantity::qty_delete` — `src/quantity.rs:1368` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
 - [ ] `quantity::qty_registration` — `src/quantity.rs:1380` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
-- [ ] `quantity::qty_registration` — `src/quantity.rs:1383` — `ERROR-SITE-QUESTION-MARK` — source `bus.get(…).ok_or_else(…)`
 - [ ] `quantity::get_bus_entry` — `src/quantity.rs:1398` — `ERROR-SITE-MAP-ERR` — source `id_str.parse(…)`
-- [ ] `quantity::get_bus_entry` — `src/quantity.rs:1401` — `ERROR-SITE-QUESTION-MARK` — source `bus.get(…).cloned(…).ok_or_else(…)`
 - [ ] `quantity::qty_convert` — `src/quantity.rs:1741` — `ERROR-SITE-MAP-ERR` — source `p.id.parse(…)`
-- [ ] `quantity::qty_convert` — `src/quantity.rs:1744` — `ERROR-SITE-QUESTION-MARK` — source `bus.get(…).ok_or_else(…)`
 
 #### `opaque`
 
@@ -4930,8 +4342,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 #### `method-call`
 
-- [ ] `cli::generate::creusot_gen::generate_creusot_file_with_style` — `src/cli/generate/creusot_gen.rs:95` — `ERROR-SITE-QUESTION-MARK` — source `p.creusot_inv_body.as_deref(…).ok_or_else(…)`
-- [ ] `cli::generate::kani_gen::generate_kani_file_with_style` — `src/cli/generate/kani_gen.rs:50` — `ERROR-SITE-QUESTION-MARK` — source `p.kani_fn.as_deref(…).ok_or_else(…)`
 - [ ] `cli::generate::find_crate_root` — `src/cli/generate/mod.rs:71` — `ERROR-SITE-QUESTION-MARK` — source `dir.parent(…)`
 - [ ] `cli::generate::proof_crate_gen::find_elicitation_paths` — `src/cli/generate/proof_crate_gen.rs:588` — `ERROR-SITE-MATCH-ERR` — source `cargo_toml_text.parse(…)`
 - [ ] `cli::generate::proof_crate_gen::read_workspace_dep_names` — `src/cli/generate/proof_crate_gen.rs:688` — `ERROR-SITE-MATCH-ERR` — source `text.parse(…)`
@@ -4946,17 +4356,14 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `cli::generate::scanner::parse_prop_attr` — `src/cli/generate/scanner.rs:753` — `ERROR-SITE-MATCH-ERR` — source `list.parse_args_with(…)`
 - [ ] `cli::generate::scanner::parse_vsm_transitions_attr` — `src/cli/generate/scanner.rs:796` — `ERROR-SITE-QUESTION-MARK` — source `list.parse_args_with(…).ok(…)`
 - [ ] `cli::generate::scanner::parse_formal_method_verus_class` — `src/cli/generate/scanner.rs:874` — `ERROR-SITE-MATCH-ERR` — source `list.parse_args_with(…)`
-- [ ] `cli::generate::verus_gen::generate_verus_file` — `src/cli/generate/verus_gen.rs:38` — `ERROR-SITE-QUESTION-MARK` — source `p.verus_inv_body.as_deref(…).ok_or_else(…)`
 - [ ] `cli::generate::verus_gen::extract_inv_arm` — `src/cli/generate/verus_gen.rs:667` — `ERROR-SITE-QUESTION-MARK` — source `inv_body.find(…)`
 - [ ] `cli::handle_graph` — `src/cli/mod.rs:600` — `ERROR-SITE-QUESTION-MARK` — source `file.write_all(…)`
-- [ ] `cli::prove::run_kani` — `src/cli/prove.rs:285` — `ERROR-SITE-QUESTION-MARK` — source `config.kani_package.as_deref(…).ok_or_else(…)`
 - [ ] `cli::prove::list_kani_harnesses` — `src/cli/prove.rs:508` — `ERROR-SITE-QUESTION-MARK` — source `cmd.output(…).context(…)`
 - [ ] `cli::prove::run_harness_timed` — `src/cli/prove.rs:609` — `ERROR-SITE-QUESTION-MARK` — source `cmd.spawn(…).context(…)`
 - [ ] `cli::prove::run_harness_timed` — `src/cli/prove.rs:610` — `ERROR-SITE-QUESTION-MARK` — source `child.wait(…).context(…)`
 - [ ] `cli::prove::load_passed_harnesses` — `src/cli/prove.rs:628` — `ERROR-SITE-QUESTION-MARK` — source `cols.next(…)`
 - [ ] `cli::prove::load_passed_harnesses` — `src/cli/prove.rs:629` — `ERROR-SITE-QUESTION-MARK` — source `cols.next(…)`
 - [ ] `cli::prove::load_passed_harnesses` — `src/cli/prove.rs:630` — `ERROR-SITE-QUESTION-MARK` — source `cols.next(…)`
-- [ ] `cli::prove::run_creusot` — `src/cli/prove.rs:865` — `ERROR-SITE-QUESTION-MARK` — source `config.creusot_package.as_deref(…).ok_or_else(…)`
 - [ ] `cli::prove::log_command_context` — `src/cli/prove.rs:1061` — `ERROR-SITE-MAP-ERR` — source `log.lock(…)`
 - [ ] `cli::prove::execute_with_progress` — `src/cli/prove.rs:1105` — `ERROR-SITE-QUESTION-MARK` — source `cmd.spawn(…).with_context(…)`
 - [ ] `cli::prove::execute_with_progress` — `src/cli/prove.rs:1155` — `ERROR-SITE-QUESTION-MARK` — source `child.wait(…).context(…)`
@@ -4983,11 +4390,9 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `containers::array::?::elicit` — `src/containers/array.rs:73` — `ERROR-SITE-MAP-ERR` — source `items.try_into(…)`
 - [ ] `datetime_chrono::Utc::elicit` — `src/datetime_chrono.rs:2013` — `ERROR-SITE-QUESTION-MARK` — source `communicator.style_or_default(…)`
 - [ ] `datetime_chrono::Local::elicit` — `src/datetime_chrono.rs:2151` — `ERROR-SITE-QUESTION-MARK` — source `communicator.style_or_default(…)`
-- [ ] `datetime_chrono::WeekdaySet::elicit` — `src/datetime_chrono.rs:2906` — `ERROR-SITE-QUESTION-MARK` — source `all_days.iter(…).find(…).map(…).ok_or_else(…)`
 - [ ] `datetime_chrono::OutOfRange::elicit` — `src/datetime_chrono.rs:3319` — `ERROR-SITE-QUESTION-MARK` — source `communicator.style_or_default(…)`
 - [ ] `datetime_chrono::OutOfRangeError::elicit` — `src/datetime_chrono.rs:3519` — `ERROR-SITE-QUESTION-MARK` — source `communicator.style_or_default(…)`
 - [ ] `datetime_chrono::OutOfRangeError::elicit` — `src/datetime_chrono.rs:3529` — `ERROR-SITE-MATCH-ERR` — source `neg.to_std(…)`
-- [ ] `datetime_chrono::OutOfRangeErrorWrap::deserialize` — `src/datetime_chrono.rs:3607` — `ERROR-SITE-QUESTION-MARK` — source `neg.to_std(…).err(…).ok_or_else(…)`
 - [ ] `datetime_chrono::ParseMonthError::elicit` — `src/datetime_chrono.rs:4072` — `ERROR-SITE-QUESTION-MARK` — source `communicator.style_or_default(…)`
 - [ ] `datetime_chrono::ParseWeekdayError::elicit` — `src/datetime_chrono.rs:4281` — `ERROR-SITE-QUESTION-MARK` — source `communicator.style_or_default(…)`
 - [ ] `datetime_chrono::InternalNumeric::elicit` — `src/datetime_chrono.rs:4502` — `ERROR-SITE-QUESTION-MARK` — source `communicator.style_or_default(…)`
@@ -5026,17 +4431,10 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `datetime_jiff::Zoned::elicit` — `src/datetime_jiff.rs:395` — `ERROR-SITE-MAP-ERR` — source `dt.to_zoned(…)`
 - [ ] `datetime_jiff::CivilDateTime::elicit` — `src/datetime_jiff.rs:466` — `ERROR-SITE-MAP-ERR` — source `iso_string.parse(…)`
 - [ ] `dynamic::contextual::ContextualEntry::new` — `src/dynamic/contextual.rs:139` — `ERROR-SITE-QUESTION-MARK` — source `factory.instantiate(…)`
-- [ ] `dynamic::DynamicToolRegistry::instantiate_for` — `src/dynamic/mod.rs:375` — `ERROR-SITE-QUESTION-MARK` — source `self.factories.iter(…).find(…).ok_or_else(…)`
-- [ ] `dynamic::DynamicToolRegistry::instantiate_for` — `src/dynamic/mod.rs:389` — `ERROR-SITE-QUESTION-MARK` — source `slots.get(…).ok_or_else(…)`
 - [ ] `dynamic::DynamicToolRegistry::instantiate_for` — `src/dynamic/mod.rs:398` — `ERROR-SITE-QUESTION-MARK` — source `factory.instantiate(…)`
 - [ ] `dynamic::DynamicToolRegistry::invoke_dynamic` — `src/dynamic/mod.rs:461` — `ERROR-SITE-QUESTION-MARK` — source `entries.iter(…).flat_map(…).find(…)`
-- [ ] `dynamic::DynamicToolRegistry::call_tool` — `src/dynamic/mod.rs:527` — `ERROR-SITE-QUESTION-MARK` — source `args.get(…).and_then(…).ok_or_else(…)`
-- [ ] `dynamic::DynamicToolRegistry::call_tool` — `src/dynamic/mod.rs:550` — `ERROR-SITE-QUESTION-MARK` — source `entries.iter(…).flat_map(…).find(…).ok_or_else(…)`
 - [ ] `emit_code::BinaryScaffold::emit_to_disk` — `src/emit_code.rs:618` — `ERROR-SITE-MAP-ERR` — source `self.to_source(…)`
-- [ ] `mcp::parsing::extract_value` — `src/mcp/parsing.rs:24` — `ERROR-SITE-QUESTION-MARK` — source `result.content.into_iter(…).find_map(…).ok_or_else(…)`
-- [ ] `mcp::parsing::parse_integer` — `src/mcp/parsing.rs:72` — `ERROR-SITE-QUESTION-MARK` — source `n.as_i64(…).ok_or_else(…)`
 - [ ] `mcp::parsing::parse_integer` — `src/mcp/parsing.rs:86` — `ERROR-SITE-MAP-ERR` — source `s.trim(…).parse(…)`
-- [ ] `plugin_registry::PluginRegistry::call_tool` — `src/plugin_registry.rs:158` — `ERROR-SITE-QUESTION-MARK` — source `self.dispatch.get(…).copied(…).ok_or_else(…)`
 - [ ] `primitives::clap_types::value_range::ValueRange::elicit` — `src/primitives/clap_types/value_range.rs:42` — `ERROR-SITE-MAP-ERR` — source `min_str.trim(…).parse(…)`
 - [ ] `primitives::clap_types::value_range::ValueRange::elicit` — `src/primitives/clap_types/value_range.rs:51` — `ERROR-SITE-MAP-ERR` — source `max_str.trim(…).parse(…)`
 - [ ] `primitives::clap_types::value_range::ValueRange::elicit` — `src/primitives/clap_types/value_range.rs:60` — `ERROR-SITE-MAP-ERR` — source `s.parse(…)`
@@ -5047,8 +4445,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `primitives::http::proxy::apply_step` — `src/primitives/http/proxy.rs:536` — `ERROR-SITE-QUESTION-MARK` — source `header_value.build_raw(…)`
 - [ ] `primitives::http::proxy::apply_step` — `src/primitives/http/proxy.rs:538` — `ERROR-SITE-QUESTION-MARK` — source `headers.build_raw(…)`
 - [ ] `primitives::http::proxy::apply_step` — `src/primitives/http/proxy.rs:540` — `ERROR-SITE-QUESTION-MARK` — source `no_proxy.as_ref(…).map(…).transpose(…)`
-- [ ] `primitives::http::redirect::ReqwestRedirectPolicy::build_raw` — `src/primitives/http/redirect.rs:336` — `ERROR-SITE-QUESTION-MARK` — source `self.handler.clone(…).ok_or_else(…)`
-- [ ] `primitives::http::response::capture_reqwest_response` — `src/primitives/http/response.rs:46` — `ERROR-SITE-QUESTION-MARK` — source `builder.headers_mut(…).ok_or_else(…)`
 - [ ] `primitives::http::response::capture_reqwest_response` — `src/primitives/http/response.rs:54` — `ERROR-SITE-QUESTION-MARK` — source `builder.body(…)`
 - [ ] `primitives::network::IpAddr::elicit` — `src/primitives/network.rs:30` — `ERROR-SITE-MATCH-ERR` — source `ip_str.parse(…)`
 - [ ] `primitives::network::Ipv4Addr::elicit` — `src/primitives/network.rs:74` — `ERROR-SITE-MATCH-ERR` — source `ip_str.parse(…)`
@@ -5096,8 +4492,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 #### `opaque`
 
-- [ ] `cli::prove::find_package_dir` — `src/cli/prove.rs:587` — `ERROR-SITE-OK-OR` — source `….as_str(…)`
-- [ ] `cli::prove::find_package_dir` — `src/cli/prove.rs:587` — `ERROR-SITE-QUESTION-MARK` — source `….as_str(…).ok_or_else(…)`
 - [ ] `collections::btreemap::BTreeMap::elicit` — `src/collections/btreemap.rs:70` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `collections::btreemap::BTreeMap::elicit` — `src/collections/btreemap.rs:73` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `collections::btreemap::BTreeMap::elicit` — `src/collections/btreemap.rs:83` — `ERROR-SITE-QUESTION-MARK` — source `…`
@@ -5170,11 +4564,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `datetime_chrono::OffsetFormat::elicit` — `src/datetime_chrono.rs:3103` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `datetime_chrono::ParseError::elicit` — `src/datetime_chrono.rs:3732` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `datetime_chrono::ParseMonthError::elicit` — `src/datetime_chrono.rs:4077` — `ERROR-SITE-MATCH-ERR` — source `….parse(…)`
-- [ ] `datetime_chrono::ParseMonthErrorWrap::deserialize` — `src/datetime_chrono.rs:4155` — `ERROR-SITE-OK-OR` — source `….parse(…).err(…)`
-- [ ] `datetime_chrono::ParseMonthErrorWrap::deserialize` — `src/datetime_chrono.rs:4155` — `ERROR-SITE-QUESTION-MARK` — source `….parse(…).err(…).ok_or_else(…)`
 - [ ] `datetime_chrono::ParseWeekdayError::elicit` — `src/datetime_chrono.rs:4286` — `ERROR-SITE-MATCH-ERR` — source `….parse(…)`
-- [ ] `datetime_chrono::ParseWeekdayErrorWrap::deserialize` — `src/datetime_chrono.rs:4364` — `ERROR-SITE-OK-OR` — source `….parse(…).err(…)`
-- [ ] `datetime_chrono::ParseWeekdayErrorWrap::deserialize` — `src/datetime_chrono.rs:4364` — `ERROR-SITE-QUESTION-MARK` — source `….parse(…).err(…).ok_or_else(…)`
 - [ ] `datetime_chrono::InternalFixed::elicit` — `src/datetime_chrono.rs:4772` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `datetime_chrono::Parsed::elicit` — `src/datetime_chrono.rs:4924` — `ERROR-SITE-QUESTION-MARK` — source `…`
 - [ ] `datetime_chrono::Parsed::elicit` — `src/datetime_chrono.rs:4925` — `ERROR-SITE-QUESTION-MARK` — source `…`
@@ -6348,18 +5738,12 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `plugin_registry::Toolchain::call_tool` — `src/plugin_registry.rs:250` — `ERROR-SITE-RETURN-ERR` — source `ErrorData::invalid_params(…)`
 - [ ] `primitives::http::error::Error::elicit` — `src/primitives/http/error.rs:45` — `ERROR-SITE-RETURN-ERR` — source `ElicitError::new(…)`
 - [ ] `primitives::http::header_map::parse_header_map` — `src/primitives/http/header_map.rs:119` — `ERROR-SITE-RETURN-ERR` — source `ElicitError::new(…)`
-- [ ] `primitives::http::proxy::ReqwestProxy::build_raw` — `src/primitives/http/proxy.rs:482` — `ERROR-SITE-RETURN-ERR` — source `crate::ElicitError::new(…)`
 - [ ] `primitives::ratatui_types::color::Color::elicit` — `src/primitives/ratatui_types/color.rs:89` — `ERROR-SITE-RETURN-ERR` — source `ElicitError::new(…)`
 - [ ] `primitives::toml_types::value::elicit_toml_value_inner` — `src/primitives/toml_types/value.rs:187` — `ERROR-SITE-RETURN-ERR` — source `ElicitError::new(…)`
 - [ ] `type_graph::builder::TypeGraph::from_roots` — `src/type_graph/builder.rs:105` — `ERROR-SITE-RETURN-ERR` — source `TypeGraphError::UnknownRoot(…)`
 - [ ] `type_graph::plugin::TypeGraphPlugin::call_tool` — `src/type_graph/plugin.rs:320` — `ERROR-SITE-RETURN-ERR` — source `ErrorData::invalid_params(…)`
 - [ ] `type_spec::type_spec_plugin::TypeSpecPlugin::call_tool` — `src/type_spec/type_spec_plugin.rs:232` — `ERROR-SITE-RETURN-ERR` — source `ErrorData::invalid_params(…)`
 - [ ] `value_impl::elicit_with_depth` — `src/value_impl.rs:142` — `ERROR-SITE-RETURN-ERR` — source `ElicitError::new(…)`
-- [ ] `verification::kani` — `src/verification/kani.rs:100` — `ERROR-SITE-RETURN-ERR` — source `crate::ElicitErrorKind::ParseError(…).into(…)`
-- [ ] `verification::kani` — `src/verification/kani.rs:121` — `ERROR-SITE-RETURN-ERR` — source `crate::ElicitErrorKind::ParseError(…).into(…)`
-- [ ] `verification::ContractedElicitation::elicit` — `src/verification/mod.rs:726` — `ERROR-SITE-RETURN-ERR` — source `crate::ElicitError::new(…)`
-- [ ] `verification::ContractedElicitation::elicit` — `src/verification/mod.rs:738` — `ERROR-SITE-RETURN-ERR` — source `crate::ElicitError::new(…)`
-- [ ] `verification::ContractedElicitation::elicit` — `src/verification/mod.rs:749` — `ERROR-SITE-RETURN-ERR` — source `crate::ElicitError::new(…)`
 - [ ] `verification::types::collections::VecNonEmpty::deserialize` — `src/verification/types/collections.rs:1540` — `ERROR-SITE-RETURN-ERR` — source `serde::de::Error::custom(…)`
 - [ ] `verification::types::pathbytes::PathBytes::from_slice` — `src/verification/types/pathbytes.rs:75` — `ERROR-SITE-RETURN-ERR` — source `ValidationError::PathContainsNull`
 - [ ] `verification::types::pathbytes::PathBytes::from_slice` — `src/verification/types/pathbytes.rs:82` — `ERROR-SITE-RETURN-ERR` — source `ValidationError::PathContainsNull`
@@ -6413,22 +5797,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 - [ ] `verification::types::regexbytes::ValidEscapes::from_slice` — `src/verification/types/regexbytes.rs:180` — `ERROR-SITE-QUESTION-MARK` — source `BalancedDelimiters::from_slice(…)`
 
-#### `BevyFalloffKind`
-
-- [ ] `primitives::bevy_types::atmosphere::BevyFalloff::elicit` — `src/primitives/bevy_types/atmosphere.rs:129` — `ERROR-SITE-QUESTION-MARK` — source `BevyFalloffKind::from_label(…).ok_or_else(…)`
-
-#### `BevyPhaseFunctionKind`
-
-- [ ] `primitives::bevy_types::atmosphere::BevyPhaseFunction::elicit` — `src/primitives/bevy_types/atmosphere.rs:319` — `ERROR-SITE-QUESTION-MARK` — source `BevyPhaseFunctionKind::from_label(…).ok_or_else(…)`
-
-#### `BevyValKind`
-
-- [ ] `primitives::bevy_types::ui::BevyVal::elicit` — `src/primitives/bevy_types/ui.rs:583` — `ERROR-SITE-QUESTION-MARK` — source `BevyValKind::from_label(…).ok_or_else(…)`
-
-#### `BevyWindowModeKind`
-
-- [ ] `primitives::bevy_types::window::BevyWindowMode::elicit` — `src/primitives/bevy_types/window.rs:376` — `ERROR-SITE-QUESTION-MARK` — source `BevyWindowModeKind::from_label(…).ok_or_else(…)`
-
 #### `CivilDateTime`
 
 - [ ] `datetime_jiff::Timestamp::elicit` — `src/datetime_jiff.rs:256` — `ERROR-SITE-MAP-ERR` — source `CivilDateTime::new(…)`
@@ -6453,15 +5821,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 - [ ] `datetime_chrono::DateTime::elicit` — `src/datetime_chrono.rs:435` — `ERROR-SITE-MAP-ERR` — source `DateTime::parse_from_rfc3339(…).map(…)`
 - [ ] `datetime_chrono::DateTime::elicit` — `src/datetime_chrono.rs:535` — `ERROR-SITE-MAP-ERR` — source `DateTime::parse_from_rfc3339(…)`
-
-#### `Duration`
-
-- [ ] `datetime_chrono::OutOfRangeError::elicit` — `src/datetime_chrono.rs:3524` — `ERROR-SITE-QUESTION-MARK` — source `Duration::try_seconds(…).ok_or_else(…)`
-- [ ] `datetime_chrono::OutOfRangeErrorWrap::deserialize` — `src/datetime_chrono.rs:3604` — `ERROR-SITE-QUESTION-MARK` — source `Duration::try_seconds(…).ok_or_else(…)`
-
-#### `FixedOffset`
-
-- [ ] `datetime_chrono::DateTime::elicit` — `src/datetime_chrono.rs:559` — `ERROR-SITE-QUESTION-MARK` — source `FixedOffset::east_opt(…).ok_or_else(…)`
 
 #### `HeaderMap`
 
@@ -6491,7 +5850,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 #### `Month`
 
 - [ ] `datetime_chrono::OutOfRange::elicit` — `src/datetime_chrono.rs:3324` — `ERROR-SITE-MATCH-ERR` — source `Month::try_from(…)`
-- [ ] `datetime_chrono::OutOfRangeWrap::deserialize` — `src/datetime_chrono.rs:3400` — `ERROR-SITE-QUESTION-MARK` — source `Month::try_from(…).err(…).ok_or_else(…)`
 
 #### `NaiveDate`
 
@@ -6580,14 +5938,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 #### `Self`
 
-- [ ] `datetime_chrono::DateTimeUtcGenerationMode::elicit` — `src/datetime_chrono.rs:117` — `ERROR-SITE-QUESTION-MARK` — source `Self::from_label(…).ok_or_else(…)`
-- [ ] `datetime_chrono::NaiveDateTimeGenerationMode::elicit` — `src/datetime_chrono.rs:291` — `ERROR-SITE-QUESTION-MARK` — source `Self::from_label(…).ok_or_else(…)`
-- [ ] `datetime_jiff::TimestampGenerationMode::elicit` — `src/datetime_jiff.rs:108` — `ERROR-SITE-QUESTION-MARK` — source `Self::from_label(…).ok_or_else(…)`
-- [ ] `datetime_time::InstantGenerationMode::elicit` — `src/datetime_time.rs:154` — `ERROR-SITE-QUESTION-MARK` — source `Self::from_label(…).ok_or_else(…)`
-- [ ] `datetime_time::OffsetDateTimeGenerationMode::elicit` — `src/datetime_time.rs:408` — `ERROR-SITE-QUESTION-MARK` — source `Self::from_label(…).ok_or_else(…)`
-- [ ] `primitives::duration::DurationGenerationMode::elicit` — `src/primitives/duration.rs:122` — `ERROR-SITE-QUESTION-MARK` — source `Self::from_label(…).ok_or_else(…)`
-- [ ] `primitives::errors::IoErrorGenerationMode::elicit` — `src/primitives/errors.rs:167` — `ERROR-SITE-QUESTION-MARK` — source `Self::from_label(…).ok_or_else(…)`
-- [ ] `primitives::systemtime::SystemTimeGenerationMode::elicit` — `src/primitives/systemtime.rs:123` — `ERROR-SITE-QUESTION-MARK` — source `Self::from_label(…).ok_or_else(…)`
 - [ ] `primitives::wkb_types::wkb_bytes::WkbBytes::elicit` — `src/primitives/wkb_types/wkb_bytes.rs:70` — `ERROR-SITE-MAP-ERR` — source `Self::from_hex(…)`
 - [ ] `verification::types::bools::BoolTrue::elicit` — `src/verification/types/bools.rs:73` — `ERROR-SITE-MATCH-ERR` — source `Self::new(…)`
 - [ ] `verification::types::bools::BoolFalse::elicit` — `src/verification/types/bools.rs:159` — `ERROR-SITE-MATCH-ERR` — source `Self::new(…)`
@@ -6762,22 +6112,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `verification::creusot_runner::run_all_modules_prove` — `src/verification/creusot_runner.rs:786` — `ERROR-SITE-QUESTION-MARK` — source `Writer::from_path(…).with_context(…)`
 - [ ] `verification::runner::run_all` — `src/verification/runner.rs:945` — `ERROR-SITE-QUESTION-MARK` — source `Writer::from_path(…).context(…)`
 - [ ] `verification::verus_runner::run_all_proofs` — `src/verification/verus_runner.rs:735` — `ERROR-SITE-QUESTION-MARK` — source `Writer::from_path(…).with_context(…)`
-
-#### `crate`
-
-- [ ] `cli::handle_creusot` — `src/cli/mod.rs:407` — `ERROR-SITE-QUESTION-MARK` — source `crate::verification::creusot_runner::run_all_modules(…)`
-- [ ] `cli::handle_creusot` — `src/cli/mod.rs:421` — `ERROR-SITE-QUESTION-MARK` — source `crate::verification::creusot_runner::run_all_modules_prove(…)`
-- [ ] `primitives::egui_winit_types::descriptor::EguiWinitRenderer::elicit` — `src/primitives/egui_winit_types/descriptor.rs:233` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::extract_value(…)`
-- [ ] `primitives::egui_winit_types::descriptor::EguiWinitRenderer::elicit` — `src/primitives/egui_winit_types/descriptor.rs:234` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::parse_string(…)`
-- [ ] `primitives::egui_winit_types::descriptor::EguiWinitTheme::elicit` — `src/primitives/egui_winit_types/descriptor.rs:345` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::extract_value(…)`
-- [ ] `primitives::egui_winit_types::descriptor::EguiWinitTheme::elicit` — `src/primitives/egui_winit_types/descriptor.rs:346` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::parse_string(…)`
-- [ ] `primitives::redb_types::durability::Durability::elicit` — `src/primitives/redb_types/durability.rs:95` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::extract_value(…)`
-- [ ] `primitives::redb_types::durability::Durability::elicit` — `src/primitives/redb_types/durability.rs:96` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::parse_string(…)`
-- [ ] `primitives::uom_types::enums::UomQuantityKind::elicit` — `src/primitives/uom_types/enums.rs:138` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::extract_value(…)`
-- [ ] `primitives::uom_types::enums::UomQuantityKind::elicit` — `src/primitives/uom_types/enums.rs:139` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::parse_string(…)`
-- [ ] `primitives::uom_types::enums::UomUnitSystem::elicit` — `src/primitives/uom_types/enums.rs:290` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::extract_value(…)`
-- [ ] `primitives::uom_types::enums::UomUnitSystem::elicit` — `src/primitives/uom_types/enums.rs:291` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::parse_string(…)`
-- [ ] `verification::types::strings::StringDefault::elicit` — `src/verification/types/strings.rs:298` — `ERROR-SITE-QUESTION-MARK` — source `crate::mcp::extract_value(…)`
 
 #### `creusot_gen`
 
@@ -7551,8 +6885,6 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `elicit_tool::EmitCtxPair::parse` — `src/elicit_tool.rs:23` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
 - [ ] `elicit_tool::EmitCtxPair::parse` — `src/elicit_tool.rs:24` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
 - [ ] `elicit_tool::EmitCtxPair::parse` — `src/elicit_tool.rs:25` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
-- [ ] `elicit_tool::ElicitToolArgs::parse` — `src/elicit_tool.rs:199` — `ERROR-SITE-QUESTION-MARK` — source `name.ok_or_else(…)`
-- [ ] `elicit_tool::ElicitToolArgs::parse` — `src/elicit_tool.rs:202` — `ERROR-SITE-QUESTION-MARK` — source `description.ok_or_else(…)`
 - [ ] `emit_rewriter::find_workspace_root` — `src/emit_rewriter.rs:454` — `ERROR-SITE-QUESTION-MARK` — source `dir.parent(…)`
 - [ ] `formal_method::creusot_delegation_rewrite` — `src/formal_method.rs:110` — `ERROR-SITE-QUESTION-MARK` — source `new_path.segments.last_mut(…)`
 - [ ] `formal_method::FormalMethodArgs::parse` — `src/formal_method.rs:185` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
@@ -7562,9 +6894,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `formal_method::FormalMethodArgs::parse` — `src/formal_method.rs:222` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
 - [ ] `formal_method::extract_established_inner` — `src/formal_method.rs:323` — `ERROR-SITE-QUESTION-MARK` — source `type_path.path.segments.last(…)`
 - [ ] `kani_variants::extract_first_generic` — `src/kani_variants.rs:85` — `ERROR-SITE-QUESTION-MARK` — source `tp.path.segments.last(…)`
-- [ ] `rand_contract_parser::parse_rand_meta` — `src/rand_contract_parser.rs:57` — `ERROR-SITE-QUESTION-MARK` — source `path.path.get_ident(…).ok_or_else(…)`
 - [ ] `rand_contract_parser::extract_literal` — `src/rand_contract_parser.rs:145` — `ERROR-SITE-MAP-ERR` — source `lit_int.base10_parse(…)`
-- [ ] `rand_contract_parser::parse_contract_expr` — `src/rand_contract_parser.rs:172` — `ERROR-SITE-QUESTION-MARK` — source `path.path.get_ident(…).ok_or_else(…)`
 - [ ] `rand_generator_impl::generate_named_struct_impl` — `src/rand_generator_impl.rs:269` — `ERROR-SITE-QUESTION-MARK` — source `fields.named.iter(…).map(…).collect(…)`
 - [ ] `rand_generator_impl::generate_enum_impl` — `src/rand_generator_impl.rs:352` — `ERROR-SITE-QUESTION-MARK` — source `data_enum.variants.iter(…).enumerate(…).map(…).collect(…)`
 - [ ] `rand_generator_impl::generate_enum_impl` — `src/rand_generator_impl.rs:366` — `ERROR-SITE-QUESTION-MARK` — source `fields.unnamed.iter(…).map(…).collect(…)`
@@ -7578,18 +6908,12 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `trait_reflection::ReflectTraitAttr::parse` — `src/trait_reflection/mod.rs:62` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
 - [ ] `trait_reflection::ReflectTraitAttr::parse` — `src/trait_reflection/mod.rs:66` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
 - [ ] `trait_reflection::ReflectTraitAttr::parse` — `src/trait_reflection/mod.rs:68` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
-- [ ] `trait_reflection::expand` — `src/trait_reflection/mod.rs:180` — `ERROR-SITE-QUESTION-MARK` — source `parsed_trait.as_ref(…).ok_or_else(…)`
 - [ ] `trait_reflection::shadow_trait::bridge_macro_tokens` — `src/trait_reflection/shadow_trait.rs:218` — `ERROR-SITE-QUESTION-MARK` — source `methods.iter(…).map(…).collect(…)`
 - [ ] `trait_reflection::type_map::TypeMapEntry::parse` — `src/trait_reflection/type_map.rs:40` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
 - [ ] `trait_reflection::type_map::TypeMapEntry::parse` — `src/trait_reflection/type_map.rs:41` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
 - [ ] `trait_reflection::type_map::TypeMapEntry::parse` — `src/trait_reflection/type_map.rs:42` — `ERROR-SITE-QUESTION-MARK` — source `input.parse(…)`
 - [ ] `trait_reflection::type_map::TypeMap::parse` — `src/trait_reflection/type_map.rs:54` — `ERROR-SITE-QUESTION-MARK` — source `content.parse(…)`
 - [ ] `trait_reflection::type_map::TypeMap::parse` — `src/trait_reflection/type_map.rs:56` — `ERROR-SITE-QUESTION-MARK` — source `content.parse(…)`
-
-#### `opaque`
-
-- [ ] `derive_to_code_literal::transparent_type_tokens` — `src/derive_to_code_literal.rs:686` — `ERROR-SITE-OK-OR` — source `…`
-- [ ] `derive_to_code_literal::transparent_type_tokens` — `src/derive_to_code_literal.rs:686` — `ERROR-SITE-QUESTION-MARK` — source `….ok_or_else(…)`
 
 #### `unknown-return`
 
