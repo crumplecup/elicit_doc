@@ -5,7 +5,7 @@ use tracing::instrument;
 use crate::error::kind::{ArtifactError, CargoMetadataError, ElicitDocErrorKind};
 use crate::error::sources::{
     ArtifactJsonSource, CargoMetadataSource, CsvSource, FmtSource, IoSource, RustdocParseSource,
-    SynSource,
+    SerdeSource, SynSource,
 };
 
 /// Crate-level result alias.
@@ -122,6 +122,20 @@ impl From<csv::Error> for ElicitDocErrorKind {
     }
 }
 
+impl From<SerdeSource> for ElicitDocErrorKind {
+    #[track_caller]
+    fn from(source: SerdeSource) -> Self {
+        Self::from_serde(source)
+    }
+}
+
+impl From<serde_json::Error> for ElicitDocErrorKind {
+    #[track_caller]
+    fn from(source: serde_json::Error) -> Self {
+        Self::from_serde(SerdeSource::from(source))
+    }
+}
+
 impl From<RustdocParseSource> for ElicitDocErrorKind {
     #[track_caller]
     fn from(source: RustdocParseSource) -> Self {
@@ -203,6 +217,20 @@ impl From<csv::Error> for ElicitDocError {
     #[track_caller]
     fn from(source: csv::Error) -> Self {
         Self::from(CsvSource::from(source))
+    }
+}
+
+impl From<SerdeSource> for ElicitDocError {
+    #[track_caller]
+    fn from(source: SerdeSource) -> Self {
+        Self::new(source.into())
+    }
+}
+
+impl From<serde_json::Error> for ElicitDocError {
+    #[track_caller]
+    fn from(source: serde_json::Error) -> Self {
+        Self::from(SerdeSource::from(source))
     }
 }
 

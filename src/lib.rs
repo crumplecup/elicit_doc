@@ -46,7 +46,7 @@ pub use digest::{
 pub use error::{
     ArtifactError, ArtifactJsonSource, CargoMetadataError, CargoMetadataSource, CsvSource,
     ElicitDocError, ElicitDocErrorKind, ElicitDocResult, FmtSource, IoSource, JsonSource,
-    RustdocParseSource, SynSource,
+    RustdocParseSource, SerdeSource, SynSource,
 };
 pub use gaps::{
     ImplGapEntry, ImplGapKind, ImplRowKind, ShadowCoverageKind, ShadowGapEntry, ShadowGapKind,

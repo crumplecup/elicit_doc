@@ -56,7 +56,7 @@ impl Diagnostic for TestError {
 fn error_kind_code(kind: &elicit_doc::ElicitDocErrorKind) -> &'static str {
     use elicit_doc::ElicitDocErrorKind::{
         Artifact, ArtifactMissing, CargoInvocation, CargoMetadata, Csv, Fmt, Invariant, Io,
-        RustdocOutputMissing, RustdocParse, SynParse,
+        RustdocOutputMissing, RustdocParse, Serde, SynParse,
     };
     match kind {
         CargoInvocation { .. } => "CargoInvocation",
@@ -66,6 +66,7 @@ fn error_kind_code(kind: &elicit_doc::ElicitDocErrorKind) -> &'static str {
         Io { .. } => "Io",
         Fmt { .. } => "Fmt",
         Csv { .. } => "Csv",
+        Serde { .. } => "Serde",
         SynParse { .. } => "SynParse",
         Invariant { .. } => "Invariant",
         ArtifactMissing { .. } => "ArtifactMissing",

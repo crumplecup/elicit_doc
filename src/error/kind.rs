@@ -4,7 +4,7 @@ use tracing::instrument;
 
 use crate::error::sources::{
     ArtifactJsonSource, CargoMetadataSource, CsvSource, FmtSource, IoSource, RustdocParseSource,
-    SynSource,
+    SerdeSource, SynSource,
 };
 
 /// Non-foreign artifact failure detail (invariant / layout messages).
@@ -56,6 +56,10 @@ pub enum ElicitDocErrorKind {
     #[display("CSV error: {source}")]
     Csv { source: CsvSource },
 
+    /// Serde data-format error (`serde_json` in this crate).
+    #[display("serde error: {source}")]
+    Serde { source: SerdeSource },
+
     /// Syn parse failure during quality scans.
     #[display("syn parse error: {source}")]
     SynParse { source: SynSource },
@@ -87,6 +91,11 @@ impl ElicitDocErrorKind {
     #[instrument]
     pub(crate) fn from_csv(source: CsvSource) -> Self {
         Self::Csv { source }
+    }
+
+    #[instrument]
+    pub(crate) fn from_serde(source: SerdeSource) -> Self {
+        Self::Serde { source }
     }
 
     #[instrument]

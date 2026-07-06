@@ -173,8 +173,12 @@ fn matches_ensure_dirs(source: &str) -> bool {
 #[instrument]
 fn matches_serde_json(source: &str) -> bool {
     source.contains("serde_json::from_str")
+        || source.contains("serde_json::from_slice")
+        || source.contains("serde_json::from_reader")
         || source.contains("serde_json::to_string")
+        || source.contains("serde_json::to_string_pretty")
         || source.contains("serde_json::to_vec")
+        || source.contains("serde_json::to_writer")
 }
 
 #[instrument]

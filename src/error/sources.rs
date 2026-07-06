@@ -44,16 +44,39 @@ impl From<csv::Error> for CsvSource {
     }
 }
 
-/// Preserved `serde_json::Error` source (shared payload type).
+/// Preserved serde data-format error (`serde_json` in this crate).
+#[derive(Debug, derive_more::Display, derive_more::Error)]
+#[display("{source}")]
+pub struct SerdeSource {
+    pub source: serde_json::Error,
+}
+
+impl From<serde_json::Error> for SerdeSource {
+    #[instrument]
+    fn from(source: serde_json::Error) -> Self {
+        Self { source }
+    }
+}
+
+/// Preserved `serde_json::Error` source (JSON payload wrapper).
 #[derive(Debug, derive_more::Display, derive_more::Error)]
 #[display("{source}")]
 pub struct JsonSource {
-    pub source: serde_json::Error,
+    pub source: SerdeSource,
 }
 
 impl From<serde_json::Error> for JsonSource {
     #[instrument]
     fn from(source: serde_json::Error) -> Self {
+        Self {
+            source: SerdeSource::from(source),
+        }
+    }
+}
+
+impl From<SerdeSource> for JsonSource {
+    #[instrument]
+    fn from(source: SerdeSource) -> Self {
         Self { source }
     }
 }
