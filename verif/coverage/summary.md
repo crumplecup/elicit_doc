@@ -14,7 +14,7 @@ _Generated: 2026-07-05_
 | `clap` | 4.6.1 | 4 | 0 | 4 | 0 | 0 | 0 | 0.0% |
 | `csv` | 1.4.0 | 28 | 5 | 23 | 0 | 0 | 0 | 17.9% |
 | `egui` | 0.35.0 | 234 | 25 | 209 | 5 | 0 | 0 | 10.7% |
-| `elicitation` | 0.11.1 | 1107 | 642 | 465 | 476 | 0 | 0 | 58.0% |
+| `elicitation` | 0.11.1 | 1125 | 642 | 483 | 476 | 0 | 0 | 57.1% |
 | `geo` | 0.33.1 | 74 | 0 | 74 | 0 | 0 | 0 | 0.0% |
 | `geo-types` | 0.7.19 | 16 | 12 | 4 | 0 | 0 | 0 | 75.0% |
 | `geojson` | 1.0.0 | 20 | 9 | 11 | 1 | 0 | 7 | 45.0% |
@@ -29,7 +29,7 @@ _Generated: 2026-07-05_
 | `serde` | 1.0.228 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% |
 | `serde_json` | 1.0.150 | 26 | 1 | 25 | 1 | 0 | 0 | 3.8% |
 | `sqlx` | 0.8.6 | 36 | 0 | 36 | 0 | 0 | 0 | 0.0% |
-| `time` | 0.3.47 | 60 | 2 | 58 | 0 | 0 | 2 | 3.3% |
+| `time` | 0.3.47 | 60 | 9 | 51 | 0 | 0 | 9 | 15.0% |
 | `tokio` | 1.52.3 | 147 | 0 | 147 | 0 | 0 | 0 | 0.0% |
 | `toml` | 1.1.2+spec-1.1.0 | 31 | 3 | 28 | 0 | 0 | 0 | 9.7% |
 | `tower` | 0.5.3 | 108 | 0 | 108 | 0 | 0 | 0 | 0.0% |
@@ -39,7 +39,7 @@ _Generated: 2026-07-05_
 | `winit` | 0.30.13 | 74 | 8 | 66 | 0 | 0 | 0 | 10.8% |
 | `wkb` | 0.9.2 | 17 | 3 | 14 | 0 | 0 | 0 | 17.6% |
 | `wkt` | 0.14.0 | 15 | 11 | 4 | 0 | 0 | 0 | 73.3% |
-| **Total** | | **2628** | **838** | **1790** | **528** | **0** | **29** | **31.9%** |
+| **Total** | | **2646** | **845** | **1801** | **528** | **0** | **36** | **31.9%** |
 
 `OurTraitsDone` counts effective trait coverage. A trait counts when it is satisfied either directly on the target type or indirectly via a wrapper that deductively covers that target. Lifetime-bound types such as `Pixels<'a, R>` are still not expected to implement `Elicitation` or `ElicitIntrospect` directly because `Elicitation` requires `'static`.
 
@@ -51,10 +51,10 @@ _Generated: 2026-07-05_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| MissingOurTraits | 1790 | Missing one or more elicitation-owned support traits |
+| MissingOurTraits | 1801 | Missing one or more elicitation-owned support traits |
 | ReadyForElicitComplete | 0 | All prerequisites present; only `impl ElicitComplete` is missing |
 | FeatureGatedExternal | 0 | Missing external serde/schemars traits may be unlockable with more features |
-| **Total** | **1790** | |
+| **Total** | **1801** | |
 
 ---
 
@@ -110,9 +110,9 @@ _Generated: 2026-07-05_
 
 | Upstream | Shadow Crate | Error |
 |----------|--------------|-------|
-| `leptos` | `elicit_leptos` | elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect.rs:1452 |
-| `polars` | `elicit_polars` | elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect.rs:1548 |
-| `surrealdb-types` | `elicit_surrealdb` | elicit_doc: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:330 |
+| `leptos` | `elicit_leptos` | elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect/dep.rs:642 |
+| `polars` | `elicit_polars` | elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect/cargo.rs:90 |
+| `surrealdb-types` | `elicit_surrealdb` | elicit_doc: cargo metadata error: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:330 |
 
 ## Target Support (core + shadow)
 
@@ -155,7 +155,7 @@ Each row is one upstream crate from `TRACKED_TARGETS`: core impl coverage and th
 | `serde_json` | `elicit_serde_json` | yes | 26 | CoreTracked | 1 | 0 | 3.8% |
 | `sqlx` | `elicit_sqlx` | yes | 36 | CoreTracked | 0 | 0 | 0.0% |
 | `surrealdb-types` | `elicit_surrealdb` | no | 0 | Missing | — | 0 | 0.0% |
-| `time` | `elicit_time` | yes | 60 | CoreTracked | 2 | 0 | 3.3% |
+| `time` | `elicit_time` | yes | 60 | CoreTracked | 9 | 0 | 15.0% |
 | `tokio` | `elicit_tokio` | yes | 147 | CoreTracked | 0 | 0 | 0.0% |
 | `toml` | `elicit_toml` | yes | 31 | CoreTracked | 0 | 0 | 0.0% |
 | `tower` | `elicit_tower` | yes | 108 | CoreTracked | 0 | 0 | 0.0% |

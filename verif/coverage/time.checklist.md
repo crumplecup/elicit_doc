@@ -9,29 +9,24 @@ The sections below are ordered by how much work remains.
 
 All five elicitation-owned traits are present (directly or via trenchcoat). The remaining step is to add `Serialize + Deserialize + JsonSchema` to the trenchcoat and declare `impl ElicitComplete`.
 
+- [ ] `time::Date` — Struct — our traits complete; declare `impl ElicitComplete`
+- [ ] `time::Duration` — Struct — our traits complete; declare `impl ElicitComplete`
 - [ ] `time::OffsetDateTime` — Struct — trenchcoat `elicitation::verification::types::datetimes::OffsetDateTimeAfter;elicitation::verification::types::datetimes::OffsetDateTimeBefore`; declare `impl ElicitComplete`
 - [ ] `time::PrimitiveDateTime` — Struct — our traits complete; declare `impl ElicitComplete`
-
-## Trenchcoat + complete our traits
-
-Some elicitation-owned traits are already present. Add the missing ones to the raw type, then create a trenchcoat.
-
-- [ ] `time::Time` — Struct — present: ElicitSpec, ToCodeLiteral; missing: Elicitation, ElicitIntrospect, ElicitPromptTree
+- [ ] `time::Time` — Struct — our traits complete; declare `impl ElicitComplete`
+- [ ] `time::UtcDateTime` — Struct — our traits complete; declare `impl ElicitComplete`
+- [ ] `time::UtcOffset` — Struct — our traits complete; declare `impl ElicitComplete`
+- [ ] `time::error::ComponentRange` — Struct — our traits complete; declare `impl ElicitComplete`
+- [ ] `time::error::ConversionRange` — Struct — our traits complete; declare `impl ElicitComplete`
 
 ## Trenchcoat + all our traits
 
 No elicitation-owned traits implemented yet. Implement all five on the raw type, then create a trenchcoat.
 
-- [ ] `time::Date` — Struct — implement all five our-traits + add trenchcoat
-- [ ] `time::Duration` — Struct — implement all five our-traits + add trenchcoat
 - [ ] `time::Error` — Enum — implement all five our-traits + add trenchcoat
 - [ ] `time::Month` — Enum — implement all five our-traits + add trenchcoat
 - [ ] `time::Result<T>` — TypeAlias — implement all five our-traits + add trenchcoat
-- [ ] `time::UtcDateTime` — Struct — implement all five our-traits + add trenchcoat
-- [ ] `time::UtcOffset` — Struct — implement all five our-traits + add trenchcoat
 - [ ] `time::Weekday` — Enum — implement all five our-traits + add trenchcoat
-- [ ] `time::error::ComponentRange` — Struct — implement all five our-traits + add trenchcoat
-- [ ] `time::error::ConversionRange` — Struct — implement all five our-traits + add trenchcoat
 - [ ] `time::error::DifferentVariant` — Struct — implement all five our-traits + add trenchcoat
 - [ ] `time::error::Format` — Enum — implement all five our-traits + add trenchcoat
 - [ ] `time::error::InvalidFormatDescription` — Enum — implement all five our-traits + add trenchcoat
