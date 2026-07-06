@@ -1,5 +1,7 @@
 //! Foreign error wrappers preserving the underlying `source` chain.
 
+use serde::Serialize;
+use serde::de::DeserializeOwned;
 use tracing::instrument;
 
 /// Preserved `std::io::Error` source.
@@ -104,6 +106,17 @@ impl From<JsonSource> for RustdocParseSource {
     }
 }
 
+impl RustdocParseSource {
+    /// Deserialize a rustdoc JSON document with chain-preserving error conversion.
+    #[instrument(skip(content))]
+    pub fn parse_crate_json(content: &str) -> Result<rustdoc_types::Crate, Self> {
+        match serde_json::from_str(content) {
+            Ok(krate) => Ok(krate),
+            Err(source) => Err(source.into()),
+        }
+    }
+}
+
 /// Pipeline artifact JSON failures.
 #[derive(Debug, derive_more::Display, derive_more::Error)]
 #[display("artifact JSON error: {source}")]
@@ -124,6 +137,26 @@ impl From<JsonSource> for ArtifactJsonSource {
     #[instrument]
     fn from(source: JsonSource) -> Self {
         Self { source }
+    }
+}
+
+impl ArtifactJsonSource {
+    /// Serialize a pipeline artifact value as pretty JSON.
+    #[instrument(skip(value))]
+    pub fn to_pretty_string<T: Serialize>(value: &T) -> Result<String, Self> {
+        match serde_json::to_string_pretty(value) {
+            Ok(body) => Ok(body),
+            Err(source) => Err(source.into()),
+        }
+    }
+
+    /// Deserialize a pipeline artifact JSON payload.
+    #[instrument(skip(body))]
+    pub fn from_json_str<T: DeserializeOwned>(body: &str) -> Result<T, Self> {
+        match serde_json::from_str(body) {
+            Ok(value) => Ok(value),
+            Err(source) => Err(source.into()),
+        }
     }
 }
 

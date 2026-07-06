@@ -30,7 +30,7 @@ pub fn write_json<T: Serialize>(path: &Path, value: &T) -> ElicitDocResult<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
     }
-    let body = serde_json::to_string_pretty(value).map_err(ArtifactJsonSource::from)?;
+    let body = ArtifactJsonSource::to_pretty_string(value)?;
     fs::write(path, body)?;
     Ok(())
 }
@@ -41,7 +41,7 @@ pub fn read_json<T: DeserializeOwned>(path: &Path) -> ElicitDocResult<T> {
         return Err(ElicitDocError::artifact_missing(path.display().to_string()));
     }
     let body = fs::read_to_string(path)?;
-    Ok(serde_json::from_str::<T>(&body).map_err(ArtifactJsonSource::from)?)
+    Ok(ArtifactJsonSource::from_json_str(&body)?)
 }
 
 pub fn write_manifest(path: &Path, manifest: &RunManifest) -> ElicitDocResult<()> {

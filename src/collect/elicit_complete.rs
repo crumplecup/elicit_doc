@@ -35,8 +35,7 @@ pub fn collect_elicit_complete_paths(
 ) -> ElicitDocResult<ElicitCompleteSet> {
     let content = std::fs::read_to_string(json_path)?;
 
-    let krate: rustdoc_types::Crate =
-        serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
+    let krate = RustdocParseSource::parse_crate_json(&content)?;
 
     let mut concrete: HashSet<String> = HashSet::new();
     let mut factory: HashSet<String> = HashSet::new();

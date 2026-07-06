@@ -45,8 +45,7 @@ pub fn collect_type_methods(
     json_path: &Path,
 ) -> ElicitDocResult<HashMap<String, BTreeSet<String>>> {
     let content = std::fs::read_to_string(json_path)?;
-    let krate: rustdoc_types::Crate =
-        serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
+    let krate = RustdocParseSource::parse_crate_json(&content)?;
 
     let mut methods: HashMap<String, BTreeSet<String>> = HashMap::new();
 
@@ -126,8 +125,7 @@ pub fn collect_trait_impl_map(
     json_path: &Path,
 ) -> ElicitDocResult<HashMap<String, BTreeSet<String>>> {
     let content = std::fs::read_to_string(json_path)?;
-    let krate: rustdoc_types::Crate =
-        serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
+    let krate = RustdocParseSource::parse_crate_json(&content)?;
 
     // Derive the crate name from the root module item so we can build reexport aliases.
     let own_crate = krate

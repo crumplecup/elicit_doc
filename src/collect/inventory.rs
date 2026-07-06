@@ -14,8 +14,7 @@ pub fn parse_rustdoc_json(
 ) -> ElicitDocResult<Inventory> {
     let content = std::fs::read_to_string(json_path)?;
 
-    let krate: rustdoc_types::Crate =
-        serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
+    let krate = RustdocParseSource::parse_crate_json(&content)?;
 
     let version = krate
         .crate_version

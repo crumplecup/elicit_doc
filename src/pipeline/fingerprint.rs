@@ -265,7 +265,7 @@ pub fn read_inventory_cache(path: &Path) -> ElicitDocResult<InventoryCache> {
     if let Ok(cache) = serde_json::from_str::<InventoryCache>(&body) {
         return Ok(cache);
     }
-    let inventory: Inventory = serde_json::from_str(&body).map_err(ArtifactJsonSource::from)?;
+    let inventory: Inventory = ArtifactJsonSource::from_json_str(&body)?;
     let _ = inventory;
     Err(ElicitDocError::artifact_detail(format!(
         "legacy inventory cache without fingerprint at {}",
@@ -403,8 +403,7 @@ pub fn workspace_identity(workspace: &Path) -> ElicitDocResult<String> {
 
 fn read_rustdoc_crate_version(rustdoc_json: &Path) -> ElicitDocResult<String> {
     let content = fs::read_to_string(rustdoc_json)?;
-    let krate: rustdoc_types::Crate =
-        serde_json::from_str(&content).map_err(RustdocParseSource::from)?;
+    let krate = RustdocParseSource::parse_crate_json(&content)?;
     Ok(krate.crate_version.unwrap_or_else(|| "unknown".to_string()))
 }
 
