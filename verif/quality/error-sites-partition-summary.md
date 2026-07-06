@@ -4,7 +4,7 @@ _Generated: 2026-07-06_
 
 ---
 
-Workspace totals: **9146** sites — internal **3281**, other **1665**, edge **4200**, foreign pool **5865** (other + edge).
+Workspace totals: **9128** sites — internal **3260**, other **1668**, edge **4200**, foreign pool **5868** (other + edge).
 
 | Crate | Total | Internal | Other | Edge | Foreign pool |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -15,7 +15,7 @@ Workspace totals: **9146** sites — internal **3281**, other **1665**, edge **4
 | `elicit_clap` | 59 | 12 | 6 | 41 | 47 |
 | `elicit_csv` | 54 | 42 | 4 | 8 | 12 |
 | `elicit_db` | 9 | 3 | 5 | 1 | 6 |
-| `elicit_doc` | 830 | 368 | 377 | 85 | 462 |
+| `elicit_doc` | 812 | 347 | 380 | 85 | 465 |
 | `elicit_egui` | 71 | 45 | 13 | 13 | 26 |
 | `elicit_geo` | 27 | 17 | 10 | 0 | 10 |
 | `elicit_geo_types` | 0 | 0 | 0 | 0 | 0 |
@@ -56,4 +56,4 @@ Workspace totals: **9146** sites — internal **3281**, other **1665**, edge **4
 | `elicitation_kani` | 53 | 17 | 36 | 0 | 36 |
 | `elicitation_rand` | 13 | 6 | 4 | 3 | 7 |
 
-| **Total** | **9146** | **3281** | **1665** | **4200** | **5865** |
+| **Total** | **9128** | **3260** | **1668** | **4200** | **5868** |

@@ -12,12 +12,12 @@ Static inventory of crate error types (internal leaves vs links vs foreign bridg
 
 #### ERROR-CHAIN-FOREIGN-BRIDGE
 
-- [x] `sources::CargoMetadataSource` → `cargo_metadata::Error` (depth 1, foreign=true) — `src/error/sources.rs:134`
-- [x] `sources::CsvSource` → `csv::Error` (depth 1, foreign=true) — `src/error/sources.rs:37`
-- [x] `sources::FmtSource` → `std::fmt::Error` (depth 1, foreign=true) — `src/error/sources.rs:23`
-- [x] `sources::IoSource` → `std::io::Error` (depth 1, foreign=true) — `src/error/sources.rs:9`
-- [x] `sources::SerdeSource` → `serde_json::Error` (depth 1, foreign=true) — `src/error/sources.rs:51`
-- [x] `sources::SynSource` → `syn::Error` (depth 1, foreign=true) — `src/error/sources.rs:148`
+- [x] `sources::CargoMetadataSource` → `cargo_metadata::Error` (depth 1, foreign=true) — `src/error/sources.rs:167`
+- [x] `sources::CsvSource` → `csv::Error` (depth 1, foreign=true) — `src/error/sources.rs:39`
+- [x] `sources::FmtSource` → `std::fmt::Error` (depth 1, foreign=true) — `src/error/sources.rs:25`
+- [x] `sources::IoSource` → `std::io::Error` (depth 1, foreign=true) — `src/error/sources.rs:11`
+- [x] `sources::SerdeSource` → `serde_json::Error` (depth 1, foreign=true) — `src/error/sources.rs:53`
+- [x] `sources::SynSource` → `syn::Error` (depth 1, foreign=true) — `src/error/sources.rs:181`
 
 #### ERROR-CHAIN-INTERNAL-LEAF
 
@@ -42,9 +42,9 @@ Static inventory of crate error types (internal leaves vs links vs foreign bridg
 - [x] `ElicitDocErrorKind::RustdocParse` → `RustdocParseSource` (depth 1, foreign=false) — `src/error/kind.rs:39`
 - [x] `ElicitDocErrorKind::Serde` → `SerdeSource` (depth 1, foreign=false) — `src/error/kind.rs:59`
 - [x] `ElicitDocErrorKind::SynParse` → `SynSource` (depth 1, foreign=false) — `src/error/kind.rs:63`
-- [x] `sources::ArtifactJsonSource` → `JsonSource` (depth 1, foreign=false) — `src/error/sources.rs:111`
-- [x] `sources::JsonSource` → `SerdeSource` (depth 1, foreign=false) — `src/error/sources.rs:65`
-- [x] `sources::RustdocParseSource` → `JsonSource` (depth 1, foreign=false) — `src/error/sources.rs:88`
+- [x] `sources::ArtifactJsonSource` → `JsonSource` (depth 1, foreign=false) — `src/error/sources.rs:124`
+- [x] `sources::JsonSource` → `SerdeSource` (depth 1, foreign=false) — `src/error/sources.rs:67`
+- [x] `sources::RustdocParseSource` → `JsonSource` (depth 1, foreign=false) — `src/error/sources.rs:90`
 - [x] `wrapper::ElicitDocError` → `ElicitDocErrorKind` (depth 1, foreign=true) — `src/error/wrapper.rs:14`
 
 ## `elicit_rstar`

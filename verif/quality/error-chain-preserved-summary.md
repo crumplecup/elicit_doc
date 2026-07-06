@@ -4,7 +4,7 @@ _Generated: 2026-07-06_
 
 ---
 
-Workspace totals: **594** preserved patterns — **477** propagation sites, **117** infrastructure (wrapper / kind / `From` bridge).
+Workspace totals: **583** preserved patterns — **466** propagation sites, **117** infrastructure (wrapper / kind / `From` bridge).
 
 | Crate | Total | Propagation | Infrastructure |
 | --- | ---: | ---: | ---: |
@@ -15,7 +15,7 @@ Workspace totals: **594** preserved patterns — **477** propagation sites, **11
 | `elicit_clap` | 0 | 0 | 0 |
 | `elicit_csv` | 0 | 0 | 0 |
 | `elicit_db` | 0 | 0 | 0 |
-| `elicit_doc` | 459 | 421 | 38 |
+| `elicit_doc` | 448 | 410 | 38 |
 | `elicit_egui` | 0 | 0 | 0 |
 | `elicit_geo` | 0 | 0 | 0 |
 | `elicit_geo_types` | 0 | 0 | 0 |
@@ -56,4 +56,4 @@ Workspace totals: **594** preserved patterns — **477** propagation sites, **11
 | `elicitation_kani` | 0 | 0 | 0 |
 | `elicitation_rand` | 0 | 0 | 0 |
 
-| **Total** | **594** | **477** | **117** |
+| **Total** | **583** | **466** | **117** |

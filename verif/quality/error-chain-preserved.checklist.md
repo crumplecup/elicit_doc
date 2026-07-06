@@ -2,7 +2,7 @@
 
 _Generated: 2026-07-06_
 
-**Items:** 594 (**477** propagation sites via `?`)
+**Items:** 583 (**466** propagation sites via `?`)
 
 Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `ErrorKind` payload, and propagated with `?` (directly or after chain-preserving `map_err`). These are **reference patterns** for error-chain preservation. Contrast with `foreign-error-types.checklist.md` (chain breaks).
 
@@ -10,15 +10,15 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 
 ### ERROR-CHAIN-FROM-BRIDGE-001
 
-- [x] `error::sources` — `src/error/sources.rs:12` — foreign `std::io::Error` — `impl From<std::io::Error> for IoSource`
-- [x] `error::sources` — `src/error/sources.rs:26` — foreign `std::fmt::Error` — `impl From<std::fmt::Error> for FmtSource`
-- [x] `error::sources` — `src/error/sources.rs:40` — foreign `csv::Error` — `impl From<csv::Error> for CsvSource`
-- [x] `error::sources` — `src/error/sources.rs:54` — foreign `serde_json::Error` — `impl From<serde_json::Error> for SerdeSource`
-- [x] `error::sources` — `src/error/sources.rs:68` — foreign `serde_json::Error` — `impl From<serde_json::Error> for JsonSource`
-- [x] `error::sources` — `src/error/sources.rs:91` — foreign `serde_json::Error` — `impl From<serde_json::Error> for RustdocParseSource`
-- [x] `error::sources` — `src/error/sources.rs:114` — foreign `serde_json::Error` — `impl From<serde_json::Error> for ArtifactJsonSource`
-- [x] `error::sources` — `src/error/sources.rs:137` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for CargoMetadataSource`
-- [x] `error::sources` — `src/error/sources.rs:151` — foreign `syn::Error` — `impl From<syn::Error> for SynSource`
+- [x] `error::sources` — `src/error/sources.rs:14` — foreign `std::io::Error` — `impl From<std::io::Error> for IoSource`
+- [x] `error::sources` — `src/error/sources.rs:28` — foreign `std::fmt::Error` — `impl From<std::fmt::Error> for FmtSource`
+- [x] `error::sources` — `src/error/sources.rs:42` — foreign `csv::Error` — `impl From<csv::Error> for CsvSource`
+- [x] `error::sources` — `src/error/sources.rs:56` — foreign `serde_json::Error` — `impl From<serde_json::Error> for SerdeSource`
+- [x] `error::sources` — `src/error/sources.rs:70` — foreign `serde_json::Error` — `impl From<serde_json::Error> for JsonSource`
+- [x] `error::sources` — `src/error/sources.rs:93` — foreign `serde_json::Error` — `impl From<serde_json::Error> for RustdocParseSource`
+- [x] `error::sources` — `src/error/sources.rs:127` — foreign `serde_json::Error` — `impl From<serde_json::Error> for ArtifactJsonSource`
+- [x] `error::sources` — `src/error/sources.rs:170` — foreign `cargo_metadata::Error` — `impl From<cargo_metadata::Error> for CargoMetadataSource`
+- [x] `error::sources` — `src/error/sources.rs:184` — foreign `syn::Error` — `impl From<syn::Error> for SynSource`
 - [x] `error::wrapper` — `src/error/wrapper.rs:90` — foreign `std::io::Error` — `impl From<std::io::Error> for ElicitDocErrorKind`
 - [x] `error::wrapper` — `src/error/wrapper.rs:104` — foreign `std::fmt::Error` — `impl From<std::fmt::Error> for ElicitDocErrorKind`
 - [x] `error::wrapper` — `src/error/wrapper.rs:118` — foreign `csv::Error` — `impl From<csv::Error> for ElicitDocErrorKind`
@@ -43,30 +43,6 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `error::kind` — `src/error/kind.rs:63` — foreign `SynSource` — `enum ElicitDocErrorKind { SynParse(SynSource) }`
 - [x] `error::kind` — `src/error/kind.rs:75` — foreign `ArtifactError` — `enum ElicitDocErrorKind { Artifact(ArtifactError) }`
 
-### ERROR-CHAIN-PRESERVED-MAP-ERR-001
-
-- [x] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:39` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:18` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `collect::methods::collect_type_methods` — `src/collect/methods.rs:49` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:130` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:50` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:152` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:11` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:33` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:268` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:407` — foreign `serde_json::Error` — `serde_json::from_str(…).map_err(…)?`
-- [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [x] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…).map_err(…)?`
-
 ### ERROR-CHAIN-PRESERVED-QUESTION-MARK-001
 
 - [x] `cli::own_root` — `src/cli.rs:22` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).exec(…)?`
@@ -86,9 +62,9 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:36` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:15` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `collect::methods::collect_type_methods` — `src/collect/methods.rs:47` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
-- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:128` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:127` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:48` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
-- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:150` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
+- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:149` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `collect::proof_harness::collect_proof_harness` — `src/collect/proof_harness.rs:17` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:9` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `digest::write_inventory_digest` — `src/digest/mod.rs:59` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
@@ -115,8 +91,8 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `pipeline::fingerprint::workspace_metadata` — `src/pipeline/fingerprint.rs:380` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
 - [x] `pipeline::fingerprint::workspace_identity` — `src/pipeline/fingerprint.rs:392` — foreign `std::io::Error` — `fs::read(…)?`
 - [x] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:405` — foreign `std::io::Error` — `fs::read_to_string(…)?`
-- [x] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:412` — foreign `std::io::Error` — `fs::read(…)?`
-- [x] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:454` — foreign `std::io::Error` — `fs::read_dir(…)?`
+- [x] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:411` — foreign `std::io::Error` — `fs::read(…)?`
+- [x] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:453` — foreign `std::io::Error` — `fs::read_dir(…)?`
 - [x] `pipeline::layout::CacheLayout::ensure_dirs` — `src/pipeline/layout.rs:277` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `pipeline::snapshot::write_fingerprint_snapshot` — `src/pipeline/snapshot.rs:105` — foreign `std::io::Error` — `snapshots.ensure_dirs(…)?`
 - [x] `pipeline::stages::build::rehydrate_manifest_builds` — `src/pipeline/stages/build.rs:184` — foreign `std::io::Error` — `std::fs::read_dir(…)?`
@@ -152,6 +128,7 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::antipatterns::scan::scan_rust_source` — `src/quality/antipatterns/scan.rs:72` — foreign `syn::Error` — `syn::parse_file(…)?`
 - [x] `quality::antipatterns::scan::scan_rust_file` — `src/quality/antipatterns/scan.rs:92` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:316` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:319` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:16` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:19` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
@@ -183,6 +160,7 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::derives::scan::scan_rust_source` — `src/quality/derives/scan.rs:75` — foreign `syn::Error` — `syn::parse_file(…)?`
 - [x] `quality::derives::scan::scan_rust_file` — `src/quality/derives/scan.rs:94` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:671` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:674` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:22` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:25` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
@@ -244,6 +222,7 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::error_chain::scan::scan_rust_source` — `src/quality/error_chain/scan.rs:73` — foreign `syn::Error` — `syn::parse_file(…)?`
 - [x] `quality::error_chain::scan::scan_rust_file` — `src/quality/error_chain/scan.rs:94` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:684` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:687` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:21` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `quality::error_sites::report::write_error_sites_csv` — `src/quality/error_sites/report.rs:24` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
@@ -326,8 +305,10 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::error_sites::scan::scan_rust_source` — `src/quality/error_sites/scan.rs:75` — foreign `syn::Error` — `syn::parse_file(…)?`
 - [x] `quality::error_sites::scan::scan_rust_file` — `src/quality/error_sites/scan.rs:95` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:435` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:438` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:448` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:451` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::internal_error_chain::compliance::scan_compliance_rust_source` — `src/quality/internal_error_chain/compliance.rs:72` — foreign `syn::Error` — `syn::parse_file(…)?`
 - [x] `quality::internal_error_chain::compliance::scan_compliance_rust_file` — `src/quality/internal_error_chain/compliance.rs:92` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
@@ -370,6 +351,7 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:95` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:96` — foreign `syn::Error` — `syn::parse_file(…)?`
 - [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:501` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:507` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:16` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:19` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
@@ -400,6 +382,7 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::panics::scan::scan_rust_source` — `src/quality/panics/scan.rs:69` — foreign `syn::Error` — `syn::parse_file(…)?`
 - [x] `quality::panics::scan::scan_rust_file` — `src/quality/panics/scan.rs:89` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:321` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:324` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:16` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:19` — foreign `csv::Error` — `csv::Writer::from_path(…)?`
@@ -432,6 +415,7 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `quality::scan::scan_rust_file` — `src/quality/scan.rs:102` — foreign `std::io::Error` — `std::fs::read_to_string(…)?`
 - [x] `quality::targets::workspace_metadata` — `src/quality/targets.rs:95` — foreign `cargo_metadata::Error` — `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?`
 - [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:147` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
+- [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:150` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `report::checklist::write_impl_checklist_md` — `src/report/checklist.rs:133` — foreign `std::io::Error` — `std::fs::create_dir_all(…)?`
 - [x] `report::checklist::write_impl_checklist_md` — `src/report/checklist.rs:300` — foreign `std::io::Error` — `std::fs::write(…)?`
@@ -463,8 +447,10 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 - [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:425` — foreign `csv::Error` — `wtr.write_record(…)?`
 - [x] `report::csv::write_trenchcoats_csv` — `src/report/csv.rs:435` — foreign `csv::Error` — `wtr.flush(…)?`
 - [x] `summary::write_summary_md` — `src/summary.rs:68` — foreign `std::io::Error` — `std::fs::write(…)?`
-- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:18` — foreign `std::io::Error` — `std::fs::write(…)?`
+- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:16` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
+- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — foreign `std::io::Error` — `std::fs::write(…)?`
 - [x] `testing::fixtures::PipelineFixture::write_rustdoc` — `src/testing/fixtures.rs:109` — foreign `std::io::Error` — `fs::create_dir_all(…)?`
+- [x] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — foreign `serde_json::Error` — `serde_json::to_string_pretty(…)?`
 - [x] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:330` — foreign `std::io::Error` — `fs::write(…)?`
 - [x] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:341` — foreign `std::io::Error` — `fs::create_dir_all(…)?`
 - [x] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:342` — foreign `std::io::Error` — `fs::read_dir(…)?`
@@ -472,15 +458,15 @@ Foreign errors wrapped in a `source`-bearing type, carried by an umbrella `Error
 
 ### ERROR-CHAIN-WRAPPER-SOURCE-001
 
-- [x] `error::sources` — `src/error/sources.rs:9` — foreign `std::io::Error` — `struct IoSource { source: std::io::Error }`
-- [x] `error::sources` — `src/error/sources.rs:23` — foreign `std::fmt::Error` — `struct FmtSource { source: std::fmt::Error }`
-- [x] `error::sources` — `src/error/sources.rs:37` — foreign `csv::Error` — `struct CsvSource { source: csv::Error }`
-- [x] `error::sources` — `src/error/sources.rs:51` — foreign `serde_json::Error` — `struct SerdeSource { source: serde_json::Error }`
-- [x] `error::sources` — `src/error/sources.rs:65` — foreign `SerdeSource` — `struct JsonSource { source: SerdeSource }`
-- [x] `error::sources` — `src/error/sources.rs:88` — foreign `JsonSource` — `struct RustdocParseSource { source: JsonSource }`
-- [x] `error::sources` — `src/error/sources.rs:111` — foreign `JsonSource` — `struct ArtifactJsonSource { source: JsonSource }`
-- [x] `error::sources` — `src/error/sources.rs:134` — foreign `cargo_metadata::Error` — `struct CargoMetadataSource { source: cargo_metadata::Error }`
-- [x] `error::sources` — `src/error/sources.rs:148` — foreign `syn::Error` — `struct SynSource { source: syn::Error }`
+- [x] `error::sources` — `src/error/sources.rs:11` — foreign `std::io::Error` — `struct IoSource { source: std::io::Error }`
+- [x] `error::sources` — `src/error/sources.rs:25` — foreign `std::fmt::Error` — `struct FmtSource { source: std::fmt::Error }`
+- [x] `error::sources` — `src/error/sources.rs:39` — foreign `csv::Error` — `struct CsvSource { source: csv::Error }`
+- [x] `error::sources` — `src/error/sources.rs:53` — foreign `serde_json::Error` — `struct SerdeSource { source: serde_json::Error }`
+- [x] `error::sources` — `src/error/sources.rs:67` — foreign `SerdeSource` — `struct JsonSource { source: SerdeSource }`
+- [x] `error::sources` — `src/error/sources.rs:90` — foreign `JsonSource` — `struct RustdocParseSource { source: JsonSource }`
+- [x] `error::sources` — `src/error/sources.rs:124` — foreign `JsonSource` — `struct ArtifactJsonSource { source: JsonSource }`
+- [x] `error::sources` — `src/error/sources.rs:167` — foreign `cargo_metadata::Error` — `struct CargoMetadataSource { source: cargo_metadata::Error }`
+- [x] `error::sources` — `src/error/sources.rs:181` — foreign `syn::Error` — `struct SynSource { source: syn::Error }`
 
 ## `elicit_gis`
 

@@ -2,7 +2,7 @@
 
 _Generated: 2026-07-06_
 
-**Sites:** 9146
+**Sites:** 9128
 
 Inventory of control-flow sites where a `Result` error is propagated, converted, returned, or constructed. This is an **intermediate** artifact: a follow-up pass partitions rows into **internal** (`ElicitDocError` / crate-local) vs **other** (std, third-party, unresolved). Resolution strategies are out of scope.
 
@@ -2002,30 +2002,12 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 ### ERROR-SITE-MAP-ERR
 
 - [ ] `boundary::run` — `src/boundary.rs:13` — source `elicit_doc::cli::run(…)` — `elicit_doc::cli::run(…).map_err(…)`
-- [ ] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:39` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:18` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `collect::methods::collect_type_methods` — `src/collect/methods.rs:49` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:130` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:50` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:152` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:11` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:33` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:268` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:407` — source `serde_json::from_str(…)` — `serde_json::from_str(…).map_err(…)`
-- [ ] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
-- [ ] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…).map_err(…)`
 
 ### ERROR-SITE-MATCH-ERR
 
+- [ ] `error::sources::RustdocParseSource::parse_crate_json` — `src/error/sources.rs:113` — source `serde_json::from_str(…)` — `match serde_json::from_str(…) { Err(…) => … }`
+- [ ] `error::sources::ArtifactJsonSource::to_pretty_string` — `src/error/sources.rs:147` — source `serde_json::to_string_pretty(…)` — `match serde_json::to_string_pretty(…) { Err(…) => … }`
+- [ ] `error::sources::ArtifactJsonSource::from_json_str` — `src/error/sources.rs:156` — source `serde_json::from_str(…)` — `match serde_json::from_str(…) { Err(…) => … }`
 - [ ] `pipeline::fingerprint::validate_build_cache` — `src/pipeline/fingerprint.rs:194` — source `hash_file_sha256(…)` — `match hash_file_sha256(…) { Err(…) => … }`
 - [ ] `pipeline::stages::extract_stage::resolve_dep_build_config` — `src/pipeline/stages/extract_stage.rs:65` — source `collect_member_dep_build_config(…)` — `match collect_member_dep_build_config(…) { Err(…) => … }`
 - [ ] `pipeline::stages::extract_stage::build_type_feature_probes` — `src/pipeline/stages/extract_stage.rs:103` — source `collect_member_dep_inventory_with_json_path(…)` — `match collect_member_dep_inventory_with_json_path(…) { Err(…) => … }`
@@ -2100,18 +2082,18 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:635` — source `member_pkg.dependencies.iter(…).find(…).ok_or_else(…)` — `member_pkg.dependencies.iter(…).find(…).ok_or_else(…)?`
 - [ ] `collect::dep::find_dep_manifest` — `src/collect/dep.rs:645` — source `member_node.deps.iter(…).find(…).map(…).or_else(…).ok_or_else(…)` — `member_node.deps.iter(…).find(…).map(…).or_else(…).ok_or_else(…)?`
 - [ ] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:36` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
-- [ ] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:39` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
+- [ ] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:38` — source `RustdocParseSource::parse_crate_json(…)` — `RustdocParseSource::parse_crate_json(…)?`
 - [ ] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:15` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
-- [ ] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:18` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
-- [ ] `collect::inventory::collect_public_module_paths` — `src/collect/inventory.rs:379` — source `krate.index.get(…)` — `krate.index.get(…)?`
+- [ ] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:17` — source `RustdocParseSource::parse_crate_json(…)` — `RustdocParseSource::parse_crate_json(…)?`
+- [ ] `collect::inventory::collect_public_module_paths` — `src/collect/inventory.rs:378` — source `krate.index.get(…)` — `krate.index.get(…)?`
 - [ ] `collect::methods::collect_type_methods` — `src/collect/methods.rs:47` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
-- [ ] `collect::methods::collect_type_methods` — `src/collect/methods.rs:49` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
-- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:128` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
-- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:130` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
+- [ ] `collect::methods::collect_type_methods` — `src/collect/methods.rs:48` — source `RustdocParseSource::parse_crate_json(…)` — `RustdocParseSource::parse_crate_json(…)?`
+- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:127` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
+- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:128` — source `RustdocParseSource::parse_crate_json(…)` — `RustdocParseSource::parse_crate_json(…)?`
 - [ ] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:48` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
-- [ ] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:50` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
-- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:150` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
-- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:152` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
+- [ ] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:49` — source `RustdocParseSource::parse_crate_json(…)` — `RustdocParseSource::parse_crate_json(…)?`
+- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:149` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
+- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:150` — source `RustdocParseSource::parse_crate_json(…)` — `RustdocParseSource::parse_crate_json(…)?`
 - [ ] `collect::proof_harness::collect_proof_harness` — `src/collect/proof_harness.rs:17` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
 - [ ] `collect::proof_harness::extract_turbofish_arg` — `src/collect/proof_harness.rs:53` — source `line.find(…)` — `line.find(…)?`
 - [ ] `collect::proof_harness::extract_turbofish_arg` — `src/collect/proof_harness.rs:56` — source `find_matching_angle(…)` — `find_matching_angle(…)?`
@@ -2119,7 +2101,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `collect::proof_harness::extract_kani_contains` — `src/collect/proof_harness.rs:67` — source `find_matching_angle(…)` — `find_matching_angle(…)?`
 - [ ] `collect::proof_harness::extract_kani_contains` — `src/collect/proof_harness.rs:70` — source `find_top_level_comma(…)` — `find_top_level_comma(…)?`
 - [ ] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:9` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
-- [ ] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:11` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
+- [ ] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:10` — source `RustdocParseSource::parse_crate_json(…)` — `RustdocParseSource::parse_crate_json(…)?`
 - [ ] `digest::write_inventory_digest` — `src/digest/mod.rs:58` — source `write_json(…)` — `write_json(…)?`
 - [ ] `digest::write_inventory_digest` — `src/digest/mod.rs:59` — source `snapshots.ensure_dirs(…)` — `snapshots.ensure_dirs(…)?`
 - [ ] `digest::write_inventory_digest` — `src/digest/mod.rs:61` — source `fs::write(…)` — `fs::write(…)?`
@@ -2165,10 +2147,10 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `impl_coverage::lookup_trait_prereqs` — `src/impl_coverage.rs:308` — source `root_reexport_alias(…)` — `root_reexport_alias(…)?`
 - [ ] `logging::init_file_logging` — `src/logging.rs:42` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
 - [ ] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:31` — source `fs::create_dir_all(…)` — `fs::create_dir_all(…)?`
-- [ ] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:33` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:33` — source `ArtifactJsonSource::to_pretty_string(…)` — `ArtifactJsonSource::to_pretty_string(…)?`
 - [ ] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:34` — source `fs::write(…)` — `fs::write(…)?`
 - [ ] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:43` — source `fs::read_to_string(…)` — `fs::read_to_string(…)?`
-- [ ] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
+- [ ] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — source `ArtifactJsonSource::from_json_str(…)` — `ArtifactJsonSource::from_json_str(…)?`
 - [ ] `pipeline::config::list_elicit_workspace_members` — `src/pipeline/config.rs:312` — source `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)` — `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?`
 - [ ] `pipeline::fingerprint::DocFingerprint::matches_inputs_and_doc` — `src/pipeline/fingerprint.rs:82` — source `hash_file_sha256(…)` — `hash_file_sha256(…)?`
 - [ ] `pipeline::fingerprint::resolve_member_build_inputs` — `src/pipeline/fingerprint.rs:95` — source `resolve_workspace_package_identity(…)` — `resolve_workspace_package_identity(…)?`
@@ -2177,7 +2159,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `pipeline::fingerprint::fingerprint_rustdoc_json` — `src/pipeline/fingerprint.rs:149` — source `hash_file_sha256(…)` — `hash_file_sha256(…)?`
 - [ ] `pipeline::fingerprint::resolve_build_inputs` — `src/pipeline/fingerprint.rs:235` — source `reference_member.ok_or_else(…)` — `reference_member.ok_or_else(…)?`
 - [ ] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:264` — source `fs::read_to_string(…)` — `fs::read_to_string(…)?`
-- [ ] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:268` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
+- [ ] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:268` — source `ArtifactJsonSource::from_json_str(…)` — `ArtifactJsonSource::from_json_str(…)?`
 - [ ] `pipeline::fingerprint::persist_rustdoc_to_cache` — `src/pipeline/fingerprint.rs:289` — source `fs::create_dir_all(…)` — `fs::create_dir_all(…)?`
 - [ ] `pipeline::fingerprint::persist_rustdoc_to_cache` — `src/pipeline/fingerprint.rs:291` — source `fs::copy(…)` — `fs::copy(…)?`
 - [ ] `pipeline::fingerprint::resolve_workspace_package_identity` — `src/pipeline/fingerprint.rs:323` — source `workspace_metadata(…)` — `workspace_metadata(…)?`
@@ -2188,13 +2170,13 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `pipeline::fingerprint::workspace_metadata` — `src/pipeline/fingerprint.rs:380` — source `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)` — `cargo_metadata::MetadataCommand::new(…).manifest_path(…).exec(…)?`
 - [ ] `pipeline::fingerprint::workspace_identity` — `src/pipeline/fingerprint.rs:392` — source `fs::read(…)` — `fs::read(…)?`
 - [ ] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:405` — source `fs::read_to_string(…)` — `fs::read_to_string(…)?`
-- [ ] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:407` — source `serde_json::from_str(…).map_err(…)` — `serde_json::from_str(…).map_err(…)?`
-- [ ] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:412` — source `fs::read(…)` — `fs::read(…)?`
-- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:435` — source `collect_rs_files(…).ok(…)` — `collect_rs_files(…).ok(…)?`
-- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:443` — source `fs::read(…).ok(…)` — `fs::read(…).ok(…)?`
-- [ ] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:454` — source `fs::read_dir(…)` — `fs::read_dir(…)?`
-- [ ] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:455` — source `entry` — `entry?`
-- [ ] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:458` — source `collect_rs_files(…)` — `collect_rs_files(…)?`
+- [ ] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:406` — source `RustdocParseSource::parse_crate_json(…)` — `RustdocParseSource::parse_crate_json(…)?`
+- [ ] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:411` — source `fs::read(…)` — `fs::read(…)?`
+- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:434` — source `collect_rs_files(…).ok(…)` — `collect_rs_files(…).ok(…)?`
+- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:442` — source `fs::read(…).ok(…)` — `fs::read(…).ok(…)?`
+- [ ] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:453` — source `fs::read_dir(…)` — `fs::read_dir(…)?`
+- [ ] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:454` — source `entry` — `entry?`
+- [ ] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:457` — source `collect_rs_files(…)` — `collect_rs_files(…)?`
 - [ ] `pipeline::layout::CacheLayout::ensure_dirs` — `src/pipeline/layout.rs:277` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
 - [ ] `pipeline::snapshot::write_fingerprint_snapshot` — `src/pipeline/snapshot.rs:105` — source `snapshots.ensure_dirs(…)` — `snapshots.ensure_dirs(…)?`
 - [ ] `pipeline::snapshot::write_fingerprint_snapshot` — `src/pipeline/snapshot.rs:113` — source `read_json(…)` — `read_json(…)?`
@@ -2377,7 +2359,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `quality::antipatterns::scan::scan_rust_file` — `src/quality/antipatterns/scan.rs:92` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
 - [ ] `quality::antipatterns::scan::box_dyn_error_trait_object` — `src/quality/antipatterns/scan.rs:218` — source `path.segments.last(…)` — `path.segments.last(…)?`
 - [ ] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:316` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
-- [ ] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:319` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:16` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
 - [ ] `quality::derives::report::write_derives_csv` — `src/quality/derives/report.rs:19` — source `csv::Writer::from_path(…)` — `csv::Writer::from_path(…)?`
@@ -2417,7 +2399,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `quality::derives::scan::scan_rust_source` — `src/quality/derives/scan.rs:75` — source `syn::parse_file(…)` — `syn::parse_file(…)?`
 - [ ] `quality::derives::scan::scan_rust_file` — `src/quality/derives/scan.rs:94` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
 - [ ] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:671` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
-- [ ] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:674` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:22` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
 - [ ] `quality::error_attenuator::report::write_foreign_error_attenuation_csv` — `src/quality/error_attenuator/report.rs:25` — source `csv::Writer::from_path(…)` — `csv::Writer::from_path(…)?`
@@ -2490,7 +2472,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `quality::error_chain::scan::extract_from_source_type` — `src/quality/error_chain/scan.rs:423` — source `trait_path.segments.last(…)` — `trait_path.segments.last(…)?`
 - [ ] `quality::error_chain::scan::extract_from_source_type` — `src/quality/error_chain/scan.rs:430` — source `args.args.first(…)` — `args.args.first(…)?`
 - [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:684` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
-- [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:687` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `quality::error_sites::foreign_types::infer_foreign_error_type_finding` — `src/quality/error_sites/foreign_types.rs:36` — source `infer_foreign_error_type(…)` — `infer_foreign_error_type(…)?`
 - [ ] `quality::error_sites::partition::extract_path_root` — `src/quality/error_sites/partition.rs:240` — source `source.split(…).next(…)` — `source.split(…).next(…)?`
@@ -2607,10 +2589,10 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `quality::error_sites::scan::scan_rust_source` — `src/quality/error_sites/scan.rs:75` — source `syn::parse_file(…)` — `syn::parse_file(…)?`
 - [ ] `quality::error_sites::scan::scan_rust_file` — `src/quality/error_sites/scan.rs:95` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
 - [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:435` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
-- [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:438` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:448` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
-- [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:451` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `quality::internal_error_chain::compliance::scan_crate_internal_error_compliance` — `src/quality/internal_error_chain/compliance.rs:41` — source `scan_compliance_rust_file(…)` — `scan_compliance_rust_file(…)?`
 - [ ] `quality::internal_error_chain::compliance::scan_compliance_rust_source` — `src/quality/internal_error_chain/compliance.rs:72` — source `syn::parse_file(…)` — `syn::parse_file(…)?`
@@ -2660,7 +2642,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `quality::internal_error_chain::type_graph::scan_error_rust_file_raw` — `src/quality/internal_error_chain/type_graph.rs:96` — source `syn::parse_file(…)` — `syn::parse_file(…)?`
 - [ ] `quality::internal_error_chain::type_graph::extract_source_return_type` — `src/quality/internal_error_chain/type_graph.rs:401` — source `method.block.stmts.first(…)` — `method.block.stmts.first(…)?`
 - [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:501` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
-- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:507` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:16` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
 - [ ] `quality::panics::report::write_panics_csv` — `src/quality/panics/report.rs:19` — source `csv::Writer::from_path(…)` — `csv::Writer::from_path(…)?`
@@ -2700,7 +2682,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `quality::panics::scan::scan_rust_file` — `src/quality/panics/scan.rs:89` — source `std::fs::read_to_string(…)` — `std::fs::read_to_string(…)?`
 - [ ] `quality::panics::scan::macro_panic_kind` — `src/quality/panics/scan.rs:259` — source `path.segments.last(…)` — `path.segments.last(…)?`
 - [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:321` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
-- [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:324` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:16` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
 - [ ] `quality::report::write_tracing_instrument_csv` — `src/quality/report.rs:19` — source `csv::Writer::from_path(…)` — `csv::Writer::from_path(…)?`
@@ -2748,7 +2730,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `quality::targets::workspace_metadata` — `src/quality/targets.rs:95` — source `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)` — `cargo_metadata::MetadataCommand::new(…).current_dir(…).exec(…)?`
 - [ ] `quality::targets::scan_target_for_package` — `src/quality/targets.rs:106` — source `meta.packages.iter(…).find(…).ok_or_else(…)` — `meta.packages.iter(…).find(…).ok_or_else(…)?`
 - [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:147` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
-- [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:150` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `report::checklist::write_impl_checklist_md` — `src/report/checklist.rs:133` — source `std::fs::create_dir_all(…)` — `std::fs::create_dir_all(…)?`
 - [ ] `report::checklist::write_impl_checklist_md` — `src/report/checklist.rs:300` — source `std::fs::write(…)` — `std::fs::write(…)?`
@@ -2795,8 +2777,8 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `testing::assertions::assert_fingerprints_valid` — `src/testing/assertions.rs:145` — source `resolve_build_inputs(…)` — `resolve_build_inputs(…)?`
 - [ ] `testing::assertions::assert_fingerprints_valid` — `src/testing/assertions.rs:162` — source `read_inventory_cache(…)` — `read_inventory_cache(…)?`
 - [ ] `testing::assertions::assert_fingerprints_valid` — `src/testing/assertions.rs:167` — source `load_cached_inventory(…)` — `load_cached_inventory(…)?`
-- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
-- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:18` — source `std::fs::write(…)` — `std::fs::write(…)?`
+- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:16` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
+- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — source `std::fs::write(…)` — `std::fs::write(…)?`
 - [ ] `testing::fixtures::PipelineFixture::new` — `src/testing/fixtures.rs:55` — source `tempfile::tempdir(…)` — `tempfile::tempdir(…)?`
 - [ ] `testing::fixtures::PipelineFixture::new` — `src/testing/fixtures.rs:56` — source `copy_dir(…)` — `copy_dir(…)?`
 - [ ] `testing::fixtures::PipelineFixture::new` — `src/testing/fixtures.rs:58` — source `tempfile::tempdir(…)` — `tempfile::tempdir(…)?`
@@ -2818,7 +2800,7 @@ Inventory of control-flow sites where a `Result` error is propagated, converted,
 - [ ] `testing::fixtures::PipelineFixture::prepare` — `src/testing/fixtures.rs:203` — source `stage_extract(…)` — `stage_extract(…)?`
 - [ ] `testing::fixtures::PipelineFixture::prepare` — `src/testing/fixtures.rs:209` — source `stage_assess(…)` — `stage_assess(…)?`
 - [ ] `testing::fixtures::PipelineFixture::build_inputs` — `src/testing/fixtures.rs:214` — source `read_json(…)` — `read_json(…)?`
-- [ ] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — source `serde_json::to_string_pretty(…).map_err(…)` — `serde_json::to_string_pretty(…).map_err(…)?`
+- [ ] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — source `serde_json::to_string_pretty(…)` — `serde_json::to_string_pretty(…)?`
 - [ ] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:330` — source `fs::write(…)` — `fs::write(…)?`
 - [ ] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:341` — source `fs::create_dir_all(…)` — `fs::create_dir_all(…)?`
 - [ ] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:342` — source `fs::read_dir(…)` — `fs::read_dir(…)?`

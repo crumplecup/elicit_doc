@@ -443,68 +443,35 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 #### `serde_json::Error`
 
-- [x] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:39` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:18` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `collect::methods::collect_type_methods` — `src/collect/methods.rs:49` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:130` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:50` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:152` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:11` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:33` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:268` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:407` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::from_str(…).map_err(…)?`
-  - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:16` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
-  - good: `serde_json::to_string_pretty(…).map_err(…)?`
+  - good: `serde_json::to_string_pretty(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 
 #### `std::fmt::Error`
@@ -1088,13 +1055,13 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 - [x] `collect::methods::collect_type_methods` — `src/collect/methods.rs:47` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `std::fs::read_to_string(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:128` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+- [x] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:127` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `std::fs::read_to_string(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:48` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `std::fs::read_to_string(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:150` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+- [x] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:149` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `std::fs::read_to_string(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `collect::proof_harness::collect_proof_harness` — `src/collect/proof_harness.rs:17` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
@@ -1169,10 +1136,10 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 - [x] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:405` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `fs::read_to_string(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:412` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+- [x] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:411` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `fs::read(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:454` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+- [x] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:453` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `fs::read_dir(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `pipeline::layout::CacheLayout::ensure_dirs` — `src/pipeline/layout.rs:277` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
@@ -1448,7 +1415,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 - [x] `summary::write_summary_md` — `src/summary.rs:68` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `std::fs::write(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
-- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:18` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
+- [x] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
   - good: `std::fs::write(…)?`
   - resolution: Reference pattern — preserve wrapper `source` field and umbrella `ErrorKind` payload; keep chain-preserving `?` or `map_err`.
 - [x] `testing::fixtures::PipelineFixture::write_rustdoc` — `src/testing/fixtures.rs:109` — `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR`
@@ -1501,6 +1468,18 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 
 #### `serde_json::Error`
 
+- [ ] `error::sources::RustdocParseSource::parse_crate_json` — `src/error/sources.rs:113` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `match serde_json::from_str(…) { Err(…) => … }`
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
+- [ ] `error::sources::ArtifactJsonSource::to_pretty_string` — `src/error/sources.rs:147` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `match serde_json::to_string_pretty(…) { Err(…) => … }`
+  - good: `serde_json::to_string_pretty(…).map_err(SerdeSource::from)?`
+  - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
+- [ ] `error::sources::ArtifactJsonSource::from_json_str` — `src/error/sources.rs:156` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+  - bad: `match serde_json::from_str(…) { Err(…) => … }`
+  - good: `serde_json::from_str(…).map_err(SerdeSource::from)?`
+  - resolution: Review typed foreign exposure — not a chain-break `map_err` or preserved propagation site.
 - [ ] `skip_list::load_skip_map` — `src/skip_list.rs:45` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `match serde_json::from_slice(…) { Err(…) => … }`
   - good: `serde_json::from_slice(…).map_err(SerdeSource::from)?`
@@ -1515,7 +1494,7 @@ Positive probe (`error-chain-preserved.*`) vs negative probe (`foreign-error-typ
 - [ ] `collect::cargo::resolve_nightly_cargo_binary` — `src/collect/cargo.rs:39` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `std::fs::read_dir(…).ok(…)?`
   - resolution: Option propagation (`.ok()?`) — not a foreign `Result` chain boundary.
-- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:443` — `ERROR-RESOLUTION-MANUAL-REVIEW`
+- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:442` — `ERROR-RESOLUTION-MANUAL-REVIEW`
   - bad: `fs::read(…).ok(…)?`
   - resolution: Option propagation (`.ok()?`) — not a foreign `Result` chain boundary.
 - [ ] `skip_list::load_skip_map` — `src/skip_list.rs:38` — `ERROR-RESOLUTION-MANUAL-REVIEW`

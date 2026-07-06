@@ -2,7 +2,7 @@
 
 _Generated: 2026-07-06_
 
-**Open items:** 5865
+**Open items:** 5868
 
 Derived from Phase 2 partition of error sites. Rows classified **other** (std / third-party before conversion) or **edge** (unresolved callee) form the pool for foreign-error typing. Resolution strategies are out of scope.
 
@@ -1157,7 +1157,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `collect::cargo::run_cargo_rustdoc` — `src/collect/cargo.rs:86` — `ERROR-SITE-QUESTION-MARK` — source `cmd.status(…)`
 - [ ] `collect::dep::run_dep_cargo_rustdoc` — `src/collect/dep.rs:177` — `ERROR-SITE-QUESTION-MARK` — source `cmd.status(…)`
 - [ ] `collect::dep::materialize_dep_probe_workspace` — `src/collect/dep.rs:288` — `ERROR-SITE-QUESTION-MARK` — source `update_cmd.status(…)`
-- [ ] `collect::inventory::collect_public_module_paths` — `src/collect/inventory.rs:379` — `ERROR-SITE-QUESTION-MARK` — source `krate.index.get(…)`
+- [ ] `collect::inventory::collect_public_module_paths` — `src/collect/inventory.rs:378` — `ERROR-SITE-QUESTION-MARK` — source `krate.index.get(…)`
 - [ ] `collect::proof_harness::extract_turbofish_arg` — `src/collect/proof_harness.rs:53` — `ERROR-SITE-QUESTION-MARK` — source `line.find(…)`
 - [ ] `collect::proof_harness::extract_kani_contains` — `src/collect/proof_harness.rs:65` — `ERROR-SITE-QUESTION-MARK` — source `line.find(…)`
 - [ ] `digest::write_inventory_digest` — `src/digest/mod.rs:59` — `ERROR-SITE-QUESTION-MARK` — source `snapshots.ensure_dirs(…)`
@@ -1245,10 +1245,27 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 ### ERROR-ORIGIN-OTHER
 
+#### `ArtifactJsonSource`
+
+- [ ] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:33` — `ERROR-SITE-QUESTION-MARK` — source `ArtifactJsonSource::to_pretty_string(…)`
+- [ ] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — `ERROR-SITE-QUESTION-MARK` — source `ArtifactJsonSource::from_json_str(…)`
+- [ ] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:268` — `ERROR-SITE-QUESTION-MARK` — source `ArtifactJsonSource::from_json_str(…)`
+
 #### `PipelineContext`
 
 - [ ] `cli::run` — `src/cli.rs:243` — `ERROR-SITE-QUESTION-MARK` — source `PipelineContext::new(…)`
 - [ ] `testing::fixtures::PipelineFixture::new` — `src/testing/fixtures.rs:62` — `ERROR-SITE-QUESTION-MARK` — source `PipelineContext::new(…)`
+
+#### `RustdocParseSource`
+
+- [ ] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:38` — `ERROR-SITE-QUESTION-MARK` — source `RustdocParseSource::parse_crate_json(…)`
+- [ ] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:17` — `ERROR-SITE-QUESTION-MARK` — source `RustdocParseSource::parse_crate_json(…)`
+- [ ] `collect::methods::collect_type_methods` — `src/collect/methods.rs:48` — `ERROR-SITE-QUESTION-MARK` — source `RustdocParseSource::parse_crate_json(…)`
+- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:128` — `ERROR-SITE-QUESTION-MARK` — source `RustdocParseSource::parse_crate_json(…)`
+- [ ] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:49` — `ERROR-SITE-QUESTION-MARK` — source `RustdocParseSource::parse_crate_json(…)`
+- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:150` — `ERROR-SITE-QUESTION-MARK` — source `RustdocParseSource::parse_crate_json(…)`
+- [ ] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:10` — `ERROR-SITE-QUESTION-MARK` — source `RustdocParseSource::parse_crate_json(…)`
+- [ ] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:406` — `ERROR-SITE-QUESTION-MARK` — source `RustdocParseSource::parse_crate_json(…)`
 
 #### `boundary`
 
@@ -1303,9 +1320,9 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `pipeline::fingerprint::resolve_dependency_identity` — `src/pipeline/fingerprint.rs:343` — `ERROR-SITE-QUESTION-MARK` — source `fs::read_to_string(…)`
 - [ ] `pipeline::fingerprint::workspace_identity` — `src/pipeline/fingerprint.rs:392` — `ERROR-SITE-QUESTION-MARK` — source `fs::read(…)`
 - [ ] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:405` — `ERROR-SITE-QUESTION-MARK` — source `fs::read_to_string(…)`
-- [ ] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:412` — `ERROR-SITE-QUESTION-MARK` — source `fs::read(…)`
-- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:443` — `ERROR-SITE-QUESTION-MARK` — source `fs::read(…).ok(…)`
-- [ ] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:454` — `ERROR-SITE-QUESTION-MARK` — source `fs::read_dir(…)`
+- [ ] `pipeline::fingerprint::hash_file_sha256` — `src/pipeline/fingerprint.rs:411` — `ERROR-SITE-QUESTION-MARK` — source `fs::read(…)`
+- [ ] `pipeline::fingerprint::hash_src_tree` — `src/pipeline/fingerprint.rs:442` — `ERROR-SITE-QUESTION-MARK` — source `fs::read(…).ok(…)`
+- [ ] `pipeline::fingerprint::collect_rs_files` — `src/pipeline/fingerprint.rs:453` — `ERROR-SITE-QUESTION-MARK` — source `fs::read_dir(…)`
 - [ ] `testing::fixtures::PipelineFixture::write_rustdoc` — `src/testing/fixtures.rs:109` — `ERROR-SITE-QUESTION-MARK` — source `fs::create_dir_all(…)`
 - [ ] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:330` — `ERROR-SITE-QUESTION-MARK` — source `fs::write(…)`
 - [ ] `testing::fixtures::copy_dir` — `src/testing/fixtures.rs:341` — `ERROR-SITE-QUESTION-MARK` — source `fs::create_dir_all(…)`
@@ -1314,29 +1331,21 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 
 #### `serde_json`
 
-- [ ] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:39` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:18` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `collect::methods::collect_type_methods` — `src/collect/methods.rs:49` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:130` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:50` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:152` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:11` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:33` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:268` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:407` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)`
-- [ ] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
+- [ ] `error::sources::RustdocParseSource::parse_crate_json` — `src/error/sources.rs:113` — `ERROR-SITE-MATCH-ERR` — source `serde_json::from_str(…)`
+- [ ] `error::sources::ArtifactJsonSource::to_pretty_string` — `src/error/sources.rs:147` — `ERROR-SITE-MATCH-ERR` — source `serde_json::to_string_pretty(…)`
+- [ ] `error::sources::ArtifactJsonSource::from_json_str` — `src/error/sources.rs:156` — `ERROR-SITE-MATCH-ERR` — source `serde_json::from_str(…)`
+- [ ] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
+- [ ] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
+- [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
+- [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
+- [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
+- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
+- [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
+- [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
 - [ ] `skip_list::load_skip_map` — `src/skip_list.rs:45` — `ERROR-SITE-MATCH-ERR` — source `serde_json::from_slice(…)`
 - [ ] `skip_list::load_method_skip_map` — `src/skip_list.rs:100` — `ERROR-SITE-MATCH-ERR` — source `serde_json::from_slice(…)`
-- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
-- [ ] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)`
+- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:16` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
+- [ ] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — `ERROR-SITE-QUESTION-MARK` — source `serde_json::to_string_pretty(…)`
 
 #### `std`
 
@@ -1350,9 +1359,9 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:36` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
 - [ ] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:15` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
 - [ ] `collect::methods::collect_type_methods` — `src/collect/methods.rs:47` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
-- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:128` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
+- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:127` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
 - [ ] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:48` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
-- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:150` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
+- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:149` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
 - [ ] `collect::proof_harness::collect_proof_harness` — `src/collect/proof_harness.rs:17` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
 - [ ] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:9` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::read_to_string(…)`
 - [ ] `logging::init_file_logging` — `src/logging.rs:42` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::create_dir_all(…)`
@@ -1627,7 +1636,7 @@ Derived from Phase 2 partition of error sites. Rows classified **other** (std / 
 - [ ] `skip_list::load_skip_map` — `src/skip_list.rs:38` — `ERROR-SITE-MATCH-ERR` — source `std::fs::read(…)`
 - [ ] `skip_list::load_method_skip_map` — `src/skip_list.rs:93` — `ERROR-SITE-MATCH-ERR` — source `std::fs::read(…)`
 - [ ] `summary::write_summary_md` — `src/summary.rs:68` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
-- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:18` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
+- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — `ERROR-SITE-QUESTION-MARK` — source `std::fs::write(…)`
 
 #### `super`
 

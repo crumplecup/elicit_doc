@@ -2,7 +2,7 @@
 
 _Generated: 2026-07-06_
 
-**Chain breaks:** 97
+**Chain breaks:** 76
 
 Sites where a std / third-party `Result` error is converted via `.map_err(…)` — the point where error-chain preservation is lost. Grouped by inferred foreign type. Full inferred inventory (including non-chain-break sites) is in `foreign-error-types.csv`. Resolution strategies live in `foreign-error-attenuation.*`.
 
@@ -21,27 +21,6 @@ Sites where a std / third-party `Result` error is converted via `.map_err(…)` 
 - [ ] `naive_time_registry::chrono_time_create` — `src/naive_time_registry.rs:128` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `strftime_registry::chrono_strftime_create` — `src/strftime_registry.rs:106` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `strftime_registry::chrono_strftime_next` — `src/strftime_registry.rs:128` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `collect::elicit_complete::collect_elicit_complete_paths` — `src/collect/elicit_complete.rs:39` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `collect::inventory::parse_rustdoc_json` — `src/collect/inventory.rs:18` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `collect::methods::collect_type_methods` — `src/collect/methods.rs:49` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `collect::methods::collect_trait_impl_map` — `src/collect/methods.rs:130` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `collect::prereqs::collect_trait_prereqs_for_inventory` — `src/collect/prereqs.rs:50` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `collect::prereqs::collect_trait_prereqs_matching` — `src/collect/prereqs.rs:152` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `collect::trenchcoat::collect_trenchcoat_pairs` — `src/collect/trenchcoat.rs:11` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `pipeline::artifacts::write_json` — `src/pipeline/artifacts.rs:33` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `pipeline::artifacts::read_json` — `src/pipeline/artifacts.rs:44` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `pipeline::fingerprint::read_inventory_cache` — `src/pipeline/fingerprint.rs:268` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `pipeline::fingerprint::read_rustdoc_crate_version` — `src/pipeline/fingerprint.rs:407` — `ERROR-SITE-MAP-ERR` — source `serde_json::from_str(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `quality::antipatterns::scan::write_antipatterns_scan_cache` — `src/quality/antipatterns/scan.rs:318` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `quality::derives::scan::write_derives_scan_cache` — `src/quality/derives/scan.rs:673` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `quality::error_chain::scan::write_error_chain_scan_cache` — `src/quality/error_chain/scan.rs:686` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `quality::error_sites::scan::write_error_sites_scan_cache` — `src/quality/error_sites/scan.rs:437` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `quality::error_sites::scan::write_error_sites_partition_cache` — `src/quality/error_sites/scan.rs:450` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `quality::internal_error_chain::type_graph::write_internal_error_chain_scan_cache` — `src/quality/internal_error_chain/type_graph.rs:506` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `quality::panics::scan::write_panics_scan_cache` — `src/quality/panics/scan.rs:323` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `quality::targets::write_scan_cache` — `src/quality/targets.rs:149` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `testing::collect_fixtures::write_rustdoc_crate_json` — `src/testing/collect_fixtures.rs:17` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
-- [ ] `testing::fixtures::write_minimal_rustdoc` — `src/testing/fixtures.rs:329` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string_pretty(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `runtime::context_list` — `src/runtime.rs:224` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `runtime::context_run_frame` — `src/runtime.rs:306` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
 - [ ] `workflow::boolean_ops_plugin::wrap_multipolygon` — `src/workflow/boolean_ops_plugin.rs:105` — `ERROR-SITE-MAP-ERR` — source `serde_json::to_string(…).map(…)` — rule `FOREIGN-ERROR-TYPE-SERDE-JSON-001`
