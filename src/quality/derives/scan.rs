@@ -12,7 +12,7 @@ use syn::{
 use tracing::instrument;
 use walkdir::WalkDir;
 
-use crate::error::{ArtifactJsonSource, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::quality::derives::{DeriveFinding, DeriveRuleId, DeriveScanReport};
 
 const MAX_NEW_PARAMS: usize = 4;
@@ -670,7 +670,7 @@ pub fn write_derives_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.derives.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

@@ -9,7 +9,7 @@ use syn::{Fields, ItemEnum, ItemImpl, ItemMod, ItemStruct, Type, TypePath};
 use tracing::instrument;
 use walkdir::WalkDir;
 
-use crate::error::{ArtifactJsonSource, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::quality::internal_error_chain::{
     InternalErrorChainScanReport, InternalErrorNodeClass, InternalErrorTypeGraphReport,
     InternalErrorTypeNode, InternalErrorTypeProbeId,
@@ -503,7 +503,7 @@ pub fn write_internal_error_chain_scan_cache(
         "{}.internal-error-chain.scan.json",
         report.crate_name
     ));
-    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

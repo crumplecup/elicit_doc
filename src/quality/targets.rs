@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use cargo_metadata::{Metadata, Package, TargetKind};
 use tracing::instrument;
 
-use crate::error::{ArtifactJsonSource, ElicitDocError, ElicitDocResult};
+use crate::error::{ElicitDocError, ElicitDocResult};
 
 /// One crate to scan for tracing coverage.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -146,7 +146,7 @@ pub fn write_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

@@ -10,7 +10,7 @@ use syn::{
 use tracing::instrument;
 use walkdir::WalkDir;
 
-use crate::error::{ArtifactJsonSource, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::quality::panics::{PanicFinding, PanicScanReport, PanicSourceKind};
 
 /// Scan every `src/**/*.rs` file under `crate_root`.
@@ -320,7 +320,7 @@ pub fn write_panics_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.panics.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

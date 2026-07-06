@@ -11,7 +11,7 @@ use syn::{
 use tracing::instrument;
 use walkdir::WalkDir;
 
-use crate::error::{ArtifactJsonSource, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::quality::error_chain::{ErrorChainFinding, ErrorChainProbeId, ErrorChainScanReport};
 use crate::quality::error_sites::infer_foreign_error_type;
 
@@ -683,7 +683,7 @@ pub fn write_error_chain_scan_cache(
 ) -> ElicitDocResult<PathBuf> {
     std::fs::create_dir_all(cache_dir)?;
     let path = cache_dir.join(format!("{}.error-chain.scan.json", report.crate_name));
-    let json = serde_json::to_string_pretty(report).map_err(ArtifactJsonSource::from)?;
+    let json = serde_json::to_string_pretty(report)?;
     std::fs::write(&path, json)?;
     Ok(path)
 }

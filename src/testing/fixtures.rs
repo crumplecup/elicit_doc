@@ -10,7 +10,7 @@ use rustdoc_types::{
 };
 use tempfile::TempDir;
 
-use crate::error::{ArtifactJsonSource, ElicitDocResult};
+use crate::error::ElicitDocResult;
 use crate::pipeline::{
     BuildArtifact, BuildInputs, BuildKind, BuildRecord, CacheKey, CacheLayout, PipelineContext,
     PipelineUi, ReportKind, StageOptions, fingerprint_rustdoc_json, persist_rustdoc_to_cache,
@@ -326,7 +326,7 @@ fn write_minimal_rustdoc(path: &Path, crate_name: &str, type_name: &str) -> Elic
         format_version: rustdoc_types::FORMAT_VERSION,
     };
 
-    let body = serde_json::to_string_pretty(&krate).map_err(ArtifactJsonSource::from)?;
+    let body = serde_json::to_string_pretty(&krate)?;
     fs::write(path, body)?;
     Ok(())
 }
