@@ -1,3 +1,4 @@
+mod allows;
 mod antipatterns;
 mod assess;
 mod derives;
@@ -12,6 +13,12 @@ mod run;
 mod scan;
 mod targets;
 
+pub use allows::{
+    AllowFinding, AllowRuleId, AllowScanReport, WorkspaceAllowsSummary,
+    build_workspace_allows_summary, run_quality_allows, scan_allows_rust_source,
+    scan_crate_allows, write_allows_checklist, write_allows_csv, write_allows_quality_summary,
+    write_allows_scan_cache,
+};
 pub use antipatterns::{
     AntipatternFinding, AntipatternRuleId, AntipatternScanReport, WorkspaceAntipatternsSummary,
     build_workspace_antipatterns_summary, run_quality_antipatterns, scan_antipatterns_rust_source,

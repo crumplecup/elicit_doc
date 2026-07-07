@@ -12,7 +12,7 @@ use crate::pipeline::{
     stage_extract, stage_inventory, stage_report, summarize_from_cache,
 };
 use crate::quality::{
-    resolve_quality_output_dir, run_quality_antipatterns, run_quality_derives,
+    resolve_quality_output_dir, run_quality_allows, run_quality_antipatterns, run_quality_derives,
     run_quality_error_sites, run_quality_panics, run_quality_tracing,
 };
 
@@ -149,6 +149,15 @@ enum QualityCommands {
     },
     /// Scan crate sources for antipattern probes (starting with `Box<dyn Error>`).
     Antipatterns {
+        /// Run only for a specific crate name.
+        #[arg(long)]
+        crate_name: Option<String>,
+        /// Output directory for quality reports (default: verif/quality/).
+        #[arg(long)]
+        output_dir: Option<PathBuf>,
+    },
+    /// Scan crate sources and tests for `#[allow(...)]` attributes.
+    Allows {
         /// Run only for a specific crate name.
         #[arg(long)]
         crate_name: Option<String>,
@@ -365,6 +374,23 @@ pub fn run() -> ElicitDocResult<()> {
                         &cache_dir,
                         crate_name.as_deref(),
                     )
+                }
+                QualityCommands::Allows {
+                    crate_name,
+                    output_dir,
+                } => {
+                    ui.begin_stage("Quality allows");
+                    let quality_output = output_dir
+                        .clone()
+                        .unwrap_or_else(|| resolve_quality_output_dir(&own));
+                    run_quality_allows(
+                        &own,
+                        &elicitation_workspace,
+                        &quality_output,
+                        &cache_dir,
+                        crate_name.as_deref(),
+                    )
+                    .map(|_| ())
                 }
                 QualityCommands::ErrorSites {
                     crate_name,

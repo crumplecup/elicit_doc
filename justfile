@@ -73,6 +73,14 @@ quality-panics *ARGS:
 quality-antipatterns *ARGS:
     cargo run -- quality antipatterns {{ARGS}}
 
+# Regenerate allow-attribute quality reports
+quality-allows *ARGS:
+    cargo run -- quality allows {{ARGS}}
+
+# Run every quality heuristic and write quality-report.md
+quality-all *ARGS:
+    cargo run -- quality all {{ARGS}}
+
 # Regenerate error-site intermediate inventory
 quality-error-sites *ARGS:
     cargo run -- quality error-sites {{ARGS}}
