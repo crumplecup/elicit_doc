@@ -1,14 +1,19 @@
-fn explodes() {
+pub fn explodes() {
     panic!("boom");
 }
 
-fn never() -> ! {
+pub fn not_possible() -> ! {
     unreachable!("not possible");
 }
 
-fn missing(x: Option<i32>) -> i32 {
+pub fn expects(x: Option<i32>) -> i32 {
     x.expect("missing value")
 }
 
-#[cfg(never_enabled)]
-compile_error!("required cfg missing");
+pub fn unwraps(x: Option<i32>) -> i32 {
+    x.unwrap()
+}
+
+pub fn compile_fail() {
+    compile_error!("intentional fixture");
+}
