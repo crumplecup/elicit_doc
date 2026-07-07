@@ -138,7 +138,7 @@ impl CacheLayout {
             .join(format!("{}.build-config.json", key.stem()))
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, report_crate))]
     pub fn feature_probes_artifact(&self, report_crate: &str) -> PathBuf {
         self.extracts_dir()
             .join(format!("impl-dep-{report_crate}.feature-probes.json"))
@@ -159,13 +159,13 @@ impl CacheLayout {
         self.extracts_dir().join("wrapper-coverage.json")
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, report_crate))]
     pub fn impl_report_artifact(&self, report_crate: &str) -> PathBuf {
         self.assessed_dir()
             .join(format!("impl-{report_crate}.report.json"))
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, target))]
     pub fn shadow_report_artifact(&self, target: &str) -> PathBuf {
         self.assessed_dir()
             .join(format!("shadow-{target}.report.json"))
@@ -234,7 +234,7 @@ impl CacheLayout {
             .join(format!("{cache_stem}.inventory.json"))
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, target))]
     pub fn shadow_compare_json(&self, target: &str) -> PathBuf {
         self.digests_dir()
             .join(format!("shadow-{target}.compare.json"))
@@ -245,7 +245,7 @@ impl CacheLayout {
         self.digests_dir().join("shadow-core-support.json")
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, report_crate))]
     pub fn trenchcoat_overlay_json(&self, report_crate: &str) -> PathBuf {
         self.digests_dir()
             .join(format!("impl-dep-{report_crate}.trenchcoat.json"))
@@ -256,13 +256,13 @@ impl CacheLayout {
         self.root.join("dep-probes")
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, member_crate, crate_name))]
     pub fn dep_probe_dir(&self, member_crate: &str, crate_name: &str) -> PathBuf {
         self.dep_probes_dir()
             .join(format!("{member_crate}-{crate_name}"))
     }
 
-    #[instrument(skip(self))]
+    #[instrument]
     pub fn ensure_dirs(&self) -> ElicitDocResult<()> {
         for dir in [
             &self.root,

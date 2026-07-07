@@ -1,10 +1,12 @@
 use std::collections::HashSet;
 use std::path::Path;
+use tracing::instrument;
 
 use crate::error::{ElicitDocResult, RustdocParseSource};
 
 use super::inventory::item_is_public;
 
+#[instrument(skip(json_path))]
 pub fn collect_trenchcoat_pairs(json_path: &Path) -> ElicitDocResult<Vec<(String, String)>> {
     let content = std::fs::read_to_string(json_path)?;
     let krate = RustdocParseSource::parse_crate_json(&content)?;
@@ -12,6 +14,7 @@ pub fn collect_trenchcoat_pairs(json_path: &Path) -> ElicitDocResult<Vec<(String
     Ok(collect_trenchcoat_pairs_from_crate(&krate))
 }
 
+#[instrument]
 #[doc(hidden)]
 pub fn collect_trenchcoat_pairs_from_crate(krate: &rustdoc_types::Crate) -> Vec<(String, String)> {
     let mut pairs: Vec<(String, String)> = Vec::new();
@@ -35,6 +38,7 @@ pub fn collect_trenchcoat_pairs_from_crate(krate: &rustdoc_types::Crate) -> Vec<
     pairs
 }
 
+#[instrument(skip(krate, impl_item, seen))]
 fn collect_trenchcoat_pairs_from_from_impl(
     krate: &rustdoc_types::Crate,
     impl_item: &rustdoc_types::Impl,
@@ -82,6 +86,7 @@ fn collect_trenchcoat_pairs_from_from_impl(
     record_trenchcoat_pair(seen, pairs, summary.path.join("::"), wrapper_path);
 }
 
+#[instrument(skip(krate, impl_item, seen))]
 fn collect_trenchcoat_pairs_from_wrapper_methods(
     krate: &rustdoc_types::Crate,
     impl_item: &rustdoc_types::Impl,
@@ -129,6 +134,7 @@ fn collect_trenchcoat_pairs_from_wrapper_methods(
     }
 }
 
+#[instrument(skip(krate, ty))]
 fn impl_target_path(krate: &rustdoc_types::Crate, ty: &rustdoc_types::Type) -> Option<String> {
     let rustdoc_types::Type::ResolvedPath(resolved) = ty else {
         return None;
@@ -144,10 +150,12 @@ fn impl_target_path(krate: &rustdoc_types::Crate, ty: &rustdoc_types::Type) -> O
     }
 }
 
+#[instrument(skip(path))]
 fn is_elicitation_wrapper_path(path: &str) -> bool {
     path.starts_with("elicitation::")
 }
 
+#[instrument(skip(path))]
 fn is_foreign_trenchcoat_target(path: &str) -> bool {
     !(path.starts_with("elicitation::")
         || path.starts_with("std::")
@@ -155,6 +163,7 @@ fn is_foreign_trenchcoat_target(path: &str) -> bool {
         || path.starts_with("alloc::"))
 }
 
+#[instrument]
 fn record_trenchcoat_pair(
     seen: &mut HashSet<(String, String)>,
     pairs: &mut Vec<(String, String)>,
@@ -171,6 +180,7 @@ fn record_trenchcoat_pair(
     }
 }
 
+#[instrument(skip(krate, ty, foreign_paths))]
 fn collect_foreign_paths_from_type(
     krate: &rustdoc_types::Crate,
     ty: &rustdoc_types::Type,
@@ -242,6 +252,7 @@ fn collect_foreign_paths_from_type(
     }
 }
 
+#[instrument(skip(krate, path, foreign_paths))]
 fn collect_foreign_paths_from_path(
     krate: &rustdoc_types::Crate,
     path: &rustdoc_types::Path,
@@ -258,6 +269,7 @@ fn collect_foreign_paths_from_path(
     }
 }
 
+#[instrument(skip(krate, args, foreign_paths))]
 fn collect_foreign_paths_from_generic_args(
     krate: &rustdoc_types::Crate,
     args: &rustdoc_types::GenericArgs,
@@ -300,6 +312,7 @@ fn collect_foreign_paths_from_generic_args(
     }
 }
 
+#[instrument(skip(krate, term, foreign_paths))]
 fn collect_foreign_paths_from_term(
     krate: &rustdoc_types::Crate,
     term: &rustdoc_types::Term,

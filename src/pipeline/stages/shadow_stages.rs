@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use tracing::instrument;
 
 use super::context::{PipelineContext, StageOptions};
 use super::options::{shadow_pair_selected, should_write_shadow_gaps};
@@ -20,6 +21,7 @@ use super::build::{build_member, build_member_dep};
 use super::extract_stage::{extract_member_traits, resolve_dep_build_config};
 use super::inventory_stage::inventory_from_build;
 
+#[instrument]
 pub(crate) fn stage_build_shadow(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -73,6 +75,7 @@ pub(crate) fn stage_build_shadow(
     Ok(())
 }
 
+#[instrument]
 pub(crate) fn stage_inventory_shadow(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -93,6 +96,7 @@ pub(crate) fn stage_inventory_shadow(
     Ok(())
 }
 
+#[instrument]
 pub(crate) fn stage_extract_shadow(
     ctx: &PipelineContext,
     options: &StageOptions,
@@ -111,6 +115,7 @@ pub(crate) fn stage_extract_shadow(
     Ok(())
 }
 
+#[instrument]
 pub(crate) fn stage_assess_shadow(
     ctx: &PipelineContext,
     options: &StageOptions,
@@ -197,6 +202,7 @@ pub(crate) fn stage_assess_shadow(
     Ok(())
 }
 
+#[instrument]
 pub(crate) fn stage_report_shadow(
     ctx: &PipelineContext,
     options: &StageOptions,

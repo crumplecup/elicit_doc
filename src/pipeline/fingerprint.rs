@@ -65,12 +65,14 @@ pub enum CacheStatus {
 }
 
 impl BuildInputs {
+    #[instrument(skip(self))]
     pub fn fingerprint_hash(&self) -> String {
         hash_json_value(self)
     }
 }
 
 impl DocFingerprint {
+    #[instrument(skip(self))]
     pub fn matches_inputs_and_doc(
         &self,
         inputs: &BuildInputs,
@@ -85,7 +87,7 @@ impl DocFingerprint {
 }
 
 /// Resolve build inputs for a workspace member crate.
-#[instrument(skip(workspace))]
+#[instrument(skip(workspace, cache_key, crate_name, features))]
 pub fn resolve_member_build_inputs(
     workspace: &Path,
     cache_key: &str,
@@ -116,7 +118,7 @@ pub fn resolve_member_build_inputs(
 /// feature set, and manifest hash — not by the workspace lock file.  Including the
 /// lock-file hash would invalidate *all* external-dep caches whenever any workspace
 /// member adds or removes a dependency, even if those external packages are unchanged.
-#[instrument(skip(workspace, dep_config))]
+#[instrument(skip(workspace, cache_key, member_crate_name, crate_name, dep_config))]
 pub fn resolve_dep_build_inputs(
     workspace: &Path,
     cache_key: &str,
@@ -141,7 +143,7 @@ pub fn resolve_dep_build_inputs(
 }
 
 /// Compute a doc fingerprint after rustdoc JSON has been produced.
-#[instrument(skip(rustdoc_json))]
+#[instrument(skip(inputs, rustdoc_json))]
 pub fn fingerprint_rustdoc_json(
     inputs: &BuildInputs,
     rustdoc_json: &Path,
@@ -156,6 +158,7 @@ pub fn fingerprint_rustdoc_json(
     })
 }
 
+#[instrument(skip(inputs, rustdoc_json, cached))]
 pub fn validate_build_cache(
     inputs: &BuildInputs,
     rustdoc_json: &Path,
@@ -208,6 +211,7 @@ pub fn validate_build_cache(
     }
 }
 
+#[instrument]
 pub fn validate_inventory_cache(
     inputs: &BuildInputs,
     rustdoc_json: &Path,
@@ -217,6 +221,7 @@ pub fn validate_inventory_cache(
 }
 
 /// Resolve build inputs from artifact metadata (for cache validation without rebuilding).
+#[instrument(skip(workspace, cache_key, crate_name, build_kind, reference_member, features, uses_default_features))]
 pub fn resolve_build_inputs(
     workspace: &Path,
     cache_key: &str,
@@ -247,11 +252,13 @@ pub fn resolve_build_inputs(
 }
 
 /// Load inventory from a fingerprinted cache file.
+#[instrument(skip(path))]
 pub fn load_cached_inventory(path: &Path) -> ElicitDocResult<Inventory> {
     read_inventory_cache(path).map(|cache| cache.inventory)
 }
 
 /// Abbreviate a hex digest for log lines.
+#[instrument(skip(full))]
 pub fn short_hash(full: &str) -> String {
     if full.len() <= 12 {
         full.to_string()
@@ -260,6 +267,7 @@ pub fn short_hash(full: &str) -> String {
     }
 }
 
+#[instrument(skip(path))]
 pub fn read_inventory_cache(path: &Path) -> ElicitDocResult<InventoryCache> {
     let body = fs::read_to_string(path)?;
     if let Ok(cache) = serde_json::from_str::<InventoryCache>(&body) {
@@ -273,6 +281,7 @@ pub fn read_inventory_cache(path: &Path) -> ElicitDocResult<InventoryCache> {
     )))
 }
 
+#[instrument(skip(path, cache))]
 pub fn write_inventory_cache(path: &Path, cache: &InventoryCache) -> ElicitDocResult<()> {
     crate::pipeline::artifacts::write_json(path, cache)
 }
@@ -293,6 +302,7 @@ pub fn persist_rustdoc_to_cache(
 }
 
 /// Resolve the on-disk rustdoc JSON for a build, preferring the cached copy.
+#[instrument(skip(cache, key, recorded))]
 pub fn resolve_rustdoc_json_path(cache: &CacheLayout, key: &CacheKey, recorded: &Path) -> PathBuf {
     let cached = cache.rustdoc_artifact(key);
     if cached.is_file() {
@@ -316,6 +326,7 @@ struct ResolvedIdentity {
     src_dir: Option<PathBuf>,
 }
 
+#[instrument(skip(workspace))]
 fn resolve_workspace_package_identity(
     workspace: &Path,
     crate_name: &str,
@@ -333,6 +344,7 @@ fn resolve_workspace_package_identity(
     identity_from_package(package)
 }
 
+#[instrument(skip(workspace, member_crate_name, crate_name))]
 fn resolve_dependency_identity(
     workspace: &Path,
     member_crate_name: &str,
@@ -359,6 +371,7 @@ fn resolve_dependency_identity(
     })
 }
 
+#[instrument]
 fn identity_from_package(package: &cargo_metadata::Package) -> ElicitDocResult<ResolvedIdentity> {
     let manifest_sha256 = fs::read(package.manifest_path.as_std_path())
         .ok()
@@ -376,6 +389,7 @@ fn identity_from_package(package: &cargo_metadata::Package) -> ElicitDocResult<R
     })
 }
 
+#[instrument(skip(workspace))]
 fn workspace_metadata(workspace: &Path) -> ElicitDocResult<cargo_metadata::Metadata> {
     Ok(cargo_metadata::MetadataCommand::new()
         .manifest_path(workspace.join("Cargo.toml"))
@@ -383,6 +397,7 @@ fn workspace_metadata(workspace: &Path) -> ElicitDocResult<cargo_metadata::Metad
 }
 
 /// Stable hash of the elicitation workspace lockfile/manifest.
+#[instrument(skip(workspace))]
 pub fn workspace_identity(workspace: &Path) -> ElicitDocResult<String> {
     let mut material = Vec::new();
     for name in ["Cargo.toml", "Cargo.lock"] {
@@ -401,23 +416,27 @@ pub fn workspace_identity(workspace: &Path) -> ElicitDocResult<String> {
     Ok(hash_bytes(&material))
 }
 
+#[instrument]
 fn read_rustdoc_crate_version(rustdoc_json: &Path) -> ElicitDocResult<String> {
     let content = fs::read_to_string(rustdoc_json)?;
     let krate = RustdocParseSource::parse_crate_json(&content)?;
     Ok(krate.crate_version.unwrap_or_else(|| "unknown".to_string()))
 }
 
+#[instrument(skip(path))]
 fn hash_file_sha256(path: &Path) -> ElicitDocResult<String> {
     let bytes = fs::read(path)?;
     Ok(hash_bytes(&bytes))
 }
 
+#[instrument(skip(bytes))]
 fn hash_bytes(bytes: &[u8]) -> String {
     let mut hasher = Sha256::new();
     hasher.update(bytes);
     hex_encode(hasher.finalize().as_slice())
 }
 
+#[instrument(skip(value))]
 fn hash_json_value<T: Serialize>(value: &T) -> String {
     let json = serde_json::to_string(value).expect("BuildInputs should serialize");
     hash_bytes(json.as_bytes())
@@ -462,6 +481,7 @@ fn collect_rs_files(dir: &Path, out: &mut Vec<PathBuf>) -> ElicitDocResult<()> {
     Ok(())
 }
 
+#[instrument]
 fn hex_encode(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
@@ -470,6 +490,7 @@ fn hex_encode(bytes: &[u8]) -> String {
 mod tests {
     use super::*;
 
+    #[instrument]
     #[test]
     fn build_inputs_hash_is_stable_for_same_inputs() {
         let inputs = BuildInputs {

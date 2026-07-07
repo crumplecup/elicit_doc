@@ -107,7 +107,7 @@ fn classify_origin(
     }
 }
 
-#[instrument]
+#[instrument(skip(source, crate_name, context_label))]
 fn classify_call_source(
     source: &str,
     crate_name: &str,
@@ -180,7 +180,7 @@ fn classify_call_source(
     )
 }
 
-#[instrument]
+#[instrument(skip(source, site))]
 fn mentions_crate_error(source: &str, site: &str) -> bool {
     for snippet in [source, site] {
         if snippet.contains("ElicitDocError") {
@@ -202,7 +202,7 @@ fn mentions_crate_error(source: &str, site: &str) -> bool {
     false
 }
 
-#[instrument]
+#[instrument(skip(source, site, crate_name))]
 fn is_internal_propagation(source: &str, site: &str, crate_name: &str) -> bool {
     if site.contains("ok_or(") || site.contains("ok_or_else(") {
         return true;
@@ -216,12 +216,12 @@ fn is_internal_propagation(source: &str, site: &str, crate_name: &str) -> bool {
     false
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn is_opaque_snippet(source: &str) -> bool {
     source == "…" || source.starts_with("…")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn is_bare_local_call(source: &str) -> bool {
     let Some(head) = source.split('(').next() else {
         return false;
@@ -235,7 +235,7 @@ fn is_bare_local_call(source: &str) -> bool {
         .is_some_and(|ch| ch.is_ascii_lowercase() || ch == '_')
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn extract_path_root(source: &str) -> Option<String> {
     let before_paren = source.split('(').next()?.trim();
     let path_prefix = before_paren.split('.').next()?.trim();

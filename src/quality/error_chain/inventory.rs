@@ -65,7 +65,7 @@ pub struct ErrorChainProbeCounts {
 
 impl ErrorChainScanReport {
     /// Aggregate counts by probe rule.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn probe_counts(&self) -> ErrorChainProbeCounts {
         let mut counts = ErrorChainProbeCounts::default();
         for finding in &self.findings {
@@ -83,7 +83,7 @@ impl ErrorChainScanReport {
     }
 
     /// Site-level preserved propagation (`?` or preserving `map_err`).
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn preserved_propagation_count(&self) -> usize {
         self.probe_counts().preserved_question_mark + self.probe_counts().preserved_map_err
     }

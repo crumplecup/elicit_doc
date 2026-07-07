@@ -83,7 +83,7 @@ pub fn scan_compliance_rust_source(
     Ok(visitor.findings)
 }
 
-#[instrument]
+#[instrument(skip(file, src_root, crate_name))]
 fn scan_compliance_rust_file(
     file: &Path,
     src_root: &Path,
@@ -117,7 +117,7 @@ impl ComplianceScanVisitor {
         }
     }
 
-    #[instrument(skip(self, rule_id, snippet, foreign_error_type, internal_constructor))]
+    #[instrument(skip(self, rule_id, line, snippet, foreign_error_type, internal_constructor))]
     fn push_finding(
         &mut self,
         rule_id: InternalErrorComplianceId,
@@ -138,7 +138,7 @@ impl ComplianceScanVisitor {
         });
     }
 
-    #[instrument(skip(self, receiver, converter))]
+    #[instrument(skip(self, receiver, converter, line))]
     fn check_map_err(&mut self, receiver: &Expr, converter: &Expr, line: u32) {
         let source_snippet = expr_snippet(receiver);
         let foreign_type = infer_foreign_error_type(&source_snippet).map(|(ty, _, _)| ty);
@@ -168,7 +168,7 @@ impl ComplianceScanVisitor {
         }
     }
 
-    #[instrument(skip(self, payload, source_expr))]
+    #[instrument(skip(self, payload, source_expr, line, site))]
     fn check_err_payload(&mut self, payload: &Expr, source_expr: Option<&Expr>, line: u32, site: &str) {
         let foreign_type = source_expr
             .and_then(|expr| infer_foreign_error_type(&expr_snippet(expr)).map(|(ty, _, _)| ty))
@@ -196,14 +196,14 @@ impl ComplianceScanVisitor {
         }
     }
 
-    #[instrument(skip(self, payload))]
+    #[instrument(skip(self, payload, line))]
     fn check_return_err(&mut self, payload: &Expr, line: u32) {
         self.check_err_payload(payload, None, line, "return Err(…)");
     }
 }
 
 impl<'ast> Visit<'ast> for ComplianceScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_mod(&mut self, node: &'ast ItemMod) {
         if is_cfg_test(&node.attrs) {
             return;
@@ -221,14 +221,14 @@ impl<'ast> Visit<'ast> for ComplianceScanVisitor {
         self.module_prefix = prev;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_fn(&mut self, node: &'ast ItemFn) {
         self.fn_stack.push(node.sig.ident.to_string());
         syn::visit::visit_item_fn(self, node);
         self.fn_stack.pop();
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_impl(&mut self, node: &'ast ItemImpl) {
         let prev = self.impl_type.clone();
         self.impl_type = Some(type_label(&node.self_ty));
@@ -236,14 +236,14 @@ impl<'ast> Visit<'ast> for ComplianceScanVisitor {
         self.impl_type = prev;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_impl_item_fn(&mut self, node: &'ast syn::ImplItemFn) {
         self.fn_stack.push(node.sig.ident.to_string());
         syn::visit::visit_impl_item_fn(self, node);
         self.fn_stack.pop();
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_expr_method_call(&mut self, node: &'ast ExprMethodCall) {
         if node.method == "map_err" {
             if let Some(converter) = node.args.first() {
@@ -253,7 +253,7 @@ impl<'ast> Visit<'ast> for ComplianceScanVisitor {
         syn::visit::visit_expr_method_call(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_expr_if(&mut self, node: &'ast ExprIf) {
         if let Some(source) = if_let_err_source(&node.cond) {
             if let Some(payload) = block_err_payload(&node.then_branch) {
@@ -268,7 +268,7 @@ impl<'ast> Visit<'ast> for ComplianceScanVisitor {
         syn::visit::visit_expr_if(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_expr_match(&mut self, node: &'ast ExprMatch) {
         for arm in &node.arms {
             if pat_is_err(&arm.pat) {
@@ -285,7 +285,7 @@ impl<'ast> Visit<'ast> for ComplianceScanVisitor {
         syn::visit::visit_expr_match(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_expr_return(&mut self, node: &'ast ExprReturn) {
         if let Some(expr) = &node.expr {
             if let Some(payload) = err_payload(expr) {
@@ -296,7 +296,7 @@ impl<'ast> Visit<'ast> for ComplianceScanVisitor {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn internal_leaf_constructor(expr: &Expr) -> Option<String> {
     match expr {
         Expr::Call(call) => constructor_from_call(call),
@@ -305,7 +305,7 @@ fn internal_leaf_constructor(expr: &Expr) -> Option<String> {
     }
 }
 
-#[instrument]
+#[instrument(skip(call))]
 fn constructor_from_call(call: &ExprCall) -> Option<String> {
     let path = match &*call.func {
         Expr::Path(path) => path,
@@ -325,7 +325,7 @@ fn constructor_from_call(call: &ExprCall) -> Option<String> {
     }
 }
 
-#[instrument]
+#[instrument(skip(label))]
 fn is_internal_leaf_constructor(label: &str) -> bool {
     [
         "invariant",
@@ -345,7 +345,7 @@ fn is_internal_leaf_constructor(label: &str) -> bool {
                 .any(|name| label.contains(name)))
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn map_err_stringifies(expr: &Expr) -> bool {
     match expr {
         Expr::Closure(closure) => expr_contains_to_string(&closure.body),
@@ -353,7 +353,7 @@ fn map_err_stringifies(expr: &Expr) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_contains_to_string(expr: &Expr) -> bool {
     match expr {
         Expr::MethodCall(call) if call.method == "to_string" => true,
@@ -381,7 +381,7 @@ fn expr_contains_to_string(expr: &Expr) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn foreign_binding_in_expr(expr: &Expr) -> Option<String> {
     match expr {
         Expr::Call(call) if call.args.iter().any(expr_uses_error_binding) => {
@@ -394,7 +394,7 @@ fn foreign_binding_in_expr(expr: &Expr) -> Option<String> {
     }
 }
 
-#[instrument]
+#[instrument(skip(stmt))]
 fn stmt_expr(stmt: &Stmt) -> Option<&Expr> {
     match stmt {
         Stmt::Expr(expr, _) => Some(expr),
@@ -402,7 +402,7 @@ fn stmt_expr(stmt: &Stmt) -> Option<&Expr> {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_uses_error_binding(expr: &Expr) -> bool {
     match expr {
         Expr::Path(path) => path
@@ -421,7 +421,7 @@ fn expr_uses_error_binding(expr: &Expr) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(block))]
 fn block_err_payload(block: &syn::Block) -> Option<&Expr> {
     for stmt in &block.stmts {
         let Stmt::Expr(expr, _) = stmt else {
@@ -434,7 +434,7 @@ fn block_err_payload(block: &syn::Block) -> Option<&Expr> {
     None
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn if_let_err_source(expr: &Expr) -> Option<&Expr> {
     let Expr::Let(let_expr) = expr else {
         return None;
@@ -445,7 +445,7 @@ fn if_let_err_source(expr: &Expr) -> Option<&Expr> {
     Some(&let_expr.expr)
 }
 
-#[instrument]
+#[instrument(skip(pat))]
 fn pat_is_err(pat: &Pat) -> bool {
     match pat {
         Pat::TupleStruct(tuple) => tuple.path.is_ident("Err"),
@@ -454,7 +454,7 @@ fn pat_is_err(pat: &Pat) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn err_payload(expr: &Expr) -> Option<&Expr> {
     match expr {
         Expr::Return(ret) => ret.expr.as_deref().and_then(err_payload),
@@ -466,7 +466,7 @@ fn err_payload(expr: &Expr) -> Option<&Expr> {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn path_is_err(path: &ExprPath) -> bool {
     path.path
         .segments
@@ -474,7 +474,7 @@ fn path_is_err(path: &ExprPath) -> bool {
         .is_some_and(|segment| segment.ident == "Err")
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_snippet(expr: &Expr) -> String {
     let raw = match expr {
         Expr::Macro(mac) => format!("{}!(…)", macro_path_label(&mac.mac.path)),
@@ -494,7 +494,7 @@ fn expr_snippet(expr: &Expr) -> String {
     truncate_snippet(&raw, 96)
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_path_label(expr: &Expr) -> String {
     match expr {
         Expr::Path(path) => path
@@ -508,7 +508,7 @@ fn expr_path_label(expr: &Expr) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn macro_path_label(path: &syn::Path) -> String {
     path.get_ident().map(syn::Ident::to_string).unwrap_or_else(|| {
         path.segments
@@ -519,7 +519,7 @@ fn macro_path_label(path: &syn::Path) -> String {
     })
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn type_label(ty: &syn::Type) -> String {
     match ty {
         syn::Type::Path(type_path) => type_path
@@ -533,7 +533,7 @@ fn type_label(ty: &syn::Type) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(src_root, file))]
 fn module_path_from_src_file(src_root: &Path, file: &Path) -> Vec<String> {
     let Ok(rel) = file.strip_prefix(src_root) else {
         return Vec::new();
@@ -552,7 +552,7 @@ fn module_path_from_src_file(src_root: &Path, file: &Path) -> Vec<String> {
     parts
 }
 
-#[instrument]
+#[instrument(skip(text, max))]
 fn truncate_snippet(text: &str, max: usize) -> String {
     if text.chars().count() <= max {
         return text.to_string();
@@ -561,7 +561,7 @@ fn truncate_snippet(text: &str, max: usize) -> String {
     format!("{truncated}…")
 }
 
-#[instrument]
+#[instrument(skip(attrs))]
 fn is_cfg_test(attrs: &[syn::Attribute]) -> bool {
     attrs.iter().any(|attr| {
         let syn::Meta::List(list) = &attr.meta else {

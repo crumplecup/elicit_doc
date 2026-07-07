@@ -103,7 +103,7 @@ pub struct ForeignErrorHandlingCounts {
 
 impl ForeignErrorAttenuationReport {
     /// Aggregate handling-class counts.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn handling_counts(&self) -> ForeignErrorHandlingCounts {
         let mut counts = ForeignErrorHandlingCounts::default();
         for finding in &self.findings {
@@ -120,7 +120,7 @@ impl ForeignErrorAttenuationReport {
     }
 
     /// Preserved / (preserved + chain breaks) at typed foreign boundaries.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn preservation_rate(&self) -> Option<f64> {
         let counts = self.handling_counts();
         let denominator = counts.chain_preserved + counts.chain_break;

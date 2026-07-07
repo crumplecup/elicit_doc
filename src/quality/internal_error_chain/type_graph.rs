@@ -90,7 +90,7 @@ pub fn scan_crate_internal_error_chain(
     })
 }
 
-#[instrument]
+#[instrument(skip(file, error_root))]
 fn scan_error_rust_file_raw(file: &Path, error_root: &Path) -> ElicitDocResult<Vec<RawTypeNode>> {
     let source = std::fs::read_to_string(file)?;
     let syntax = syn::parse_file(&source)?;
@@ -266,7 +266,7 @@ impl TypeGraphScanVisitor {
 }
 
 impl<'ast> Visit<'ast> for TypeGraphScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_mod(&mut self, node: &'ast ItemMod) {
         if is_cfg_test(&node.attrs) {
             return;
@@ -284,26 +284,26 @@ impl<'ast> Visit<'ast> for TypeGraphScanVisitor {
         self.module_prefix = prev;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_struct(&mut self, node: &'ast ItemStruct) {
         self.check_wrapper_struct(node);
         syn::visit::visit_item_struct(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_enum(&mut self, node: &'ast ItemEnum) {
         self.check_error_enum(node);
         syn::visit::visit_item_enum(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_impl(&mut self, node: &'ast ItemImpl) {
         self.check_error_source_impl(node);
         syn::visit::visit_item_impl(self, node);
     }
 }
 
-#[instrument(skip(raw_nodes))]
+#[instrument(skip(raw_nodes, crate_name))]
 fn finalize_type_graph(raw_nodes: Vec<RawTypeNode>, crate_name: &str) -> Vec<InternalErrorTypeNode> {
     let mut edges: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for raw in &raw_nodes {
@@ -337,7 +337,7 @@ fn finalize_type_graph(raw_nodes: Vec<RawTypeNode>, crate_name: &str) -> Vec<Int
     nodes
 }
 
-#[instrument]
+#[instrument(skip(raw))]
 fn classify_node(raw: &RawTypeNode) -> InternalErrorNodeClass {
     if raw.type_path == "ElicitDocError" {
         return InternalErrorNodeClass::UmbrellaWrapper;
@@ -357,7 +357,7 @@ fn classify_node(raw: &RawTypeNode) -> InternalErrorNodeClass {
     InternalErrorNodeClass::InternalLink
 }
 
-#[instrument]
+#[instrument(skip(start, edges))]
 fn graph_metrics(
     start: &str,
     edges: &BTreeMap<String, BTreeSet<String>>,
@@ -389,7 +389,7 @@ fn graph_metrics(
     (reaches_foreign, max_depth)
 }
 
-#[instrument]
+#[instrument(skip(item_impl))]
 fn extract_source_return_type(item_impl: &ItemImpl) -> Option<String> {
     for item in &item_impl.items {
         let syn::ImplItem::Fn(method) = item else {
@@ -410,7 +410,7 @@ fn extract_source_return_type(item_impl: &ItemImpl) -> Option<String> {
     None
 }
 
-#[instrument]
+#[instrument(skip(error_root, file))]
 fn module_path_from_error_file(error_root: &Path, file: &Path) -> Vec<String> {
     let Ok(rel) = file.strip_prefix(error_root) else {
         return Vec::new();
@@ -421,7 +421,7 @@ fn module_path_from_error_file(error_root: &Path, file: &Path) -> Vec<String> {
         .collect()
 }
 
-#[instrument]
+#[instrument(skip(module_prefix, name))]
 fn qualified_type_name(module_prefix: &[String], name: &str) -> String {
     if module_prefix.is_empty() {
         name.to_string()
@@ -430,7 +430,7 @@ fn qualified_type_name(module_prefix: &[String], name: &str) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(label))]
 fn is_foreign_type_label(label: &str) -> bool {
     [
         "std::",
@@ -448,7 +448,7 @@ fn is_foreign_type_label(label: &str) -> bool {
         || (label.ends_with("Error") && label.contains("::"))
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn is_string_type(ty: &Type) -> bool {
     match ty {
         Type::Path(TypePath { path, .. }) => path.is_ident("String"),
@@ -459,7 +459,7 @@ fn is_string_type(ty: &Type) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn type_label(ty: &Type) -> String {
     match ty {
         Type::Path(type_path) => type_path_label(&type_path.path),
@@ -470,7 +470,7 @@ fn type_label(ty: &Type) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn type_path_label(path: &syn::Path) -> String {
     path.segments
         .iter()
@@ -479,7 +479,7 @@ fn type_path_label(path: &syn::Path) -> String {
         .join("::")
 }
 
-#[instrument]
+#[instrument(skip(attrs))]
 fn is_cfg_test(attrs: &[syn::Attribute]) -> bool {
     attrs.iter().any(|attr| {
         let syn::Meta::List(list) = &attr.meta else {

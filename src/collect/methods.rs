@@ -7,7 +7,7 @@ use crate::error::{ElicitDocResult, RustdocParseSource};
 
 use super::inventory::{collect_public_same_crate_reexport_aliases, item_is_public};
 
-#[instrument]
+#[instrument(skip(name))]
 fn is_user_facing_method(name: &str) -> bool {
     !name.starts_with("__")
         && name != "assert_receiver_is_total_eq"

@@ -1,6 +1,7 @@
 //! Shadow coverage report types.
 
 use serde::{Deserialize, Serialize};
+use tracing::instrument;
 
 use crate::inventory::ItemKind;
 
@@ -18,6 +19,7 @@ pub enum ShadowStatus {
 }
 
 impl std::fmt::Display for ShadowStatus {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Covered => write!(f, "Covered"),
@@ -85,6 +87,7 @@ pub struct TypeMethodCoverage {
 
 impl TypeMethodCoverage {
     /// Total upstream method count (covered + missing).
+    #[instrument(skip(self))]
     pub fn upstream_count(&self) -> usize {
         self.covered.len() + self.missing.len()
     }
@@ -119,6 +122,7 @@ pub struct ShadowReport {
 
 impl ShadowReport {
     /// Summary line for CLI output.
+    #[instrument(skip(self))]
     pub fn summary(&self) -> String {
         format!(
             "{} vs {} ({:.1}% covered: {} covered, {} missing, {} extra, {} drifted)",

@@ -1,6 +1,7 @@
 //! Assertions for pipeline stage outputs.
 
 use std::path::Path;
+use tracing::instrument;
 
 use crate::error::ElicitDocResult;
 use crate::impl_coverage::ImplCoverageReport;
@@ -11,6 +12,7 @@ use crate::pipeline::{
 };
 
 /// Expected artifact paths after each stage for the url-only impl fixture.
+#[instrument(skip(cache, snapshots, stage))]
 pub fn assert_stage_artifacts_exist(
     cache: &CacheLayout,
     snapshots: &crate::pipeline::SnapshotLayout,
@@ -84,6 +86,7 @@ pub fn assert_stage_artifacts_exist(
     Ok(())
 }
 
+#[instrument(skip(cache, key))]
 pub fn assert_build_artifact(cache: &CacheLayout, key: &CacheKey) -> ElicitDocResult<()> {
     let path = cache.build_artifact(key);
     assert!(path.is_file(), "missing build artifact {}", path.display());
@@ -102,6 +105,7 @@ pub fn assert_build_artifact(cache: &CacheLayout, key: &CacheKey) -> ElicitDocRe
     Ok(())
 }
 
+#[instrument(skip(cache, key))]
 pub fn assert_inventory_cache(cache: &CacheLayout, key: &CacheKey) -> ElicitDocResult<()> {
     let path = cache.inventory_artifact(key);
     assert!(path.is_file(), "missing inventory cache {}", path.display());
@@ -122,6 +126,7 @@ pub fn assert_inventory_cache(cache: &CacheLayout, key: &CacheKey) -> ElicitDocR
     Ok(())
 }
 
+#[instrument(skip(cache, crate_name))]
 pub fn assert_assessed_impl_report(cache: &CacheLayout, crate_name: &str) -> ElicitDocResult<()> {
     let path = cache.impl_report_artifact(crate_name);
     assert!(path.is_file(), "missing impl report {}", path.display());
@@ -135,6 +140,7 @@ pub fn assert_assessed_impl_report(cache: &CacheLayout, crate_name: &str) -> Eli
 }
 
 /// Validate build and inventory fingerprints against on-disk rustdoc JSON.
+#[instrument(skip(workspace, cache, key))]
 pub fn assert_fingerprints_valid(
     workspace: &Path,
     cache: &CacheLayout,

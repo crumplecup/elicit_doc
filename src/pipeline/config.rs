@@ -2,6 +2,7 @@
 
 use std::collections::HashSet;
 use std::path::Path;
+use tracing::instrument;
 
 use crate::error::ElicitDocResult;
 
@@ -281,11 +282,13 @@ pub const TRACKED_TARGETS: &[TrackedTarget] = &[
 ];
 
 /// Returns `true` when `crate_name` is an interface crate rather than an upstream mirror.
+#[instrument(skip(crate_name))]
 pub fn is_interface_shadow_crate(crate_name: &str) -> bool {
     INTERFACE_SHADOW_CRATES.contains(&crate_name)
 }
 
 /// Look up a tracked target by upstream crate name.
+#[instrument(skip(upstream))]
 pub fn tracked_target_for_upstream(upstream: &str) -> Option<&'static TrackedTarget> {
     TRACKED_TARGETS
         .iter()
@@ -293,6 +296,7 @@ pub fn tracked_target_for_upstream(upstream: &str) -> Option<&'static TrackedTar
 }
 
 /// Look up a tracked target by shadow member crate name.
+#[instrument(skip(shadow))]
 pub fn tracked_target_for_shadow(shadow: &str) -> Option<&'static TrackedTarget> {
     TRACKED_TARGETS
         .iter()
@@ -300,6 +304,7 @@ pub fn tracked_target_for_shadow(shadow: &str) -> Option<&'static TrackedTarget>
 }
 
 /// Upstream crate names in [`TRACKED_TARGETS`].
+#[instrument]
 pub fn tracked_upstream_crates() -> HashSet<&'static str> {
     TRACKED_TARGETS
         .iter()
@@ -308,6 +313,7 @@ pub fn tracked_upstream_crates() -> HashSet<&'static str> {
 }
 
 /// List `elicit_*` workspace members from the elicitation workspace metadata.
+#[instrument(skip(workspace))]
 pub fn list_elicit_workspace_members(workspace: &Path) -> ElicitDocResult<Vec<String>> {
     let meta = cargo_metadata::MetadataCommand::new()
         .current_dir(workspace)
@@ -330,6 +336,7 @@ pub struct TrackedTargetRosterGap {
 }
 
 /// Compare workspace members against the single tracked-target list.
+#[instrument(skip(workspace_members))]
 pub fn compare_tracked_target_roster(workspace_members: &[String]) -> TrackedTargetRosterGap {
     let configured_shadows: HashSet<&str> = TRACKED_TARGETS.iter().map(|t| t.shadow).collect();
 

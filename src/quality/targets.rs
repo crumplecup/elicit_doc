@@ -17,13 +17,13 @@ pub struct ScanTarget {
 }
 
 /// Default committed quality report directory inside the elicit_doc repo.
-#[instrument]
+#[instrument(skip(own_root))]
 pub fn resolve_quality_output_dir(own_root: &Path) -> PathBuf {
     own_root.join("verif/quality")
 }
 
 /// Default cache directory for quality scan intermediates.
-#[instrument]
+#[instrument(skip(cache_dir))]
 pub fn resolve_quality_cache_dir(cache_dir: &Path) -> PathBuf {
     cache_dir.join("quality")
 }
@@ -90,14 +90,14 @@ pub fn list_scan_targets(
     Ok(targets)
 }
 
-#[instrument]
+#[instrument(skip(workspace_root))]
 fn workspace_metadata(workspace_root: &Path) -> ElicitDocResult<Metadata> {
     Ok(cargo_metadata::MetadataCommand::new()
         .current_dir(workspace_root)
         .exec()?)
 }
 
-#[instrument]
+#[instrument(skip(crate_name, crate_root, meta))]
 fn scan_target_for_package(
     crate_name: &str,
     crate_root: &Path,
@@ -116,7 +116,7 @@ fn scan_target_for_package(
     })
 }
 
-#[instrument]
+#[instrument(skip(package, crate_root))]
 fn binary_entry_files(package: &Package, crate_root: &Path) -> HashSet<PathBuf> {
     let mut files = HashSet::new();
     for target in &package.targets {

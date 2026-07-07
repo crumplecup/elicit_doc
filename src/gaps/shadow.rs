@@ -38,6 +38,7 @@ pub enum ShadowCoverageKind {
 }
 
 impl std::fmt::Display for ShadowCoverageKind {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Covered => write!(f, "Covered"),
@@ -60,6 +61,7 @@ pub struct ShadowRowAssessment {
 }
 
 impl std::fmt::Display for ShadowGapKind {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Missing => write!(f, "Missing"),
@@ -105,10 +107,12 @@ const INFRA_SUFFIXES: &[&str] = &[
 
 /// Returns `true` when the bare name of an "extra" shadow item matches a known
 /// infrastructure naming convention.
+#[instrument(skip(bare_name))]
 pub fn is_shadow_infrastructure_name(bare_name: &str) -> bool {
     is_infrastructure_name(bare_name)
 }
 
+#[instrument]
 fn is_infrastructure_name(bare_name: &str) -> bool {
     INFRA_SUFFIXES.iter().any(|sfx| bare_name.ends_with(sfx))
 }
@@ -240,6 +244,7 @@ pub fn build_shadow_gaps(
     Ok(entries)
 }
 
+#[instrument(skip(row))]
 fn classify_shadow_coverage_kind(row: &crate::shadow::ShadowRow) -> ShadowCoverageKind {
     match row.status {
         ShadowStatus::Covered => ShadowCoverageKind::Covered,
@@ -256,6 +261,7 @@ fn classify_shadow_coverage_kind(row: &crate::shadow::ShadowRow) -> ShadowCovera
     }
 }
 
+#[instrument(skip(coverage_kind))]
 fn primary_gap_for_coverage(coverage_kind: &ShadowCoverageKind) -> Option<ShadowGapKind> {
     match coverage_kind {
         ShadowCoverageKind::Covered => None,
@@ -266,6 +272,7 @@ fn primary_gap_for_coverage(coverage_kind: &ShadowCoverageKind) -> Option<Shadow
     }
 }
 
+#[instrument(skip(row, coverage_kind))]
 fn shadow_coverage_action(
     row: &crate::shadow::ShadowRow,
     coverage_kind: &ShadowCoverageKind,
@@ -300,6 +307,7 @@ fn shadow_coverage_action(
     }
 }
 
+#[instrument(skip(k))]
 fn shadow_gap_order(k: &ShadowGapKind) -> u8 {
     match k {
         ShadowGapKind::Missing => 0,
@@ -310,6 +318,7 @@ fn shadow_gap_order(k: &ShadowGapKind) -> u8 {
     }
 }
 
+#[instrument(skip(row))]
 fn is_shadow_verification_gap(row: &crate::shadow::ShadowRow) -> bool {
     if !matches!(row.status, ShadowStatus::Covered | ShadowStatus::Drifted)
         || !row.item_kind.is_type()
@@ -321,6 +330,7 @@ fn is_shadow_verification_gap(row: &crate::shadow::ShadowRow) -> bool {
         && row.shadow_elicit_impl != ImplStatus::CompleteFactory.to_string()
 }
 
+#[instrument(skip(row))]
 fn build_shadow_verification_action(row: &crate::shadow::ShadowRow) -> String {
     let missing_our = row.shadow_missing_our_traits.as_str();
     let missing_external = row.shadow_missing_external_traits.as_str();

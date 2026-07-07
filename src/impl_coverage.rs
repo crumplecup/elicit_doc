@@ -36,6 +36,7 @@ pub enum ImplStatus {
 }
 
 impl std::fmt::Display for ImplStatus {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Complete => write!(f, "Complete"),
@@ -59,6 +60,7 @@ pub enum TestStatus {
 }
 
 impl std::fmt::Display for TestStatus {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Covered => write!(f, "Covered"),
@@ -90,11 +92,13 @@ pub struct ImplCoverageEntry {
 impl ImplCoverageEntry {
     /// `Elicitation` requires `'static`, so lifetime-parameterized types can never
     /// directly implement it or the `ElicitIntrospect: Elicitation` supertrait.
+    #[instrument(skip(self))]
     pub fn lifetime_blocks_elicitation(&self) -> bool {
         !self.lifetime_params.is_empty()
     }
 
     /// Missing elicitation-owned traits after removing those blocked by the type's shape.
+    #[instrument(skip(self))]
     pub fn effective_missing_our_traits(&self) -> Vec<&'static str> {
         self.prereqs
             .missing_our_traits()
@@ -107,11 +111,13 @@ impl ImplCoverageEntry {
     }
 
     /// True when every elicitation-owned trait that can be implemented is present.
+    #[instrument(skip(self))]
     pub fn effective_our_traits_complete(&self) -> bool {
         self.effective_missing_our_traits().is_empty()
     }
 
     /// True when this type can legally receive a direct `ElicitComplete` impl.
+    #[instrument(skip(self))]
     pub fn can_be_direct(&self) -> bool {
         !self.lifetime_blocks_elicitation() && self.prereqs.can_be_direct()
     }
@@ -266,6 +272,7 @@ pub fn build_impl_coverage_report(
     }
 }
 
+#[instrument(skip(source))]
 fn collect_unique_type_names(source: &Inventory) -> HashMap<String, usize> {
     let mut counts = HashMap::new();
 
@@ -276,6 +283,7 @@ fn collect_unique_type_names(source: &Inventory) -> HashMap<String, usize> {
     counts
 }
 
+#[instrument]
 fn lookup_trait_prereqs<'a>(
     item: &Item,
     source: &Inventory,
@@ -309,6 +317,7 @@ fn lookup_trait_prereqs<'a>(
     prereqs_map.get(&root_alias)
 }
 
+#[instrument(skip(item, source, unique_type_names))]
 fn root_reexport_alias(
     item: &Item,
     source: &Inventory,
@@ -335,6 +344,7 @@ fn root_reexport_alias(
 /// an internal module path (`chrono::naive::time::NaiveTime`) that differs from the
 /// public inventory path (`chrono::NaiveTime`).  For `TypeAlias` items, also tries
 /// the aliased type's path (e.g. `chrono::Duration` → `chrono::TimeDelta`).
+#[instrument(skip(item, complete))]
 fn determine_impl_status(item: &Item, complete: &ElicitCompleteSet) -> ImplStatus {
     let full_path = item.path_str();
 
@@ -390,6 +400,7 @@ fn determine_impl_status(item: &Item, complete: &ElicitCompleteSet) -> ImplStatu
 }
 
 /// Determine [`TestStatus`] by scanning the harness for this type's name.
+#[instrument(skip(item, impl_status, harness))]
 fn determine_test_status(
     item: &Item,
     impl_status: &ImplStatus,
@@ -441,6 +452,7 @@ mod tests {
     use crate::collect::TraitPrereqs;
     use crate::inventory::ItemKind;
 
+    #[instrument(skip(items))]
     fn inventory_with_items(items: Vec<Item>) -> Inventory {
         Inventory {
             crate_name: "reqwest".to_string(),
@@ -527,6 +539,7 @@ mod tests {
 }
 
 /// Check whether a type appears in the composition harness.
+#[instrument]
 fn check_composition_test(name: &str, harness: &ProofHarness) -> TestStatus {
     let found = harness
         .composition_pairs

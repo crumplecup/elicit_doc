@@ -85,7 +85,7 @@ pub fn scan_rust_source(
     Ok(visitor.findings)
 }
 
-#[instrument]
+#[instrument(skip(file, src_root, crate_name))]
 fn scan_rust_file(
     file: &Path,
     src_root: &Path,
@@ -95,7 +95,7 @@ fn scan_rust_file(
     scan_rust_source(&source, file, src_root, crate_name)
 }
 
-#[instrument]
+#[instrument(skip(src_root, file))]
 fn module_path_from_src_file(src_root: &Path, file: &Path) -> Vec<String> {
     let Ok(rel) = file.strip_prefix(src_root) else {
         return Vec::new();
@@ -139,7 +139,7 @@ impl ErrorChainScanVisitor {
         }
     }
 
-    #[instrument(skip(self, rule_id, snippet, foreign_error_type))]
+    #[instrument(skip(self, rule_id, line, snippet, foreign_error_type))]
     fn push_finding(
         &mut self,
         rule_id: ErrorChainProbeId,
@@ -262,12 +262,12 @@ impl ErrorChainScanVisitor {
 }
 
 impl<'ast> Visit<'ast> for ErrorChainScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_mod(&mut self, node: &'ast ItemMod) {
         self.visit_mod(node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_fn(&mut self, node: &'ast ItemFn) {
         let prev_return = self.fn_return_type.clone();
         self.fn_return_type = return_type_label(&node.sig.output);
@@ -277,7 +277,7 @@ impl<'ast> Visit<'ast> for ErrorChainScanVisitor {
         self.fn_return_type = prev_return;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_impl(&mut self, node: &'ast ItemImpl) {
         self.check_from_impl(node);
         let prev = self.impl_type.clone();
@@ -286,7 +286,7 @@ impl<'ast> Visit<'ast> for ErrorChainScanVisitor {
         self.impl_type = prev;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_impl_item_fn(&mut self, node: &'ast syn::ImplItemFn) {
         let prev_return = self.fn_return_type.clone();
         self.fn_return_type = return_type_label(&node.sig.output);
@@ -296,19 +296,19 @@ impl<'ast> Visit<'ast> for ErrorChainScanVisitor {
         self.fn_return_type = prev_return;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_struct(&mut self, node: &'ast ItemStruct) {
         self.check_wrapper_struct(node);
         syn::visit::visit_item_struct(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_enum(&mut self, node: &'ast ItemEnum) {
         self.check_kind_enum(node);
         syn::visit::visit_item_enum(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_expr_try(&mut self, node: &'ast ExprTry) {
         if !try_propagates_into_umbrella(&self.fn_return_type, &node.expr) {
             syn::visit::visit_expr_try(self, node);
@@ -342,7 +342,7 @@ impl<'ast> Visit<'ast> for ErrorChainScanVisitor {
     }
 }
 
-#[instrument]
+#[instrument(skip(output))]
 fn return_type_label(output: &ReturnType) -> Option<String> {
     match output {
         ReturnType::Default => None,
@@ -350,7 +350,7 @@ fn return_type_label(output: &ReturnType) -> Option<String> {
     }
 }
 
-#[instrument]
+#[instrument(skip(fn_return_type, try_expr))]
 fn try_propagates_into_umbrella(fn_return_type: &Option<String>, try_expr: &Expr) -> bool {
     if is_option_try_expr(try_expr) {
         return false;
@@ -367,12 +367,12 @@ fn try_propagates_into_umbrella(fn_return_type: &Option<String>, try_expr: &Expr
     return_type.contains("Result")
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn is_option_try_expr(expr: &Expr) -> bool {
     matches!(expr, Expr::MethodCall(call) if call.method == "ok")
 }
 
-#[instrument]
+#[instrument(skip(return_type))]
 fn is_foreign_result_return_type(return_type: &str) -> bool {
     if return_type.contains("io::Result") {
         return true;
@@ -391,7 +391,7 @@ fn is_foreign_result_return_type(return_type: &str) -> bool {
     false
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn foreign_try_site(expr: &Expr) -> Option<(String, String)> {
     if expr_contains_map_err(expr) {
         return None;
@@ -401,7 +401,7 @@ fn foreign_try_site(expr: &Expr) -> Option<(String, String)> {
     Some((foreign_type, source_snippet))
 }
 
-#[instrument]
+#[instrument(skip(call, receiver))]
 fn preserved_map_err_conversion(
     call: &ExprMethodCall,
     receiver: &Expr,
@@ -418,7 +418,7 @@ fn preserved_map_err_conversion(
     Some((foreign_type, source_snippet))
 }
 
-#[instrument]
+#[instrument(skip(trait_path))]
 fn extract_from_source_type(trait_path: &syn::Path) -> Option<&Type> {
     let segment = trait_path.segments.last()?;
     if segment.ident != "From" {
@@ -433,12 +433,12 @@ fn extract_from_source_type(trait_path: &syn::Path) -> Option<&Type> {
     Some(from_type)
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn map_err_stringifies(expr: &Expr) -> bool {
     expr_contains_to_string(expr)
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn map_err_preserves_chain(expr: &Expr) -> bool {
     match expr {
         Expr::Path(path) => path_is_into_or_from(path),
@@ -448,7 +448,7 @@ fn map_err_preserves_chain(expr: &Expr) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn path_is_into_or_from(path: &ExprPath) -> bool {
     let segments = &path.path.segments;
     if segments.len() == 2 && segments[0].ident == "Into" && segments[1].ident == "into" {
@@ -459,7 +459,7 @@ fn path_is_into_or_from(path: &ExprPath) -> bool {
         .is_some_and(|segment| segment.ident == "from")
 }
 
-#[instrument]
+#[instrument(skip(func))]
 fn path_is_into_or_from_fn(func: &Expr) -> bool {
     match func {
         Expr::Path(path) => path
@@ -471,7 +471,7 @@ fn path_is_into_or_from_fn(func: &Expr) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(closure))]
 fn closure_preserves_chain(closure: &ExprClosure) -> bool {
     if expr_contains_to_string(&closure.body) {
         return false;
@@ -479,7 +479,7 @@ fn closure_preserves_chain(closure: &ExprClosure) -> bool {
     expr_contains_source_field(&closure.body)
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_contains_to_string(expr: &Expr) -> bool {
     match expr {
         Expr::MethodCall(call) if call.method == "to_string" => true,
@@ -501,7 +501,7 @@ fn expr_contains_to_string(expr: &Expr) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_contains_source_field(expr: &Expr) -> bool {
     match expr {
         Expr::Struct(item) => item.fields.iter().any(|field| {
@@ -526,7 +526,7 @@ fn expr_contains_source_field(expr: &Expr) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_contains_map_err(expr: &Expr) -> bool {
     match expr {
         Expr::MethodCall(call) if call.method == "map_err" => true,
@@ -544,7 +544,7 @@ fn expr_contains_map_err(expr: &Expr) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_snippet(expr: &Expr) -> String {
     let raw = match expr {
         Expr::Macro(mac) => format!("{}!(…)", macro_path_label(&mac.mac.path)),
@@ -565,7 +565,7 @@ fn expr_snippet(expr: &Expr) -> String {
     truncate_snippet(&raw, 96)
 }
 
-#[instrument]
+#[instrument(skip(expr))]
 fn expr_path_label(expr: &Expr) -> String {
     match expr {
         Expr::Path(path) => path
@@ -579,7 +579,7 @@ fn expr_path_label(expr: &Expr) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn macro_path_label(path: &syn::Path) -> String {
     path.get_ident().map(syn::Ident::to_string).unwrap_or_else(|| {
         path.segments
@@ -590,7 +590,7 @@ fn macro_path_label(path: &syn::Path) -> String {
     })
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn is_foreign_rust_type(ty: &Type) -> bool {
     let label = type_label(ty);
     [
@@ -611,7 +611,7 @@ fn is_foreign_rust_type(ty: &Type) -> bool {
         || label.ends_with("Error") && label.contains("::") && !label.ends_with("ErrorKind")
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn is_string_type(ty: &Type) -> bool {
     match ty {
         Type::Path(TypePath { path, .. }) => path.is_ident("String"),
@@ -622,12 +622,12 @@ fn is_string_type(ty: &Type) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(name))]
 fn enum_name_suggests_error_kind(name: &str) -> bool {
     name.ends_with("ErrorKind") || name.ends_with("Kind")
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn foreign_type_from_rust_type(ty: &Type) -> Option<String> {
     let label = type_label(ty);
     if label == "String" || label == "?" {
@@ -636,7 +636,7 @@ fn foreign_type_from_rust_type(ty: &Type) -> Option<String> {
     Some(label)
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn type_label(ty: &Type) -> String {
     match ty {
         Type::Path(type_path) => type_path
@@ -653,7 +653,7 @@ fn type_label(ty: &Type) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(attrs))]
 fn is_cfg_test(attrs: &[syn::Attribute]) -> bool {
     attrs.iter().any(|attr| {
         let syn::Meta::List(list) = &attr.meta else {
@@ -666,7 +666,7 @@ fn is_cfg_test(attrs: &[syn::Attribute]) -> bool {
     })
 }
 
-#[instrument]
+#[instrument(skip(text, max))]
 fn truncate_snippet(text: &str, max: usize) -> String {
     if text.chars().count() <= max {
         return text.to_string();

@@ -50,7 +50,7 @@ fn infer_foreign_error_type_finding(
     })
 }
 
-#[instrument]
+#[instrument(skip(source))]
 pub fn infer_foreign_error_type(source: &str) -> Option<(String, String, ForeignTypeConfidence)> {
     for rule in FOREIGN_TYPE_RULES {
         if (rule.matches)(source) {
@@ -140,37 +140,37 @@ const FOREIGN_TYPE_RULES: &[ForeignTypeRule] = &[
     },
 ];
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_std_fmt(source: &str) -> bool {
     source.contains("writeln!(…)") || source.contains("write!(…)")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_process_status(source: &str) -> bool {
     source.contains(".status(…)")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_std_fs(source: &str) -> bool {
     source.contains("std::fs::")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_unqualified_fs(source: &str) -> bool {
     source.starts_with("fs::")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_std_io(source: &str) -> bool {
     source.contains("std::io::")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_ensure_dirs(source: &str) -> bool {
     source.contains("ensure_dirs(…)")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_serde_json(source: &str) -> bool {
     source.contains("serde_json::from_str")
         || source.contains("serde_json::from_slice")
@@ -181,24 +181,24 @@ fn matches_serde_json(source: &str) -> bool {
         || source.contains("serde_json::to_writer")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_cargo_metadata(source: &str) -> bool {
     source.contains("cargo_metadata::")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_csv_writer(source: &str) -> bool {
     source.contains("csv::Writer") || source.contains("csv::Reader") || source.starts_with("csv::")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_csv_methods(source: &str) -> bool {
     source.contains(".write_record(…)")
         || source.contains(".flush(…)")
         || source.contains(".read_byte_record(…)")
 }
 
-#[instrument]
+#[instrument(skip(source))]
 fn matches_syn_parse(source: &str) -> bool {
     source.contains("syn::parse_file")
         || source.contains("syn::parse2")

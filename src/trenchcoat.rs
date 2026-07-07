@@ -38,6 +38,7 @@ pub type WrapperCoverageMap = HashMap<String, Vec<WrapperCoverage>>;
 /// inventory uses the public re-export path (`chrono::Month`). The trenchcoat
 /// pairs are built from rustdoc, so the map keys may be internal paths that
 /// won't match the inventory's public path with a direct lookup.
+#[instrument]
 pub fn lookup_wrapper_coverage<'a>(
     map: &'a WrapperCoverageMap,
     type_path: &str,
@@ -69,6 +70,7 @@ const OUR_TRAITS: &[(&str, OurTraitChecker)] = &[
 /// Return semicolon-separated names of whichever OUR_TRAITS are missing from `prereqs`.
 ///
 /// If `prereqs` is `None` (type not found in any inventory), all 5 are listed as missing.
+#[instrument(skip(prereqs))]
 fn missing_our_traits(prereqs: Option<&TraitPrereqs>) -> String {
     match prereqs {
         None => OUR_TRAITS
@@ -103,7 +105,7 @@ pub struct TrenchcoatEntry {
 }
 
 /// Build the wrapper-coverage relation table from structural `From<ForeignType>` pairs.
-#[instrument(skip(pairs, complete_paths, wrapper_prereqs))]
+#[instrument(skip(pairs))]
 pub fn build_wrapper_coverage_map(
     pairs: &[(String, String)],
     complete_paths: &ElicitCompleteSet,
@@ -138,7 +140,7 @@ pub fn build_wrapper_coverage_map(
 /// - `complete_paths` — the `ElicitComplete` impl set from elicitation JSON.
 /// - `wrapper_prereqs` — trait prereqs for elicitation-namespace types (from elicitation JSON).
 /// - `foreign_prereqs` — combined trait prereqs for all foreign types (merged from dep reports).
-#[instrument(skip(pairs, complete_paths, wrapper_prereqs, foreign_prereqs))]
+#[instrument(skip(pairs))]
 pub fn build_trenchcoat_report(
     pairs: &[(String, String)],
     complete_paths: &ElicitCompleteSet,

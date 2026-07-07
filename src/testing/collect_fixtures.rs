@@ -2,6 +2,7 @@
 
 use std::collections::HashMap;
 use std::path::{Path as FsPath, PathBuf};
+use tracing::instrument;
 
 use rustdoc_types::{
     Abi, Crate, ExternalCrate, Function, FunctionHeader, FunctionSignature, GenericBound, Generics,
@@ -12,12 +13,14 @@ use rustdoc_types::{
 use crate::error::ElicitDocResult;
 
 /// Serialize a synthetic crate to JSON for [`crate::parse_rustdoc_json`] tests.
+#[instrument(skip(path, krate))]
 pub fn write_rustdoc_crate_json(path: &FsPath, krate: &Crate) -> ElicitDocResult<()> {
     let body = serde_json::to_string_pretty(krate)?;
     std::fs::write(path, body)?;
     Ok(())
 }
 
+#[instrument]
 pub fn foreign_reexport_rustdoc_crate() -> Crate {
     let root_id = Id(1);
     let use_id = Id(10);
@@ -123,6 +126,7 @@ pub fn foreign_reexport_rustdoc_crate() -> Crate {
     }
 }
 
+#[instrument]
 pub fn foreign_where_predicate_rustdoc_crate() -> Crate {
     let root_id = Id(1);
     let function_id = Id(10);
@@ -257,6 +261,7 @@ pub fn foreign_where_predicate_rustdoc_crate() -> Crate {
     }
 }
 
+#[instrument]
 pub fn same_crate_reexport_alias_rustdoc_crate() -> Crate {
     let root_id = Id(1);
     let internal_module_id = Id(2);
@@ -391,6 +396,7 @@ pub fn same_crate_reexport_alias_rustdoc_crate() -> Crate {
     }
 }
 
+#[instrument]
 pub fn sealed_non_reachable_rustdoc_crate() -> Crate {
     let root_id = Id(1);
     let sealed_type_id = Id(2);
@@ -476,6 +482,7 @@ pub fn sealed_non_reachable_rustdoc_crate() -> Crate {
     }
 }
 
+#[instrument]
 pub fn trenchcoat_build_raw_rustdoc_crate() -> Crate {
     let root_id = Id(1);
     let wrapper_id = Id(2);

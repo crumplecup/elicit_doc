@@ -12,7 +12,7 @@ pub struct IoSource {
 }
 
 impl From<std::io::Error> for IoSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: std::io::Error) -> Self {
         Self { source }
     }
@@ -26,7 +26,7 @@ pub struct FmtSource {
 }
 
 impl From<std::fmt::Error> for FmtSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: std::fmt::Error) -> Self {
         Self { source }
     }
@@ -40,7 +40,7 @@ pub struct CsvSource {
 }
 
 impl From<csv::Error> for CsvSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: csv::Error) -> Self {
         Self { source }
     }
@@ -54,7 +54,7 @@ pub struct SerdeSource {
 }
 
 impl From<serde_json::Error> for SerdeSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: serde_json::Error) -> Self {
         Self { source }
     }
@@ -68,7 +68,7 @@ pub struct JsonSource {
 }
 
 impl From<serde_json::Error> for JsonSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: serde_json::Error) -> Self {
         Self {
             source: SerdeSource::from(source),
@@ -77,7 +77,7 @@ impl From<serde_json::Error> for JsonSource {
 }
 
 impl From<SerdeSource> for JsonSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: SerdeSource) -> Self {
         Self { source }
     }
@@ -91,7 +91,7 @@ pub struct RustdocParseSource {
 }
 
 impl From<serde_json::Error> for RustdocParseSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: serde_json::Error) -> Self {
         Self {
             source: JsonSource::from(source),
@@ -100,7 +100,7 @@ impl From<serde_json::Error> for RustdocParseSource {
 }
 
 impl From<JsonSource> for RustdocParseSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: JsonSource) -> Self {
         Self { source }
     }
@@ -125,7 +125,7 @@ pub struct ArtifactJsonSource {
 }
 
 impl From<serde_json::Error> for ArtifactJsonSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: serde_json::Error) -> Self {
         Self {
             source: JsonSource::from(source),
@@ -134,7 +134,7 @@ impl From<serde_json::Error> for ArtifactJsonSource {
 }
 
 impl From<JsonSource> for ArtifactJsonSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: JsonSource) -> Self {
         Self { source }
     }
@@ -151,7 +151,7 @@ impl ArtifactJsonSource {
     }
 
     /// Deserialize a pipeline artifact JSON payload.
-    #[instrument(skip(body))]
+    #[instrument]
     pub fn from_json_str<T: DeserializeOwned>(body: &str) -> Result<T, Self> {
         match serde_json::from_str(body) {
             Ok(value) => Ok(value),
@@ -168,7 +168,7 @@ pub struct CargoMetadataSource {
 }
 
 impl From<cargo_metadata::Error> for CargoMetadataSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: cargo_metadata::Error) -> Self {
         Self { source }
     }
@@ -182,7 +182,7 @@ pub struct SynSource {
 }
 
 impl From<syn::Error> for SynSource {
-    #[instrument]
+    #[instrument(skip(source))]
     fn from(source: syn::Error) -> Self {
         Self { source }
     }

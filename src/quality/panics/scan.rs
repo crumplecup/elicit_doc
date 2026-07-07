@@ -80,7 +80,7 @@ pub fn scan_rust_source(
     Ok(visitor.findings)
 }
 
-#[instrument]
+#[instrument(skip(file, src_root, crate_name))]
 fn scan_rust_file(
     file: &Path,
     src_root: &Path,
@@ -90,7 +90,7 @@ fn scan_rust_file(
     scan_rust_source(&source, file, src_root, crate_name)
 }
 
-#[instrument]
+#[instrument(skip(src_root, file))]
 fn module_path_from_src_file(src_root: &Path, file: &Path) -> Vec<String> {
     let Ok(rel) = file.strip_prefix(src_root) else {
         return Vec::new();
@@ -133,7 +133,7 @@ impl PanicScanVisitor {
         }
     }
 
-    #[instrument(skip(self, kind, snippet))]
+    #[instrument(skip(self, kind, line, snippet))]
     fn push_finding(&mut self, kind: PanicSourceKind, line: u32, snippet: String) {
         self.findings.push(PanicFinding {
             crate_name: self.crate_name.clone(),
@@ -190,19 +190,19 @@ impl PanicScanVisitor {
 }
 
 impl<'ast> Visit<'ast> for PanicScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_mod(&mut self, node: &'ast ItemMod) {
         self.visit_mod(node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_fn(&mut self, node: &'ast ItemFn) {
         self.fn_stack.push(node.sig.ident.to_string());
         syn::visit::visit_item_fn(self, node);
         self.fn_stack.pop();
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_impl(&mut self, node: &'ast ItemImpl) {
         let prev = self.impl_type.clone();
         self.impl_type = Some(type_label(&node.self_ty));
@@ -210,38 +210,38 @@ impl<'ast> Visit<'ast> for PanicScanVisitor {
         self.impl_type = prev;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_impl_item_fn(&mut self, node: &'ast syn::ImplItemFn) {
         self.fn_stack.push(node.sig.ident.to_string());
         syn::visit::visit_impl_item_fn(self, node);
         self.fn_stack.pop();
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_stmt_macro(&mut self, node: &'ast syn::StmtMacro) {
         self.check_macro(&node.mac);
         syn::visit::visit_stmt_macro(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_macro(&mut self, node: &'ast syn::ItemMacro) {
         self.check_macro(&node.mac);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_expr_macro(&mut self, node: &'ast ExprMacro) {
         self.check_macro(&node.mac);
         syn::visit::visit_expr_macro(self, node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_expr_method_call(&mut self, node: &'ast ExprMethodCall) {
         self.check_expect(node);
         syn::visit::visit_expr_method_call(self, node);
     }
 }
 
-#[instrument]
+#[instrument(skip(attrs))]
 fn is_cfg_test(attrs: &[syn::Attribute]) -> bool {
     attrs.iter().any(|attr| {
         let syn::Meta::List(list) = &attr.meta else {
@@ -254,7 +254,7 @@ fn is_cfg_test(attrs: &[syn::Attribute]) -> bool {
     })
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn macro_panic_kind(path: &syn::Path) -> Option<PanicSourceKind> {
     let ident = path.segments.last()?.ident.to_string();
     match ident.as_str() {
@@ -265,7 +265,7 @@ fn macro_panic_kind(path: &syn::Path) -> Option<PanicSourceKind> {
     }
 }
 
-#[instrument]
+#[instrument(skip(mac))]
 fn macro_snippet(mac: &Macro) -> String {
     let name = path_label(&mac.path);
     let args = mac.tokens.to_string();
@@ -273,7 +273,7 @@ fn macro_snippet(mac: &Macro) -> String {
     format!("{name}!({trimmed})")
 }
 
-#[instrument]
+#[instrument(skip(call))]
 fn expect_snippet(call: &ExprMethodCall) -> String {
     if let Some(Expr::Lit(ExprLit {
         lit: Lit::Str(lit), ..
@@ -284,7 +284,7 @@ fn expect_snippet(call: &ExprMethodCall) -> String {
     ".expect(…)".to_string()
 }
 
-#[instrument]
+#[instrument(skip(text, max))]
 fn truncate_snippet(text: &str, max: usize) -> String {
     if text.chars().count() <= max {
         return text.to_string();
@@ -293,7 +293,7 @@ fn truncate_snippet(text: &str, max: usize) -> String {
     format!("{truncated}…")
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn type_label(ty: &Type) -> String {
     match ty {
         Type::Path(type_path) => path_label(&type_path.path),
@@ -304,7 +304,7 @@ fn type_label(ty: &Type) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn path_label(path: &syn::Path) -> String {
     path.segments
         .last()

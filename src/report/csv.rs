@@ -45,6 +45,7 @@ pub fn wrapper_aware_covered_count(
 ///
 /// - `"present"` — impl was found in the dep's rustdoc JSON
 /// - `"absent"` — no impl found (dep was built with its activated features)
+#[instrument(skip(present))]
 fn trait_avail(present: bool) -> &'static str {
     if present { "present" } else { "absent" }
 }
@@ -256,6 +257,7 @@ pub fn write_shadow_csv(report: &ShadowReport, path: &Path) -> ElicitDocResult<(
     Ok(())
 }
 
+#[instrument(skip(path))]
 fn api_family(path: &str) -> String {
     let mut parts = path.split("::");
     let mut family = Vec::with_capacity(3);
@@ -269,6 +271,7 @@ fn api_family(path: &str) -> String {
     family.join("::")
 }
 
+#[instrument(skip(kind))]
 fn impl_row_kind_order(kind: &ImplRowKind) -> u8 {
     match kind {
         ImplRowKind::MissingOurTraits => 0,
@@ -279,6 +282,7 @@ fn impl_row_kind_order(kind: &ImplRowKind) -> u8 {
     }
 }
 
+#[instrument(skip(kind))]
 fn shadow_row_kind_order(kind: &ShadowCoverageKind, verification_gap: bool) -> u8 {
     match (kind, verification_gap) {
         (ShadowCoverageKind::Missing, _) => 0,

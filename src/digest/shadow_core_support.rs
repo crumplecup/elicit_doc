@@ -4,6 +4,7 @@
 //! metrics and shadow mirror metrics for one upstream crate version.
 
 use std::collections::HashSet;
+use tracing::instrument;
 
 use serde::{Deserialize, Serialize};
 
@@ -63,6 +64,7 @@ pub enum ShadowCoreSupportStatus {
 }
 
 impl std::fmt::Display for ShadowCoreSupportStatus {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::CoreTracked => write!(f, "CoreTracked"),
@@ -100,6 +102,7 @@ pub type ShadowCoreSupportPairOwned = (
     Option<ImplCoverageReport>,
 );
 
+#[instrument(skip(workspace_members))]
 pub fn build_tracked_target_roster_digest(
     workspace_members: &[String],
 ) -> TrackedTargetRosterDigest {
@@ -117,6 +120,7 @@ pub fn build_tracked_target_roster_digest(
     }
 }
 
+#[instrument(skip(target, shadow, elicitation_impl, target_inventory, impl_report, wrapper_coverage))]
 pub fn build_shadow_core_support_summary(
     target: &str,
     shadow: &str,
@@ -238,6 +242,7 @@ pub fn build_shadow_core_support_summary(
     }
 }
 
+#[instrument(skip(workspace_members, pair_inputs, wrapper_coverage))]
 pub fn build_shadow_core_support_digest(
     workspace_members: &[String],
     pair_inputs: &[ShadowCoreSupportPairInput<'_>],
@@ -266,6 +271,7 @@ pub fn build_shadow_core_support_digest(
     }
 }
 
+#[instrument(skip(roster))]
 pub fn render_tracked_target_roster_markdown(roster: &TrackedTargetRosterDigest) -> String {
     let mut out = String::new();
     out.push_str("# Tracked target roster\n\n");
@@ -316,10 +322,12 @@ pub fn render_tracked_target_roster_markdown(roster: &TrackedTargetRosterDigest)
     out
 }
 
+#[instrument(skip(roster))]
 pub fn render_shadow_target_roster_markdown(roster: &TrackedTargetRosterDigest) -> String {
     render_tracked_target_roster_markdown(roster)
 }
 
+#[instrument(skip(items))]
 fn write_gap_list(out: &mut String, heading: &str, items: &[String], action: &str) {
     out.push_str(heading);
     out.push_str("\n\n");
@@ -333,6 +341,7 @@ fn write_gap_list(out: &mut String, heading: &str, items: &[String], action: &st
     out.push_str(&format!("\n_{action}_\n\n"));
 }
 
+#[instrument(skip(digest))]
 pub fn render_shadow_core_support_markdown(digest: &ShadowCoreSupportDigest) -> String {
     let mut out = render_tracked_target_roster_markdown(&digest.roster);
 
@@ -403,6 +412,7 @@ pub fn render_shadow_core_support_markdown(digest: &ShadowCoreSupportDigest) -> 
     out
 }
 
+#[instrument(skip(available, value))]
 fn display_metric(available: bool, value: usize) -> String {
     if available {
         value.to_string()
@@ -411,6 +421,7 @@ fn display_metric(available: bool, value: usize) -> String {
     }
 }
 
+#[instrument(skip(value))]
 fn yes_no(value: bool) -> &'static str {
     if value { "yes" } else { "no" }
 }

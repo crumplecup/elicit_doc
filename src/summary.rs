@@ -393,6 +393,7 @@ fn write_shadow_core_support_section(out: &mut String, digest: &ShadowCoreSuppor
     out.push('\n');
 }
 
+#[instrument(skip(crates))]
 fn format_crate_list(crates: &[String]) -> String {
     if crates.is_empty() {
         return "—".to_string();

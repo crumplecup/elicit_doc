@@ -1,6 +1,7 @@
 //! Shadow row verification fields (ElicitComplete status and trait prereqs).
 
 use std::collections::HashMap;
+use tracing::instrument;
 
 use crate::collect::{ElicitCompleteSet, TraitPrereqs};
 use crate::impl_coverage::ImplStatus;
@@ -8,6 +9,7 @@ use crate::inventory::Item;
 
 use super::types::{ShadowRow, ShadowStatus};
 
+#[instrument(skip(item, complete))]
 pub(super) fn shadow_impl_status(item: &Item, complete: &ElicitCompleteSet) -> ImplStatus {
     if !item.kind.is_type() {
         return ImplStatus::Missing;
@@ -23,6 +25,7 @@ pub(super) fn shadow_impl_status(item: &Item, complete: &ElicitCompleteSet) -> I
     }
 }
 
+#[instrument(skip(item, prereqs))]
 pub(super) fn shadow_can_be_direct(item: &Item, prereqs: &HashMap<String, TraitPrereqs>) -> String {
     if !item.kind.is_type() {
         return String::new();
@@ -33,6 +36,7 @@ pub(super) fn shadow_can_be_direct(item: &Item, prereqs: &HashMap<String, TraitP
         .unwrap_or_else(|| "false".to_string())
 }
 
+#[instrument]
 pub(super) fn shadow_missing_external_traits(
     item: &Item,
     prereqs: &HashMap<String, TraitPrereqs>,
@@ -46,6 +50,7 @@ pub(super) fn shadow_missing_external_traits(
         .unwrap_or_else(|| "Serialize(absent);Deserialize(absent);JsonSchema(absent)".to_string())
 }
 
+#[instrument]
 pub(super) fn shadow_missing_our_traits(
     item: &Item,
     prereqs: &HashMap<String, TraitPrereqs>,
@@ -68,6 +73,7 @@ pub(super) fn shadow_missing_our_traits(
         })
 }
 
+#[instrument(skip(row))]
 pub(super) fn shadow_verification_gap(row: &ShadowRow) -> bool {
     if !matches!(row.status, ShadowStatus::Covered | ShadowStatus::Drifted)
         || !row.item_kind.is_type()

@@ -32,6 +32,7 @@ use super::extract_stage::{
 };
 use super::inventory_stage::inventory_from_build;
 
+#[instrument]
 pub(crate) fn stage_build_impl(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -75,7 +76,7 @@ pub(crate) fn stage_build_impl(
     Ok(())
 }
 
-#[instrument(skip(ctx, ui))]
+#[instrument]
 pub(crate) fn stage_inventory_impl(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -95,6 +96,7 @@ pub(crate) fn stage_inventory_impl(
     Ok(())
 }
 
+#[instrument]
 pub(crate) fn stage_extract_impl(
     ctx: &PipelineContext,
     options: &StageOptions,
@@ -230,6 +232,7 @@ pub(crate) fn stage_extract_impl(
     Ok(())
 }
 
+#[instrument]
 pub(crate) fn stage_assess_impl(
     ctx: &PipelineContext,
     options: &StageOptions,
@@ -313,6 +316,7 @@ pub(crate) fn stage_assess_impl(
     Ok(())
 }
 
+#[instrument]
 pub(crate) fn stage_report_impl(
     ctx: &PipelineContext,
     options: &StageOptions,

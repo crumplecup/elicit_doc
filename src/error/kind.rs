@@ -78,48 +78,49 @@ pub enum ElicitDocErrorKind {
 }
 
 impl ElicitDocErrorKind {
-    #[instrument]
+    #[instrument(skip(source))]
     pub(crate) fn from_io(source: IoSource) -> Self {
         Self::Io { source }
     }
 
-    #[instrument]
+    #[instrument(skip(source))]
     pub(crate) fn from_fmt(source: FmtSource) -> Self {
         Self::Fmt { source }
     }
 
-    #[instrument]
+    #[instrument(skip(source))]
     pub(crate) fn from_csv(source: CsvSource) -> Self {
         Self::Csv { source }
     }
 
-    #[instrument]
+    #[instrument(skip(source))]
     pub(crate) fn from_serde(source: SerdeSource) -> Self {
         Self::Serde { source }
     }
 
-    #[instrument]
+    #[instrument(skip(source))]
     pub(crate) fn from_rustdoc_parse(source: RustdocParseSource) -> Self {
         Self::RustdocParse { source }
     }
 
-    #[instrument]
+    #[instrument(skip(source))]
     pub(crate) fn from_cargo_metadata(source: CargoMetadataSource) -> Self {
         Self::CargoMetadata(CargoMetadataError::Source(source))
     }
 
-    #[instrument]
+    #[instrument(skip(source))]
     pub(crate) fn from_artifact_json(source: ArtifactJsonSource) -> Self {
         Self::Artifact(ArtifactError::Json(source))
     }
 
-    #[instrument]
+    #[instrument(skip(source))]
     pub(crate) fn from_syn_parse(source: SynSource) -> Self {
         Self::SynParse { source }
     }
 }
 
 impl std::error::Error for ArtifactError {
+    #[instrument]
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Json(inner) => Some(inner),
@@ -129,6 +130,7 @@ impl std::error::Error for ArtifactError {
 }
 
 impl std::error::Error for CargoMetadataError {
+    #[instrument(skip(self))]
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Source(inner) => Some(inner),

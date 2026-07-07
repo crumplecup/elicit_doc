@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use tracing::instrument;
 
 use rustdoc_types::{
     Crate, Generics, Id, Item, ItemEnum, ItemKind, ItemSummary, Module, Struct, StructKind, Target,
@@ -30,6 +31,7 @@ pub enum StageFixtureSet {
     Assess,
 }
 
+#[derive(Debug)]
 struct SeedBuildSpec<'a> {
     key: &'a CacheKey,
     crate_name: &'a str,
@@ -51,6 +53,7 @@ pub struct PipelineFixture {
 
 impl PipelineFixture {
     /// Copy the checked-in minimal workspace and initialize empty cache/output dirs.
+    #[instrument]
     pub fn new() -> ElicitDocResult<Self> {
         let workspace = tempfile::tempdir()?;
         copy_dir(&fixture_root().join("minimal-workspace"), workspace.path())?;
@@ -75,35 +78,43 @@ impl PipelineFixture {
         })
     }
 
+    #[instrument(skip(self))]
     pub fn workspace(&self) -> &Path {
         self._workspace.path()
     }
 
+    #[instrument(skip(self))]
     pub fn cache_root(&self) -> &Path {
         self._cache.path()
     }
 
+    #[instrument(skip(self))]
     pub fn output_dir(&self) -> &Path {
         self._output.path()
     }
 
+    #[instrument(skip(self))]
     pub fn ctx(&mut self) -> &mut PipelineContext {
         &mut self.ctx
     }
 
+    #[instrument(skip(self))]
     pub fn cache(&self) -> &CacheLayout {
         &self.ctx.cache
     }
 
+    #[instrument(skip(self))]
     pub fn snapshots(&self) -> &crate::pipeline::SnapshotLayout {
         &self.ctx.snapshots
     }
 
+    #[instrument]
     pub fn ui() -> PipelineUi {
         PipelineUi::hidden()
     }
 
     /// Write a minimal public struct into `{workspace}/target/doc/{crate}.json`.
+    #[instrument(skip(self, crate_name, type_name))]
     pub fn write_rustdoc(&self, crate_name: &str, type_name: &str) -> ElicitDocResult<PathBuf> {
         let doc_dir = self.workspace().join("target/doc");
         fs::create_dir_all(&doc_dir)?;
@@ -113,6 +124,7 @@ impl PipelineFixture {
     }
 
     /// Seed build artifacts for `member-elicitation` and `impl-dep-url`.
+    #[instrument(skip(self))]
     pub fn seed_url_impl_builds(&mut self) -> ElicitDocResult<()> {
         let elicitation_json = self.write_rustdoc("elicitation", "Handle")?;
         let url_json = self.write_rustdoc("url", "Widget")?;
@@ -138,6 +150,7 @@ impl PipelineFixture {
         self.ctx.persist_manifest()
     }
 
+    #[instrument(skip(self, spec))]
     fn seed_build(&mut self, spec: &SeedBuildSpec<'_>) -> ElicitDocResult<()> {
         let feature_strings: Vec<String> = spec.features.iter().map(|f| (*f).to_string()).collect();
         let inputs = resolve_build_inputs(
@@ -184,6 +197,7 @@ impl PipelineFixture {
     }
 
     /// Run pipeline stages up to the requested fixture depth.
+    #[instrument(skip(self, target))]
     pub fn prepare(&mut self, target: StageFixtureSet) -> ElicitDocResult<()> {
         use crate::pipeline::{stage_assess, stage_extract, stage_inventory};
 
@@ -210,6 +224,7 @@ impl PipelineFixture {
         Ok(())
     }
 
+    #[instrument(skip(self, key))]
     pub fn build_inputs(&self, key: &CacheKey) -> ElicitDocResult<BuildInputs> {
         let build: BuildArtifact = read_json(&self.ctx.cache.build_artifact(key))?;
         resolve_build_inputs(
@@ -225,6 +240,7 @@ impl PipelineFixture {
 }
 
 /// Stage options scoped to the url impl fixture (`elicitation` + `url` only).
+#[instrument]
 pub fn url_only_options() -> StageOptions {
     StageOptions {
         force: false,
@@ -234,6 +250,7 @@ pub fn url_only_options() -> StageOptions {
 }
 
 /// Options for assess/report when both seeded crates should produce output.
+#[instrument]
 pub fn full_impl_fixture_options() -> StageOptions {
     StageOptions {
         force: false,
@@ -242,10 +259,12 @@ pub fn full_impl_fixture_options() -> StageOptions {
     }
 }
 
+#[instrument]
 fn fixture_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures")
 }
 
+#[instrument(skip(path))]
 fn write_minimal_rustdoc(path: &Path, crate_name: &str, type_name: &str) -> ElicitDocResult<()> {
     let root_id = Id(1);
     let struct_id = Id(2);
@@ -331,6 +350,7 @@ fn write_minimal_rustdoc(path: &Path, crate_name: &str, type_name: &str) -> Elic
     Ok(())
 }
 
+#[instrument(skip(from, to))]
 fn copy_dir(from: &Path, to: &Path) -> ElicitDocResult<()> {
     if !from.is_dir() {
         return Err(crate::error::ElicitDocError::invariant(format!(

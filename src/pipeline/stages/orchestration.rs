@@ -1,6 +1,7 @@
 use super::context::{PipelineContext, StageOptions};
 use super::options::full_run;
 use crate::error::ElicitDocResult;
+use tracing::instrument;
 
 use crate::pipeline::ui::PipelineUi;
 
@@ -20,6 +21,7 @@ use super::shadow_stages::{
 };
 use super::summarize::{SummarizeInputs, stage_summarize};
 
+#[instrument(skip(ctx, options, ui))]
 pub fn run_all(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -73,6 +75,7 @@ pub fn run_all(
     Ok(())
 }
 
+#[instrument(skip(ctx, options, ui))]
 pub fn stage_build(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -92,6 +95,7 @@ pub fn stage_build(
     Ok(())
 }
 
+#[instrument(skip(ctx, options, ui))]
 pub fn stage_inventory(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -111,6 +115,7 @@ pub fn stage_inventory(
     Ok(())
 }
 
+#[instrument(skip(ctx, options, ui))]
 pub fn stage_extract(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -131,6 +136,7 @@ pub fn stage_extract(
     Ok(())
 }
 
+#[instrument(skip(ctx, options, ui))]
 pub fn stage_assess(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -148,6 +154,7 @@ pub fn stage_assess(
     Ok(())
 }
 
+#[instrument(skip(ctx, options, ui))]
 pub fn stage_report(
     ctx: &PipelineContext,
     options: &StageOptions,
@@ -165,6 +172,7 @@ pub fn stage_report(
     Ok(())
 }
 
+#[instrument(skip(ctx, options, ui))]
 fn run_impl_pipeline(
     ctx: &mut PipelineContext,
     options: &StageOptions,
@@ -184,6 +192,7 @@ fn run_impl_pipeline(
     load_impl_assessment(ctx, options)
 }
 
+#[instrument(skip(ctx, options, ui))]
 fn run_shadow_pipeline(
     ctx: &mut PipelineContext,
     options: &StageOptions,

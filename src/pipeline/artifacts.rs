@@ -44,14 +44,17 @@ pub fn read_json<T: DeserializeOwned>(path: &Path) -> ElicitDocResult<T> {
     Ok(ArtifactJsonSource::from_json_str(&body)?)
 }
 
+#[instrument(skip(path, manifest))]
 pub fn write_manifest(path: &Path, manifest: &RunManifest) -> ElicitDocResult<()> {
     write_json(path, manifest)
 }
 
+#[instrument(skip(path))]
 pub fn read_manifest(path: &Path) -> ElicitDocResult<RunManifest> {
     read_json(path)
 }
 
+#[instrument(skip(path))]
 pub fn artifact_exists(path: &Path) -> bool {
     path.is_file()
 }

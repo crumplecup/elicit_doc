@@ -75,6 +75,7 @@ impl ElicitDocError {
 
 impl From<ElicitDocErrorKind> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(kind))]
     fn from(kind: ElicitDocErrorKind) -> Self {
         Self::new(kind)
     }
@@ -82,6 +83,7 @@ impl From<ElicitDocErrorKind> for ElicitDocError {
 
 impl From<IoSource> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: IoSource) -> Self {
         Self::from_io(source)
     }
@@ -89,6 +91,7 @@ impl From<IoSource> for ElicitDocErrorKind {
 
 impl From<std::io::Error> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: std::io::Error) -> Self {
         Self::from_io(IoSource::from(source))
     }
@@ -96,6 +99,7 @@ impl From<std::io::Error> for ElicitDocErrorKind {
 
 impl From<FmtSource> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: FmtSource) -> Self {
         Self::from_fmt(source)
     }
@@ -103,6 +107,7 @@ impl From<FmtSource> for ElicitDocErrorKind {
 
 impl From<std::fmt::Error> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: std::fmt::Error) -> Self {
         Self::from_fmt(FmtSource::from(source))
     }
@@ -110,6 +115,7 @@ impl From<std::fmt::Error> for ElicitDocErrorKind {
 
 impl From<CsvSource> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: CsvSource) -> Self {
         Self::from_csv(source)
     }
@@ -117,6 +123,7 @@ impl From<CsvSource> for ElicitDocErrorKind {
 
 impl From<csv::Error> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: csv::Error) -> Self {
         Self::from_csv(CsvSource::from(source))
     }
@@ -124,6 +131,7 @@ impl From<csv::Error> for ElicitDocErrorKind {
 
 impl From<SerdeSource> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: SerdeSource) -> Self {
         Self::from_serde(source)
     }
@@ -131,6 +139,7 @@ impl From<SerdeSource> for ElicitDocErrorKind {
 
 impl From<serde_json::Error> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: serde_json::Error) -> Self {
         Self::from_serde(SerdeSource::from(source))
     }
@@ -138,6 +147,7 @@ impl From<serde_json::Error> for ElicitDocErrorKind {
 
 impl From<RustdocParseSource> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: RustdocParseSource) -> Self {
         Self::from_rustdoc_parse(source)
     }
@@ -145,6 +155,7 @@ impl From<RustdocParseSource> for ElicitDocErrorKind {
 
 impl From<ArtifactJsonSource> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: ArtifactJsonSource) -> Self {
         Self::from_artifact_json(source)
     }
@@ -152,6 +163,7 @@ impl From<ArtifactJsonSource> for ElicitDocErrorKind {
 
 impl From<CargoMetadataSource> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: CargoMetadataSource) -> Self {
         Self::from_cargo_metadata(source)
     }
@@ -159,6 +171,7 @@ impl From<CargoMetadataSource> for ElicitDocErrorKind {
 
 impl From<cargo_metadata::Error> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: cargo_metadata::Error) -> Self {
         Self::from_cargo_metadata(CargoMetadataSource::from(source))
     }
@@ -166,6 +179,7 @@ impl From<cargo_metadata::Error> for ElicitDocErrorKind {
 
 impl From<SynSource> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: SynSource) -> Self {
         Self::from_syn_parse(source)
     }
@@ -173,6 +187,7 @@ impl From<SynSource> for ElicitDocErrorKind {
 
 impl From<syn::Error> for ElicitDocErrorKind {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: syn::Error) -> Self {
         Self::from_syn_parse(SynSource::from(source))
     }
@@ -180,6 +195,7 @@ impl From<syn::Error> for ElicitDocErrorKind {
 
 impl From<IoSource> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: IoSource) -> Self {
         Self::new(source.into())
     }
@@ -187,6 +203,7 @@ impl From<IoSource> for ElicitDocError {
 
 impl From<std::io::Error> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: std::io::Error) -> Self {
         Self::from(IoSource::from(source))
     }
@@ -194,6 +211,7 @@ impl From<std::io::Error> for ElicitDocError {
 
 impl From<FmtSource> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: FmtSource) -> Self {
         Self::new(source.into())
     }
@@ -201,6 +219,7 @@ impl From<FmtSource> for ElicitDocError {
 
 impl From<std::fmt::Error> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: std::fmt::Error) -> Self {
         Self::from(FmtSource::from(source))
     }
@@ -208,6 +227,7 @@ impl From<std::fmt::Error> for ElicitDocError {
 
 impl From<CsvSource> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: CsvSource) -> Self {
         Self::new(source.into())
     }
@@ -215,6 +235,7 @@ impl From<CsvSource> for ElicitDocError {
 
 impl From<csv::Error> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: csv::Error) -> Self {
         Self::from(CsvSource::from(source))
     }
@@ -222,6 +243,7 @@ impl From<csv::Error> for ElicitDocError {
 
 impl From<SerdeSource> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: SerdeSource) -> Self {
         Self::new(source.into())
     }
@@ -229,6 +251,7 @@ impl From<SerdeSource> for ElicitDocError {
 
 impl From<serde_json::Error> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: serde_json::Error) -> Self {
         Self::from(SerdeSource::from(source))
     }
@@ -236,6 +259,7 @@ impl From<serde_json::Error> for ElicitDocError {
 
 impl From<RustdocParseSource> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: RustdocParseSource) -> Self {
         Self::new(source.into())
     }
@@ -243,6 +267,7 @@ impl From<RustdocParseSource> for ElicitDocError {
 
 impl From<ArtifactJsonSource> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: ArtifactJsonSource) -> Self {
         Self::new(source.into())
     }
@@ -250,6 +275,7 @@ impl From<ArtifactJsonSource> for ElicitDocError {
 
 impl From<CargoMetadataSource> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: CargoMetadataSource) -> Self {
         Self::new(source.into())
     }
@@ -257,6 +283,7 @@ impl From<CargoMetadataSource> for ElicitDocError {
 
 impl From<cargo_metadata::Error> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: cargo_metadata::Error) -> Self {
         Self::from(CargoMetadataSource::from(source))
     }
@@ -264,6 +291,7 @@ impl From<cargo_metadata::Error> for ElicitDocError {
 
 impl From<SynSource> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: SynSource) -> Self {
         Self::new(source.into())
     }
@@ -271,6 +299,7 @@ impl From<SynSource> for ElicitDocError {
 
 impl From<syn::Error> for ElicitDocError {
     #[track_caller]
+    #[instrument(skip(source))]
     fn from(source: syn::Error) -> Self {
         Self::from(SynSource::from(source))
     }

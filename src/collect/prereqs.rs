@@ -80,6 +80,7 @@ pub fn collect_trait_prereqs_for_inventory(
 /// to the key used in the result — callers use this to coerce private-module
 /// paths (e.g. `chrono::naive::date::NaiveDate`) back to the public path the
 /// inventory tracks (`chrono::NaiveDate`).
+#[instrument(skip(krate, include_path, normalize_path))]
 fn scan_krate_for_prereqs<F, N>(
     krate: &rustdoc_types::Crate,
     mut include_path: F,
@@ -139,6 +140,7 @@ where
     map
 }
 
+#[instrument(skip(json_path, include_path))]
 fn collect_trait_prereqs_matching<F>(
     json_path: &Path,
     include_path: F,
@@ -162,6 +164,7 @@ where
 ///
 /// Matching is done by `(crate_prefix, bare_name)`.  Pairs where the bare
 /// name is not unique within the crate are excluded to avoid false positives.
+#[instrument(skip(inventory))]
 fn build_canonical_to_inventory_map(
     krate: &rustdoc_types::Crate,
     inventory: &Inventory,
@@ -206,6 +209,7 @@ fn build_canonical_to_inventory_map(
     map
 }
 
+#[instrument(skip(inventory))]
 fn inventory_trait_match_paths(inventory: &Inventory) -> HashSet<String> {
     let mut paths: HashSet<String> = inventory.type_items().map(Item::path_str).collect();
     let crate_root = inventory.crate_name.replace('-', "_");

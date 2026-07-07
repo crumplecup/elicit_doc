@@ -1,6 +1,7 @@
 //! Run manifest tying pipeline stages together.
 
 use std::path::PathBuf;
+use tracing::instrument;
 
 use serde::{Deserialize, Serialize};
 
@@ -53,6 +54,7 @@ pub struct RunManifest {
 }
 
 impl RunManifest {
+    #[instrument(skip(workspace))]
     pub fn new(workspace: PathBuf) -> Self {
         Self {
             version: MANIFEST_VERSION,
@@ -63,6 +65,7 @@ impl RunManifest {
         }
     }
 
+    #[instrument(skip(self, record))]
     pub fn upsert_build(&mut self, record: BuildRecord) {
         if let Some(existing) = self
             .builds
@@ -75,11 +78,13 @@ impl RunManifest {
         }
     }
 
+    #[instrument(skip(self, key))]
     pub fn find_build(&self, key: &CacheKey) -> Option<&BuildRecord> {
         let stem = key.stem();
         self.builds.iter().find(|b| b.cache_key == stem)
     }
 
+    #[instrument(skip(self, upstream_crate, shadow_crate, key, error))]
     pub fn record_skip(
         &mut self,
         upstream_crate: impl Into<String>,
@@ -101,6 +106,7 @@ impl RunManifest {
     }
 }
 
+#[instrument]
 fn today_string() -> String {
     use std::time::{SystemTime, UNIX_EPOCH};
     let secs = SystemTime::now()

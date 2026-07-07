@@ -2,6 +2,7 @@ use super::context::{PipelineContext, StageOptions};
 use crate::collect::{
     DepBuildConfig, collect_inventory_with_json_path, collect_member_dep_inventory_with_json_path,
 };
+use tracing::instrument;
 use crate::error::ElicitDocResult;
 use crate::pipeline::manifest::RunManifest;
 use crate::pipeline::ui::PipelineUi;
@@ -11,6 +12,7 @@ use crate::pipeline::{
     resolve_rustdoc_json_path, short_hash, validate_build_cache, write_json,
 };
 
+#[instrument(skip(ctx, key, options, ui))]
 pub(super) fn build_member(
     ctx: &mut PipelineContext,
     key: &CacheKey,
@@ -72,6 +74,7 @@ pub(super) fn build_member(
     Ok(())
 }
 
+#[instrument(skip(ctx, key, options, ui))]
 pub(super) fn build_member_dep(
     ctx: &mut PipelineContext,
     key: &CacheKey,
@@ -151,6 +154,7 @@ pub(super) fn build_member_dep(
     Ok(())
 }
 
+#[instrument(skip(ctx, key, artifact))]
 fn upsert_build_from_artifact(ctx: &mut PipelineContext, key: &CacheKey, artifact: &BuildArtifact) {
     ctx.manifest.upsert_build(BuildRecord {
         cache_key: key.stem(),
@@ -176,6 +180,7 @@ fn upsert_build_from_artifact(ctx: &mut PipelineContext, key: &CacheKey, artifac
     });
 }
 
+#[instrument(skip(ctx))]
 pub(crate) fn rehydrate_manifest_builds(ctx: &mut PipelineContext) -> ElicitDocResult<()> {
     let builds_dir = ctx.cache.builds_dir();
     if !builds_dir.is_dir() {

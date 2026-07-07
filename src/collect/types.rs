@@ -35,7 +35,7 @@ pub struct TraitPrereqs {
 
 impl TraitPrereqs {
     /// Merge another set of prereqs into this one (logical OR on every field).
-    #[instrument(skip(other))]
+    #[instrument(skip(self, other))]
     pub fn merge(&mut self, other: &TraitPrereqs) {
         self.serialize |= other.serialize;
         self.deserialize |= other.deserialize;

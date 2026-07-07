@@ -1,6 +1,7 @@
 //! Version-control-friendly pipeline snapshots (fingerprints + digest markdown).
 
 use std::path::{Path, PathBuf};
+use tracing::instrument;
 
 use serde::{Deserialize, Serialize};
 
@@ -42,60 +43,73 @@ pub struct SnapshotLayout {
 }
 
 impl SnapshotLayout {
+    #[instrument(skip(root))]
     pub fn new(root: impl Into<PathBuf>) -> Self {
         Self { root: root.into() }
     }
 
+    #[instrument(skip(self))]
     pub fn root(&self) -> &Path {
         &self.root
     }
 
+    #[instrument(skip(self))]
     pub fn digests_dir(&self) -> PathBuf {
         self.root.join("digests")
     }
 
+    #[instrument(skip(self))]
     pub fn index_md(&self) -> PathBuf {
         self.root.join("index.md")
     }
 
+    #[instrument(skip(self))]
     pub fn fingerprints_json(&self) -> PathBuf {
         self.root.join("fingerprints.json")
     }
 
+    #[instrument(skip(self, cache_stem))]
     pub fn inventory_digest_md(&self, cache_stem: &str) -> PathBuf {
         self.digests_dir()
             .join(format!("{cache_stem}.inventory.md"))
     }
 
+    #[instrument(skip(self, target))]
     pub fn shadow_compare_md(&self, target: &str) -> PathBuf {
         self.digests_dir()
             .join(format!("shadow-{target}.compare.md"))
     }
 
+    #[instrument(skip(self))]
     pub fn shadow_core_support_md(&self) -> PathBuf {
         self.digests_dir().join("shadow-core-support.md")
     }
 
+    #[instrument(skip(self))]
     pub fn shadow_target_roster_md(&self) -> PathBuf {
         self.digests_dir().join("shadow-target-roster.md")
     }
 
+    #[instrument(skip(self, target))]
     pub fn shadow_core_support_target_md(&self, target: &str) -> PathBuf {
         self.digests_dir()
             .join(format!("shadow-{target}.core-support.md"))
     }
 
+    #[instrument(skip(self))]
     pub fn trenchcoat_overlay_md(&self, report_crate: &str) -> PathBuf {
         self.digests_dir()
             .join(format!("impl-dep-{report_crate}.trenchcoat.md"))
     }
 
+    #[instrument(skip(self))]
     pub fn ensure_dirs(&self) -> std::io::Result<()> {
         std::fs::create_dir_all(self.digests_dir())
     }
 }
 
 /// Write `fingerprints.json` from the local manifest and build artifacts.
+#[instrument(skip(workspace, snapshots, cache, manifest))]
 pub fn write_fingerprint_snapshot(
     workspace: &Path,
     snapshots: &SnapshotLayout,

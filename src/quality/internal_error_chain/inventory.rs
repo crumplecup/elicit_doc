@@ -132,7 +132,7 @@ pub struct InternalErrorNodeClassCounts {
 
 impl InternalErrorTypeGraphReport {
     /// Aggregate node counts by class.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn class_counts(&self) -> InternalErrorNodeClassCounts {
         let mut counts = InternalErrorNodeClassCounts::default();
         for node in &self.nodes {
@@ -149,7 +149,7 @@ impl InternalErrorTypeGraphReport {
 
 impl InternalErrorComplianceReport {
     /// Count compliance findings by rule.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn stringify_count(&self) -> usize {
         self.findings
             .iter()
@@ -158,7 +158,7 @@ impl InternalErrorComplianceReport {
     }
 
     /// Count typed-error discard findings.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn discard_count(&self) -> usize {
         self.findings
             .iter()

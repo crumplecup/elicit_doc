@@ -66,7 +66,7 @@ pub struct DeriveRuleCounts {
 
 impl DeriveScanReport {
     /// Aggregate counts by rule id.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn rule_counts(&self) -> DeriveRuleCounts {
         let mut counts = DeriveRuleCounts::default();
         for finding in &self.findings {

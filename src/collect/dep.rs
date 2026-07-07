@@ -131,6 +131,7 @@ pub fn collect_member_dep_inventory_with_json_path(
     Ok((inventory, json_path))
 }
 
+#[instrument(skip(reference_workspace, member_crate_name, crate_name, dep_config))]
 fn run_dep_cargo_rustdoc(
     reference_workspace: &Path,
     member_crate_name: &str,
@@ -201,6 +202,7 @@ struct ResolvedDependencyPackage {
     version: String,
 }
 
+#[instrument(skip(reference_workspace, member_crate_name, crate_name))]
 fn resolve_resolved_dependency_package(
     reference_workspace: &Path,
     member_crate_name: &str,
@@ -227,6 +229,7 @@ fn resolve_resolved_dependency_package(
     })
 }
 
+#[instrument(skip(reference_workspace, member_crate_name, crate_name))]
 fn dep_probe_dir(reference_workspace: &Path, member_crate_name: &str, crate_name: &str) -> PathBuf {
     std::env::current_dir()
         .unwrap_or_else(|_| PathBuf::from("."))
@@ -243,6 +246,7 @@ fn dep_probe_dir(reference_workspace: &Path, member_crate_name: &str, crate_name
         ))
 }
 
+#[instrument(skip(reference_workspace, member_crate_name, crate_name, package_version, dep_config, probe_dir))]
 fn materialize_dep_probe_workspace(
     reference_workspace: &Path,
     member_crate_name: &str,
@@ -296,6 +300,7 @@ fn materialize_dep_probe_workspace(
     Ok(())
 }
 
+#[instrument(skip(reference_workspace, member_crate_name, crate_name, manifest))]
 fn probe_inputs_stamp(
     reference_workspace: &Path,
     member_crate_name: &str,
@@ -316,6 +321,7 @@ fn probe_inputs_stamp(
     format!("{:016x}", hasher.finish())
 }
 
+#[instrument(skip(crate_name, package_version, dep_config))]
 fn render_dep_probe_manifest(
     crate_name: &str,
     package_version: &str,
@@ -340,6 +346,7 @@ fn render_dep_probe_manifest(
     )
 }
 
+#[instrument(skip(crate_name, package_version, dep_config))]
 #[doc(hidden)]
 pub fn format_dep_probe_dependency(
     crate_name: &str,
@@ -362,6 +369,7 @@ pub fn format_dep_probe_dependency(
     line
 }
 
+#[instrument(skip(probe_dir, crate_name))]
 fn resolve_probe_package_spec(probe_dir: &Path, crate_name: &str) -> ElicitDocResult<String> {
     let meta = cargo_metadata::MetadataCommand::new()
         .manifest_path(probe_dir.join("Cargo.toml"))
@@ -548,6 +556,7 @@ fn expand_same_package_features(
     expanded_features
 }
 
+#[instrument(skip(root, features, keywords))]
 fn feature_reaches_external_support(
     root: &str,
     features: &std::collections::BTreeMap<String, Vec<String>>,
@@ -673,6 +682,7 @@ pub fn find_dep_manifest(
         })
 }
 
+#[instrument(skip(dependency, crate_name))]
 fn dependency_matches_requested_crate(
     dependency: &cargo_metadata::Dependency,
     crate_name: &str,
@@ -684,10 +694,12 @@ fn dependency_matches_requested_crate(
             .is_some_and(|rename| package_matches_crate_name(rename, crate_name))
 }
 
+#[instrument(skip(package_name, crate_name))]
 fn package_matches_crate_name(package_name: &str, crate_name: &str) -> bool {
     package_name == crate_name || package_name.replace('-', "_") == crate_name.replace('-', "_")
 }
 
+#[instrument]
 fn dependency_edge_name(dependency: &cargo_metadata::Dependency) -> String {
     dependency
         .rename

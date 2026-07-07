@@ -16,7 +16,7 @@ pub struct Inventory {
 
 impl Inventory {
     /// All items of a specific kind.
-    #[instrument(skip(self))]
+    #[instrument(skip(self, kind))]
     pub fn items_of_kind(&self, kind: ItemKind) -> impl Iterator<Item = &Item> {
         self.items.iter().filter(move |i| i.kind == kind)
     }
@@ -73,13 +73,13 @@ pub enum ItemKind {
 
 impl ItemKind {
     /// True for Struct, Enum, TypeAlias — the "type" items.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn is_type(self) -> bool {
         matches!(self, Self::Struct | Self::Enum | Self::TypeAlias)
     }
 
     /// True when this item counts toward shadow/API surface coverage (modules excluded).
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn counts_toward_api_surface(self) -> bool {
         !matches!(self, Self::Module)
     }

@@ -352,7 +352,7 @@ fn build_inventory_item_with_path(
 /// Extract a human-readable path string from a rustdoc `Type`, used to record
 /// what a type alias resolves to. Only handles the common `ResolvedPath` case;
 /// returns `None` for function pointers, tuples, and other complex types.
-#[instrument]
+#[instrument(skip(ty))]
 fn alias_target_path(ty: &rustdoc_types::Type) -> Option<String> {
     match ty {
         rustdoc_types::Type::ResolvedPath(p) => Some(p.path.clone()),
@@ -402,7 +402,7 @@ fn item_path_is_publicly_reachable(item: &Item, public_module_paths: &HashSet<St
     true
 }
 
-#[instrument]
+#[instrument(skip(candidate, incumbent))]
 fn item_path_preferred_over(candidate: &[String], incumbent: &[String]) -> bool {
     candidate.len() < incumbent.len()
         || (candidate.len() == incumbent.len() && candidate < incumbent)
@@ -760,7 +760,7 @@ fn collect_items_from_path(
     }
 }
 
-#[instrument(skip(krate, args, seen, discovered))]
+#[instrument(skip(krate, args, own_crate_key, prefix_match, seen, discovered))]
 fn collect_items_from_generic_args(
     krate: &rustdoc_types::Crate,
     args: &rustdoc_types::GenericArgs,
@@ -846,7 +846,7 @@ fn collect_items_from_generic_args(
     }
 }
 
-#[instrument(skip(krate, term, seen, discovered))]
+#[instrument(skip(krate, term, own_crate_key, prefix_match, seen, discovered))]
 fn collect_items_from_term(
     krate: &rustdoc_types::Crate,
     term: &rustdoc_types::Term,
@@ -860,7 +860,7 @@ fn collect_items_from_term(
     }
 }
 
-#[instrument(skip(krate, bound, seen, discovered))]
+#[instrument(skip(krate, bound, own_crate_key, prefix_match, seen, discovered))]
 fn collect_items_from_generic_bound(
     krate: &rustdoc_types::Crate,
     bound: &rustdoc_types::GenericBound,
@@ -993,7 +993,7 @@ fn collect_items_from_generics(
     }
 }
 
-#[instrument(skip(krate, predicate, seen, discovered))]
+#[instrument(skip(krate, predicate, own_crate_key, prefix_match, seen, discovered))]
 fn collect_items_from_where_predicate(
     krate: &rustdoc_types::Crate,
     predicate: &rustdoc_types::WherePredicate,
@@ -1036,7 +1036,7 @@ fn collect_items_from_where_predicate(
     }
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn type_kind_name(ty: &rustdoc_types::Type) -> &'static str {
     match ty {
         rustdoc_types::Type::ResolvedPath(_) => "ResolvedPath",

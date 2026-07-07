@@ -85,7 +85,7 @@ pub fn scan_rust_source(
     Ok(visitor.findings)
 }
 
-#[instrument]
+#[instrument(skip(file, src_root, crate_name))]
 fn scan_rust_file(
     file: &Path,
     src_root: &Path,
@@ -95,7 +95,7 @@ fn scan_rust_file(
     scan_rust_source(&source, file, src_root, crate_name)
 }
 
-#[instrument]
+#[instrument(skip(src_root, file))]
 fn module_path_from_src_file(src_root: &Path, file: &Path) -> Vec<String> {
     let Ok(rel) = file.strip_prefix(src_root) else {
         return Vec::new();
@@ -134,7 +134,7 @@ struct DeriveScanVisitor {
 }
 
 impl DeriveScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, local))]
     fn qualify(&self, local: &str) -> String {
         if self.module_prefix.is_empty() {
             local.to_string()
@@ -340,7 +340,7 @@ impl DeriveScanVisitor {
         }
     }
 
-    #[instrument(skip(self, method, method_name))]
+    #[instrument(skip(self, self_ty, struct_info, method, method_name))]
     fn check_getter_candidate(
         &mut self,
         self_ty: &str,
@@ -384,7 +384,7 @@ impl DeriveScanVisitor {
         });
     }
 
-    #[instrument(skip(self, method, method_name))]
+    #[instrument(skip(self, self_ty, struct_info, method, method_name))]
     fn check_setter_candidate(
         &mut self,
         self_ty: &str,
@@ -436,7 +436,7 @@ impl DeriveScanVisitor {
         });
     }
 
-    #[instrument(skip(self, method, method_name))]
+    #[instrument(skip(self, self_ty, struct_info, method, method_name))]
     fn check_new_candidate(
         &mut self,
         self_ty: &str,
@@ -479,28 +479,28 @@ impl DeriveScanVisitor {
 }
 
 impl<'ast> Visit<'ast> for DeriveScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_struct(&mut self, node: &'ast ItemStruct) {
         self.register_struct(node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_mod(&mut self, node: &'ast ItemMod) {
         self.visit_mod(node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_impl(&mut self, node: &'ast ItemImpl) {
         self.visit_impl(node);
     }
 }
 
-#[instrument]
+#[instrument(skip(vis))]
 fn field_is_exposed(vis: &Visibility) -> bool {
     !matches!(vis, Visibility::Inherited)
 }
 
-#[instrument]
+#[instrument(skip(attrs))]
 fn is_cfg_test(attrs: &[Attribute]) -> bool {
     attrs.iter().any(|attr| {
         let syn::Meta::List(list) = &attr.meta else {
@@ -513,7 +513,7 @@ fn is_cfg_test(attrs: &[Attribute]) -> bool {
     })
 }
 
-#[instrument]
+#[instrument(skip(attrs, needle))]
 fn has_derive(attrs: &[Attribute], needle: &str) -> bool {
     attrs.iter().any(|attr| {
         let syn::Meta::List(list) = &attr.meta else {
@@ -532,12 +532,12 @@ fn has_derive(attrs: &[Attribute], needle: &str) -> bool {
     })
 }
 
-#[instrument]
+#[instrument(skip(sig))]
 fn consumes_self(sig: &Signature) -> bool {
     matches!(sig.receiver(), Some(recv) if recv.reference.is_none())
 }
 
-#[instrument]
+#[instrument(skip(sig))]
 fn is_fluent_setter(sig: &Signature) -> bool {
     if !matches!(sig.output, ReturnType::Type(_, _)) {
         return false;
@@ -551,7 +551,7 @@ fn is_fluent_setter(sig: &Signature) -> bool {
     recv.mutability.is_some() && sig.inputs.len() >= 2
 }
 
-#[instrument]
+#[instrument(skip(block, field_name))]
 fn body_is_trivial_field_access(block: &Block, field_name: &str) -> bool {
     let stmts: Vec<&Stmt> = block
         .stmts
@@ -567,7 +567,7 @@ fn body_is_trivial_field_access(block: &Block, field_name: &str) -> bool {
     expr_is_field_access(expr, field_name)
 }
 
-#[instrument]
+#[instrument(skip(block, type_name))]
 fn body_is_struct_literal(block: &Block, type_name: &str) -> bool {
     let stmts: Vec<&Stmt> = block
         .stmts
@@ -587,7 +587,7 @@ fn body_is_struct_literal(block: &Block, type_name: &str) -> bool {
     false
 }
 
-#[instrument]
+#[instrument(skip(stmt))]
 fn stmt_tail_expr(stmt: &Stmt) -> Option<&Expr> {
     match stmt {
         Stmt::Expr(expr, _) => Some(expr),
@@ -595,7 +595,7 @@ fn stmt_tail_expr(stmt: &Stmt) -> Option<&Expr> {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr, field_name))]
 fn expr_is_field_access(expr: &Expr, field_name: &str) -> bool {
     match expr {
         Expr::Field(field) => field_member_name(&field.member).as_deref() == Some(field_name),
@@ -611,7 +611,7 @@ fn expr_is_field_access(expr: &Expr, field_name: &str) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(expr, type_name))]
 fn expr_is_struct_literal(expr: &Expr, type_name: &str) -> bool {
     match expr {
         Expr::Struct(item) => type_matches(&item.path, type_name) || path_is_self(&item.path),
@@ -623,12 +623,12 @@ fn expr_is_struct_literal(expr: &Expr, type_name: &str) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn path_is_self(path: &syn::Path) -> bool {
     path.is_ident("Self")
 }
 
-#[instrument]
+#[instrument(skip(member))]
 fn field_member_name(member: &syn::Member) -> Option<String> {
     match member {
         syn::Member::Named(ident) => Some(ident.to_string()),
@@ -636,14 +636,14 @@ fn field_member_name(member: &syn::Member) -> Option<String> {
     }
 }
 
-#[instrument]
+#[instrument(skip(path, type_name))]
 fn type_matches(path: &syn::Path, type_name: &str) -> bool {
     path.segments
         .last()
         .is_some_and(|segment| segment.ident == type_name)
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn type_label(ty: &Type) -> String {
     match ty {
         Type::Path(type_path) => syn_path_label(&type_path.path),
@@ -654,7 +654,7 @@ fn type_label(ty: &Type) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn syn_path_label(path: &syn::Path) -> String {
     path.segments
         .last()

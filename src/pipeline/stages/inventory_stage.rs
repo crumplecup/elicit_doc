@@ -7,7 +7,9 @@ use crate::pipeline::{
     load_cached_inventory, read_inventory_cache, read_json, resolve_build_inputs,
     resolve_rustdoc_json_path, short_hash, validate_inventory_cache, write_inventory_cache,
 };
+use tracing::instrument;
 
+#[instrument]
 pub(super) fn inventory_from_build(
     ctx: &mut PipelineContext,
     key: &CacheKey,
@@ -87,6 +89,7 @@ pub(super) fn inventory_from_build(
     Ok(())
 }
 
+#[instrument]
 pub(super) fn ensure_inventory_digest(
     ctx: &PipelineContext,
     key: &CacheKey,
@@ -101,6 +104,7 @@ pub(super) fn ensure_inventory_digest(
     Ok(())
 }
 
+#[instrument(skip(ctx, options, ui))]
 pub(crate) fn finalize_cache_digests(
     ctx: &PipelineContext,
     options: &StageOptions,

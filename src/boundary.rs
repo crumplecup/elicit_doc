@@ -3,22 +3,26 @@
 //! Not linked from `lib.rs` — keeps miette out of library API and error routing.
 
 use std::process;
+use tracing::instrument;
 
 use elicit_doc::ElicitDocError;
 use miette::{Diagnostic, Report};
 
 /// Run the CLI and render failures with miette.
+#[instrument]
 pub fn run() -> Result<(), Report> {
     install_hook();
     elicit_doc::cli::run().map_err(|err| Report::from(CliError(err)))
 }
 
 /// Print a diagnostic report to stderr and exit with status 1.
-pub fn exit_on_error(report: Report) -> ! {
+#[instrument(skip(report))]
+pub fn exit_on_error(report: Report) {
     eprintln!("{report:?}");
     process::exit(1);
 }
 
+#[instrument]
 fn install_hook() {
     let _ = miette::set_hook(Box::new(|_| {
         Box::new(
@@ -35,18 +39,21 @@ fn install_hook() {
 struct CliError(ElicitDocError);
 
 impl std::fmt::Display for CliError {
+    #[instrument(skip(self, formatter))]
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         self.0.fmt(formatter)
     }
 }
 
 impl std::error::Error for CliError {
+    #[instrument(skip(self))]
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         Some(&self.0)
     }
 }
 
 impl Diagnostic for CliError {
+    #[instrument]
     fn code<'a>(&'a self) -> Option<Box<dyn std::fmt::Display + 'a>> {
         Some(Box::new(format!(
             "elicit_doc::{}",
@@ -54,6 +61,7 @@ impl Diagnostic for CliError {
         )))
     }
 
+    #[instrument]
     fn help<'a>(&'a self) -> Option<Box<dyn std::fmt::Display + 'a>> {
         Some(Box::new(
             "See `verif/cache/elicit_doc.log` (or `--log-file`) for tracing detail.",
@@ -61,6 +69,7 @@ impl Diagnostic for CliError {
     }
 }
 
+#[instrument(skip(kind))]
 fn error_kind_code(kind: &elicit_doc::ElicitDocErrorKind) -> &'static str {
     use elicit_doc::ElicitDocErrorKind::{
         Artifact, ArtifactMissing, CargoInvocation, CargoMetadata, Csv, Fmt, Invariant, Io,

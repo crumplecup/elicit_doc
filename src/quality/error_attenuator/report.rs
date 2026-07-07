@@ -115,7 +115,7 @@ pub fn write_foreign_error_attenuation_checklist(
     Ok(())
 }
 
-#[instrument(skip(out, report))]
+#[instrument(skip(out, report, class, checked))]
 fn write_class_section(
     out: &mut String,
     report: &ForeignErrorAttenuationReport,

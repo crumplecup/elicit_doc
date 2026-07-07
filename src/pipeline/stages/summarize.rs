@@ -7,7 +7,9 @@ use crate::pipeline::ui::PipelineUi;
 use crate::shadow::ShadowReport;
 use crate::summary::{ShadowSkippedPair, write_summary_md};
 use crate::trenchcoat::WrapperCoverageMap;
+use tracing::instrument;
 
+#[derive(Debug)]
 pub struct SummarizeInputs<'a> {
     pub impl_reports: &'a [(String, ImplCoverageReport)],
     pub impl_gaps: &'a [ImplGapEntry],
@@ -17,6 +19,7 @@ pub struct SummarizeInputs<'a> {
     pub skipped_shadow_pairs: &'a [ShadowSkippedPair],
 }
 
+#[instrument(skip(ctx, options, ui))]
 pub fn summarize_from_cache(
     ctx: &PipelineContext,
     options: &StageOptions,
@@ -38,6 +41,7 @@ pub fn summarize_from_cache(
     )
 }
 
+#[instrument(skip(ctx, inputs, ui))]
 pub fn stage_summarize(
     ctx: &PipelineContext,
     inputs: &SummarizeInputs<'_>,

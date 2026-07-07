@@ -62,7 +62,7 @@ pub struct ErrorOriginClassCounts {
 
 impl ErrorSitePartitionReport {
     /// Aggregate counts by origin class.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn origin_counts(&self) -> ErrorOriginClassCounts {
         let mut counts = ErrorOriginClassCounts::default();
         for finding in &self.findings {
@@ -206,7 +206,7 @@ pub struct ErrorSiteKindCounts {
 
 impl ErrorSiteScanReport {
     /// Aggregate counts by site kind.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn kind_counts(&self) -> ErrorSiteKindCounts {
         let mut counts = ErrorSiteKindCounts::default();
         for finding in &self.findings {

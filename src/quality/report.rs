@@ -111,7 +111,7 @@ fn write_gap_sections(out: &mut String, gaps: &[FunctionRecord]) -> ElicitDocRes
     Ok(())
 }
 
-#[instrument]
+#[instrument(skip(qualified_name))]
 fn module_key(qualified_name: &str) -> String {
     match qualified_name.rsplit_once("::") {
         Some((module, _)) => module.to_string(),

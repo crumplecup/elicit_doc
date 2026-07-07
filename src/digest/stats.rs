@@ -1,6 +1,7 @@
 //! Surface-area statistics derived from an [`Inventory`].
 
 use std::collections::{HashMap, HashSet};
+use tracing::instrument;
 
 use serde::{Deserialize, Serialize};
 
@@ -19,6 +20,7 @@ pub enum SurfaceParadigm {
 }
 
 impl std::fmt::Display for SurfaceParadigm {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Upstream => write!(f, "upstream"),
@@ -43,10 +45,12 @@ pub struct KindCounts {
 }
 
 impl KindCounts {
+    #[instrument(skip(self))]
     pub fn types_total(&self) -> usize {
         self.structs + self.enums + self.type_aliases
     }
 
+    #[instrument(skip(self))]
     pub fn assessable_total(&self) -> usize {
         self.structs
             + self.enums
@@ -87,6 +91,7 @@ pub struct InventorySurfaceStats {
 }
 
 /// Build surface statistics for an inventory.
+#[instrument(skip(inventory, cache_key, paradigm))]
 pub fn inventory_surface_stats(
     inventory: &Inventory,
     cache_key: &str,
@@ -146,6 +151,7 @@ pub fn inventory_surface_stats(
     }
 }
 
+#[instrument(skip(inventory))]
 fn classify_functions(inventory: &Inventory) -> FunctionBreakdown {
     let mut type_paths = HashSet::new();
     let mut trait_paths = HashSet::new();
@@ -170,6 +176,7 @@ fn classify_functions(inventory: &Inventory) -> FunctionBreakdown {
     breakdown
 }
 
+#[instrument(skip(item, type_paths, trait_paths, breakdown))]
 fn classify_one_function(
     item: &Item,
     type_paths: &HashSet<String>,
@@ -191,6 +198,7 @@ fn classify_one_function(
     }
 }
 
+#[instrument]
 pub fn paradigm_for_cache_key(cache_key: &str) -> SurfaceParadigm {
     if cache_key == "member-elicitation" {
         SurfaceParadigm::ElicitationCore
@@ -206,6 +214,7 @@ mod tests {
     use super::*;
     use crate::inventory::{Item, ItemKind};
 
+    #[instrument(skip(path, kind))]
     fn sample_item(path: &[&str], kind: ItemKind) -> Item {
         let path: Vec<String> = path.iter().map(|s| (*s).to_string()).collect();
         let name = path.last().cloned().unwrap_or_default();
@@ -220,6 +229,7 @@ mod tests {
         }
     }
 
+    #[instrument]
     #[test]
     fn classifies_functions_by_parent_path() {
         let inventory = Inventory {

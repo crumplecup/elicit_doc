@@ -2,6 +2,7 @@ use super::context::{PipelineContext, StageOptions};
 use super::options::{
     crate_selected, shadow_pair_selected, should_write_impl_gaps, should_write_shadow_gaps,
 };
+use tracing::instrument;
 use crate::error::ElicitDocResult;
 use crate::gaps::{ImplGapEntry, ShadowGapEntry};
 use crate::impl_coverage::ImplCoverageReport;
@@ -22,6 +23,7 @@ pub type ShadowPipelineResult = (
     Vec<ShadowSkippedPair>,
 );
 
+#[instrument]
 pub(crate) fn load_impl_assessment(
     ctx: &PipelineContext,
     options: &StageOptions,
@@ -54,6 +56,7 @@ pub(crate) fn load_impl_assessment(
     Ok((reports, impl_gaps, wrapper_coverage))
 }
 
+#[instrument]
 pub(crate) fn load_shadow_assessment(
     ctx: &PipelineContext,
     options: &StageOptions,

@@ -47,7 +47,7 @@ pub struct AntipatternRuleCounts {
 
 impl AntipatternScanReport {
     /// Aggregate counts by rule.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn rule_counts(&self) -> AntipatternRuleCounts {
         let mut counts = AntipatternRuleCounts::default();
         for finding in &self.findings {

@@ -91,7 +91,7 @@ pub fn scan_rust_source(
     Ok(collector.records)
 }
 
-#[instrument]
+#[instrument(skip(file, src_root, crate_name, binary_entry_files, options))]
 fn scan_rust_file(
     file: &Path,
     src_root: &Path,
@@ -110,7 +110,7 @@ fn scan_rust_file(
     )
 }
 
-#[instrument]
+#[instrument(skip(src_root, file))]
 fn module_path_from_src_file(src_root: &Path, file: &Path) -> Vec<String> {
     let Ok(rel) = file.strip_prefix(src_root) else {
         return Vec::new();
@@ -139,7 +139,7 @@ struct FileScanVisitor {
 }
 
 impl FileScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, local))]
     fn qualify(&self, local: &str) -> String {
         if self.module_prefix.is_empty() {
             local.to_string()
@@ -148,7 +148,7 @@ impl FileScanVisitor {
         }
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, sig, attrs, visibility, span, kind, local_name))]
     fn record_fn(
         &mut self,
         sig: &syn::Signature,
@@ -179,7 +179,7 @@ impl FileScanVisitor {
         );
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, items, module_prefix))]
     fn visit_module_items(&mut self, items: &[Item], module_prefix: &[String]) {
         let prev_prefix = self.module_prefix.clone();
         self.module_prefix = module_prefix.to_vec();
@@ -189,7 +189,7 @@ impl FileScanVisitor {
         self.module_prefix = prev_prefix;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, item))]
     fn visit_item(&mut self, item: &Item) {
         match item {
             Item::Fn(item_fn) => {
@@ -208,7 +208,7 @@ impl FileScanVisitor {
         }
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, item_mod))]
     fn visit_mod(&mut self, item_mod: &ItemMod) {
         if is_cfg_test(&item_mod.attrs) {
             return;
@@ -221,7 +221,7 @@ impl FileScanVisitor {
         self.visit_module_items(items, &nested);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, item_impl))]
     fn visit_impl(&mut self, item_impl: &ItemImpl) {
         let self_ty = type_label(&item_impl.self_ty);
         let trait_name = item_impl
@@ -256,7 +256,7 @@ impl FileScanVisitor {
 }
 
 impl<'ast> Visit<'ast> for FileScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_fn(&mut self, node: &'ast ItemFn) {
         self.record_fn(
             &node.sig,
@@ -268,18 +268,18 @@ impl<'ast> Visit<'ast> for FileScanVisitor {
         );
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_mod(&mut self, node: &'ast ItemMod) {
         self.visit_mod(node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_impl(&mut self, node: &'ast ItemImpl) {
         self.visit_impl(node);
     }
 }
 
-#[instrument]
+#[instrument(skip(attrs))]
 fn instrument_status(attrs: &[Attribute]) -> (bool, Option<String>) {
     for attr in attrs {
         if is_instrument_attr(attr) {
@@ -289,7 +289,7 @@ fn instrument_status(attrs: &[Attribute]) -> (bool, Option<String>) {
     (false, None)
 }
 
-#[instrument]
+#[instrument(skip(attr))]
 fn instrument_meta_string(attr: &Attribute) -> String {
     match &attr.meta {
         Meta::Path(path) => syn_path_label(path),
@@ -298,7 +298,7 @@ fn instrument_meta_string(attr: &Attribute) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(attr))]
 fn is_instrument_attr(attr: &Attribute) -> bool {
     match &attr.meta {
         Meta::Path(path) => path_is_instrument(path),
@@ -307,7 +307,7 @@ fn is_instrument_attr(attr: &Attribute) -> bool {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn path_is_instrument(path: &SynPath) -> bool {
     if path.is_ident("instrument") {
         return true;
@@ -317,7 +317,7 @@ fn path_is_instrument(path: &SynPath) -> bool {
         && path.segments[1].ident == "instrument"
 }
 
-#[instrument]
+#[instrument(skip(attrs))]
 fn is_cfg_test(attrs: &[Attribute]) -> bool {
     attrs.iter().any(|attr| {
         let Meta::List(list) = &attr.meta else {
@@ -330,7 +330,7 @@ fn is_cfg_test(attrs: &[Attribute]) -> bool {
     })
 }
 
-#[instrument]
+#[instrument(skip(vis))]
 fn visibility_label(vis: &Visibility) -> VisibilityLabel {
     match vis {
         Visibility::Public(_) => VisibilityLabel::Public,
@@ -347,7 +347,7 @@ fn visibility_label(vis: &Visibility) -> VisibilityLabel {
     }
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn type_label(ty: &Type) -> String {
     match ty {
         Type::Path(type_path) => syn_path_label(&type_path.path),
@@ -363,7 +363,7 @@ fn type_label(ty: &Type) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn syn_path_label(path: &SynPath) -> String {
     path.segments
         .last()

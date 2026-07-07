@@ -59,7 +59,7 @@ pub struct PanicKindCounts {
 
 impl PanicScanReport {
     /// Aggregate counts by kind.
-    #[instrument]
+    #[instrument(skip(self))]
     pub fn kind_counts(&self) -> PanicKindCounts {
         let mut counts = PanicKindCounts::default();
         for finding in &self.findings {

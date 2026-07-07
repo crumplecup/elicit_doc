@@ -26,7 +26,7 @@ use crate::quality::{
 };
 
 /// Scan selected crates and write committed + cache artifacts.
-#[instrument(skip(own_root, elicitation_workspace, output_dir, cache_dir))]
+#[instrument(skip(own_root, elicitation_workspace, output_dir, cache_dir, only_crate))]
 pub fn run_quality_error_sites(
     own_root: &Path,
     elicitation_workspace: &Path,

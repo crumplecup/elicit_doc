@@ -26,6 +26,7 @@ pub enum ImplRowKind {
 }
 
 impl std::fmt::Display for ImplRowKind {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Covered => write!(f, "Covered"),
@@ -49,6 +50,7 @@ pub enum ImplGapKind {
 }
 
 impl std::fmt::Display for ImplGapKind {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::MissingOurTraits => write!(f, "MissingOurTraits"),
@@ -232,6 +234,7 @@ pub fn assess_impl_entry(
     }
 }
 
+#[derive(Debug)]
 struct ImplAssessmentContext {
     missing_external: Vec<String>,
     direct_missing_our: Vec<&'static str>,
@@ -250,6 +253,7 @@ struct ImplAssessmentContext {
 }
 
 impl ImplAssessmentContext {
+    #[instrument]
     fn to_messaging<'a>(
         &'a self,
         entry: &'a ImplCoverageEntry,
@@ -271,6 +275,7 @@ impl ImplAssessmentContext {
     }
 }
 
+#[instrument(skip(entry, wrapper_paths))]
 fn covered_row_assessment(entry: &ImplCoverageEntry, wrapper_paths: String) -> ImplRowAssessment {
     ImplRowAssessment {
         row_kind: ImplRowKind::Covered,
@@ -294,6 +299,7 @@ fn covered_row_assessment(entry: &ImplCoverageEntry, wrapper_paths: String) -> I
     }
 }
 
+#[instrument(skip(source_crate, entry, feature_probe, wrappers))]
 fn compute_impl_context(
     source_crate: &str,
     entry: &ImplCoverageEntry,
@@ -356,6 +362,7 @@ fn compute_impl_context(
     }
 }
 
+#[instrument(skip(ctx))]
 fn classify_impl_row_kind(ctx: &ImplAssessmentContext) -> (ImplRowKind, Option<ImplGapKind>) {
     if ctx.indirect_elicit_complete {
         (ImplRowKind::Covered, None)
@@ -379,6 +386,7 @@ fn classify_impl_row_kind(ctx: &ImplAssessmentContext) -> (ImplRowKind, Option<I
     }
 }
 
+#[instrument(skip(wrappers))]
 fn join_wrapper_paths(wrappers: Option<&[WrapperCoverage]>) -> String {
     wrappers
         .unwrap_or(&[])
@@ -388,6 +396,7 @@ fn join_wrapper_paths(wrappers: Option<&[WrapperCoverage]>) -> String {
         .join(";")
 }
 
+#[instrument]
 fn classify_impl_gap(
     source_crate: &str,
     entry: &ImplCoverageEntry,
@@ -418,6 +427,7 @@ fn classify_impl_gap(
     })
 }
 
+#[instrument(skip(k))]
 fn gap_kind_order(k: &ImplGapKind) -> u8 {
     match k {
         ImplGapKind::MissingOurTraits => 0,
@@ -426,6 +436,7 @@ fn gap_kind_order(k: &ImplGapKind) -> u8 {
     }
 }
 
+#[instrument(skip(wrappers))]
 fn merge_wrapper_prereqs(wrappers: Option<&[WrapperCoverage]>) -> TraitPrereqs {
     let mut merged = TraitPrereqs::default();
     for wrapper in wrappers.unwrap_or(&[]) {
@@ -434,6 +445,7 @@ fn merge_wrapper_prereqs(wrappers: Option<&[WrapperCoverage]>) -> TraitPrereqs {
     merged
 }
 
+#[instrument]
 fn effective_missing_our_traits(
     direct_missing_our: &[&'static str],
     wrappers: Option<&[WrapperCoverage]>,
@@ -453,6 +465,7 @@ fn effective_missing_our_traits(
         .collect()
 }
 
+#[instrument(skip(impl_status, direct_our_traits_complete, indirect_elicit_complete, effective_our_traits_complete))]
 fn determine_coverage_provider(
     impl_status: &ImplStatus,
     direct_our_traits_complete: bool,
@@ -474,6 +487,7 @@ fn determine_coverage_provider(
     }
 }
 
+#[instrument(skip(prereqs))]
 fn missing_external_traits(prereqs: &TraitPrereqs) -> Vec<String> {
     [
         (prereqs.serialize, "Serialize"),
@@ -501,6 +515,7 @@ struct ImplGapMessaging<'a> {
     wrappers: Option<&'a [WrapperCoverage]>,
 }
 
+#[instrument(skip(msg))]
 fn build_missing_our_traits_action(msg: &ImplGapMessaging<'_>) -> String {
     let type_path = &msg.entry.type_path;
     let missing_our = msg.missing_our;
@@ -559,6 +574,7 @@ fn build_missing_our_traits_action(msg: &ImplGapMessaging<'_>) -> String {
     }
 }
 
+#[instrument(skip(row_kind, msg))]
 fn build_impl_action(row_kind: &ImplRowKind, msg: &ImplGapMessaging<'_>) -> String {
     match row_kind {
         ImplRowKind::Covered => String::new(),
@@ -582,6 +598,7 @@ fn build_impl_action(row_kind: &ImplRowKind, msg: &ImplGapMessaging<'_>) -> Stri
     }
 }
 
+#[instrument(skip(msg))]
 fn build_impl_blocked_reason(msg: &ImplGapMessaging<'_>) -> String {
     let entry = msg.entry;
     let missing_external = msg.missing_external;

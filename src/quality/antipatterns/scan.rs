@@ -83,7 +83,7 @@ pub fn scan_rust_source(
     Ok(visitor.findings)
 }
 
-#[instrument]
+#[instrument(skip(file, src_root, crate_name))]
 fn scan_rust_file(
     file: &Path,
     src_root: &Path,
@@ -93,7 +93,7 @@ fn scan_rust_file(
     scan_rust_source(&source, file, src_root, crate_name)
 }
 
-#[instrument]
+#[instrument(skip(src_root, file))]
 fn module_path_from_src_file(src_root: &Path, file: &Path) -> Vec<String> {
     let Ok(rel) = file.strip_prefix(src_root) else {
         return Vec::new();
@@ -176,19 +176,19 @@ impl AntipatternScanVisitor {
 }
 
 impl<'ast> Visit<'ast> for AntipatternScanVisitor {
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_mod(&mut self, node: &'ast ItemMod) {
         self.visit_mod(node);
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_fn(&mut self, node: &'ast ItemFn) {
         self.fn_stack.push(node.sig.ident.to_string());
         syn::visit::visit_item_fn(self, node);
         self.fn_stack.pop();
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_item_impl(&mut self, node: &'ast ItemImpl) {
         let prev = self.impl_type.clone();
         self.impl_type = Some(type_label(&node.self_ty));
@@ -196,21 +196,21 @@ impl<'ast> Visit<'ast> for AntipatternScanVisitor {
         self.impl_type = prev;
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_impl_item_fn(&mut self, node: &'ast syn::ImplItemFn) {
         self.fn_stack.push(node.sig.ident.to_string());
         syn::visit::visit_impl_item_fn(self, node);
         self.fn_stack.pop();
     }
 
-    #[instrument(skip(self))]
+    #[instrument(skip(self, node))]
     fn visit_type(&mut self, node: &'ast Type) {
         self.check_type(node);
         syn::visit::visit_type(self, node);
     }
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn box_dyn_error_trait_object(ty: &Type) -> Option<&TypeTraitObject> {
     let Type::Path(TypePath { path, .. }) = ty else {
         return None;
@@ -237,7 +237,7 @@ fn box_dyn_error_trait_object(ty: &Type) -> Option<&TypeTraitObject> {
     Some(trait_obj)
 }
 
-#[instrument]
+#[instrument(skip(trait_obj))]
 fn trait_object_has_error_bound(trait_obj: &TypeTraitObject) -> bool {
     trait_obj.bounds.iter().any(|bound| match bound {
         TypeParamBound::Trait(trait_bound) => trait_bound
@@ -249,14 +249,14 @@ fn trait_object_has_error_bound(trait_obj: &TypeTraitObject) -> bool {
     })
 }
 
-#[instrument]
+#[instrument(skip(trait_obj))]
 fn box_dyn_error_snippet(trait_obj: &TypeTraitObject) -> String {
     let bounds: Vec<String> = trait_obj.bounds.iter().map(trait_bound_label).collect();
     let snippet = format!("Box<dyn {}>", bounds.join(" + "));
     truncate_snippet(&snippet, 96)
 }
 
-#[instrument]
+#[instrument(skip(bound))]
 fn trait_bound_label(bound: &TypeParamBound) -> String {
     match bound {
         TypeParamBound::Trait(trait_bound) => path_label(&trait_bound.path),
@@ -266,7 +266,7 @@ fn trait_bound_label(bound: &TypeParamBound) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(attrs))]
 fn is_cfg_test(attrs: &[syn::Attribute]) -> bool {
     attrs.iter().any(|attr| {
         let syn::Meta::List(list) = &attr.meta else {
@@ -279,7 +279,7 @@ fn is_cfg_test(attrs: &[syn::Attribute]) -> bool {
     })
 }
 
-#[instrument]
+#[instrument(skip(text, max))]
 fn truncate_snippet(text: &str, max: usize) -> String {
     if text.chars().count() <= max {
         return text.to_string();
@@ -288,7 +288,7 @@ fn truncate_snippet(text: &str, max: usize) -> String {
     format!("{truncated}…")
 }
 
-#[instrument]
+#[instrument(skip(ty))]
 fn type_label(ty: &Type) -> String {
     match ty {
         Type::Path(type_path) => path_label(&type_path.path),
@@ -299,7 +299,7 @@ fn type_label(ty: &Type) -> String {
     }
 }
 
-#[instrument]
+#[instrument(skip(path))]
 fn path_label(path: &syn::Path) -> String {
     path.segments
         .last()

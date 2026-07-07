@@ -1,5 +1,6 @@
 use std::collections::{BTreeSet, HashMap};
 use std::path::Path;
+use tracing::instrument;
 
 use super::context::{PipelineContext, StageOptions};
 use crate::collect::{
@@ -15,6 +16,7 @@ use crate::pipeline::{
     BuildArtifact, CacheKey, artifact_exists, resolve_rustdoc_json_path, write_json,
 };
 
+#[instrument]
 pub(super) fn extract_member_traits(
     ctx: &PipelineContext,
     key: &CacheKey,
@@ -43,6 +45,7 @@ pub(super) fn extract_member_traits(
     Ok(())
 }
 
+#[instrument(skip(workspace))]
 pub(super) fn load_proof_harness(workspace: &Path) -> ElicitDocResult<ProofHarness> {
     let harness_non_empty = workspace.join("crates/elicitation/tests/proof_non_empty_test.rs");
     let harness_composition = workspace.join("crates/elicitation/tests/proof_composition_test.rs");
@@ -56,6 +59,7 @@ pub(super) fn load_proof_harness(workspace: &Path) -> ElicitDocResult<ProofHarne
     Ok(harness)
 }
 
+#[instrument(skip(workspace))]
 pub(super) fn resolve_dep_build_config(
     workspace: &Path,
     member_crate_name: &str,
@@ -79,6 +83,7 @@ pub(super) fn resolve_dep_build_config(
     }
 }
 
+#[instrument]
 pub(super) fn build_type_feature_probes(
     workspace: &Path,
     report_crate_name: &str,

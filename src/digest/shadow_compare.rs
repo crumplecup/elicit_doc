@@ -1,6 +1,7 @@
 //! Shadow mirror compare digest — upstream vs `elicit_*` inventories.
 
 use std::collections::{HashMap, HashSet};
+use tracing::instrument;
 
 use serde::{Deserialize, Serialize};
 
@@ -25,6 +26,7 @@ pub struct ShadowMirrorCompare {
     pub same_bare_name_diff_kind: usize,
 }
 
+#[instrument(skip(target, target_cache_key, shadow, shadow_cache_key))]
 pub fn build_shadow_mirror_compare(
     target: &Inventory,
     target_cache_key: &str,
@@ -79,6 +81,7 @@ pub fn build_shadow_mirror_compare(
     }
 }
 
+#[instrument(skip(inventory))]
 fn assessable_items(inventory: &Inventory) -> impl Iterator<Item = &Item> {
     inventory
         .items
@@ -86,6 +89,7 @@ fn assessable_items(inventory: &Inventory) -> impl Iterator<Item = &Item> {
         .filter(|item| item.counts_toward_api_surface())
 }
 
+#[instrument(skip(inventory))]
 fn index_assessable_by_name(inventory: &Inventory) -> HashMap<&str, Vec<&Item>> {
     let mut map: HashMap<&str, Vec<&Item>> = HashMap::new();
     for item in assessable_items(inventory) {
@@ -94,6 +98,7 @@ fn index_assessable_by_name(inventory: &Inventory) -> HashMap<&str, Vec<&Item>> 
     map
 }
 
+#[instrument]
 fn find_mirror_match<'a>(
     target_item: &Item,
     shadow_by_name: &HashMap<&str, Vec<&'a Item>>,
@@ -106,6 +111,7 @@ fn find_mirror_match<'a>(
         .copied()
 }
 
+#[instrument(skip(target, shadow))]
 fn count_bare_name_kind_mismatches(target: &Inventory, shadow: &Inventory) -> usize {
     let target_kinds = bare_name_kind_sets(target);
     let shadow_kinds = bare_name_kind_sets(shadow);
@@ -123,6 +129,7 @@ fn count_bare_name_kind_mismatches(target: &Inventory, shadow: &Inventory) -> us
         .count()
 }
 
+#[instrument(skip(inventory))]
 fn bare_name_kind_sets(inventory: &Inventory) -> HashMap<String, HashSet<ItemKind>> {
     let mut map: HashMap<String, HashSet<ItemKind>> = HashMap::new();
     for item in assessable_items(inventory) {
@@ -131,6 +138,7 @@ fn bare_name_kind_sets(inventory: &Inventory) -> HashMap<String, HashSet<ItemKin
     map
 }
 
+#[instrument]
 pub fn render_shadow_mirror_compare_markdown(compare: &ShadowMirrorCompare) -> String {
     let mut out = String::new();
     out.push_str(&format!(
@@ -270,6 +278,7 @@ pub fn render_shadow_mirror_compare_markdown(compare: &ShadowMirrorCompare) -> S
     out
 }
 
+#[instrument(skip(out, label, target, shadow))]
 fn write_kind_row(out: &mut String, label: &str, target: usize, shadow: usize) {
     let delta = shadow as i64 - target as i64;
     let delta_display = if delta > 0 {

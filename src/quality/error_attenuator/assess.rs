@@ -57,7 +57,7 @@ fn index_preserved_propagation_sites(
     map
 }
 
-#[instrument]
+#[instrument(skip(rule_id))]
 fn is_propagation_probe(rule_id: ErrorChainProbeId) -> bool {
     matches!(
         rule_id,
@@ -188,7 +188,7 @@ fn neutral_finding(
     }
 }
 
-#[instrument]
+#[instrument(skip(foreign_error_type, source_snippet))]
 fn chain_break_resolution(
     foreign_error_type: &str,
     source_snippet: &str,
@@ -208,7 +208,7 @@ fn chain_break_resolution(
     )
 }
 
-#[instrument]
+#[instrument(skip(foreign_error_type, source_snippet))]
 fn pending_infrastructure_resolution(
     foreign_error_type: &str,
     source_snippet: &str,
@@ -227,13 +227,13 @@ fn pending_infrastructure_resolution(
     )
 }
 
-#[instrument]
+#[instrument(skip(foreign_error_type, source_snippet))]
 fn good_pattern_template(foreign_error_type: &str, source_snippet: &str) -> String {
     let wrapper = wrapper_label(foreign_error_type);
     format!("{source_snippet}.map_err({wrapper}Source::from)?")
 }
 
-#[instrument]
+#[instrument(skip(foreign_error_type))]
 fn wrapper_label(foreign_error_type: &str) -> String {
     match foreign_error_type {
         "std::io::Error" => "Io".to_string(),

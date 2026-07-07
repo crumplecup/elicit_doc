@@ -28,6 +28,7 @@ enum ChecklistTier {
     FeatureGated,
 }
 
+#[instrument(skip(entry, assessment))]
 fn checklist_tier(
     entry: &ImplCoverageEntry,
     assessment: &crate::gaps::ImplRowAssessment,
@@ -60,6 +61,7 @@ fn checklist_tier(
 }
 
 /// Format the type path with generic/lifetime params for checklist display.
+#[instrument(skip(entry))]
 fn fmt_type_label(entry: &ImplCoverageEntry) -> String {
     if entry.lifetime_params.is_empty() && entry.type_params.is_empty() {
         return entry.type_path.clone();
@@ -79,6 +81,7 @@ fn fmt_type_label(entry: &ImplCoverageEntry) -> String {
 }
 
 /// Which of our five traits are present vs missing, as two short strings.
+#[instrument(skip(entry))]
 fn our_trait_status(entry: &ImplCoverageEntry) -> (String, String) {
     let p = &entry.prereqs;
     let all = [
@@ -93,6 +96,7 @@ fn our_trait_status(entry: &ImplCoverageEntry) -> (String, String) {
     (present.join(", "), missing.join(", "))
 }
 
+#[instrument(skip(out, heading, description, entries))]
 fn write_section(
     out: &mut String,
     heading: &str,

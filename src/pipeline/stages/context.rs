@@ -12,6 +12,7 @@ pub enum ReportKind {
 }
 
 /// Shared paths and manifest for one pipeline invocation.
+#[derive(Debug, Clone)]
 pub struct PipelineContext {
     pub workspace: PathBuf,
     pub cache: CacheLayout,
@@ -57,7 +58,7 @@ impl PipelineContext {
         })
     }
 
-    #[instrument(skip(self))]
+    #[instrument]
     pub fn persist_manifest(&self) -> ElicitDocResult<()> {
         write_manifest(&self.cache.manifest(), &self.manifest)
     }

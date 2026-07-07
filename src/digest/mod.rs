@@ -42,7 +42,7 @@ pub use shadow_core_support::{
 pub use stats::InventorySurfaceStats;
 pub use trenchcoat_overlay::TrenchcoatOverlayDigest;
 
-#[instrument(skip(cache, snapshots, inventory, build))]
+#[instrument(skip(cache, snapshots, cache_key, build, inventory))]
 pub fn write_inventory_digest(
     cache: &CacheLayout,
     snapshots: &SnapshotLayout,
@@ -64,7 +64,7 @@ pub fn write_inventory_digest(
     Ok(stats)
 }
 
-#[instrument(skip(cache, snapshots, target, shadow))]
+#[instrument(skip(cache, snapshots, target, shadow, target_inventory, shadow_inventory))]
 pub fn write_shadow_mirror_compare_digest(
     cache: &CacheLayout,
     snapshots: &SnapshotLayout,
@@ -90,7 +90,7 @@ pub fn write_shadow_mirror_compare_digest(
     Ok(compare)
 }
 
-#[instrument(skip(cache, snapshots, inventory, prereqs, wrapper_coverage))]
+#[instrument(skip(cache, snapshots, report_crate, inventory, prereqs, wrapper_coverage))]
 pub fn write_trenchcoat_overlay_digest(
     cache: &CacheLayout,
     snapshots: &SnapshotLayout,
@@ -108,6 +108,7 @@ pub fn write_trenchcoat_overlay_digest(
     Ok(digest)
 }
 
+#[instrument(skip(cache, record))]
 fn resolved_inventory_path(cache: &CacheLayout, record: &crate::pipeline::BuildRecord) -> PathBuf {
     record
         .inventory_path
@@ -118,6 +119,7 @@ fn resolved_inventory_path(cache: &CacheLayout, record: &crate::pipeline::BuildR
 }
 
 /// Regenerate digests for all inventories present in cache.
+#[instrument(skip(cache, snapshots, manifest))]
 pub fn refresh_inventory_digests(
     cache: &CacheLayout,
     snapshots: &SnapshotLayout,
@@ -139,6 +141,7 @@ pub fn refresh_inventory_digests(
     Ok(stats)
 }
 
+#[instrument(skip(cache, snapshots, manifest))]
 pub fn refresh_shadow_compare_digests(
     cache: &CacheLayout,
     snapshots: &SnapshotLayout,
@@ -166,7 +169,7 @@ pub fn refresh_shadow_compare_digests(
     Ok(compares)
 }
 
-#[instrument(skip(cache, snapshots, manifest, wrapper_coverage))]
+#[instrument(skip(workspace, cache, snapshots, manifest, wrapper_coverage))]
 pub fn refresh_shadow_core_support_digests(
     workspace: &Path,
     cache: &CacheLayout,
@@ -251,6 +254,7 @@ pub fn refresh_shadow_core_support_digests(
     Ok(digest)
 }
 
+#[instrument(skip(summary))]
 fn render_single_shadow_core_support_md(summary: &ShadowCoreSupportSummary) -> String {
     let mut out = String::new();
     out.push_str(&format!(
@@ -294,6 +298,7 @@ fn render_single_shadow_core_support_md(summary: &ShadowCoreSupportSummary) -> S
     out
 }
 
+#[instrument(skip(cache, snapshots, wrapper_coverage))]
 pub fn refresh_trenchcoat_overlay_digests(
     cache: &CacheLayout,
     snapshots: &SnapshotLayout,
@@ -325,7 +330,7 @@ pub fn refresh_trenchcoat_overlay_digests(
 }
 
 /// Regenerate VCS snapshots and refresh local digest JSON.
-#[instrument(skip(ctx))]
+#[instrument(skip(ctx, options, include_trenchcoat_overlays))]
 pub fn finalize_cache_digests(
     ctx: &crate::pipeline::PipelineContext,
     options: &crate::pipeline::StageOptions,
@@ -397,6 +402,7 @@ pub fn load_or_build_shadow_core_support_digest(
     )?))
 }
 
+#[instrument(skip(snapshots, inventory_stats, shadow_compares, shadow_core_support, trenchcoat_overlays))]
 pub fn write_snapshot_index(
     snapshots: &SnapshotLayout,
     inventory_stats: &[InventorySurfaceStats],
@@ -492,6 +498,7 @@ pub fn write_snapshot_index(
     Ok(())
 }
 
+#[instrument(skip(snapshot_root, path))]
 fn path_for_index(snapshot_root: &Path, path: &Path) -> String {
     path.strip_prefix(snapshot_root)
         .unwrap_or(path)

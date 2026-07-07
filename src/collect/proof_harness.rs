@@ -47,7 +47,7 @@ pub fn collect_proof_harness(path: &Path) -> ElicitDocResult<ProofHarness> {
 
 /// Extract the type argument from a `fn_name::<TYPE>(...)` turbofish call.
 /// Returns `None` if the pattern is not present.
-#[instrument]
+#[instrument(skip(line, fn_name))]
 fn extract_turbofish_arg(line: &str, fn_name: &str) -> Option<String> {
     let prefix = format!("{fn_name}::<");
     let start = line.find(&prefix)? + prefix.len();
@@ -59,7 +59,7 @@ fn extract_turbofish_arg(line: &str, fn_name: &str) -> Option<String> {
 }
 
 /// Extract `(Outer, Inner)` from `assert_kani_contains::<Outer, Inner>(...)`.
-#[instrument]
+#[instrument(skip(line))]
 fn extract_kani_contains(line: &str) -> Option<(String, String)> {
     let prefix = "assert_kani_contains::<";
     let start = line.find(prefix)? + prefix.len();
@@ -79,7 +79,7 @@ fn extract_kani_contains(line: &str) -> Option<(String, String)> {
 
 /// Find the index of the closing `>` that matches the first `<` already consumed.
 /// Handles nesting: `HashMap<String, Vec<bool>>` → returns index of final `>`.
-#[instrument]
+#[instrument(skip(s))]
 fn find_matching_angle(s: &str) -> Option<usize> {
     let mut depth: i32 = 1;
     for (i, ch) in s.char_indices() {
@@ -98,7 +98,7 @@ fn find_matching_angle(s: &str) -> Option<usize> {
 }
 
 /// Find the index of a `,` at depth 0 (not inside nested `<>`).
-#[instrument]
+#[instrument(skip(s))]
 fn find_top_level_comma(s: &str) -> Option<usize> {
     let mut depth: i32 = 0;
     for (i, ch) in s.char_indices() {

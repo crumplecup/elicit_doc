@@ -1,6 +1,7 @@
 //! Trenchcoat overlay digest — distinct-name wrappers for orphan-blocked foreign types.
 
 use std::collections::HashMap;
+use tracing::instrument;
 
 use serde::{Deserialize, Serialize};
 
@@ -35,6 +36,7 @@ pub enum EffectiveCoveragePath {
 }
 
 impl std::fmt::Display for EffectiveCoveragePath {
+    #[instrument(skip(self, f))]
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::TrenchcoatComplete => write!(f, "trenchcoat (complete)"),
@@ -59,6 +61,7 @@ pub struct TrenchcoatOverlayDigest {
     pub rows: Vec<TrenchcoatOverlayRow>,
 }
 
+#[instrument(skip(report_crate, inventory, prereqs, wrapper_coverage))]
 pub fn build_trenchcoat_overlay_digest(
     report_crate: &str,
     inventory: &Inventory,
@@ -158,6 +161,7 @@ pub fn build_trenchcoat_overlay_digest(
 }
 
 impl EffectiveCoveragePath {
+    #[instrument(skip(self))]
     fn priority(self) -> u8 {
         match self {
             Self::OrphanBlockedUnwrapped => 0,
@@ -169,6 +173,7 @@ impl EffectiveCoveragePath {
     }
 }
 
+#[instrument(skip(orphan_blocked, direct_eligible, wrapper_count, complete_wrapper_count))]
 fn classify_path(
     orphan_blocked: bool,
     direct_eligible: bool,
@@ -188,6 +193,7 @@ fn classify_path(
     }
 }
 
+#[instrument(skip(digest))]
 pub fn render_trenchcoat_overlay_markdown(digest: &TrenchcoatOverlayDigest) -> String {
     let mut out = String::new();
     out.push_str(&format!(

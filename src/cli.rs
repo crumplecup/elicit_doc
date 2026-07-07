@@ -174,7 +174,7 @@ enum ReportKindArg {
 }
 
 impl From<ReportKindArg> for ReportKind {
-    #[instrument]
+    #[instrument(skip(value))]
     fn from(value: ReportKindArg) -> Self {
         match value {
             ReportKindArg::Impls => ReportKind::Impls,
