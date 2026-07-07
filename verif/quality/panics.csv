@@ -1,6 +1,1 @@
 crate,kind,context,file,line,snippet
-elicit_doc,PANIC-SOURCE-EXPECT,pipeline::fingerprint::hash_json_value,src/pipeline/fingerprint.rs,427,".expect(""BuildInputs should serialize"")"
-elicit_doc,PANIC-SOURCE-EXPECT,quality::scan::FileScanVisitor::record_fn,src/quality/scan.rs,167,".expect(""valid FunctionRecord"")"
-elicit_doc,PANIC-SOURCE-EXPECT,quality::targets::list_scan_targets,src/quality/targets.rs,74,".expect(""checked some"")"
-elicit_doc,PANIC-SOURCE-PANIC,testing::assertions::assert_fingerprints_valid,src/testing/assertions.rs,157,"panic!(""build fingerprint should be valid, got {other:?}"")"
-elicit_doc,PANIC-SOURCE-PANIC,testing::assertions::assert_fingerprints_valid,src/testing/assertions.rs,165,"panic!(""inventory fingerprint should be valid, got {other:?}"")"

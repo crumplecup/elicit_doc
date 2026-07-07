@@ -1,21 +1,20 @@
 # Panic sources checklist
 
-_Generated: 2026-07-05_
+_Generated: 2026-07-07_
 
-**Open items:** 5
+**Open items:** 0
 
-Inventory of `panic!`, `unreachable!`, `.expect(…)`, and `compile_error!` sites. Resolution strategies are out of scope for this checklist.
+**Documented exceptions:** 5
+
+Inventory of `panic!`, `unreachable!`, `.expect(…)`, `.unwrap(…)`, and `compile_error!` sites in `src/` and `tests/`. Documented exceptions live in `verif/quality/patches/panics/{crate}.json` (same role as coverage patch sets). Resolution strategies are out of scope for this checklist.
 
 ## `elicit_doc`
 
-### PANIC-SOURCE-EXPECT
+### Documented exceptions
 
-- [ ] `pipeline::fingerprint::hash_json_value` — `src/pipeline/fingerprint.rs:427` — `.expect("BuildInputs should serialize")`
-- [ ] `quality::scan::FileScanVisitor::record_fn` — `src/quality/scan.rs:167` — `.expect("valid FunctionRecord")`
-- [ ] `quality::targets::list_scan_targets` — `src/quality/targets.rs:74` — `.expect("checked some")`
-
-### PANIC-SOURCE-PANIC
-
-- [ ] `testing::assertions::assert_fingerprints_valid` — `src/testing/assertions.rs:157` — `panic!("build fingerprint should be valid, got {other:?}")`
-- [ ] `testing::assertions::assert_fingerprints_valid` — `src/testing/assertions.rs:165` — `panic!("inventory fingerprint should be valid, got {other:?}")`
+- [x] `fixtures::quality::panics::panic_sources::explodes` — `tests/fixtures/quality/panics/panic_sources.rs:2` — `panic!("boom")` — _Scanner regression fixture: intentional panic!, unreachable!, expect, unwrap, and compile_error! samples exercised by tests/quality_panic_scan_test.rs_
+- [x] `fixtures::quality::panics::panic_sources::not_possible` — `tests/fixtures/quality/panics/panic_sources.rs:6` — `unreachable!("not possible")` — _Scanner regression fixture: intentional panic!, unreachable!, expect, unwrap, and compile_error! samples exercised by tests/quality_panic_scan_test.rs_
+- [x] `fixtures::quality::panics::panic_sources::expects` — `tests/fixtures/quality/panics/panic_sources.rs:10` — `.expect("missing value")` — _Scanner regression fixture: intentional panic!, unreachable!, expect, unwrap, and compile_error! samples exercised by tests/quality_panic_scan_test.rs_
+- [x] `fixtures::quality::panics::panic_sources::unwraps` — `tests/fixtures/quality/panics/panic_sources.rs:14` — `.unwrap(…)` — _Scanner regression fixture: intentional panic!, unreachable!, expect, unwrap, and compile_error! samples exercised by tests/quality_panic_scan_test.rs_
+- [x] `fixtures::quality::panics::panic_sources::compile_fail` — `tests/fixtures/quality/panics/panic_sources.rs:18` — `compile_error!("intentional fixture")` — _Scanner regression fixture: intentional panic!, unreachable!, expect, unwrap, and compile_error! samples exercised by tests/quality_panic_scan_test.rs_
 

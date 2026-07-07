@@ -1,6 +1,6 @@
 # Antipatterns summary
 
-_Generated: 2026-07-05_
+_Generated: 2026-07-07_
 
 ---
 

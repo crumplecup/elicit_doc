@@ -1,18 +1,18 @@
 # Foreign error types summary
 
-_Generated: 2026-07-06_
+_Generated: 2026-07-07_
 
 ---
 
-Inferred foreign exposure: **627** sites, **76** chain breaks (`.map_err` conversion).
+Inferred foreign exposure: **478** sites, **0** chain breaks (`.map_err` conversion).
 
 | Foreign error type | Chain breaks | Total inferred |
 | --- | ---: | ---: |
-| `serde_json::Error` | 42 | 108 |
-| `syn::Error` | 22 | 48 |
-| `std::io::Error` | 10 | 190 |
-| `csv::Error` | 2 | 77 |
-| `std::fmt::Error` | 0 | 195 |
+| `std::fmt::Error` | 0 | 219 |
+| `std::io::Error` | 0 | 153 |
+| `csv::Error` | 0 | 68 |
+| `serde_json::Error` | 0 | 19 |
+| `syn::Error` | 0 | 10 |
 | `cargo_metadata::Error` | 0 | 9 |
 
-| **Total** | **76** | **627** |
+| **Total** | **0** | **478** |

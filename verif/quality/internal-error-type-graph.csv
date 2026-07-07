@@ -17,13 +17,13 @@ elicit_doc,ElicitDocErrorKind::RustdocOutputMissing,ERROR-CHAIN-INTERNAL-LEAF,ER
 elicit_doc,ElicitDocErrorKind::RustdocParse,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,RustdocParseSource,false,1,src/error/kind.rs,39,enum ElicitDocErrorKind { RustdocParse { source: … } }
 elicit_doc,ElicitDocErrorKind::Serde,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,SerdeSource,false,1,src/error/kind.rs,59,enum ElicitDocErrorKind { Serde { source: … } }
 elicit_doc,ElicitDocErrorKind::SynParse,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,SynSource,false,1,src/error/kind.rs,63,enum ElicitDocErrorKind { SynParse { source: … } }
-elicit_doc,sources::ArtifactJsonSource,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,JsonSource,false,1,src/error/sources.rs,124,struct ArtifactJsonSource { source: JsonSource }
-elicit_doc,sources::CargoMetadataSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,cargo_metadata::Error,true,1,src/error/sources.rs,167,struct CargoMetadataSource { source: cargo_metadata::Error }
-elicit_doc,sources::CsvSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,csv::Error,true,1,src/error/sources.rs,39,struct CsvSource { source: csv::Error }
-elicit_doc,sources::FmtSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,std::fmt::Error,true,1,src/error/sources.rs,25,struct FmtSource { source: std::fmt::Error }
-elicit_doc,sources::IoSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,std::io::Error,true,1,src/error/sources.rs,11,struct IoSource { source: std::io::Error }
-elicit_doc,sources::JsonSource,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,SerdeSource,false,1,src/error/sources.rs,67,struct JsonSource { source: SerdeSource }
-elicit_doc,sources::RustdocParseSource,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,JsonSource,false,1,src/error/sources.rs,90,struct RustdocParseSource { source: JsonSource }
-elicit_doc,sources::SerdeSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,serde_json::Error,true,1,src/error/sources.rs,53,struct SerdeSource { source: serde_json::Error }
-elicit_doc,sources::SynSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,syn::Error,true,1,src/error/sources.rs,181,struct SynSource { source: syn::Error }
+elicit_doc,sources::ArtifactJsonSource,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,JsonSource,false,1,src/error/sources.rs,135,struct ArtifactJsonSource { source: JsonSource }
+elicit_doc,sources::CargoMetadataSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,cargo_metadata::Error,true,1,src/error/sources.rs,178,struct CargoMetadataSource { source: cargo_metadata::Error }
+elicit_doc,sources::CsvSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,csv::Error,true,1,src/error/sources.rs,46,struct CsvSource { source: csv::Error }
+elicit_doc,sources::FmtSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,std::fmt::Error,true,1,src/error/sources.rs,30,struct FmtSource { source: std::fmt::Error }
+elicit_doc,sources::IoSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,std::io::Error,true,1,src/error/sources.rs,14,struct IoSource { source: std::io::Error }
+elicit_doc,sources::JsonSource,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,SerdeSource,false,1,src/error/sources.rs,78,struct JsonSource { source: SerdeSource }
+elicit_doc,sources::RustdocParseSource,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,JsonSource,false,1,src/error/sources.rs,101,struct RustdocParseSource { source: JsonSource }
+elicit_doc,sources::SerdeSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,serde_json::Error,true,1,src/error/sources.rs,62,struct SerdeSource { source: serde_json::Error }
+elicit_doc,sources::SynSource,ERROR-CHAIN-FOREIGN-BRIDGE,ERROR-CHAIN-INTERNAL-LINK-001,syn::Error,true,1,src/error/sources.rs,194,struct SynSource { source: syn::Error }
 elicit_doc,wrapper::ElicitDocError,ERROR-CHAIN-INTERNAL-LINK,ERROR-CHAIN-INTERNAL-LINK-001,ElicitDocErrorKind,true,1,src/error/wrapper.rs,14,"struct ElicitDocError { kind: ElicitDocErrorKind, … }"
