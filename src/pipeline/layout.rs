@@ -149,6 +149,14 @@ impl CacheLayout {
         self.extracts_dir().join("trenchcoats.json")
     }
 
+    /// Stores the rustdoc SHA256 of the elicitation JSON used to produce the
+    /// extract artifacts (trenchcoats, complete, prereqs, wrapper-coverage).
+    /// Used to detect stale extracts when the elicitation rustdoc is rebuilt.
+    #[instrument(skip(self))]
+    pub fn extract_fingerprint_artifact(&self) -> PathBuf {
+        self.extracts_dir().join("member-elicitation.extract-fingerprint.txt")
+    }
+
     #[instrument(skip(self))]
     pub fn proof_harness_artifact(&self) -> PathBuf {
         self.extracts_dir().join("proof-harness.json")

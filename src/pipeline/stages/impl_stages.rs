@@ -119,6 +119,35 @@ pub(crate) fn stage_extract_impl(
         ));
     }
 
+    // Invalidate elicitation extract artifacts (prereqs, complete, trenchcoats,
+    // wrapper-coverage) when the elicitation rustdoc JSON has been rebuilt.
+    let current_rustdoc_sha = elicitation_build
+        .fingerprint
+        .as_ref()
+        .map(|f| f.rustdoc_sha256.as_str())
+        .unwrap_or("");
+    let fp_path = ctx.cache.extract_fingerprint_artifact();
+    let stored_sha = std::fs::read_to_string(&fp_path).unwrap_or_default();
+    let extracts_stale = stored_sha.trim() != current_rustdoc_sha;
+    if extracts_stale && !current_rustdoc_sha.is_empty() {
+        tracing::info!(
+            stored_sha = %stored_sha.trim(),
+            current_sha = %current_rustdoc_sha,
+            "elicitation rustdoc changed — invalidating extract artifacts"
+        );
+        for path in [
+            ctx.cache.trenchcoats_artifact(),
+            ctx.cache.wrapper_coverage_artifact(),
+            ctx.cache.complete_artifact(&elicitation_key),
+            ctx.cache.prereqs_artifact(&elicitation_key),
+        ] {
+            if path.exists() {
+                std::fs::remove_file(&path)?;
+                tracing::debug!(path = %path.display(), "removed stale extract artifact");
+            }
+        }
+    }
+
     extract_member_traits(
         ctx,
         &elicitation_key,
@@ -227,6 +256,12 @@ pub(crate) fn stage_extract_impl(
             "extracts for {} (prereqs + feature probes)",
             target.upstream
         ));
+    }
+
+    // Persist the fingerprint so subsequent runs know the extracts are current.
+    if !current_rustdoc_sha.is_empty() && (extracts_stale || !fp_path.exists()) {
+        std::fs::write(&fp_path, current_rustdoc_sha)?;
+        tracing::debug!(sha = %current_rustdoc_sha, "wrote extract fingerprint");
     }
 
     Ok(())

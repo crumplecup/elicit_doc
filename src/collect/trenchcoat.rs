@@ -59,31 +59,54 @@ fn collect_trenchcoat_pairs_from_from_impl(
         return;
     };
     if !is_elicitation_wrapper_path(&wrapper_path) {
+        tracing::debug!(
+            wrapper_path = %wrapper_path,
+            "From impl target is not an elicitation wrapper; skipping"
+        );
         return;
     }
 
     // Extract T from `From<T>` via the trait's angle-bracket args
     let Some(generic_args) = trait_.args.as_deref() else {
+        tracing::debug!(wrapper_path = %wrapper_path, "From impl has no generic args; skipping");
         return;
     };
     let rustdoc_types::GenericArgs::AngleBracketed {
         args: angle_args, ..
     } = generic_args
     else {
+        tracing::debug!(wrapper_path = %wrapper_path, "From impl args are not angle-bracketed; skipping");
         return;
     };
     let Some(rustdoc_types::GenericArg::Type(inner_ty)) = angle_args.first() else {
+        tracing::debug!(wrapper_path = %wrapper_path, "From<T> has no type argument; skipping");
         return;
     };
     let rustdoc_types::Type::ResolvedPath(foreign_rp) = inner_ty else {
+        tracing::debug!(
+            wrapper_path = %wrapper_path,
+            "From<T> type argument is not a resolved path (generic?); skipping"
+        );
         return;
     };
 
     let Some(summary) = krate.paths.get(&foreign_rp.id) else {
+        tracing::debug!(
+            wrapper_path = %wrapper_path,
+            foreign_path = %foreign_rp.path,
+            foreign_id = ?foreign_rp.id,
+            "From<T> foreign type id not found in krate.paths; skipping"
+        );
         return;
     };
 
-    record_trenchcoat_pair(seen, pairs, summary.path.join("::"), wrapper_path);
+    let foreign_path = summary.path.join("::");
+    tracing::debug!(
+        foreign = %foreign_path,
+        wrapper = %wrapper_path,
+        "recording trenchcoat pair from From impl"
+    );
+    record_trenchcoat_pair(seen, pairs, foreign_path, wrapper_path);
 }
 
 #[instrument(skip(krate, impl_item, seen))]

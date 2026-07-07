@@ -204,6 +204,16 @@ pub fn assess_impl_entry(
 
     let ctx = compute_impl_context(source_crate, entry, feature_probe, wrappers);
     let (row_kind, primary_gap_kind) = classify_impl_row_kind(&ctx);
+    tracing::debug!(
+        type_path = %entry.type_path,
+        row_kind = %row_kind,
+        our_traits_complete = ctx.our_traits_complete,
+        direct_our_traits_complete = ctx.direct_our_traits_complete,
+        indirect_elicit_complete = ctx.indirect_elicit_complete,
+        covered_indirectly = ctx.covered_indirectly,
+        wrappers_present = wrappers.map(|w| w.len()).unwrap_or(0),
+        "assessed impl entry"
+    );
     let messaging = ctx.to_messaging(entry, wrappers);
     let blocked_reason = build_impl_blocked_reason(&messaging);
     let action = build_impl_action(&row_kind, &messaging);

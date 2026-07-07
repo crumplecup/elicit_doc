@@ -44,17 +44,38 @@ pub fn lookup_wrapper_coverage<'a>(
     type_path: &str,
 ) -> Option<&'a Vec<WrapperCoverage>> {
     if let Some(wrappers) = map.get(type_path) {
+        tracing::debug!(type_path, "direct wrapper coverage lookup hit");
         return Some(wrappers);
     }
     let bare_name = type_path.rsplit("::").next().unwrap_or("");
     let crate_prefix = type_path.split("::").next().unwrap_or("");
     if bare_name.is_empty() || crate_prefix.is_empty() || bare_name == crate_prefix {
+        tracing::debug!(type_path, "wrapper coverage lookup miss (single-segment path)");
         return None;
     }
     let suffix = format!("::{bare_name}");
-    map.iter()
-        .find(|(key, _)| key.ends_with(&suffix) && key.split("::").next() == Some(crate_prefix))
-        .map(|(_, v)| v)
+    let result = map
+        .iter()
+        .find(|(key, _)| key.ends_with(&suffix) && key.split("::").next() == Some(crate_prefix));
+    match result {
+        Some((matched_key, wrappers)) => {
+            tracing::debug!(
+                type_path,
+                matched_key = %matched_key,
+                "wrapper coverage lookup hit via bare-name fallback"
+            );
+            Some(wrappers)
+        }
+        None => {
+            tracing::debug!(
+                type_path,
+                bare_name,
+                crate_prefix,
+                "wrapper coverage lookup miss (no bare-name match)"
+            );
+            None
+        }
+    }
 }
 
 /// The 5 elicitation-owned traits that we can always implement for foreign types.
