@@ -3,6 +3,8 @@
 //! Library code keeps `ElicitDocResult`; tests convert at the boundary with
 //! [`library`] or `?` on a `miette::Result` test signature.
 
+use std::path::Path;
+
 use elicit_doc::ElicitDocError;
 use miette::Diagnostic;
 
@@ -29,6 +31,31 @@ pub fn library<T>(result: elicit_doc::ElicitDocResult<T>) -> miette::Result<T> {
     result.map_err(|err| miette::Report::new(TestError(err)))
 }
 
+/// Map a standard I/O error into a miette report.
+pub fn io<T>(result: std::io::Result<T>) -> miette::Result<T> {
+    ensure_init();
+    result.map_err(|err| miette::miette!("{err}"))
+}
+
+/// Read a file under `tests/fixtures/quality/{category}/{name}`.
+pub fn read_quality_fixture(category: &str, name: &str) -> miette::Result<String> {
+    ensure_init();
+    let path = format!("tests/fixtures/quality/{category}/{name}");
+    std::fs::read_to_string(&path)
+        .map_err(|err| miette::miette!("read fixture {category}/{name}: {err}"))
+}
+
+/// Create a temporary directory for test output.
+pub fn tempdir() -> miette::Result<tempfile::TempDir> {
+    ensure_init();
+    tempfile::tempdir().map_err(|err| miette::miette!("tempdir: {err}"))
+}
+
+/// Read a UTF-8 file from disk.
+pub fn read_to_string(path: impl AsRef<Path>) -> miette::Result<String> {
+    io(std::fs::read_to_string(path))
+}
+
 #[derive(Debug)]
 struct TestError(ElicitDocError);
 
@@ -48,7 +75,7 @@ impl Diagnostic for TestError {
     fn code<'a>(&'a self) -> Option<Box<dyn std::fmt::Display + 'a>> {
         Some(Box::new(format!(
             "elicit_doc::{}",
-            error_kind_code(&self.0.kind)
+            error_kind_code(self.0.kind())
         )))
     }
 }
