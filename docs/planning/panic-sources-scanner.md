@@ -1,8 +1,9 @@
 # Panic sources scanner
 
 Planning document for a **syn-based quality loop** that inventories
-`panic!`, `unreachable!`, `.expect(…)`, and `compile_error!` sites in crate
-source trees, then tracks them in checklists under `verif/quality/`.
+`panic!`, `unreachable!`, `.expect(…)`, `.unwrap(…)`, and `compile_error!` sites
+in `src/` and `tests/` (excluding `tests/fixtures/`), then tracks them in
+checklists under `verif/quality/`.
 
 Resolution strategies (replace with proper error handling, remove dead paths,
 etc.) are **out of scope** for Phase 1 — this pass produces the baseline
@@ -55,12 +56,16 @@ and **snippet**.
 | `PANIC-SOURCE-PANIC` | `panic!(…)` macro |
 | `PANIC-SOURCE-UNREACHABLE` | `unreachable!(…)` macro |
 | `PANIC-SOURCE-EXPECT` | `.expect(…)` method call |
+| `PANIC-SOURCE-UNWRAP` | `.unwrap(…)` method call |
 | `PANIC-SOURCE-COMPILE-ERROR` | `compile_error!(…)` macro |
 
-**Not in scope (Phase 1):** `unwrap`, `assert!`, `todo!`, `unimplemented!`.
-Can add as separate kinds later.
+**Not in scope:** `assert!`, `todo!`, `unimplemented!`, and non-panicking
+variants such as `.unwrap_or(…)` / `.unwrap_or_default()`.
 
-**Exclusions:** `#[cfg(test)]` modules (same as other quality scans).
+**Exclusions:** none by directory. Document intentional sites in
+`verif/quality/patches/panics/{crate}.json` (see README). The scanner still detects
+patched sites; they appear under **Documented exceptions** in the checklist, not in
+open totals.
 
 ---
 
@@ -83,9 +88,8 @@ Can add as separate kinds later.
 
 ### Phase 2 — Resolution playbook (future)
 
-- [ ] Guidance for replacing `expect` in library paths vs test/build code
+- [x] Tests return `miette::Result<()>`; library paths use `ElicitDocResult` + `?`
 - [ ] `compile_error!` vs runtime invariant policy
-- [ ] Optional: extend to `unwrap`, `assert!`, …
 
 ### Phase 3 — elicitation workspace
 

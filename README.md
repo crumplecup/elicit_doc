@@ -52,9 +52,23 @@ elicitation framework.
 
 ## What `elicit_doc` produces
 
+`elicit_doc` maintains two committed report trees under `verif/`:
+
+| Tree | Source | Purpose |
+| --- | --- | --- |
+| `verif/coverage/` | rustdoc JSON + pipeline stages | Elicitation trait readiness, shadow drift, trenchcoats |
+| `verif/quality/` | syn scans of crate `src/` trees | Coding standards, error-chain hygiene, observability gaps |
+
+Bulk scan JSON is cached under `verif/cache/` (gitignored). Regenerate coverage with
+`elicit_doc run`; regenerate quality with `just quality-*` (see below).
+
+---
+
+## Coverage reports (`verif/coverage/`)
+
 Running `elicit_doc run` builds rustdoc JSON for every tracked crate and writes CSV
-reports to `verif/coverage/`. All reports are committed to the repository as a
-durable audit trail.
+reports here. Coverage answers: *which types can participate in elicitation and formal
+verification, and where are the gaps?*
 
 ### Per-crate impl coverage (`<crate>.csv`, `internal.csv`)
 
@@ -140,34 +154,262 @@ The impl summary distinguishes:
 The shadow summary uses the full public API surface as its denominator and also
 surfaces matched shadow types that still fail verification readiness.
 
-### Quality reports (`verif/quality/`)
+---
 
-Static analysis of project source (no rustdoc). The first quality pass inventories
-every function and method under crate `src/` trees and reports missing
-`#[instrument]` attributes.
+## Code quality reports (`verif/quality/`)
 
-| File | Meaning |
-| --- | --- |
-| `tracing-instrument.csv` | Full inventory with an `instrumented` column |
-| `tracing-instrument.checklist.md` | Gap-only review queue grouped by module |
-| `summary.md` | Per-crate totals and workspace coverage percentage |
+Static analysis of project source (no rustdoc). Quality scans walk every crate
+`src/**/*.rs` tree (excluding `#[cfg(test)]` modules) and emit CSV inventories plus
+gap-only checklists. They answer: *does the code follow project conventions, preserve
+typed error chains, and stay observable?*
 
-Bulk scan JSON is cached under `verif/cache/quality/` (gitignored). Regenerate
-with:
+Syn scan JSON is cached under `verif/cache/quality/` (gitignored). Regenerate with:
 
 ```sh
-elicit_doc quality tracing
-just quality-tracing              # elicit_doc + elicitation workspace when present
-just quality-derives              # manual builders/getters/setters/new() scan
-just quality-panics               # panic/unreachable/expect/compile_error inventory
-just quality-antipatterns         # antipattern probes (Box<dyn Error>, …)
-just quality-error-sites          # error-site intermediate inventory
+just quality-tracing              # #[instrument] gaps
+just quality-derives              # manual builders / getters / setters / new()
+just quality-panics               # panic! / unreachable! / expect / unwrap / compile_error!
+just quality-antipatterns         # Box<dyn Error> and similar
+just quality-error-sites          # full error-site pipeline (all phases below)
+
+# Single crate (elicit_doc only — omit for full workspace rollup)
 elicit_doc quality tracing --crate-name elicit_doc
 elicit_doc quality derives --crate-name elicit_doc
 elicit_doc quality panics --crate-name elicit_doc
 elicit_doc quality antipatterns --crate-name elicit_doc
 elicit_doc quality error-sites --crate-name elicit_doc
 ```
+
+`just quality-*` runs against `elicit_doc` plus the elicitation workspace when present.
+Always run workspace-wide `just quality-error-sites` before committing baselines — a
+scoped `--crate-name` run overwrites workspace CSVs with a single-crate subset.
+
+### Scan overview
+
+| Scan | Key outputs | What it finds |
+| --- | --- | --- |
+| Tracing | `tracing-instrument.csv`, `.checklist.md`, `summary.md` | Public fns/methods missing `#[instrument]` |
+| Derives | `derives.csv`, `.checklist.md`, `derives-summary.md` | Manual patterns that should use derives |
+| Panics | `panics.csv`, `.checklist.md`, `panics-summary.md` | Non-`Result` failure sites in `src/` and `tests/`; documented exceptions in `verif/quality/patches/panics/` |
+| Antipatterns | `antipatterns.csv`, `.checklist.md`, `antipatterns-summary.md` | Erased error carriers |
+| Error sites | `error-sites*.csv/md`, `foreign-error-*.csv/md`, `internal-error-*.csv/md` | Control-flow sites + foreign typing + chain hygiene |
+
+Workspace rollups live in per-scan `*-summary.md` files and `verif/quality/summary.md`
+(tracing totals).
+
+### Tracing (instrumentation gaps)
+
+Every function and method under `src/` is inventoried with an `instrumented` column.
+The checklist groups gaps by module for incremental cleanup.
+
+### Derives (`DERIVE-*`)
+
+Flags struct construction patterns that should use project-standard derives instead of
+hand-written boilerplate:
+
+| Rule ID | Trigger |
+| --- | --- |
+| `DERIVE-BUILDER-001` | Manual fluent setters + `build()` without `#[derive(Builder)]` |
+| `DERIVE-GETTER-001` | Manual getter methods on structs without `derive_getters` |
+| `DERIVE-SETTER-001` | Manual `with_*` setters without `derive_setters` |
+| `DERIVE-NEW-001` | Manual `new()` without `derive_new` |
+| `DERIVE-PUB-FIELD-001` | Non-private struct fields (use getters/setters/builders instead of literals) |
+
+### Panics (`PANIC-SOURCE-*`)
+
+| Rule ID | Trigger |
+| --- | --- |
+| `PANIC-SOURCE-PANIC` | `panic!(…)` |
+| `PANIC-SOURCE-UNREACHABLE` | `unreachable!(…)` |
+| `PANIC-SOURCE-EXPECT` | `.expect(…)` |
+| `PANIC-SOURCE-UNWRAP` | `.unwrap(…)` |
+| `PANIC-SOURCE-COMPILE-ERROR` | `compile_error!(…)` |
+
+Panics are tracked separately from the error-site inventory (which covers `Result`
+control flow only).
+
+Documented exceptions (scanner regression fixtures, etc.) live in
+`verif/quality/patches/panics/{crate}.json` — same role as coverage patch sets under
+`verif/patches/`. Each entry suppresses matching findings from the open checklist while
+still listing them under **Documented exceptions** in `panics.checklist.md`:
+
+```json
+[
+  {
+    "file": "tests/fixtures/quality/panics/panic_sources.rs",
+    "reason": "Scanner regression fixture …"
+  },
+  {
+    "file": "src/example.rs",
+    "line": 42,
+    "kind": "unwrap",
+    "reason": "Single-line exception with optional line/kind filters"
+  }
+]
+```
+
+Optional `line` and `kind` narrow the match; omit them to patch a whole file.
+
+### Antipatterns (`ANTIPATTERN-*`)
+
+| Rule ID | Trigger |
+| --- | --- |
+| `ANTIPATTERN-BOX-DYN-ERROR-001` | `Box<dyn Error>` or `Box<dyn std::error::Error>` as an error carrier |
+
+### Error sites — multi-phase pipeline
+
+`just quality-error-sites` runs six linked phases. Each phase adds columns or
+companion reports; later phases read earlier ones.
+
+```text
+Phase 1  site inventory     →  error-sites.csv
+Phase 2  origin partition   →  error-sites-partitioned.csv, foreign-errors.checklist.md
+Phase 2b foreign typing     →  foreign-error-types.csv
+Phase 3  chain preservation →  error-chain-preserved.csv
+Phase 3  attenuation join   →  foreign-error-attenuation.csv
+Phase 4  internal type graph → internal-error-type-graph.csv
+Phase 4  compliance scan    →  internal-error-compliance.csv
+```
+
+#### Phase 1 — site inventory (`ERROR-SITE-*`)
+
+Each row is one control-flow site, not one error type:
+
+| Rule ID | Pattern |
+| --- | --- |
+| `ERROR-SITE-QUESTION-MARK` | `expr?` |
+| `ERROR-SITE-MAP-ERR` | `expr.map_err(…)` |
+| `ERROR-SITE-RETURN-ERR` | `return Err(…)` |
+| `ERROR-SITE-IF-LET-ERR` | `if let Err(…) = expr` |
+| `ERROR-SITE-MATCH-ERR` | `match expr { Err(…) => … }` |
+| `ERROR-SITE-OK-OR` | `option.ok_or(…)` / `ok_or_else(…)` |
+
+Columns include `source_snippet` (the `Result`-bearing expression) and `site_snippet`
+(the full site).
+
+#### Phase 2 — origin partition (`ERROR-ORIGIN-*`)
+
+Adds `origin_class` to every Phase 1 row:
+
+| Class | Rule ID | Heuristic signals |
+| --- | --- | --- |
+| Internal | `ERROR-ORIGIN-INTERNAL` | `ElicitDocError` / domain constructors (`::invariant(`, `::artifact_missing(`, …); `crate::` or same-crate paths; bare local fn calls; all `ok_or` / `ok_or_else` sites; `?` after `.map_err` |
+| Other | `ERROR-ORIGIN-OTHER` | `std::` / `core::` / `alloc::` paths; third-party crate path roots; `write!(…)` / `writeln!(…)` |
+| Edge | `ERROR-ORIGIN-EDGE` | Opaque syn snippets (`…`); unresolved `return Err` payloads; method calls with unknown receiver type |
+
+The **foreign pool** (other + edge) feeds Phase 2b. `foreign-errors.checklist.md`
+lists foreign-pool rows for manual review.
+
+#### Phase 2b — foreign error typing (`FOREIGN-ERROR-TYPE-*`)
+
+Pattern-matches `source_snippet` on **other**-class rows (plus edge rows where the
+callee resolves):
+
+| Rule ID | Inferred type | Confidence | Trigger |
+| --- | --- | --- | --- |
+| `FOREIGN-ERROR-TYPE-STD-FMT-001` | `std::fmt::Error` | high | `write!(…)` / `writeln!(…)` |
+| `FOREIGN-ERROR-TYPE-STD-IO-STATUS-001` | `std::io::Error` | high | `.status(…)` |
+| `FOREIGN-ERROR-TYPE-STD-IO-FS-001` | `std::io::Error` | high | `std::fs::…` |
+| `FOREIGN-ERROR-TYPE-STD-IO-UNQUAL-FS-001` | `std::io::Error` | high | `fs::…` (imported) |
+| `FOREIGN-ERROR-TYPE-STD-IO-STDIO-001` | `std::io::Error` | high | `std::io::…` |
+| `FOREIGN-ERROR-TYPE-STD-IO-ENSURE-DIRS-001` | `std::io::Error` | medium | `ensure_dirs(…)` |
+| `FOREIGN-ERROR-TYPE-SERDE-JSON-001` | `serde_json::Error` | high | `serde_json::from_*` / `to_*` |
+| `FOREIGN-ERROR-TYPE-CARGO-METADATA-001` | `cargo_metadata::Error` | high | `cargo_metadata::…` |
+| `FOREIGN-ERROR-TYPE-CSV-WRITER-001` | `csv::Error` | high | `csv::Writer` / `csv::Reader` / `csv::…` |
+| `FOREIGN-ERROR-TYPE-CSV-METHOD-001` | `csv::Error` | medium | `.write_record(…)` / `.flush(…)` / `.read_byte_record(…)` |
+| `FOREIGN-ERROR-TYPE-SYN-PARSE-001` | `syn::Error` | high | `syn::parse_file` / `parse2` / `parse_str` |
+
+Confidence labels: `FOREIGN-TYPE-CONFIDENCE-HIGH`, `FOREIGN-TYPE-CONFIDENCE-MEDIUM`.
+Untyped rows remain in the foreign pool for manual classification.
+
+`foreign-error-types.csv` also marks `chain_break` on `.map_err` sites (any map_err at
+a typed foreign boundary — the attenuator distinguishes preserving vs stringifying
+closures).
+
+#### Phase 3 — chain preservation (`ERROR-CHAIN-*`)
+
+Positive probes in `error-chain-preserved.csv` detect infrastructure and propagation
+patterns that keep foreign `source` fields intact:
+
+| Rule ID | What it detects |
+| --- | --- |
+| `ERROR-CHAIN-WRAPPER-SOURCE-001` | `*Source { source: ForeignError }` wrapper struct field |
+| `ERROR-CHAIN-KIND-WRAPPER-PAYLOAD-001` | Umbrella enum variant wrapping a `*Source` type |
+| `ERROR-CHAIN-FROM-BRIDGE-001` | `impl From<ForeignError> for *Source` |
+| `ERROR-CHAIN-PRESERVED-QUESTION-MARK-001` | Direct `?` on a foreign call when `From` chain is wired |
+| `ERROR-CHAIN-PRESERVED-MAP-ERR-001` | `.map_err(*Source::from)?` (or equivalent preserving closure) |
+
+#### Phase 3 — attenuation (`ERROR-HANDLING-*`, `ERROR-RESOLUTION-*`)
+
+Joins typed foreign sites with chain-preservation probes. Each row gets a handling
+class and baked-in resolution:
+
+| Handling class | Rule ID | Meaning |
+| --- | --- | --- |
+| Chain preserved | `ERROR-HANDLING-CHAIN-PRESERVED` | Site matches a preservation probe — keep as exemplar |
+| Chain break | `ERROR-HANDLING-CHAIN-BREAK` | Stringifying `.map_err` at a typed foreign boundary |
+| Pending infra | `ERROR-HANDLING-PENDING-INFRA` | Foreign `?` site awaiting wrapper / `From` wiring |
+| Neutral | `ERROR-HANDLING-NEUTRAL` | Typed exposure without clear migrate/exemplar class (e.g. `.ok()?`) |
+
+| Resolution | Rule ID | Typical action |
+| --- | --- | --- |
+| Maintain exemplar | `ERROR-RESOLUTION-MAINTAIN-EXEMPLAR` | No change — reference pattern |
+| Replace stringify | `ERROR-RESOLUTION-REPLACE-STRINGIFY-MAP-ERR` | Add `*Source` + `From`, replace `.map_err(\|e\| e.to_string())` |
+| Add infra then `?` | `ERROR-RESOLUTION-ADD-INFRA-THEN-QUESTION-MARK` | Wire wrapper/`ErrorKind`/`From`, use plain `?` |
+| Manual review | `ERROR-RESOLUTION-MANUAL-REVIEW` | Edge inference or non-boundary site |
+
+`foreign-error-attenuation-summary.md` reports preservation rate
+(preserved / (preserved + chain breaks)) and migration backlog per foreign type.
+Start remediation from `foreign-error-attenuation.checklist.md` (chain breaks first).
+
+Wrapper labels inferred for resolutions: `Io`, `Fmt`, `Serde`, `Csv`, `Syn`,
+`CargoMetadata`, etc. (see `src/error/sources.rs` in `elicit_doc`).
+
+#### Phase 4 — internal error type graph (`ERROR-CHAIN-INTERNAL-*`)
+
+Scans `src/error/**` to build the crate's typed error graph:
+
+| Node class | Rule ID | Meaning |
+| --- | --- | --- |
+| Internal leaf | `ERROR-CHAIN-INTERNAL-LEAF-001` | Leaf `*Source { source: ForeignError }` struct |
+| Internal link | `ERROR-CHAIN-INTERNAL-LINK-001` | `ErrorKind` variant → wrapper payload |
+| Nested link | `ERROR-CHAIN-INTERNAL-NESTED-001` | Nested wrapper within another wrapper |
+| Foreign bridge | (node class `ERROR-CHAIN-FOREIGN-BRIDGE`) | `impl From<ForeignError> for *Source` |
+| Umbrella | (node class `ERROR-CHAIN-INTERNAL-UMBRELLA`) | Top-level `ElicitDocError` / `ErrorKind` wrapper |
+
+Output: `internal-error-type-graph.csv`, `internal-error-chain.checklist.md`,
+`internal-error-chain-summary.md`.
+
+#### Phase 4 — compliance (`ERROR-CHAIN-COMPLIANCE-*`)
+
+Scans all `src/**` for anti-patterns that break typed errors after infrastructure
+exists:
+
+| Rule ID | Trigger |
+| --- | --- |
+| `ERROR-CHAIN-COMPLIANCE-STRINGIFY-001` | `.map_err` closure (or `Err` payload) calling `.to_string()` on a foreign-bound error |
+| `ERROR-CHAIN-COMPLIANCE-DISCARD-TYPED-001` | Constructing a typed error variant but dropping the foreign `source` field |
+
+Output: `internal-error-compliance.csv` (violations only in checklist).
+
+### Relating coverage and quality
+
+| Question | Start here |
+| --- | --- |
+| Which types lack `ElicitComplete`? | `verif/coverage/gaps-impl.csv` |
+| Which upstream API is unshadowed? | `verif/coverage/gaps-shadow.csv` |
+| Which wrappers are incomplete? | `verif/coverage/trenchcoats.csv` |
+| Which fns lack tracing? | `verif/quality/tracing-instrument.checklist.md` |
+| Which foreign errors are stringified? | `verif/quality/foreign-error-attenuation.checklist.md` |
+| Is error infra complete for a crate? | `verif/quality/internal-error-type-graph.csv` |
+
+Coverage is rustdoc-driven and measures *elicitation reachability*. Quality is
+source-driven and measures *implementation hygiene*. A type can show full trait coverage
+while its crate still has chain-break `map_err` sites — both reports are needed before
+merge.
+
+Planning docs with implementation notes: `docs/planning/error-sites-inventory.md`,
+`docs/planning/error-chain-preservation-probe.md`, `docs/planning/foreign-error-attenuation.md`.
 
 ---
 
@@ -288,6 +530,12 @@ rebuild anyway.
    not yet shadowed. `ShadowVerificationGap` rows are the follow-on queue for matched
    shadow types that still cannot participate in formal verification.
 
+7. **For error-chain hygiene, start with `foreign-error-attenuation.checklist.md`.**
+   Rows tagged `ERROR-HANDLING-CHAIN-BREAK` are stringifying `.map_err` sites;
+   `foreign-error-attenuation-summary.md` shows preservation rate per foreign type.
+   Cross-check wired infrastructure in `internal-error-type-graph.csv` and remaining
+   violations in `internal-error-compliance.csv`.
+
 ---
 
 ## Architecture
@@ -306,6 +554,7 @@ elicit_doc
 ├── report.rs        — CSV writers
 ├── summary.rs       — summary.md writer
 ├── inventory.rs     — type inventory primitives
+├── quality/         — syn-based code quality scans (tracing, derives, error sites, …)
 └── cli.rs           — CLI parsing and stage dispatch
 ```
 

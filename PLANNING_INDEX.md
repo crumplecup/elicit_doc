@@ -7,7 +7,7 @@ criteria, and links to artifacts.
 | --- | --- | --- |
 | [Tracing instrument scanner (Layer A)](docs/planning/tracing-instrument-scanner.md) | **In progress** | syn scan for `#[instrument]`; `verif/quality/tracing-*` |
 | [Derive patterns scanner](docs/planning/derive-patterns-scanner.md) | **In progress** | derives / getters / pub fields → checklists |
-| [Panic sources scanner](docs/planning/panic-sources-scanner.md) | **Phase 1** | `panic!`, `unreachable!`, `expect`, `compile_error!` inventory |
+| [Panic sources scanner](docs/planning/panic-sources-scanner.md) | **Phase 1** | `panic!`, `unreachable!`, `expect`, `unwrap`, `compile_error!` in `src/` + `tests/` |
 | [Antipatterns scanner](docs/planning/antipatterns-scanner.md) | **Phase 1** | probe inventory; first probe: `Box<dyn Error>` |
 | [Error sites inventory](docs/planning/error-sites-inventory.md) | **Phase 2** | intermediate sites + partition (internal / other / edge) |
 | [Error chain preservation probe](docs/planning/error-chain-preservation-probe.md) | **Phase 1** | positive pattern: wrapper `source` + `?` propagation |
