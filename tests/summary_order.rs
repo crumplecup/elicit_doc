@@ -3,9 +3,24 @@ use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use elicit_doc::{
-    ImplCoverageEntry, ImplCoverageReport, ImplStatus, ItemKind, ShadowReport, SummaryInputs,
-    TestStatus, TraitPrereqs, WrapperCoverage, WrapperCoverageMap, write_summary_md,
+    ImplStatus, ItemKind, ShadowReport, SummaryInputs, TestStatus,
+    TraitPrereqs, TraitPrereqsBuilder, WrapperCoverage, WrapperCoverageMap,
+    impl_coverage_report_from_entries, write_summary_md,
 };
+
+mod report_helpers;
+
+use report_helpers::{all_traits_present, build_impl_coverage_entry, impl_entry, impl_report_for_crate};
+
+fn build_prereqs(
+    configure: impl FnOnce(&mut TraitPrereqsBuilder),
+) -> miette::Result<TraitPrereqs> {
+    let mut builder = TraitPrereqsBuilder::default();
+    configure(&mut builder);
+    builder
+        .build()
+        .map_err(|err| miette::miette!("valid TraitPrereqs: {err}"))
+}
 
 fn temp_summary_path(test_name: &str) -> PathBuf {
     let nanos = SystemTime::now()
@@ -15,120 +30,78 @@ fn temp_summary_path(test_name: &str) -> PathBuf {
     std::env::temp_dir().join(format!("elicit_doc-{test_name}-{nanos}.md"))
 }
 
+fn empty_shadow_report(target_crate: &str, shadow_crate: &str) -> ShadowReport {
+    ShadowReport::new(
+        target_crate.to_string(),
+        "1.0.0".to_string(),
+        shadow_crate.to_string(),
+        "1.0.0".to_string(),
+        Vec::new(),
+        0,
+        0,
+        0,
+        0,
+        0.0,
+        0,
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+    )
+}
+
 #[test]
 fn summary_sorts_impl_and_shadow_sections_alphabetically() {
     let summary_path = temp_summary_path("summary-order");
     let impl_reports = vec![
         (
             "url".to_string(),
-            ImplCoverageReport {
-                source_crate: "url".to_string(),
-                source_version: "1.0.0".to_string(),
-                entries: Vec::new(),
-                complete_count: 0,
-                missing_impl_count: 0,
-                missing_test_count: 0,
-                flagged_concrete_count: 0,
-            },
+            impl_coverage_report_from_entries("url".to_string(), "1.0.0".to_string(), Vec::new()),
         ),
         (
             "chrono".to_string(),
-            ImplCoverageReport {
-                source_crate: "chrono".to_string(),
-                source_version: "1.0.0".to_string(),
-                entries: Vec::new(),
-                complete_count: 0,
-                missing_impl_count: 0,
-                missing_test_count: 0,
-                flagged_concrete_count: 0,
-            },
+            impl_coverage_report_from_entries(
+                "chrono".to_string(),
+                "1.0.0".to_string(),
+                Vec::new(),
+            ),
         ),
         (
             "reqwest".to_string(),
-            ImplCoverageReport {
-                source_crate: "reqwest".to_string(),
-                source_version: "1.0.0".to_string(),
-                entries: Vec::new(),
-                complete_count: 0,
-                missing_impl_count: 0,
-                missing_test_count: 0,
-                flagged_concrete_count: 0,
-            },
+            impl_coverage_report_from_entries(
+                "reqwest".to_string(),
+                "1.0.0".to_string(),
+                Vec::new(),
+            ),
         ),
     ];
     let shadow_reports = vec![
         (
             "url".to_string(),
             "elicit_url".to_string(),
-            ShadowReport {
-                target_crate: "url".to_string(),
-                target_version: "1.0.0".to_string(),
-                shadow_crate: "elicit_url".to_string(),
-                shadow_version: "1.0.0".to_string(),
-                rows: Vec::new(),
-                covered_count: 0,
-                missing_count: 0,
-                extra_count: 0,
-                drifted_count: 0,
-                coverage_pct: 0.0,
-                verification_gap_count: 0,
-                method_coverage: Vec::new(),
-                missing_type_methods: Vec::new(),
-                trait_coverage: Vec::new(),
-            },
+            empty_shadow_report("url", "elicit_url"),
         ),
         (
             "chrono".to_string(),
             "elicit_chrono".to_string(),
-            ShadowReport {
-                target_crate: "chrono".to_string(),
-                target_version: "1.0.0".to_string(),
-                shadow_crate: "elicit_chrono".to_string(),
-                shadow_version: "1.0.0".to_string(),
-                rows: Vec::new(),
-                covered_count: 0,
-                missing_count: 0,
-                extra_count: 0,
-                drifted_count: 0,
-                coverage_pct: 0.0,
-                verification_gap_count: 0,
-                method_coverage: Vec::new(),
-                missing_type_methods: Vec::new(),
-                trait_coverage: Vec::new(),
-            },
+            empty_shadow_report("chrono", "elicit_chrono"),
         ),
         (
             "reqwest".to_string(),
             "elicit_reqwest".to_string(),
-            ShadowReport {
-                target_crate: "reqwest".to_string(),
-                target_version: "1.0.0".to_string(),
-                shadow_crate: "elicit_reqwest".to_string(),
-                shadow_version: "1.0.0".to_string(),
-                rows: Vec::new(),
-                covered_count: 0,
-                missing_count: 0,
-                extra_count: 0,
-                drifted_count: 0,
-                coverage_pct: 0.0,
-                verification_gap_count: 0,
-                method_coverage: Vec::new(),
-                missing_type_methods: Vec::new(),
-                trait_coverage: Vec::new(),
-            },
+            empty_shadow_report("reqwest", "elicit_reqwest"),
         ),
     ];
 
     let write_result = write_summary_md(
-        &SummaryInputs {
-            impl_reports: &impl_reports,
-            impl_gaps: &[],
-            wrapper_coverage: None,
-            shadow_reports: &shadow_reports,
-            shadow_gaps: &[],
-            skipped_shadow_pairs: &[],
-            shadow_core_support: None,
-        },
+        &SummaryInputs::new(
+            &impl_reports,
+            &[],
+            None,
+            &shadow_reports,
+            &[],
+            &[],
+            None,
+        ),
         &summary_path,
     );
     assert!(
@@ -170,116 +143,101 @@ fn summary_sorts_impl_and_shadow_sections_alphabetically() {
 }
 
 #[test]
-fn summary_uses_effective_coverage_not_only_direct_elicit_complete() {
+fn summary_uses_effective_coverage_not_only_direct_elicit_complete() -> miette::Result<()> {
     let summary_path = temp_summary_path("summary-effective-coverage");
     let impl_reports = vec![(
         "example".to_string(),
-        ImplCoverageReport {
-            source_crate: "example".to_string(),
-            source_version: "1.0.0".to_string(),
-            entries: vec![
-                ImplCoverageEntry {
-                    type_path: "example::Direct".to_string(),
-                    type_kind: ItemKind::Struct,
-                    is_generic: false,
-                    lifetime_params: Vec::new(),
-                    type_params: Vec::new(),
-                    elicit_impl: ImplStatus::Complete,
-                    proof_test: TestStatus::Covered,
-                    composition_test: TestStatus::Covered,
-                    prereqs: TraitPrereqs {
-                        serialize: true,
-                        deserialize: true,
-                        json_schema: true,
-                        elicitation_trait: true,
-                        elicit_introspect: true,
-                        elicit_spec: true,
-                        elicit_prompt_tree: true,
-                        to_code_literal: true,
-                    },
-                    notes: String::new(),
-                },
-                ImplCoverageEntry {
-                    type_path: "example::Blocked".to_string(),
-                    type_kind: ItemKind::Struct,
-                    is_generic: false,
-                    lifetime_params: Vec::new(),
-                    type_params: Vec::new(),
-                    elicit_impl: ImplStatus::Missing,
-                    proof_test: TestStatus::Missing,
-                    composition_test: TestStatus::Missing,
-                    prereqs: TraitPrereqs {
-                        serialize: false,
-                        deserialize: false,
-                        json_schema: false,
-                        elicitation_trait: true,
-                        elicit_introspect: true,
-                        elicit_spec: true,
-                        elicit_prompt_tree: true,
-                        to_code_literal: true,
-                    },
-                    notes: String::new(),
-                },
-                ImplCoverageEntry {
-                    type_path: "example::Borrowed".to_string(),
-                    type_kind: ItemKind::Struct,
-                    is_generic: true,
-                    lifetime_params: vec!["'a".to_string()],
-                    type_params: Vec::new(),
-                    elicit_impl: ImplStatus::Missing,
-                    proof_test: TestStatus::Missing,
-                    composition_test: TestStatus::Missing,
-                    prereqs: TraitPrereqs {
-                        serialize: true,
-                        deserialize: true,
-                        json_schema: true,
-                        elicitation_trait: false,
-                        elicit_introspect: false,
-                        elicit_spec: true,
-                        elicit_prompt_tree: true,
-                        to_code_literal: true,
-                    },
-                    notes: String::new(),
-                },
-                ImplCoverageEntry {
-                    type_path: "example::Gap".to_string(),
-                    type_kind: ItemKind::Struct,
-                    is_generic: false,
-                    lifetime_params: Vec::new(),
-                    type_params: Vec::new(),
-                    elicit_impl: ImplStatus::Missing,
-                    proof_test: TestStatus::Missing,
-                    composition_test: TestStatus::Missing,
-                    prereqs: TraitPrereqs {
-                        serialize: true,
-                        deserialize: true,
-                        json_schema: true,
-                        elicitation_trait: true,
-                        elicit_introspect: true,
-                        elicit_spec: false,
-                        elicit_prompt_tree: true,
-                        to_code_literal: true,
-                    },
-                    notes: String::new(),
-                },
+        impl_coverage_report_from_entries(
+            "example".to_string(),
+            "1.0.0".to_string(),
+            vec![
+                build_impl_coverage_entry(|builder| {
+                    builder.type_path("example::Direct".to_string());
+                    builder.type_kind(ItemKind::Struct);
+                    builder.is_generic(false);
+                    builder.lifetime_params(Vec::new());
+                    builder.type_params(Vec::new());
+                    builder.elicit_impl(ImplStatus::Complete);
+                    builder.proof_test(TestStatus::Covered);
+                    builder.composition_test(TestStatus::Covered);
+                    builder.prereqs(all_traits_present()?);
+                    builder.notes(String::new());
+                    Ok(())
+                })?,
+                build_impl_coverage_entry(|builder| {
+                    builder.type_path("example::Blocked".to_string());
+                    builder.type_kind(ItemKind::Struct);
+                    builder.is_generic(false);
+                    builder.lifetime_params(Vec::new());
+                    builder.type_params(Vec::new());
+                    builder.elicit_impl(ImplStatus::Missing);
+                    builder.proof_test(TestStatus::Missing);
+                    builder.composition_test(TestStatus::Missing);
+                    builder.prereqs(build_prereqs(|builder| {
+                        builder.elicitation_trait(true);
+                        builder.elicit_introspect(true);
+                        builder.elicit_spec(true);
+                        builder.elicit_prompt_tree(true);
+                        builder.to_code_literal(true);
+                    })?);
+                    builder.notes(String::new());
+                    Ok(())
+                })?,
+                build_impl_coverage_entry(|builder| {
+                    builder.type_path("example::Borrowed".to_string());
+                    builder.type_kind(ItemKind::Struct);
+                    builder.is_generic(true);
+                    builder.lifetime_params(vec!["'a".to_string()]);
+                    builder.type_params(Vec::new());
+                    builder.elicit_impl(ImplStatus::Missing);
+                    builder.proof_test(TestStatus::Missing);
+                    builder.composition_test(TestStatus::Missing);
+                    builder.prereqs(build_prereqs(|builder| {
+                        builder.serialize(true);
+                        builder.deserialize(true);
+                        builder.json_schema(true);
+                        builder.elicit_spec(true);
+                        builder.elicit_prompt_tree(true);
+                        builder.to_code_literal(true);
+                    })?);
+                    builder.notes(String::new());
+                    Ok(())
+                })?,
+                build_impl_coverage_entry(|builder| {
+                    builder.type_path("example::Gap".to_string());
+                    builder.type_kind(ItemKind::Struct);
+                    builder.is_generic(false);
+                    builder.lifetime_params(Vec::new());
+                    builder.type_params(Vec::new());
+                    builder.elicit_impl(ImplStatus::Missing);
+                    builder.proof_test(TestStatus::Missing);
+                    builder.composition_test(TestStatus::Missing);
+                    builder.prereqs(build_prereqs(|builder| {
+                        builder.serialize(true);
+                        builder.deserialize(true);
+                        builder.json_schema(true);
+                        builder.elicitation_trait(true);
+                        builder.elicit_introspect(true);
+                        builder.elicit_prompt_tree(true);
+                        builder.to_code_literal(true);
+                    })?);
+                    builder.notes(String::new());
+                    Ok(())
+                })?,
             ],
-            complete_count: 1,
-            missing_impl_count: 3,
-            missing_test_count: 3,
-            flagged_concrete_count: 0,
-        },
+        ),
     )];
 
     let write_result = write_summary_md(
-        &SummaryInputs {
-            impl_reports: &impl_reports,
-            impl_gaps: &[],
-            wrapper_coverage: None,
-            shadow_reports: &[],
-            shadow_gaps: &[],
-            skipped_shadow_pairs: &[],
-            shadow_core_support: None,
-        },
+        &SummaryInputs::new(
+            &impl_reports,
+            &[],
+            None,
+            &[],
+            &[],
+            &[],
+            None,
+        ),
         &summary_path,
     );
     assert!(
@@ -305,63 +263,44 @@ fn summary_uses_effective_coverage_not_only_direct_elicit_complete() {
     );
 
     let _ = fs::remove_file(summary_path);
+    Ok(())
 }
 
 #[test]
-fn summary_counts_wrapper_coverage_as_done() {
+fn summary_counts_wrapper_coverage_as_done() -> miette::Result<()> {
     let summary_path = temp_summary_path("summary-wrapper-coverage");
     let impl_reports = vec![(
         "reqwest".to_string(),
-        ImplCoverageReport {
-            source_crate: "reqwest".to_string(),
-            source_version: "1.0.0".to_string(),
-            entries: vec![ImplCoverageEntry {
-                type_path: "reqwest::Client".to_string(),
-                type_kind: ItemKind::Struct,
-                is_generic: false,
-                lifetime_params: Vec::new(),
-                type_params: Vec::new(),
-                elicit_impl: ImplStatus::Missing,
-                proof_test: TestStatus::Missing,
-                composition_test: TestStatus::Missing,
-                prereqs: TraitPrereqs::default(),
-                notes: String::new(),
-            }],
-            complete_count: 0,
-            missing_impl_count: 1,
-            missing_test_count: 1,
-            flagged_concrete_count: 0,
-        },
+        impl_report_for_crate(
+            "reqwest",
+            "1.0.0",
+            vec![impl_entry(
+                "reqwest::Client",
+                ImplStatus::Missing,
+                elicit_doc::TraitPrereqs::default(),
+            )?],
+        ),
     )];
     let mut wrapper_coverage = WrapperCoverageMap::new();
     wrapper_coverage.insert(
         "reqwest::Client".to_string(),
-        vec![WrapperCoverage {
-            wrapper_path: "elicitation::ReqwestClientCoat".to_string(),
-            wrapper_elicit_complete: true,
-            wrapper_prereqs: TraitPrereqs {
-                serialize: true,
-                deserialize: true,
-                json_schema: true,
-                elicitation_trait: true,
-                elicit_introspect: true,
-                elicit_spec: true,
-                elicit_prompt_tree: true,
-                to_code_literal: true,
-            },
-        }],
+        vec![WrapperCoverage::new(
+            "elicitation::ReqwestClientCoat".to_string(),
+            true,
+            all_traits_present()?,
+        )],
     );
 
     let write_result = write_summary_md(
-        &SummaryInputs {
-            impl_reports: &impl_reports,
-            impl_gaps: &[],
-            wrapper_coverage: Some(&wrapper_coverage),
-            shadow_reports: &[],
-            shadow_gaps: &[],
-            skipped_shadow_pairs: &[],
-            shadow_core_support: None,
-        },
+        &SummaryInputs::new(
+            &impl_reports,
+            &[],
+            Some(&wrapper_coverage),
+            &[],
+            &[],
+            &[],
+            None,
+        ),
         &summary_path,
     );
     assert!(
@@ -381,4 +320,5 @@ fn summary_counts_wrapper_coverage_as_done() {
     );
 
     let _ = fs::remove_file(summary_path);
+    Ok(())
 }

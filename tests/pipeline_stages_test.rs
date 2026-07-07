@@ -1,5 +1,7 @@
 //! Offline integration tests for each pipeline stage.
 
+mod support;
+
 use std::fs;
 
 use elicit_doc::{
@@ -13,114 +15,122 @@ use elicit_doc::{
 };
 
 #[test]
-fn build_fixture_seeds_fingerprinted_artifacts() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture
-        .seed_url_impl_builds()
-        .expect("seed build artifacts");
+fn build_fixture_seeds_fingerprinted_artifacts() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.seed_url_impl_builds())?;
 
-    assert_stage_artifacts_exist(fixture.cache(), fixture.snapshots(), StageFixtureSet::Build)
-        .expect("build artifacts");
+    support::library(assert_stage_artifacts_exist(
+        fixture.cache(),
+        fixture.snapshots(),
+        StageFixtureSet::Build,
+    ))?;
 
     let url_key = CacheKey::impl_dep("url");
-    assert_fingerprints_valid(fixture.workspace(), fixture.cache(), &url_key)
-        .expect("url build fingerprint");
+    support::library(assert_fingerprints_valid(
+        fixture.workspace(),
+        fixture.cache(),
+        &url_key,
+    ))?;
+    Ok(())
 }
 
 #[test]
-fn inventory_stage_writes_fingerprinted_inventories() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture
-        .prepare(StageFixtureSet::Build)
-        .expect("seed builds");
+fn inventory_stage_writes_fingerprinted_inventories() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.prepare(StageFixtureSet::Build))?;
 
-    stage_inventory(fixture.ctx(), &url_only_options(), &PipelineFixture::ui())
-        .expect("inventory stage");
+    support::library(stage_inventory(
+        fixture.ctx(),
+        &url_only_options(),
+        &PipelineFixture::ui(),
+    ))?;
 
-    assert_stage_artifacts_exist(
+    support::library(assert_stage_artifacts_exist(
         fixture.cache(),
         fixture.snapshots(),
         StageFixtureSet::Inventory,
-    )
-    .expect("inventory artifacts");
+    ))?;
 
     let elicitation = CacheKey::member("elicitation");
-    assert_fingerprints_valid(fixture.workspace(), fixture.cache(), &elicitation)
-        .expect("elicitation fingerprints");
+    support::library(assert_fingerprints_valid(
+        fixture.workspace(),
+        fixture.cache(),
+        &elicitation,
+    ))?;
+    Ok(())
 }
 
 #[test]
-fn inventory_stage_hits_cache_when_fingerprints_match() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture
-        .prepare(StageFixtureSet::Inventory)
-        .expect("prepare through inventory");
+fn inventory_stage_hits_cache_when_fingerprints_match() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.prepare(StageFixtureSet::Inventory))?;
 
     let url_key = CacheKey::impl_dep("url");
     let inventory_path = fixture.cache().inventory_artifact(&url_key);
-    let before = fs::read(&inventory_path).expect("read inventory cache");
+    let before = support::io(fs::read(&inventory_path))?;
 
-    stage_inventory(fixture.ctx(), &url_only_options(), &PipelineFixture::ui())
-        .expect("second inventory pass");
+    support::library(stage_inventory(
+        fixture.ctx(),
+        &url_only_options(),
+        &PipelineFixture::ui(),
+    ))?;
 
-    let after = fs::read(&inventory_path).expect("read inventory cache after");
+    let after = support::io(fs::read(&inventory_path))?;
     assert_eq!(
         before, after,
         "inventory cache should be unchanged on fingerprint hit"
     );
+    Ok(())
 }
 
 #[test]
-fn extract_stage_writes_prereqs_and_harness_artifacts() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture
-        .prepare(StageFixtureSet::Inventory)
-        .expect("prepare through inventory");
+fn extract_stage_writes_prereqs_and_harness_artifacts() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.prepare(StageFixtureSet::Inventory))?;
 
-    stage_extract(fixture.ctx(), &url_only_options(), &PipelineFixture::ui())
-        .expect("extract stage");
+    support::library(stage_extract(
+        fixture.ctx(),
+        &url_only_options(),
+        &PipelineFixture::ui(),
+    ))?;
 
-    assert_stage_artifacts_exist(
+    support::library(assert_stage_artifacts_exist(
         fixture.cache(),
         fixture.snapshots(),
         StageFixtureSet::Extract,
-    )
-    .expect("extract artifacts");
+    ))?;
+    Ok(())
 }
 
 #[test]
-fn assess_stage_writes_impl_reports() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture
-        .prepare(StageFixtureSet::Extract)
-        .expect("prepare through extract");
+fn assess_stage_writes_impl_reports() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.prepare(StageFixtureSet::Extract))?;
 
-    stage_assess(
+    support::library(stage_assess(
         fixture.ctx(),
         &full_impl_fixture_options(),
         &PipelineFixture::ui(),
-    )
-    .expect("assess stage");
+    ))?;
 
-    assert_stage_artifacts_exist(
+    support::library(assert_stage_artifacts_exist(
         fixture.cache(),
         fixture.snapshots(),
         StageFixtureSet::Assess,
-    )
-    .expect("assessed artifacts");
+    ))?;
+    Ok(())
 }
 
 #[test]
-fn report_stage_writes_csv_outputs() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture.prepare(StageFixtureSet::Assess).expect("prepare");
+fn report_stage_writes_csv_outputs() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.prepare(StageFixtureSet::Assess))?;
 
-    stage_report(
+    support::library(stage_report(
         fixture.ctx(),
         &full_impl_fixture_options(),
         &PipelineFixture::ui(),
-    )
-    .expect("report stage");
+    ))?;
 
     let url_csv = fixture.output_dir().join("url.csv");
     let internal_csv = fixture.output_dir().join("internal.csv");
@@ -135,7 +145,7 @@ fn report_stage_writes_csv_outputs() {
         internal_csv.display()
     );
 
-    let url_body = fs::read_to_string(&url_csv).expect("read url.csv");
+    let url_body = support::read_to_string(&url_csv)?;
     assert!(
         url_body.contains("type_path"),
         "url.csv should include header row:\n{url_body}"
@@ -144,17 +154,19 @@ fn report_stage_writes_csv_outputs() {
         url_body.contains("url::Widget"),
         "url.csv should include inventoried type:\n{url_body}"
     );
+    Ok(())
 }
 
 #[test]
-fn scoped_report_skips_aggregate_gap_csvs() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture
-        .prepare(StageFixtureSet::Assess)
-        .expect("prepare through assess with full fixture");
+fn scoped_report_skips_aggregate_gap_csvs() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.prepare(StageFixtureSet::Assess))?;
 
-    stage_report(fixture.ctx(), &url_only_options(), &PipelineFixture::ui())
-        .expect("scoped report");
+    support::library(stage_report(
+        fixture.ctx(),
+        &url_only_options(),
+        &PipelineFixture::ui(),
+    ))?;
 
     let gaps_impl = fixture.output_dir().join("gaps-impl.csv");
     assert!(
@@ -162,31 +174,34 @@ fn scoped_report_skips_aggregate_gap_csvs() {
         "scoped run should not write {gaps_impl:?}"
     );
 
-    stage_report(
+    support::library(stage_report(
         fixture.ctx(),
         &full_impl_fixture_options(),
         &PipelineFixture::ui(),
-    )
-    .expect("full report");
+    ))?;
 
     assert!(
         gaps_impl.is_file(),
         "full run should write aggregate gaps at {gaps_impl:?}"
     );
-    let body = fs::read_to_string(&gaps_impl).expect("read gaps-impl.csv");
+    let body = support::read_to_string(&gaps_impl)?;
     assert!(
         body.contains("gap_kind"),
         "gaps-impl.csv should include header row:\n{body}"
     );
+    Ok(())
 }
 
 #[test]
-fn summarize_stage_writes_executive_summary() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture.prepare(StageFixtureSet::Assess).expect("prepare");
+fn summarize_stage_writes_executive_summary() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.prepare(StageFixtureSet::Assess))?;
 
-    summarize_from_cache(fixture.ctx(), &url_only_options(), &PipelineFixture::ui())
-        .expect("summarize stage");
+    support::library(summarize_from_cache(
+        fixture.ctx(),
+        &url_only_options(),
+        &PipelineFixture::ui(),
+    ))?;
 
     let summary_path = fixture.output_dir().join("summary.md");
     assert!(
@@ -194,58 +209,56 @@ fn summarize_stage_writes_executive_summary() {
         "missing summary.md at {}",
         summary_path.display()
     );
-    let summary = fs::read_to_string(&summary_path).expect("read summary");
+    let summary = support::read_to_string(&summary_path)?;
     assert!(
         summary.contains("| `url` |"),
         "summary should list url crate:\n{summary}"
     );
+    Ok(())
 }
 
 #[test]
-fn fingerprint_validation_detects_stale_rustdoc_content() {
-    let mut fixture = PipelineFixture::new().expect("fixture setup");
-    fixture
-        .prepare(StageFixtureSet::Inventory)
-        .expect("prepare");
+fn fingerprint_validation_detects_stale_rustdoc_content() -> miette::Result<()> {
+    let mut fixture = support::library(PipelineFixture::new())?;
+    support::library(fixture.prepare(StageFixtureSet::Inventory))?;
 
     let url_key = CacheKey::impl_dep("url");
-    let build: BuildArtifact = read_json(&fixture.cache().build_artifact(&url_key)).unwrap();
+    let build: BuildArtifact =
+        support::library(read_json(&fixture.cache().build_artifact(&url_key)))?;
     let rustdoc_path =
-        elicit_doc::resolve_rustdoc_json_path(fixture.cache(), &url_key, &build.rustdoc_json);
-    let inputs = fixture.build_inputs(&url_key).expect("resolve inputs");
+        elicit_doc::resolve_rustdoc_json_path(fixture.cache(), &url_key, build.rustdoc_json());
+    let inputs = support::library(fixture.build_inputs(&url_key))?;
 
     assert!(
         matches!(
-            validate_build_cache(&inputs, &rustdoc_path, build.fingerprint.as_ref()),
+            validate_build_cache(&inputs, &rustdoc_path, build.fingerprint().as_ref()),
             CacheStatus::Valid(_)
         ),
         "fresh build should validate"
     );
 
-    fixture
-        .write_rustdoc("url", "Changed")
-        .expect("rewrite rustdoc with different type name");
-    std::fs::copy(
+    support::library(fixture.write_rustdoc("url", "Changed"))?;
+    support::io(std::fs::copy(
         fixture.workspace().join("target/doc/url.json"),
         &rustdoc_path,
-    )
-    .expect("copy changed rustdoc into cache");
+    ))?;
 
     assert!(
         matches!(
-            validate_build_cache(&inputs, &rustdoc_path, build.fingerprint.as_ref()),
+            validate_build_cache(&inputs, &rustdoc_path, build.fingerprint().as_ref()),
             CacheStatus::Stale { .. }
         ),
         "modified rustdoc JSON should invalidate fingerprint"
     );
 
     let inventory_path = fixture.cache().inventory_artifact(&url_key);
-    let cached = read_inventory_cache(&inventory_path).unwrap();
+    let cached = support::library(read_inventory_cache(&inventory_path))?;
     assert!(
         matches!(
-            validate_inventory_cache(&inputs, &rustdoc_path, Some(&cached.fingerprint)),
+            validate_inventory_cache(&inputs, &rustdoc_path, Some(cached.fingerprint())),
             CacheStatus::Stale { .. }
         ),
         "stale rustdoc should invalidate inventory cache fingerprint"
     );
+    Ok(())
 }
