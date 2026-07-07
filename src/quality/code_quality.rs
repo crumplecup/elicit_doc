@@ -57,50 +57,37 @@ pub struct CodeQualityReport {
 #[instrument(skip(inputs))]
 pub fn build_code_quality_report(inputs: &CodeQualityReportInputs) -> CodeQualityReport {
     let error = inputs.error_handling();
-    let migration_backlog = *error.attenuation().migration_backlog();
-    let compliance = *error.internal().compliance_findings();
-    let antipatterns = *inputs.antipatterns().total();
+    let attenuation = error.attenuation();
+    let internal = error.internal();
+    let migration_backlog = attenuation.migration_backlog;
+    let compliance = internal.compliance_findings;
+    let antipatterns = inputs.antipatterns().total;
     let error_open = migration_backlog + compliance + antipatterns;
 
     let mut error_detail = format!(
         "migration backlog **{migration_backlog}** (chain breaks **{}** + pending infra **{}**), \
          internal compliance **{compliance}**, antipatterns **{antipatterns}**",
-        error.attenuation().chain_breaks(),
-        error.attenuation().pending_infrastructure(),
+        attenuation.chain_breaks,
+        attenuation.pending_infrastructure,
     );
-    if *error.attenuation().neutral() > 0 {
+    if attenuation.neutral > 0 {
         let _ = write!(
             error_detail,
             ", manual review **{}**",
-            error.attenuation().neutral()
+            attenuation.neutral
         );
     }
 
     let panic = inputs.panics();
-    let mut panic_detail = format!(
-        "panic **{}**, unreachable **{}**, expect **{}**, unwrap **{}**, compile_error **{}**",
-        panic.panic(),
-        panic.unreachable(),
-        panic.expect_count(),
-        panic.unwrap_count(),
-        panic.compile_error(),
+    let panic_detail = format!(
+        "panic **{}**, unreachable **{}**, expect **{}**, compile_error **{}**",
+        panic.panic, panic.unreachable, panic.expect, panic.compile_error,
     );
-    if *panic.exceptions() > 0 {
-        let _ = write!(
-            panic_detail,
-            "; documented exceptions **{}**",
-            panic.exceptions()
-        );
-    }
 
     let derives = inputs.derives();
     let derive_detail = format!(
         "builder **{}**, getter **{}**, setter **{}**, new **{}**, pub_field **{}**",
-        derives.builder(),
-        derives.getter(),
-        derives.setter(),
-        derives.new(),
-        derives.pub_field(),
+        derives.builder, derives.getter, derives.setter, derives.new, derives.pub_field,
     );
 
     let allows = inputs.allows();
@@ -118,7 +105,7 @@ pub fn build_code_quality_report(inputs: &CodeQualityReportInputs) -> CodeQualit
         CodeQualityAreaSummary {
             priority: 2,
             title: "Panicking APIs".to_string(),
-            open_items: *panic.total(),
+            open_items: panic.total,
             checklist: "panics.checklist.md".to_string(),
             summary: "panics-summary.md".to_string(),
             detail: panic_detail,
@@ -126,7 +113,7 @@ pub fn build_code_quality_report(inputs: &CodeQualityReportInputs) -> CodeQualit
         CodeQualityAreaSummary {
             priority: 3,
             title: "Derive patterns".to_string(),
-            open_items: *derives.total(),
+            open_items: derives.total,
             checklist: "derives.checklist.md".to_string(),
             summary: "derives-summary.md".to_string(),
             detail: derive_detail,
@@ -142,14 +129,12 @@ pub fn build_code_quality_report(inputs: &CodeQualityReportInputs) -> CodeQualit
         CodeQualityAreaSummary {
             priority: 5,
             title: "Tracing instrumentation".to_string(),
-            open_items: *instrument.gaps(),
+            open_items: instrument.gaps,
             checklist: "tracing-instrument.checklist.md".to_string(),
             summary: "tracing-summary.md".to_string(),
             detail: format!(
                 "**{}** / **{}** public functions instrumented ({:.1}% coverage)",
-                instrument.instrumented(),
-                instrument.total(),
-                instrument.coverage_pct()
+                instrument.instrumented, instrument.total, instrument.coverage_pct
             ),
         },
     ];

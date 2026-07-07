@@ -7,7 +7,11 @@ use elicit_doc::testing::{
 use elicit_doc::{ReportKind, StageOptions};
 
 fn options_with_crate(name: &str) -> StageOptions {
-    StageOptions::new(false, Some(name.to_string()), None)
+    StageOptions {
+        force: false,
+        only_crate: Some(name.to_string()),
+        kind: None,
+    }
 }
 
 #[test]
@@ -55,7 +59,11 @@ fn gap_csv_writes_only_on_full_run() {
     assert!(!should_write_impl_gaps(&scoped));
     assert!(!should_write_shadow_gaps(&scoped));
 
-    let full = StageOptions::new(false, None, Some(ReportKind::Impls));
+    let full = StageOptions {
+        only_crate: None,
+        kind: Some(ReportKind::Impls),
+        ..Default::default()
+    };
     assert!(should_write_impl_gaps(&full));
     assert!(
         should_write_shadow_gaps(&full),

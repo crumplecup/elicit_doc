@@ -1,6 +1,7 @@
 mod allows;
 mod antipatterns;
 mod assess;
+mod code_quality;
 mod derives;
 mod error_attenuator;
 mod error_chain;
@@ -26,6 +27,10 @@ pub use antipatterns::{
     write_antipatterns_quality_summary, write_antipatterns_scan_cache,
 };
 pub use assess::{GapReport, WorkspaceTracingSummary, assess_scan, build_workspace_summary};
+pub use code_quality::{
+    CodeQualityReportInputs, ErrorHandlingScanSummaries, build_code_quality_report,
+    write_code_quality_report,
+};
 pub use derives::{
     DeriveFinding, DeriveRuleId, DeriveScanReport, WorkspaceDerivesSummary,
     build_workspace_derives_summary, run_quality_derives, scan_crate_derives,
@@ -48,8 +53,8 @@ pub use error_chain::{
 pub use internal_error_chain::{
     InternalErrorChainScanReport, InternalErrorComplianceId, InternalErrorComplianceReport,
     InternalErrorNodeClass, InternalErrorTypeGraphReport, InternalErrorTypeProbeId,
-    build_workspace_internal_error_chain_summary, scan_compliance_rust_source,
-    scan_crate_internal_error_chain, scan_internal_error_type_rust_source,
+    WorkspaceInternalErrorChainSummary, build_workspace_internal_error_chain_summary,
+    scan_compliance_rust_source, scan_crate_internal_error_chain, scan_internal_error_type_rust_source,
     write_internal_error_chain_checklist, write_internal_error_chain_scan_cache,
     write_internal_error_chain_summary, write_internal_error_compliance_csv,
     write_internal_error_type_graph_csv,

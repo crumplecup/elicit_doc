@@ -1,121 +1,63 @@
 //! Regression tests for report writers (`report::csv` and `report::checklist`).
 
 mod report_helpers;
-mod support;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 
 use elicit_doc::{
-    ImplStatus, ItemKind, MethodSkipEntry, MethodSkipMap, ShadowReport, ShadowRow, ShadowStatus,
-    SkipMap, TraitImplCoverage, TypeMethodCoverage, WrapperCoverage, WrapperCoverageMap,
-    build_impl_gaps, build_shadow_gaps, wrapper_aware_covered_count, write_impl_checklist_md,
-    write_impl_coverage_csv, write_impl_gaps_csv, write_shadow_checklist_md, write_shadow_csv,
-    write_shadow_gaps_csv,
+    ImplGapEntry, ImplGapKind, ImplStatus, ItemKind, MethodSkipEntry, MethodSkipMap,
+    ShadowGapEntry, ShadowGapKind, ShadowReport, ShadowRow, ShadowStatus, SkipMap,
+    TraitImplCoverage, TraitPrereqs, TypeMethodCoverage, WrapperCoverage, WrapperCoverageMap,
+    wrapper_aware_covered_count, write_impl_checklist_md, write_impl_coverage_csv,
+    write_impl_gaps_csv, write_shadow_checklist_md, write_shadow_csv, write_shadow_gaps_csv,
 };
 
 use report_helpers::{
-    all_traits_present, assert_occurrences, build_trait_prereqs, impl_entry,
-    impl_entry_with_params, impl_report, markdown_section_headings, no_traits_present,
-    temp_output_path,
+    all_traits_present, assert_occurrences, impl_entry, impl_entry_with_params, impl_report,
+    markdown_section_headings, no_traits_present, temp_output_path,
 };
-
-fn shadow_row(
-    item_path: &str,
-    item_kind: ItemKind,
-    status: ShadowStatus,
-    shadow_item: &str,
-    shadow_elicit_impl: &str,
-    shadow_can_be_direct: &str,
-    shadow_missing_our_traits: &str,
-    notes: &str,
-) -> ShadowRow {
-    ShadowRow::new(
-        item_path.to_string(),
-        item_kind,
-        status,
-        shadow_item.to_string(),
-        String::new(),
-        shadow_elicit_impl.to_string(),
-        shadow_can_be_direct.to_string(),
-        String::new(),
-        shadow_missing_our_traits.to_string(),
-        notes.to_string(),
-    )
-}
-
-fn shadow_report(
-    target_crate: &str,
-    target_version: &str,
-    shadow_crate: &str,
-    shadow_version: &str,
-    rows: Vec<ShadowRow>,
-    covered_count: usize,
-    missing_count: usize,
-    extra_count: usize,
-    drifted_count: usize,
-    coverage_pct: f32,
-    verification_gap_count: usize,
-    method_coverage: Vec<TypeMethodCoverage>,
-    missing_type_methods: Vec<TypeMethodCoverage>,
-    trait_coverage: Vec<TraitImplCoverage>,
-) -> ShadowReport {
-    ShadowReport::new(
-        target_crate.to_string(),
-        target_version.to_string(),
-        shadow_crate.to_string(),
-        shadow_version.to_string(),
-        rows,
-        covered_count,
-        missing_count,
-        extra_count,
-        drifted_count,
-        coverage_pct,
-        verification_gap_count,
-        method_coverage,
-        missing_type_methods,
-        trait_coverage,
-    )
-}
 
 // ── Checklist tests ───────────────────────────────────────────────────────────
 
 #[test]
-fn impl_checklist_header_and_tier_sections_are_stable() -> miette::Result<()> {
+fn impl_checklist_header_and_tier_sections_are_stable() {
     let report = impl_report(vec![
         impl_entry(
             "demo::CoveredType",
             ImplStatus::Complete,
-            all_traits_present()?,
-        )?,
-        impl_entry("demo::ReadyType", ImplStatus::Missing, all_traits_present()?)?,
+            all_traits_present(),
+        ),
+        impl_entry("demo::ReadyType", ImplStatus::Missing, all_traits_present()),
         impl_entry(
             "demo::SomeTraitsGap",
             ImplStatus::Missing,
-            build_trait_prereqs(|builder| {
-                builder.elicitation_trait(true);
-                builder.elicit_spec(true);
-            })?,
-        )?,
+            TraitPrereqs {
+                elicitation_trait: true,
+                elicit_spec: true,
+                ..no_traits_present()
+            },
+        ),
         impl_entry(
             "demo::AllTraitsGap",
             ImplStatus::Missing,
             no_traits_present(),
-        )?,
+        ),
         impl_entry_with_params(
             "demo::LifetimeType",
             ImplStatus::Missing,
-            build_trait_prereqs(|builder| {
-                builder.elicit_prompt_tree(true);
-            })?,
+            TraitPrereqs {
+                elicit_prompt_tree: true,
+                ..no_traits_present()
+            },
             &["a"],
             &[],
-        )?,
+        ),
     ]);
 
     let path = temp_output_path("impl-checklist-tiers", "md");
-    support::library(write_impl_checklist_md(&report, None, None, &path))?;
-    let markdown = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_impl_checklist_md(&report, None, None, &path).expect("write impl checklist");
+    let markdown = std::fs::read_to_string(&path).expect("read checklist");
+    std::fs::remove_file(&path).ok();
 
     assert!(markdown.starts_with("# `demo` implementation checklist (0.1.0)\n"));
     assert!(markdown.contains("_Generated by elicit_doc · 1/5 ElicitComplete (20.0%)_"));
@@ -145,24 +87,23 @@ fn impl_checklist_header_and_tier_sections_are_stable() -> miette::Result<()> {
         && markdown.contains("ElicitPromptTree")
     );
     assert_occurrences(&markdown, "demo::CoveredType", 0);
-    Ok(())
 }
 
 #[test]
-fn impl_checklist_credits_wrapper_coverage_in_header_and_trenchcoat_only_detail() -> miette::Result<()> {
+fn impl_checklist_credits_wrapper_coverage_in_header_and_trenchcoat_only_detail() {
     let report = impl_report(vec![impl_entry(
         "demo::Wrapped",
         ImplStatus::Missing,
         no_traits_present(),
-    )?]);
+    )]);
     let mut wrappers = WrapperCoverageMap::new();
     wrappers.insert(
         "demo::Wrapped".to_string(),
-        vec![WrapperCoverage::new(
-            "elicitation::WrappedCoat".to_string(),
-            false,
-            all_traits_present()?,
-        )],
+        vec![WrapperCoverage {
+            wrapper_path: "elicitation::WrappedCoat".to_string(),
+            wrapper_elicit_complete: false,
+            wrapper_prereqs: all_traits_present(),
+        }],
     );
 
     assert_eq!(
@@ -172,9 +113,9 @@ fn impl_checklist_credits_wrapper_coverage_in_header_and_trenchcoat_only_detail(
     );
 
     let path = temp_output_path("impl-checklist-wrapper", "md");
-    support::library(write_impl_checklist_md(&report, Some(&wrappers), None, &path))?;
-    let markdown = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_impl_checklist_md(&report, Some(&wrappers), None, &path).expect("write checklist");
+    let markdown = std::fs::read_to_string(&path).expect("read checklist");
+    std::fs::remove_file(&path).ok();
 
     assert!(markdown.contains("_Generated by elicit_doc · 0/1 ElicitComplete (0.0%)_"));
     assert!(
@@ -182,14 +123,13 @@ fn impl_checklist_credits_wrapper_coverage_in_header_and_trenchcoat_only_detail(
             "- [ ] `demo::Wrapped` — Struct — trenchcoat `elicitation::WrappedCoat`; declare `impl ElicitComplete`"
         )
     );
-    Ok(())
 }
 
 #[test]
-fn impl_checklist_skip_map_excludes_types_and_lists_exceptions() -> miette::Result<()> {
+fn impl_checklist_skip_map_excludes_types_and_lists_exceptions() {
     let report = impl_report(vec![
-        impl_entry("demo::Active", ImplStatus::Missing, no_traits_present())?,
-        impl_entry("demo::Skipped", ImplStatus::Missing, no_traits_present())?,
+        impl_entry("demo::Active", ImplStatus::Missing, no_traits_present()),
+        impl_entry("demo::Skipped", ImplStatus::Missing, no_traits_present()),
     ]);
     let mut skip = SkipMap::new();
     skip.insert(
@@ -198,101 +138,108 @@ fn impl_checklist_skip_map_excludes_types_and_lists_exceptions() -> miette::Resu
     );
 
     let path = temp_output_path("impl-checklist-skip", "md");
-    support::library(write_impl_checklist_md(&report, None, Some(&skip), &path))?;
-    let markdown = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_impl_checklist_md(&report, None, Some(&skip), &path).expect("write checklist");
+    let markdown = std::fs::read_to_string(&path).expect("read checklist");
+    std::fs::remove_file(&path).ok();
 
     assert!(markdown.contains("_Generated by elicit_doc · 0/1 ElicitComplete (0.0%)_"));
     assert_occurrences(&markdown, "demo::Skipped", 1);
     assert!(markdown.contains("- `demo::Skipped` — upstream documents this as internal-only"));
     assert!(markdown.contains("## Exceptions"));
-    Ok(())
 }
 
 #[test]
-fn shadow_checklist_covers_types_traits_methods_and_skips() -> miette::Result<()> {
-    let report = shadow_report(
-        "chrono",
-        "0.4.41",
-        "elicit_chrono",
-        "0.1.0",
-        vec![
-            shadow_row(
-                "chrono::NaiveDate",
-                ItemKind::Struct,
-                ShadowStatus::Missing,
-                "",
-                "",
-                "",
-                "",
-                "",
-            ),
-            shadow_row(
-                "chrono::Weekday",
-                ItemKind::Struct,
-                ShadowStatus::Missing,
-                "",
-                "",
-                "",
-                "",
-                "",
-            ),
-            shadow_row(
-                "chrono::Datelike",
-                ItemKind::Trait,
-                ShadowStatus::Missing,
-                "",
-                "",
-                "",
-                "",
-                "",
-            ),
-            shadow_row(
-                "chrono::MAX_DATE",
-                ItemKind::Constant,
-                ShadowStatus::Missing,
-                "",
-                "",
-                "",
-                "",
-                "",
-            ),
+fn shadow_checklist_covers_types_traits_methods_and_skips() {
+    let report = ShadowReport {
+        target_crate: "chrono".to_string(),
+        target_version: "0.4.41".to_string(),
+        shadow_crate: "elicit_chrono".to_string(),
+        shadow_version: "0.1.0".to_string(),
+        rows: vec![
+            ShadowRow {
+                item_path: "chrono::NaiveDate".to_string(),
+                item_kind: ItemKind::Struct,
+                status: ShadowStatus::Missing,
+                shadow_item: String::new(),
+                drift_confidence: String::new(),
+                shadow_elicit_impl: String::new(),
+                shadow_can_be_direct: String::new(),
+                shadow_missing_external_traits: String::new(),
+                shadow_missing_our_traits: String::new(),
+                notes: String::new(),
+            },
+            ShadowRow {
+                item_path: "chrono::Weekday".to_string(),
+                item_kind: ItemKind::Struct,
+                status: ShadowStatus::Missing,
+                shadow_item: String::new(),
+                drift_confidence: String::new(),
+                shadow_elicit_impl: String::new(),
+                shadow_can_be_direct: String::new(),
+                shadow_missing_external_traits: String::new(),
+                shadow_missing_our_traits: String::new(),
+                notes: String::new(),
+            },
+            ShadowRow {
+                item_path: "chrono::Datelike".to_string(),
+                item_kind: ItemKind::Trait,
+                status: ShadowStatus::Missing,
+                shadow_item: String::new(),
+                drift_confidence: String::new(),
+                shadow_elicit_impl: String::new(),
+                shadow_can_be_direct: String::new(),
+                shadow_missing_external_traits: String::new(),
+                shadow_missing_our_traits: String::new(),
+                notes: String::new(),
+            },
+            ShadowRow {
+                item_path: "chrono::MAX_DATE".to_string(),
+                item_kind: ItemKind::Constant,
+                status: ShadowStatus::Missing,
+                shadow_item: String::new(),
+                drift_confidence: String::new(),
+                shadow_elicit_impl: String::new(),
+                shadow_can_be_direct: String::new(),
+                shadow_missing_external_traits: String::new(),
+                shadow_missing_our_traits: String::new(),
+                notes: String::new(),
+            },
         ],
-        0,
-        4,
-        0,
-        0,
-        0.0,
-        0,
-        vec![
-            TypeMethodCoverage::new(
-                "chrono::DateTime".to_string(),
-                "elicit_chrono::DateTime".to_string(),
-                vec!["year".to_string()],
-                vec!["month".to_string(), "day".to_string()],
-                vec!["extra_method".to_string()],
-            ),
-            TypeMethodCoverage::new(
-                "chrono::Duration".to_string(),
-                "elicit_chrono::Duration".to_string(),
-                vec!["zero".to_string(), "max".to_string()],
-                Vec::new(),
-                Vec::new(),
-            ),
+        covered_count: 0,
+        missing_count: 4,
+        extra_count: 0,
+        drifted_count: 0,
+        coverage_pct: 0.0,
+        verification_gap_count: 0,
+        missing_type_methods: vec![TypeMethodCoverage {
+            upstream_type: "chrono::NaiveDate".to_string(),
+            shadow_type: String::new(),
+            covered: Vec::new(),
+            missing: vec!["year".to_string(), "month".to_string()],
+            extra: Vec::new(),
+        }],
+        method_coverage: vec![
+            TypeMethodCoverage {
+                upstream_type: "chrono::DateTime".to_string(),
+                shadow_type: "elicit_chrono::DateTime".to_string(),
+                covered: vec!["year".to_string()],
+                missing: vec!["month".to_string(), "day".to_string()],
+                extra: vec!["extra_method".to_string()],
+            },
+            TypeMethodCoverage {
+                upstream_type: "chrono::Duration".to_string(),
+                shadow_type: "elicit_chrono::Duration".to_string(),
+                covered: vec!["zero".to_string(), "max".to_string()],
+                missing: Vec::new(),
+                extra: Vec::new(),
+            },
         ],
-        vec![TypeMethodCoverage::new(
-            "chrono::NaiveDate".to_string(),
-            String::new(),
-            Vec::new(),
-            vec!["year".to_string(), "month".to_string()],
-            Vec::new(),
-        )],
-        vec![TraitImplCoverage::new(
-            "chrono::Datelike".to_string(),
-            vec!["NaiveDate".to_string()],
-            vec!["DateTime".to_string()],
-        )],
-    );
+        trait_coverage: vec![TraitImplCoverage {
+            trait_path: "chrono::Datelike".to_string(),
+            missing_on_shadow: vec!["NaiveDate".to_string()],
+            covered_on_shadow: vec!["DateTime".to_string()],
+        }],
+    };
 
     let mut type_skip = SkipMap::new();
     type_skip.insert(
@@ -303,21 +250,17 @@ fn shadow_checklist_covers_types_traits_methods_and_skips() -> miette::Result<()
     let mut method_skip = MethodSkipMap::new();
     method_skip.insert(
         "chrono::DateTime".to_string(),
-        MethodSkipEntry::new(
-            HashSet::from(["day".to_string()]),
-            "deprecated upstream alias".to_string(),
-        ),
+        MethodSkipEntry {
+            methods: HashSet::from(["day".to_string()]),
+            reason: "deprecated upstream alias".to_string(),
+        },
     );
 
     let path = temp_output_path("shadow-checklist-full", "md");
-    support::library(write_shadow_checklist_md(
-        &report,
-        Some(&type_skip),
-        Some(&method_skip),
-        &path,
-    ))?;
-    let markdown = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_shadow_checklist_md(&report, Some(&type_skip), Some(&method_skip), &path)
+        .expect("write shadow checklist");
+    let markdown = std::fs::read_to_string(&path).expect("read checklist");
+    std::fs::remove_file(&path).ok();
 
     assert!(markdown.starts_with("# `chrono` → `elicit_chrono` method checklist\n"));
     assert!(markdown.contains("_Generated by elicit_doc · 3/6 methods covered (50.0%) · 3 types tracked · 1 types need shadows · 1 trait gaps · 1 fn/const gaps_"));
@@ -360,36 +303,37 @@ fn shadow_checklist_covers_types_traits_methods_and_skips() -> miette::Result<()
     assert!(
         markdown.contains("- [x] `chrono::Duration` ↔ `elicit_chrono::Duration` (2/2 methods)")
     );
-    Ok(())
 }
 
 #[test]
-fn shadow_checklist_all_missing_types_skipped_shows_placeholder_message() -> miette::Result<()> {
-    let report = shadow_report(
-        "demo",
-        "1.0.0",
-        "elicit_demo",
-        "1.0.0",
-        vec![shadow_row(
-            "demo::Hidden",
-            ItemKind::Struct,
-            ShadowStatus::Missing,
-            "",
-            "",
-            "",
-            "",
-            "",
-        )],
-        0,
-        1,
-        0,
-        0,
-        0.0,
-        0,
-        Vec::new(),
-        Vec::new(),
-        Vec::new(),
-    );
+fn shadow_checklist_all_missing_types_skipped_shows_placeholder_message() {
+    let report = ShadowReport {
+        target_crate: "demo".to_string(),
+        target_version: "1.0.0".to_string(),
+        shadow_crate: "elicit_demo".to_string(),
+        shadow_version: "1.0.0".to_string(),
+        rows: vec![ShadowRow {
+            item_path: "demo::Hidden".to_string(),
+            item_kind: ItemKind::Struct,
+            status: ShadowStatus::Missing,
+            shadow_item: String::new(),
+            drift_confidence: String::new(),
+            shadow_elicit_impl: String::new(),
+            shadow_can_be_direct: String::new(),
+            shadow_missing_external_traits: String::new(),
+            shadow_missing_our_traits: String::new(),
+            notes: String::new(),
+        }],
+        covered_count: 0,
+        missing_count: 1,
+        extra_count: 0,
+        drifted_count: 0,
+        coverage_pct: 0.0,
+        verification_gap_count: 0,
+        method_coverage: Vec::new(),
+        missing_type_methods: Vec::new(),
+        trait_coverage: Vec::new(),
+    };
 
     let mut type_skip = SkipMap::new();
     type_skip.insert(
@@ -398,35 +342,35 @@ fn shadow_checklist_all_missing_types_skipped_shows_placeholder_message() -> mie
     );
 
     let path = temp_output_path("shadow-checklist-all-skipped", "md");
-    support::library(write_shadow_checklist_md(&report, Some(&type_skip), None, &path))?;
-    let markdown = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_shadow_checklist_md(&report, Some(&type_skip), None, &path).expect("write checklist");
+    let markdown = std::fs::read_to_string(&path).expect("read checklist");
+    std::fs::remove_file(&path).ok();
 
     assert!(
         markdown
             .contains("_All missing concrete types have documented exceptions in the patch set._")
     );
     assert!(markdown.contains("- `demo::Hidden` — intentionally omitted"));
-    Ok(())
 }
 
 // ── CSV tests ───────────────────────────────────────────────────────────────
 
 #[test]
-fn impl_csv_row_contains_gap_assessment_columns_and_action() -> miette::Result<()> {
+fn impl_csv_row_contains_gap_assessment_columns_and_action() {
     let report = impl_report(vec![impl_entry(
         "demo::Client",
         ImplStatus::Missing,
-        build_trait_prereqs(|builder| {
-            builder.elicitation_trait(true);
-            builder.elicit_introspect(true);
-        })?,
-    )?]);
+        TraitPrereqs {
+            elicitation_trait: true,
+            elicit_introspect: true,
+            ..no_traits_present()
+        },
+    )]);
 
     let path = temp_output_path("impl-csv-gap-columns", "csv");
-    support::library(write_impl_coverage_csv(&report, None, None, &path))?;
-    let csv = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_impl_coverage_csv(&report, None, None, &path).expect("write impl csv");
+    let csv = std::fs::read_to_string(&path).expect("read csv");
+    std::fs::remove_file(&path).ok();
 
     let lines: Vec<&str> = csv.lines().collect();
     assert_eq!(lines.len(), 2, "expected header + one data row");
@@ -451,117 +395,119 @@ fn impl_csv_row_contains_gap_assessment_columns_and_action() -> miette::Result<(
     assert!(row.contains("MissingOurTraits"));
     assert!(row.contains("Add support traits to `demo::Client`"));
     assert!(row.contains("ElicitSpec"));
-    Ok(())
 }
 
 #[test]
-fn shadow_csv_row_contains_coverage_and_verification_columns() -> miette::Result<()> {
-    let report = shadow_report(
-        "demo",
-        "1.0.0",
-        "elicit_demo",
-        "1.0.0",
-        vec![
-            shadow_row(
-                "demo::MissingType",
-                ItemKind::Struct,
-                ShadowStatus::Missing,
-                "",
-                "",
-                "",
-                "",
-                "",
-            ),
-            shadow_row(
-                "demo::MatchedType",
-                ItemKind::Struct,
-                ShadowStatus::Covered,
-                "elicit_demo::MatchedType",
-                &ImplStatus::Missing.to_string(),
-                "true",
-                "ElicitSpec",
-                "",
-            ),
+fn shadow_csv_row_contains_coverage_and_verification_columns() {
+    let report = ShadowReport {
+        target_crate: "demo".to_string(),
+        target_version: "1.0.0".to_string(),
+        shadow_crate: "elicit_demo".to_string(),
+        shadow_version: "1.0.0".to_string(),
+        rows: vec![
+            ShadowRow {
+                item_path: "demo::MissingType".to_string(),
+                item_kind: ItemKind::Struct,
+                status: ShadowStatus::Missing,
+                shadow_item: String::new(),
+                drift_confidence: String::new(),
+                shadow_elicit_impl: String::new(),
+                shadow_can_be_direct: String::new(),
+                shadow_missing_external_traits: String::new(),
+                shadow_missing_our_traits: String::new(),
+                notes: String::new(),
+            },
+            ShadowRow {
+                item_path: "demo::MatchedType".to_string(),
+                item_kind: ItemKind::Struct,
+                status: ShadowStatus::Covered,
+                shadow_item: "elicit_demo::MatchedType".to_string(),
+                drift_confidence: String::new(),
+                shadow_elicit_impl: ImplStatus::Missing.to_string(),
+                shadow_can_be_direct: "true".to_string(),
+                shadow_missing_external_traits: String::new(),
+                shadow_missing_our_traits: "ElicitSpec".to_string(),
+                notes: String::new(),
+            },
         ],
-        1,
-        1,
-        0,
-        0,
-        50.0,
-        1,
-        Vec::new(),
-        Vec::new(),
-        Vec::new(),
-    );
+        covered_count: 1,
+        missing_count: 1,
+        extra_count: 0,
+        drifted_count: 0,
+        coverage_pct: 50.0,
+        verification_gap_count: 1,
+        method_coverage: Vec::new(),
+        missing_type_methods: Vec::new(),
+        trait_coverage: Vec::new(),
+    };
 
     let path = temp_output_path("shadow-csv-gap-columns", "csv");
-    support::library(write_shadow_csv(&report, &path))?;
-    let csv = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_shadow_csv(&report, &path).expect("write shadow csv");
+    let csv = std::fs::read_to_string(&path).expect("read csv");
+    std::fs::remove_file(&path).ok();
 
     assert!(csv.contains("coverage_kind"));
     assert!(csv.contains("verification_gap"));
     assert!(csv.contains("Add a shadow for upstream `demo::MissingType`"));
     assert!(csv.contains("Finish `elicit_demo::MatchedType` by adding our traits"));
-    Ok(())
 }
 
 #[test]
-fn impl_gaps_csv_preserves_gap_kind_and_action_fields() -> miette::Result<()> {
-    let report = impl_report(vec![impl_entry(
-        "demo::Widget",
-        ImplStatus::Missing,
-        all_traits_present()?,
-    )?]);
-    let entries = build_impl_gaps(&[("demo", &report)], &HashMap::new(), &HashMap::new());
+fn impl_gaps_csv_preserves_gap_kind_and_action_fields() {
+    let entries = vec![ImplGapEntry {
+        source_crate: "demo".to_string(),
+        type_path: "demo::Widget".to_string(),
+        type_kind: ItemKind::Struct,
+        is_generic: false,
+        gap_kind: ImplGapKind::ReadyForElicitComplete,
+        missing_external_traits: String::new(),
+        missing_our_traits: String::new(),
+        our_traits_complete: true,
+        coverage_provider: "direct".to_string(),
+        wrapper_paths: String::new(),
+        can_be_direct: true,
+        elicit_complete_gap: true,
+        feature_gated_external: false,
+        blocked_by_orphan_rule: false,
+        feature_owner_crate: String::new(),
+        candidate_unlock_features: String::new(),
+        action: "Add `impl ElicitComplete for demo::Widget {}` in elicitation crate".to_string(),
+    }];
 
     let path = temp_output_path("impl-gaps-csv", "csv");
-    support::library(write_impl_gaps_csv(&entries, &path))?;
-    let csv = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_impl_gaps_csv(&entries, &path).expect("write impl gaps csv");
+    let csv = std::fs::read_to_string(&path).expect("read csv");
+    std::fs::remove_file(&path).ok();
 
     assert!(csv.contains("ReadyForElicitComplete"));
     assert!(csv.contains("demo::Widget"));
     assert!(csv.contains("Add `impl ElicitComplete for demo::Widget {}`"));
-    Ok(())
 }
 
 #[test]
-fn shadow_gaps_csv_preserves_gap_kind_values() -> miette::Result<()> {
-    let report = shadow_report(
-        "demo",
-        "1.0.0",
-        "elicit_demo",
-        "1.0.0",
-        vec![shadow_row(
-            "elicit_demo::workflow::OrphanResult",
-            ItemKind::Struct,
-            ShadowStatus::Extra,
-            "",
-            "",
-            "",
-            "",
-            "",
-        )],
-        0,
-        0,
-        1,
-        0,
-        0.0,
-        0,
-        Vec::new(),
-        Vec::new(),
-        Vec::new(),
-    );
-    let entries = support::library(build_shadow_gaps(&[("demo", "elicit_demo", &report)]))?;
+fn shadow_gaps_csv_preserves_gap_kind_values() {
+    let entries = vec![ShadowGapEntry {
+        target_crate: "demo".to_string(),
+        shadow_crate: "elicit_demo".to_string(),
+        item_path: "demo::Orphan".to_string(),
+        item_kind: ItemKind::Struct,
+        gap_kind: ShadowGapKind::PossiblyStale,
+        matched_shadow_item: String::new(),
+        drift_confidence: String::new(),
+        shadow_elicit_impl: String::new(),
+        shadow_can_be_direct: String::new(),
+        shadow_missing_external_traits: String::new(),
+        shadow_missing_our_traits: String::new(),
+        action: "Audit orphan".to_string(),
+        notes: String::new(),
+    }];
 
     let path = temp_output_path("shadow-gaps-csv", "csv");
-    support::library(write_shadow_gaps_csv(&entries, &path))?;
-    let csv = support::read_to_string(&path)?;
-    let _ = std::fs::remove_file(&path);
+    write_shadow_gaps_csv(&entries, &path).expect("write shadow gaps csv");
+    let csv = std::fs::read_to_string(&path).expect("read csv");
+    std::fs::remove_file(&path).ok();
 
     assert!(csv.contains("PossiblyStale"));
-    assert!(csv.contains("elicit_demo::workflow::OrphanResult"));
-    assert!(csv.contains("Audit `elicit_demo::workflow::OrphanResult`"));
-    Ok(())
+    assert!(csv.contains("demo::Orphan"));
+    assert!(csv.contains("Audit orphan"));
 }

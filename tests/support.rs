@@ -75,7 +75,7 @@ impl Diagnostic for TestError {
     fn code<'a>(&'a self) -> Option<Box<dyn std::fmt::Display + 'a>> {
         Some(Box::new(format!(
             "elicit_doc::{}",
-            error_kind_code(self.0.kind())
+            error_kind_code(&self.0.kind)
         )))
     }
 }

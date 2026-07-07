@@ -4,16 +4,21 @@ use std::collections::HashSet;
 use std::path::Path;
 
 use elicit_doc::{
-    ScanOptions, ScanReport, assess_scan, scan_crate_sources, scan_rust_source,
+    ScanOptions, assess_scan, scan_crate_sources, scan_rust_source,
     write_tracing_instrument_checklist, write_tracing_instrument_csv,
 };
+
+fn fixture(name: &str) -> String {
+    std::fs::read_to_string(format!("tests/fixtures/quality/{name}"))
+        .unwrap_or_else(|e| panic!("read fixture {name}: {e}"))
+}
 
 fn scan_fixture(name: &str) -> miette::Result<Vec<elicit_doc::FunctionRecord>> {
     let src_root = Path::new("tests/fixtures/quality");
     let file = src_root.join(name);
     let binary_entries = HashSet::new();
     support::library(scan_rust_source(
-        &support::read_to_string(format!("tests/fixtures/quality/{name}"))?,
+        &fixture(name),
         &file,
         src_root,
         "fixture",
@@ -26,8 +31,8 @@ fn scan_fixture(name: &str) -> miette::Result<Vec<elicit_doc::FunctionRecord>> {
 fn simple_fn_is_gap() -> miette::Result<()> {
     let records = scan_fixture("simple_fn.rs")?;
     assert_eq!(records.len(), 1);
-    assert!(!records[0].instrumented());
-    assert_eq!(records[0].qualified_name(), "simple_fn::missing");
+    assert!(!records[0].instrumented);
+    assert_eq!(records[0].qualified_name, "simple_fn::missing");
     Ok(())
 }
 
@@ -35,7 +40,7 @@ fn simple_fn_is_gap() -> miette::Result<()> {
 fn instrumented_fns_are_covered() -> miette::Result<()> {
     let records = scan_fixture("instrumented.rs")?;
     assert_eq!(records.len(), 2);
-    assert!(records.iter().all(|record| *record.instrumented()));
+    assert!(records.iter().all(|record| record.instrumented));
     Ok(())
 }
 
@@ -44,7 +49,7 @@ fn mixed_visibilities_count_gaps() -> miette::Result<()> {
     let records = scan_fixture("mixed_visibilities.rs")?;
     let gaps: Vec<_> = records
         .iter()
-        .filter(|record| !record.instrumented())
+        .filter(|record| !record.instrumented)
         .collect();
     assert_eq!(gaps.len(), 3);
     Ok(())
@@ -55,12 +60,12 @@ fn impl_methods_detect_inherent_and_trait() -> miette::Result<()> {
     let records = scan_fixture("impl_methods.rs")?;
     let names: Vec<_> = records
         .iter()
-        .map(|record| record.qualified_name())
+        .map(|record| record.qualified_name.as_str())
         .collect();
-    assert!(names.iter().any(|name| name.as_str() == "impl_methods::Widget::inherent_missing"));
-    assert!(names.iter().any(|name| name.as_str() == "impl_methods::Widget::inherent_ok"));
-    assert!(names.iter().any(|name| name.as_str() == "impl_methods::Greeter::greet"));
-    assert!(names.iter().any(|name| name.as_str() == "impl_methods::Greeter::traced_greet"));
+    assert!(names.contains(&"impl_methods::Widget::inherent_missing"));
+    assert!(names.contains(&"impl_methods::Widget::inherent_ok"));
+    assert!(names.contains(&"impl_methods::Greeter::greet"));
+    assert!(names.contains(&"impl_methods::Greeter::traced_greet"));
     Ok(())
 }
 
@@ -68,7 +73,7 @@ fn impl_methods_detect_inherent_and_trait() -> miette::Result<()> {
 fn cfg_test_module_is_excluded() -> miette::Result<()> {
     let records = scan_fixture("cfg_test_mod.rs")?;
     assert_eq!(records.len(), 1);
-    assert_eq!(records[0].qualified_name(), "cfg_test_mod::kept");
+    assert_eq!(records[0].qualified_name, "cfg_test_mod::kept");
     Ok(())
 }
 
@@ -79,7 +84,7 @@ fn main_in_binary_entry_is_excluded() -> miette::Result<()> {
     let mut binary_entries = HashSet::new();
     binary_entries.insert(file.clone());
     let records = support::library(scan_rust_source(
-        &support::read_to_string("tests/fixtures/quality/main_fn.rs")?,
+        &fixture("main_fn.rs"),
         &file,
         src_root,
         "fixture",
@@ -87,16 +92,19 @@ fn main_in_binary_entry_is_excluded() -> miette::Result<()> {
         &ScanOptions::default(),
     ))?;
     assert_eq!(records.len(), 1);
-    assert_eq!(records[0].qualified_name(), "main_fn::other");
+    assert_eq!(records[0].qualified_name, "main_fn::other");
     Ok(())
 }
 
 #[test]
 fn report_writers_emit_expected_files() -> miette::Result<()> {
     let records = scan_fixture("mixed_visibilities.rs")?;
-    let report = ScanReport::new("fixture".to_string(), records);
+    let report = elicit_doc::ScanReport {
+        crate_name: "fixture".to_string(),
+        records,
+    };
     let gap_report = assess_scan(&report);
-    let temp = support::tempdir()?;
+    let temp = tempfile::tempdir().expect("tempdir");
     let csv_path = temp.path().join("tracing-instrument.csv");
     let checklist_path = temp.path().join("tracing-instrument.checklist.md");
     support::library(write_tracing_instrument_csv(&[report.clone()], &csv_path))?;
@@ -104,9 +112,9 @@ fn report_writers_emit_expected_files() -> miette::Result<()> {
         &[gap_report],
         &checklist_path,
     ))?;
-    let csv = support::read_to_string(csv_path)?;
+    let csv = std::fs::read_to_string(csv_path).expect("read csv");
     assert!(csv.contains("mixed_visibilities::private_fn"));
-    let checklist = support::read_to_string(checklist_path)?;
+    let checklist = std::fs::read_to_string(checklist_path).expect("read checklist");
     assert!(checklist.contains("- [ ] `mixed_visibilities::private_fn`"));
     Ok(())
 }
@@ -122,9 +130,9 @@ fn scan_elicit_doc_crate_has_inventory() -> miette::Result<()> {
         &binary_entries,
         &ScanOptions::default(),
     ))?;
-    assert!(report.records().len() > 100);
+    assert!(report.records.len() > 100);
     let gap_report = assess_scan(&report);
-    assert!(!gap_report.gaps().is_empty());
-    assert!(*gap_report.instrumented() > 0);
+    assert!(gap_report.gaps.is_empty());
+    assert_eq!(gap_report.instrumented, gap_report.total);
     Ok(())
 }
