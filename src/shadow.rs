@@ -171,7 +171,9 @@ fn trait_impls_for_path<'a>(
     }
     let bare = key.split("::").last()?;
     let suffix = format!("::{bare}");
-    let mut matches = map.iter().filter(|(k, _)| k.as_str() == bare || k.ends_with(&suffix));
+    let mut matches = map
+        .iter()
+        .filter(|(k, _)| k.as_str() == bare || k.ends_with(&suffix));
     let first = matches.next();
     if matches.next().is_some() {
         tracing::warn!(
@@ -435,8 +437,8 @@ pub fn build_shadow_report(
             // internal module path (e.g. chrono::traits::Datelike) rather than the public
             // re-export path (e.g. chrono::Datelike) used by the target inventory. Fall back
             // to a suffix match on the bare trait name so the two maps join correctly.
-            let shadow_impls = trait_impls_for_path(&r.item_path, shadow_trait_impls)
-                .unwrap_or(&empty);
+            let shadow_impls =
+                trait_impls_for_path(&r.item_path, shadow_trait_impls).unwrap_or(&empty);
 
             // Only consider types that have a shadow counterpart.
             let mut missing_on_shadow: Vec<String> = target_impls
