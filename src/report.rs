@@ -6,6 +6,7 @@ use std::path::Path;
 
 use tracing::instrument;
 
+use crate::amenable_gaps::{AmenableCoverageReport, AmenableGapEntry, AmenableGapKind};
 use crate::collect::TypeFeatureProbe;
 use crate::error::{ElicitDocError, ElicitDocResult};
 use crate::gaps::{
@@ -1001,13 +1002,11 @@ pub fn write_shadow_checklist_md(
         let actionable_no_types: Vec<&&crate::shadow::ShadowRow> = trait_rows
             .iter()
             .filter(|r| !type_skip.contains_key(r.item_path.as_str()))
-            .filter(|r| {
-                match coverage_by_path.get(r.item_path.as_str()) {
-                    None => true,
-                    Some(tc) if !tc.missing_on_shadow.is_empty() => false,
-                    Some(tc) if !tc.covered_on_shadow.is_empty() => false,
-                    Some(_) => true,
-                }
+            .filter(|r| match coverage_by_path.get(r.item_path.as_str()) {
+                None => true,
+                Some(tc) if !tc.missing_on_shadow.is_empty() => false,
+                Some(tc) if !tc.covered_on_shadow.is_empty() => false,
+                Some(_) => true,
             })
             .collect();
 
@@ -1220,6 +1219,128 @@ pub fn write_shadow_checklist_md(
 
     std::fs::write(path, &out).map_err(|e| ElicitDocError::io(e.to_string()))?;
     tracing::info!(path = %path.display(), "wrote shadow checklist");
+    Ok(())
+}
+
+/// Write an [`AmenableCoverageReport`] to a CSV file at `path`, one row
+/// per std type.
+#[instrument(skip(report, path), fields(path = %path.display()))]
+pub fn write_amenable_coverage_csv(
+    report: &AmenableCoverageReport,
+    path: &Path,
+) -> ElicitDocResult<()> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    }
+
+    let mut wtr = csv::Writer::from_path(path).map_err(|e| ElicitDocError::csv(e.to_string()))?;
+
+    wtr.write_record([
+        "type_path",
+        "type_kind",
+        "has_provenance",
+        "kani",
+        "creusot",
+        "verus",
+    ])
+    .map_err(|e| ElicitDocError::csv(e.to_string()))?;
+
+    for entry in &report.entries {
+        wtr.write_record([
+            entry.type_path.as_str(),
+            &entry.type_kind.to_string(),
+            trait_avail(entry.has_provenance),
+            trait_avail(entry.kani),
+            trait_avail(entry.creusot),
+            trait_avail(entry.verus),
+        ])
+        .map_err(|e| ElicitDocError::csv(e.to_string()))?;
+    }
+
+    wtr.flush().map_err(|e| ElicitDocError::io(e.to_string()))?;
+    tracing::info!(
+        path = %path.display(),
+        rows = report.entries.len(),
+        covered = report.covered_count(),
+        "wrote amenable coverage CSV"
+    );
+    Ok(())
+}
+
+/// Write [`AmenableGapEntry`] rows as an actionable markdown checklist —
+/// one `- [ ]` line per concrete next step (add a `RustStdType` impl, or
+/// add a proof for one named verifier), grouped by gap kind so the
+/// cheapest wins (missing proofs on already-`Provenance`-covered types)
+/// are easy to separate from types that haven't been started at all.
+#[instrument(skip(gaps, path), fields(path = %path.display()))]
+pub fn write_amenable_gaps_checklist_md(
+    gaps: &[AmenableGapEntry],
+    path: &Path,
+) -> ElicitDocResult<()> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    }
+
+    let mut out = String::new();
+    let _ = writeln!(out, "# amenable std-lib coverage gaps");
+    let _ = writeln!(out);
+    let _ = writeln!(out, "{} actionable item(s).", gaps.len());
+    let _ = writeln!(out);
+
+    let missing_provenance: Vec<&AmenableGapEntry> = gaps
+        .iter()
+        .filter(|g| matches!(g.kind, AmenableGapKind::MissingProvenance))
+        .collect();
+    let missing_proof: Vec<&AmenableGapEntry> = gaps
+        .iter()
+        .filter(|g| matches!(g.kind, AmenableGapKind::MissingProof { .. }))
+        .collect();
+
+    if !missing_provenance.is_empty() {
+        let _ = writeln!(
+            out,
+            "## Missing Provenance ({} type(s))",
+            missing_provenance.len()
+        );
+        let _ = writeln!(out);
+        let _ = writeln!(
+            out,
+            "No `impl RustStdType for X` at all — nothing else can be checked until this exists."
+        );
+        let _ = writeln!(out);
+        for gap in &missing_provenance {
+            let _ = writeln!(
+                out,
+                "- [ ] `{}` ({}): add `impl RustStdType`",
+                gap.type_path, gap.type_kind
+            );
+        }
+        let _ = writeln!(out);
+    }
+
+    if !missing_proof.is_empty() {
+        let _ = writeln!(out, "## Missing proofs ({} item(s))", missing_proof.len());
+        let _ = writeln!(out);
+        let _ = writeln!(
+            out,
+            "`Provenance` is already covered for these — only a verifier-specific proof is missing."
+        );
+        let _ = writeln!(out);
+        for gap in &missing_proof {
+            let AmenableGapKind::MissingProof { verifier } = gap.kind else {
+                continue;
+            };
+            let _ = writeln!(
+                out,
+                "- [ ] `{}` ({}): add a {verifier} proof",
+                gap.type_path, gap.type_kind
+            );
+        }
+        let _ = writeln!(out);
+    }
+
+    std::fs::write(path, &out).map_err(|e| ElicitDocError::io(e.to_string()))?;
+    tracing::info!(path = %path.display(), gaps = gaps.len(), "wrote amenable gaps checklist");
     Ok(())
 }
 

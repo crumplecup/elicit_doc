@@ -1,16 +1,21 @@
 //! CLI commands for `elicit_doc`.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use clap::{Parser, Subcommand};
 use tracing::instrument;
 
+use crate::amenable::{
+    collect_amenable_registry, collect_rust_std_type_coverage, collect_std_universe_inventory,
+};
+use crate::amenable_gaps::{build_amenable_coverage_report, build_amenable_gaps};
 use crate::error::ElicitDocResult;
 use crate::logging::{init_file_logging, write_fatal_error};
 use crate::pipeline::{
     PipelineContext, PipelineUi, ReportKind, StageOptions, run_all, stage_assess, stage_build,
     stage_extract, stage_inventory, stage_report, summarize_from_cache,
 };
+use crate::report::{write_amenable_coverage_csv, write_amenable_gaps_checklist_md};
 
 /// Determine elicit_doc's own repo root via `cargo metadata`.
 fn own_root() -> ElicitDocResult<PathBuf> {
@@ -108,6 +113,25 @@ enum Commands {
     },
     /// Stage 6: write executive summary from assessed artifacts.
     Summarize,
+    /// Coverage analysis for the `amenable` constitutional trait family:
+    /// for every type in `std`/`core`/`alloc`, does `amenable_std`
+    /// implement `RustStdType` for it (Provenance coverage), and does
+    /// each verifier crate (kani/creusot/verus) have a registered proof?
+    /// Writes `amenable-coverage.csv` and `amenable-gaps.md` — the
+    /// latter an actionable checklist, one line per missing impl or
+    /// proof — to the output directory. Unlike the elicitation pipeline
+    /// above, this is a single-shot analysis with no multi-stage cache:
+    /// it's fast enough (one rustdoc build, one `dump-registry` run, one
+    /// pre-built JSON parse) that staged caching isn't worth the
+    /// complexity.
+    Amenable {
+        /// Path to the `amenable` workspace root.
+        ///
+        /// Defaults to the AMENABLE_WORKSPACE env var, then
+        /// `../amenable` relative to this repo.
+        #[arg(long, env = "AMENABLE_WORKSPACE")]
+        workspace: Option<PathBuf>,
+    },
 }
 
 #[derive(Clone, clap::ValueEnum)]
@@ -123,6 +147,21 @@ impl From<ReportKindArg> for ReportKind {
             ReportKindArg::Shadows => ReportKind::Shadows,
         }
     }
+}
+
+/// Resolve the `amenable` workspace root: the `--workspace` flag (or
+/// `AMENABLE_WORKSPACE` env var) if given, otherwise `../amenable`
+/// relative to elicit_doc's own root — mirroring how [`resolve_paths`]
+/// resolves the elicitation workspace by the same convention.
+fn resolve_amenable_workspace(workspace: Option<&PathBuf>) -> ElicitDocResult<PathBuf> {
+    if let Some(workspace) = workspace {
+        return Ok(workspace.clone());
+    }
+    let own = own_root()?;
+    Ok(own
+        .join("../amenable")
+        .canonicalize()
+        .unwrap_or_else(|_| own.join("../amenable")))
 }
 
 struct ResolvedPaths {
@@ -178,6 +217,7 @@ pub fn run() -> ElicitDocResult<()> {
         .clone()
         .unwrap_or_else(|| paths.cache_dir.join("elicit_doc.log"));
     let log_guard = init_file_logging(&log_path)?;
+    let output_dir = paths.output_dir.clone();
     let mut ctx = PipelineContext::new(
         paths.elicitation_workspace,
         paths.cache_dir,
@@ -237,6 +277,12 @@ pub fn run() -> ElicitDocResult<()> {
             ui.begin_stage("Summarize");
             summarize_from_cache(&ctx, &StageOptions::default(), &ui)
         }
+        Commands::Amenable { workspace } => {
+            ui.begin_stage("Amenable");
+            resolve_amenable_workspace(workspace.as_ref()).and_then(|amenable_workspace| {
+                run_amenable_coverage(&amenable_workspace, &output_dir)
+            })
+        }
     };
 
     if let Err(ref error) = result {
@@ -244,4 +290,36 @@ pub fn run() -> ElicitDocResult<()> {
     }
 
     result
+}
+
+/// Run the full `amenable` coverage analysis end to end: collect the
+/// std-universe inventory, `amenable_std`'s `RustStdType` coverage, and
+/// the live proof registry, join them, and write the CSV + checklist
+/// reports.
+fn run_amenable_coverage(amenable_workspace: &Path, output_dir: &Path) -> ElicitDocResult<()> {
+    tracing::info!(workspace = %amenable_workspace.display(), "starting amenable coverage analysis");
+
+    let universe = collect_std_universe_inventory()?;
+    let rust_std_type_coverage = collect_rust_std_type_coverage(amenable_workspace)?;
+    let registry = collect_amenable_registry(amenable_workspace)?;
+
+    let report = build_amenable_coverage_report(&universe, &rust_std_type_coverage, &registry);
+    let gaps = build_amenable_gaps(&report);
+
+    let coverage_csv = output_dir.join("amenable-coverage.csv");
+    let gaps_md = output_dir.join("amenable-gaps.md");
+
+    write_amenable_coverage_csv(&report, &coverage_csv)?;
+    write_amenable_gaps_checklist_md(&gaps, &gaps_md)?;
+
+    tracing::info!(
+        types = report.entries.len(),
+        covered = report.covered_count(),
+        gaps = gaps.len(),
+        coverage_csv = %coverage_csv.display(),
+        gaps_md = %gaps_md.display(),
+        "wrote amenable coverage reports"
+    );
+
+    Ok(())
 }

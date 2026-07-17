@@ -11,6 +11,8 @@
 //! The CLI runs as a segmented pipeline; bulk artifacts land in `verif/cache/`
 //! (local-only) and lightweight snapshots in `verif/snapshots/` (see README).
 
+mod amenable;
+mod amenable_gaps;
 mod collect;
 mod digest;
 mod error;
@@ -29,6 +31,14 @@ pub mod testing;
 
 pub mod cli;
 
+pub use amenable::{
+    EvidenceLinkDump, ProofRecordDump, RegistryDump, collect_amenable_registry,
+    collect_rust_std_type_coverage, collect_std_universe_inventory,
+};
+pub use amenable_gaps::{
+    AmenableCoverageEntry, AmenableCoverageReport, AmenableGapEntry, AmenableGapKind, VERIFIERS,
+    build_amenable_coverage_report, build_amenable_gaps,
+};
 pub use collect::{
     DepBuildConfig, TraitPrereqs, TypeFeatureProbe, collect_dep_build_config,
     collect_dep_inventory, collect_dep_inventory_with_json_path, collect_dep_serde_features,
@@ -61,8 +71,9 @@ pub use pipeline::{
     tracked_upstream_crates, write_json,
 };
 pub use report::{
-    write_impl_coverage_csv, write_impl_gaps_csv, write_shadow_checklist_md, write_shadow_csv,
-    write_shadow_gaps_csv, write_trenchcoats_csv,
+    write_amenable_coverage_csv, write_amenable_gaps_checklist_md, write_impl_coverage_csv,
+    write_impl_gaps_csv, write_shadow_checklist_md, write_shadow_csv, write_shadow_gaps_csv,
+    write_trenchcoats_csv,
 };
 pub use shadow::{
     DriftPair, ShadowBuildMaps, ShadowReport, TraitImplCoverage, TypeMethodCoverage,
