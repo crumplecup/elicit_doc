@@ -250,7 +250,7 @@ pub fn render_trenchcoat_overlay_markdown(digest: &TrenchcoatOverlayDigest) -> S
 mod tests {
     use super::*;
     use crate::collect::TraitPrereqs;
-    use crate::inventory::{Item, ItemKind};
+    use crate::inventory::{Item, ItemKind, Stability};
     use crate::trenchcoat::WrapperCoverage;
 
     #[test]
@@ -266,6 +266,7 @@ mod tests {
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
                 alias_target: None,
+                stability: Stability::Stable,
             }],
         };
         let mut prereqs = HashMap::new();
@@ -297,6 +298,7 @@ mod tests {
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
                 alias_target: None,
+                stability: Stability::Stable,
             }],
         };
         let mut prereqs = HashMap::new();

@@ -6,10 +6,10 @@
 //! machinery here), so this is a parallel, self-contained model rather
 //! than a generalization of the existing one.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use crate::amenable::RegistryDump;
-use crate::inventory::{Inventory, ItemKind};
+use crate::inventory::{Inventory, Item, ItemKind, Stability};
 
 /// The three verifier backends `amenable` currently supports proofs for.
 pub const VERIFIERS: &[&str] = &["kani", "creusot", "verus"];
@@ -20,6 +20,7 @@ pub const VERIFIERS: &[&str] = &["kani", "creusot", "verus"];
 pub struct AmenableCoverageEntry {
     pub type_path: String,
     pub type_kind: ItemKind,
+    pub stability: Stability,
     pub has_provenance: bool,
     pub kani: bool,
     pub creusot: bool,
@@ -77,6 +78,16 @@ impl AmenableCoverageReport {
 /// modules would collide — acceptable for today's coverage (no such
 /// collision exists among covered types) but worth widening later if
 /// coverage grows to include more struct-shaped carriers.
+///
+/// The provenance axis has the same kind of join-key wrinkle: rustdoc's own
+/// docs note that "items can appear in multiple paths, and the one chosen
+/// is implementation defined" — so `amenable_std`'s rustdoc JSON can record
+/// a foreign type's path as its internal defining module (e.g.
+/// `core::cell::lazy::LazyCell`) rather than the public re-export path the
+/// std-universe inventory uses (`core::cell::LazyCell`), even though both
+/// documents describe the same underlying item. Falling back to a bare
+/// short-name match when the full path misses handles this; it carries the
+/// same narrow collision risk as the proof-axis join above.
 pub fn build_amenable_coverage_report(
     universe: &Inventory,
     rust_std_type_coverage: &HashSet<String>,
@@ -99,6 +110,22 @@ pub fn build_amenable_coverage_report(
         bucket.insert(inner.to_string());
     }
 
+    let covered_short_names: HashSet<&str> = rust_std_type_coverage
+        .iter()
+        .map(|path| path.rsplit("::").next().unwrap_or(path.as_str()))
+        .collect();
+
+    // A type alias can point at another type alias (e.g. `std::os::raw::
+    // c_char` -> `core::ffi::c_char` -> the actual primitive), so resolving
+    // provenance needs to follow the chain, not just one hop.
+    let item_paths: Vec<String> = universe.items.iter().map(Item::path_str).collect();
+    let alias_targets: HashMap<&str, &str> = universe
+        .items
+        .iter()
+        .zip(&item_paths)
+        .filter_map(|(item, path)| Some((path.as_str(), item.alias_target.as_deref()?)))
+        .collect();
+
     let mut entries: Vec<AmenableCoverageEntry> = universe
         .items
         .iter()
@@ -106,10 +133,22 @@ pub fn build_amenable_coverage_report(
             let path = item.path_str();
             let short_name = item.name.as_str();
 
+            let alias_covered = item.alias_target.as_deref().is_some_and(|target| {
+                alias_chain_is_covered(
+                    target,
+                    rust_std_type_coverage,
+                    &covered_short_names,
+                    &alias_targets,
+                )
+            });
+
             AmenableCoverageEntry {
                 type_path: path.clone(),
                 type_kind: item.kind,
-                has_provenance: rust_std_type_coverage.contains(&path),
+                stability: item.stability.clone(),
+                has_provenance: rust_std_type_coverage.contains(&path)
+                    || covered_short_names.contains(short_name)
+                    || alias_covered,
                 kani: kani_covered.contains(short_name),
                 creusot: creusot_covered.contains(short_name),
                 verus: verus_covered.contains(short_name),
@@ -120,6 +159,30 @@ pub fn build_amenable_coverage_report(
     entries.sort_by(|a, b| a.type_path.cmp(&b.type_path));
 
     AmenableCoverageReport { entries }
+}
+
+/// Follow a type-alias chain (e.g. `std::os::raw::c_char` ->
+/// `core::ffi::c_char` -> `i8`) until it resolves to a covered type, or the
+/// chain runs out. Bounded to guard against a cycle in malformed input;
+/// real std alias chains are only ever a couple of hops deep.
+fn alias_chain_is_covered(
+    target: &str,
+    rust_std_type_coverage: &HashSet<String>,
+    covered_short_names: &HashSet<&str>,
+    alias_targets: &HashMap<&str, &str>,
+) -> bool {
+    let mut current = target;
+    for _ in 0..8 {
+        let short_name = current.rsplit("::").next().unwrap_or(current);
+        if rust_std_type_coverage.contains(current) || covered_short_names.contains(short_name) {
+            return true;
+        }
+        match alias_targets.get(current) {
+            Some(next) => current = next,
+            None => return false,
+        }
+    }
+    false
 }
 
 /// Extract `T` from a `"...::RustStdStandard<T>"` evidence name.
@@ -138,6 +201,10 @@ pub enum AmenableGapKind {
     /// `RustStdType` is implemented, but this verifier has no registered
     /// proof.
     MissingProof { verifier: &'static str },
+    /// Not actionable on a stable toolchain: the type itself is gated
+    /// behind an unstable feature in `core`/`alloc`/`std`, so it can't be
+    /// named from `amenable_std` without requiring nightly.
+    BlockedNightly { feature_name: String },
 }
 
 impl std::fmt::Display for AmenableGapKind {
@@ -145,6 +212,9 @@ impl std::fmt::Display for AmenableGapKind {
         match self {
             Self::MissingProvenance => write!(f, "missing Provenance (impl RustStdType)"),
             Self::MissingProof { verifier } => write!(f, "missing {verifier} proof"),
+            Self::BlockedNightly { feature_name } => {
+                write!(f, "blocked on unstable feature `{feature_name}`")
+            }
         }
     }
 }
@@ -162,16 +232,25 @@ pub struct AmenableGapEntry {
 /// `Provenance` and every proof produces one `MissingProvenance` gap
 /// (proofs can't exist without it, so they aren't separately listed);
 /// a type with `Provenance` but two missing verifiers produces two
-/// `MissingProof` gaps.
+/// `MissingProof` gaps. A type gated behind an unstable feature produces
+/// one `BlockedNightly` gap instead of `MissingProvenance` — it isn't
+/// actionable from a stable toolchain, so it shouldn't read as an
+/// ordinary to-do item.
 pub fn build_amenable_gaps(report: &AmenableCoverageReport) -> Vec<AmenableGapEntry> {
     let mut gaps = Vec::new();
 
     for entry in &report.entries {
         if !entry.has_provenance {
+            let kind = match &entry.stability {
+                Stability::Unstable { feature_name } => AmenableGapKind::BlockedNightly {
+                    feature_name: feature_name.clone(),
+                },
+                Stability::Stable => AmenableGapKind::MissingProvenance,
+            };
             gaps.push(AmenableGapEntry {
                 type_path: entry.type_path.clone(),
                 type_kind: entry.type_kind,
-                kind: AmenableGapKind::MissingProvenance,
+                kind,
             });
             continue;
         }
@@ -192,7 +271,7 @@ pub fn build_amenable_gaps(report: &AmenableCoverageReport) -> Vec<AmenableGapEn
 mod tests {
     use super::*;
     use crate::amenable::{EvidenceLinkDump, ProofRecordDump};
-    use crate::inventory::Item;
+    use crate::inventory::{Item, Stability};
 
     fn item(path: &str, kind: ItemKind) -> Item {
         let segments: Vec<String> = path.split("::").map(str::to_string).collect();
@@ -204,6 +283,23 @@ mod tests {
             lifetime_params: Vec::new(),
             type_params: Vec::new(),
             alias_target: None,
+            stability: Stability::Stable,
+        }
+    }
+
+    fn unstable_item(path: &str, kind: ItemKind, feature_name: &str) -> Item {
+        Item {
+            stability: Stability::Unstable {
+                feature_name: feature_name.to_string(),
+            },
+            ..item(path, kind)
+        }
+    }
+
+    fn alias_item(path: &str, target: &str) -> Item {
+        Item {
+            alias_target: Some(target.to_string()),
+            ..item(path, ItemKind::TypeAlias)
         }
     }
 
@@ -307,5 +403,100 @@ mod tests {
             gaps.iter()
                 .any(|g| g.kind == AmenableGapKind::MissingProof { verifier: "verus" })
         );
+    }
+
+    #[test]
+    fn unstable_types_without_provenance_are_blocked_nightly_not_missing_provenance() {
+        let universe = Inventory {
+            crate_name: "std".to_string(),
+            crate_version: "test".to_string(),
+            items: vec![unstable_item(
+                "core::cell::SyncUnsafeCell",
+                ItemKind::Struct,
+                "sync_unsafe_cell",
+            )],
+        };
+        let covered = HashSet::new();
+        let registry = RegistryDump {
+            evidence_links: Vec::new(),
+            proof_records: Vec::new(),
+        };
+
+        let report = build_amenable_coverage_report(&universe, &covered, &registry);
+        let gaps = build_amenable_gaps(&report);
+
+        assert_eq!(gaps.len(), 1);
+        assert_eq!(
+            gaps[0].kind,
+            AmenableGapKind::BlockedNightly {
+                feature_name: "sync_unsafe_cell".to_string()
+            }
+        );
+    }
+
+    #[test]
+    fn type_alias_inherits_provenance_from_its_covered_target() {
+        let universe = Inventory {
+            crate_name: "core".to_string(),
+            crate_version: "test".to_string(),
+            items: vec![alias_item(
+                "core::num::NonZeroI8",
+                "core::num::nonzero::NonZero",
+            )],
+        };
+        let covered: HashSet<String> = ["core::num::nonzero::NonZero".to_string()]
+            .into_iter()
+            .collect();
+        let registry = RegistryDump {
+            evidence_links: Vec::new(),
+            proof_records: Vec::new(),
+        };
+
+        let report = build_amenable_coverage_report(&universe, &covered, &registry);
+        let gaps = build_amenable_gaps(&report);
+
+        let entry = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "core::num::NonZeroI8")
+            .expect("NonZeroI8 entry");
+        assert!(entry.has_provenance);
+        // Provenance is inherited from the alias target, but proofs are a
+        // separate axis with no equivalent fallback — an alias with no
+        // registered proofs still reports MissingProof, not
+        // MissingProvenance.
+        assert!(
+            gaps.iter()
+                .all(|g| matches!(g.kind, AmenableGapKind::MissingProof { .. })),
+            "gaps: {gaps:#?}"
+        );
+    }
+
+    #[test]
+    fn type_alias_chain_of_two_hops_resolves_to_a_covered_primitive() {
+        // std::os::raw::c_char -> core::ffi::c_char -> i8 (a two-hop chain,
+        // matching the real std shape this regression was found against).
+        let universe = Inventory {
+            crate_name: "std".to_string(),
+            crate_version: "test".to_string(),
+            items: vec![
+                alias_item("std::os::raw::c_char", "core::ffi::c_char"),
+                alias_item("core::ffi::c_char", "i8"),
+            ],
+        };
+        let covered: HashSet<String> = ["i8".to_string()].into_iter().collect();
+        let registry = RegistryDump {
+            evidence_links: Vec::new(),
+            proof_records: Vec::new(),
+        };
+
+        let report = build_amenable_coverage_report(&universe, &covered, &registry);
+
+        let raw_c_char = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "std::os::raw::c_char")
+            .expect("std::os::raw::c_char entry");
+        assert!(raw_c_char.has_provenance);
     }
 }

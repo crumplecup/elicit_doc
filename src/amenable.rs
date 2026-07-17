@@ -31,7 +31,7 @@ use crate::collect::{
     collect_inventory_with_json_path, parse_rustdoc_json, resolve_nightly_cargo_binary,
 };
 use crate::error::{ElicitDocError, ElicitDocResult};
-use crate::inventory::{Inventory, Item, ItemKind};
+use crate::inventory::{Inventory, Item, ItemKind, Stability};
 
 /// The three rustdoc JSON crates that make up "the standard library" for
 /// coverage purposes. `proc_macro`/`std_detect`/`test` are deliberately
@@ -120,6 +120,7 @@ pub fn collect_std_universe_inventory() -> ElicitDocResult<Inventory> {
             lifetime_params: Vec::new(),
             type_params: Vec::new(),
             alias_target: None,
+            stability: Stability::Stable,
         });
     }
 
@@ -333,10 +334,20 @@ mod tests {
         );
     }
 
-    /// Requires a sibling `amenable` checkout. Confirms both the
-    /// primitive and struct paths `find_types_implementing_trait` produces
-    /// exactly match what `collect_std_universe_inventory` uses as its own
-    /// keys — the whole join in the coverage report depends on that.
+    /// Requires a sibling `amenable` checkout. Confirms every path
+    /// `find_types_implementing_trait` produces resolves against
+    /// `collect_std_universe_inventory`'s own keys — either by exact path,
+    /// or by bare short name (the fallback `build_amenable_coverage_report`
+    /// actually uses). Exact-path equality alone doesn't hold in general:
+    /// rustdoc's foreign-path resolution is implementation-defined per its
+    /// own docs, so `amenable_std`'s JSON can legitimately record a
+    /// re-exported type's *internal* defining-module path (e.g.
+    /// `core::cell::lazy::LazyCell`) where the std-universe inventory
+    /// records the *public* path (`core::cell::LazyCell`) for the same
+    /// item — both built from the same rustdoc-JSON toolchain, just from
+    /// two different compilation units. This test still catches real
+    /// drift: a path matching neither key would be silently dropped by
+    /// the join.
     #[test]
     fn rust_std_type_coverage_paths_match_std_universe_inventory_keys() {
         let amenable_workspace = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -358,15 +369,23 @@ mod tests {
 
         let universe = collect_std_universe_inventory().expect("std universe inventory");
         let universe_paths: HashSet<String> = universe.items.iter().map(Item::path_str).collect();
+        let universe_short_names: HashSet<&str> = universe
+            .items
+            .iter()
+            .map(|item| item.name.as_str())
+            .collect();
 
         let unmatched: Vec<&String> = covered
             .iter()
-            .filter(|path| !universe_paths.contains(*path))
+            .filter(|path| {
+                let short_name = path.rsplit("::").next().unwrap_or(path.as_str());
+                !universe_paths.contains(*path) && !universe_short_names.contains(short_name)
+            })
             .collect();
         assert!(
             unmatched.is_empty(),
-            "RustStdType-covered paths with no matching std-universe inventory entry \
-             (join would silently drop these): {unmatched:#?}"
+            "RustStdType-covered paths with no matching std-universe inventory entry, \
+             by path or by short name (join would silently drop these): {unmatched:#?}"
         );
     }
 }

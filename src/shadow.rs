@@ -698,7 +698,7 @@ mod tests {
 
     use super::*;
     use crate::collect::ElicitCompleteSet;
-    use crate::inventory::{Inventory, Item, ItemKind};
+    use crate::inventory::{Inventory, Item, ItemKind, Stability};
 
     #[test]
     fn covers_full_public_surface_not_just_types() {
@@ -714,6 +714,7 @@ mod tests {
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
                     alias_target: None,
+                    stability: Stability::Stable,
                 },
                 Item {
                     path: vec!["upstream".to_string(), "build_widget".to_string()],
@@ -723,6 +724,7 @@ mod tests {
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
                     alias_target: None,
+                    stability: Stability::Stable,
                 },
             ],
         };
@@ -737,6 +739,7 @@ mod tests {
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
                 alias_target: None,
+                stability: Stability::Stable,
             }],
         };
 
@@ -778,6 +781,7 @@ mod tests {
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
                     alias_target: None,
+                    stability: Stability::Stable,
                 },
                 Item {
                     path: vec!["upstream".to_string(), "nested".to_string()],
@@ -787,6 +791,7 @@ mod tests {
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
                     alias_target: None,
+                    stability: Stability::Stable,
                 },
                 Item {
                     path: vec!["upstream".to_string(), "Widget".to_string()],
@@ -796,6 +801,7 @@ mod tests {
                     lifetime_params: Vec::new(),
                     type_params: Vec::new(),
                     alias_target: None,
+                    stability: Stability::Stable,
                 },
             ],
         };
@@ -810,6 +816,7 @@ mod tests {
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
                 alias_target: None,
+                stability: Stability::Stable,
             }],
         };
 

@@ -439,7 +439,7 @@ fn determine_test_status(
 mod tests {
     use super::*;
     use crate::collect::TraitPrereqs;
-    use crate::inventory::ItemKind;
+    use crate::inventory::{ItemKind, Stability};
 
     fn inventory_with_items(items: Vec<Item>) -> Inventory {
         Inventory {
@@ -459,6 +459,7 @@ mod tests {
             lifetime_params: Vec::new(),
             type_params: Vec::new(),
             alias_target: None,
+            stability: Stability::Stable,
         }
     }
 

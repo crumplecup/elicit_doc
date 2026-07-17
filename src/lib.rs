@@ -60,7 +60,7 @@ pub use impl_coverage::{
     ImplCoverageEntry, ImplCoverageReport, ImplStatus, ProofHarness, TestStatus,
     build_impl_coverage_report,
 };
-pub use inventory::{Inventory, Item, ItemKind};
+pub use inventory::{Inventory, Item, ItemKind, Stability};
 pub use pipeline::{
     BuildArtifact, CacheKey, CacheLayout, INTERFACE_SHADOW_CRATES, PipelineContext, PipelineUi,
     ReportKind, RunManifest, StageOptions, TRACKED_TARGETS, TrackedTarget,

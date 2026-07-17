@@ -285,7 +285,7 @@ fn write_kind_row(out: &mut String, label: &str, target: usize, shadow: usize) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::inventory::{Item, ItemKind};
+    use crate::inventory::{Item, ItemKind, Stability};
 
     fn item(path: &[&str], kind: ItemKind) -> Item {
         let path: Vec<String> = path.iter().map(|s| (*s).to_string()).collect();
@@ -298,6 +298,7 @@ mod tests {
             lifetime_params: Vec::new(),
             type_params: Vec::new(),
             alias_target: None,
+            stability: Stability::Stable,
         }
     }
 

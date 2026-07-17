@@ -420,7 +420,7 @@ mod tests {
     use super::*;
     use crate::collect::TraitPrereqs;
     use crate::impl_coverage::{ImplCoverageEntry, ImplStatus, TestStatus};
-    use crate::inventory::{Item, ItemKind};
+    use crate::inventory::{Item, ItemKind, Stability};
     use crate::trenchcoat::{WrapperCoverage, WrapperCoverageMap};
 
     fn struct_item(path: &[&str]) -> Item {
@@ -432,6 +432,7 @@ mod tests {
             lifetime_params: Vec::new(),
             type_params: Vec::new(),
             alias_target: None,
+            stability: Stability::Stable,
         }
     }
 

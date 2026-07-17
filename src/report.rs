@@ -13,6 +13,7 @@ use crate::gaps::{
     ImplGapKind, ImplRowKind, ShadowCoverageKind, assess_impl_entry, assess_shadow_row,
 };
 use crate::impl_coverage::{ImplCoverageEntry, ImplCoverageReport};
+use crate::inventory::Stability;
 use crate::shadow::ShadowReport;
 use crate::skip_list::{MethodSkipMap, SkipMap};
 use crate::trenchcoat::{WrapperCoverage, WrapperCoverageMap, lookup_wrapper_coverage};
@@ -1238,6 +1239,7 @@ pub fn write_amenable_coverage_csv(
     wtr.write_record([
         "type_path",
         "type_kind",
+        "stability",
         "has_provenance",
         "kani",
         "creusot",
@@ -1246,9 +1248,14 @@ pub fn write_amenable_coverage_csv(
     .map_err(|e| ElicitDocError::csv(e.to_string()))?;
 
     for entry in &report.entries {
+        let stability = match &entry.stability {
+            Stability::Stable => "stable".to_string(),
+            Stability::Unstable { feature_name } => format!("unstable({feature_name})"),
+        };
         wtr.write_record([
             entry.type_path.as_str(),
             &entry.type_kind.to_string(),
+            stability.as_str(),
             trait_avail(entry.has_provenance),
             trait_avail(entry.kani),
             trait_avail(entry.creusot),
@@ -1272,29 +1279,63 @@ pub fn write_amenable_coverage_csv(
 /// add a proof for one named verifier), grouped by gap kind so the
 /// cheapest wins (missing proofs on already-`Provenance`-covered types)
 /// are easy to separate from types that haven't been started at all.
-#[instrument(skip(gaps, path), fields(path = %path.display()))]
+///
+/// `exceptions` reuses the same intentional-gap patch mechanism the
+/// elicitation checklists use (see [`crate::skip_list`] — the type/loader
+/// names there are shared infrastructure, unchanged): entries keyed by
+/// type path have been reviewed and a considered disposition reached (not
+/// merely left unconsidered), so they're pulled out of the actionable
+/// sections and listed separately in an "Exceptions" section with the
+/// reason recorded, excluded from the actionable count.
+#[instrument(skip(gaps, exceptions, path), fields(path = %path.display()))]
 pub fn write_amenable_gaps_checklist_md(
     gaps: &[AmenableGapEntry],
+    exceptions: Option<&SkipMap>,
     path: &Path,
 ) -> ElicitDocResult<()> {
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent).map_err(|e| ElicitDocError::io(e.to_string()))?;
     }
 
-    let mut out = String::new();
-    let _ = writeln!(out, "# amenable std-lib coverage gaps");
-    let _ = writeln!(out);
-    let _ = writeln!(out, "{} actionable item(s).", gaps.len());
-    let _ = writeln!(out);
+    let empty_exceptions = SkipMap::new();
+    let exceptions = exceptions.unwrap_or(&empty_exceptions);
+    let is_exception = |g: &&AmenableGapEntry| exceptions.contains_key(&g.type_path);
 
     let missing_provenance: Vec<&AmenableGapEntry> = gaps
         .iter()
-        .filter(|g| matches!(g.kind, AmenableGapKind::MissingProvenance))
+        .filter(|g| matches!(g.kind, AmenableGapKind::MissingProvenance) && !is_exception(g))
         .collect();
     let missing_proof: Vec<&AmenableGapEntry> = gaps
         .iter()
-        .filter(|g| matches!(g.kind, AmenableGapKind::MissingProof { .. }))
+        .filter(|g| matches!(g.kind, AmenableGapKind::MissingProof { .. }) && !is_exception(g))
         .collect();
+    let blocked_nightly: Vec<&AmenableGapEntry> = gaps
+        .iter()
+        .filter(|g| matches!(g.kind, AmenableGapKind::BlockedNightly { .. }) && !is_exception(g))
+        .collect();
+    let mut exception_entries: Vec<&AmenableGapEntry> = gaps.iter().filter(is_exception).collect();
+    exception_entries.sort_by(|a, b| a.type_path.cmp(&b.type_path));
+    let actionable_count = missing_provenance.len() + missing_proof.len();
+
+    let mut out = String::new();
+    let _ = writeln!(out, "# amenable std-lib coverage gaps");
+    let _ = writeln!(out);
+    let _ = writeln!(out, "{actionable_count} actionable item(s).");
+    if !blocked_nightly.is_empty() {
+        let _ = writeln!(
+            out,
+            "{} additional type(s) blocked on nightly-only features (not actionable on a stable toolchain).",
+            blocked_nightly.len()
+        );
+    }
+    if !exception_entries.is_empty() {
+        let _ = writeln!(
+            out,
+            "{} additional type(s) reviewed and recorded as exceptions (see below).",
+            exception_entries.len()
+        );
+    }
+    let _ = writeln!(out);
 
     if !missing_provenance.is_empty() {
         let _ = writeln!(
@@ -1339,8 +1380,60 @@ pub fn write_amenable_gaps_checklist_md(
         let _ = writeln!(out);
     }
 
+    if !blocked_nightly.is_empty() {
+        let _ = writeln!(
+            out,
+            "## Blocked on nightly ({} type(s))",
+            blocked_nightly.len()
+        );
+        let _ = writeln!(out);
+        let _ = writeln!(
+            out,
+            "Not actionable: gated behind an unstable feature not nameable from a stable toolchain. Not counted in the actionable total above."
+        );
+        let _ = writeln!(out);
+        for gap in &blocked_nightly {
+            let AmenableGapKind::BlockedNightly { ref feature_name } = gap.kind else {
+                continue;
+            };
+            let _ = writeln!(
+                out,
+                "- `{}` ({}): blocked on unstable feature `{feature_name}`",
+                gap.type_path, gap.type_kind
+            );
+        }
+        let _ = writeln!(out);
+    }
+
+    if !exception_entries.is_empty() {
+        let _ = writeln!(out, "## Exceptions ({} type(s))", exception_entries.len());
+        let _ = writeln!(out);
+        let _ = writeln!(
+            out,
+            "Reviewed and recorded with a reason in the patch set — not counted in the actionable total above."
+        );
+        let _ = writeln!(out);
+        for gap in &exception_entries {
+            let reason = exceptions
+                .get(&gap.type_path)
+                .map(String::as_str)
+                .unwrap_or("exception documented in patch set");
+            let _ = writeln!(
+                out,
+                "- `{}` ({}): {} — {reason}",
+                gap.type_path, gap.type_kind, gap.kind
+            );
+        }
+        let _ = writeln!(out);
+    }
+
     std::fs::write(path, &out).map_err(|e| ElicitDocError::io(e.to_string()))?;
-    tracing::info!(path = %path.display(), gaps = gaps.len(), "wrote amenable gaps checklist");
+    tracing::info!(
+        path = %path.display(),
+        gaps = gaps.len(),
+        exceptions = exception_entries.len(),
+        "wrote amenable gaps checklist"
+    );
     Ok(())
 }
 

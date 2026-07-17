@@ -1,0 +1,158 @@
+[
+  {
+    "path": "alloc::boxed::BoxedArrayIntoIter",
+    "reason": "does not resolve via std::boxed::BoxedArrayIntoIter on the current stable toolchain (error[E0425]: cannot find type, verified empirically) — not merely deprecated or feature-gated-with-a-warning, genuinely unnameable from outside alloc"
+  },
+  {
+    "path": "core::fmt::NumBuffer",
+    "reason": "unstable (int_format_into) and generic over the sealed NumBufferTrait; item-level stability screening misses it because the struct itself isn't marked #[unstable], only its usage is"
+  },
+  {
+    "path": "core::io::Cursor",
+    "reason": "core::io is entirely unstable (core_io, rust-lang/rust#154046); a very recent no_std-compatible mirror of a std::io subset"
+  },
+  {
+    "path": "core::io::ErrorKind",
+    "reason": "core::io is entirely unstable (core_io, rust-lang/rust#154046)"
+  },
+  {
+    "path": "core::io::IoSlice",
+    "reason": "core::io is entirely unstable (core_io, rust-lang/rust#154046)"
+  },
+  {
+    "path": "core::io::IoSliceMut",
+    "reason": "core::io is entirely unstable (core_io, rust-lang/rust#154046)"
+  },
+  {
+    "path": "core::io::SeekFrom",
+    "reason": "core::io is entirely unstable (core_io, rust-lang/rust#154046)"
+  },
+  {
+    "path": "core::io::Sink",
+    "reason": "core::io is entirely unstable (core_io, rust-lang/rust#154046)"
+  },
+  {
+    "path": "core::range::RangeFromIter",
+    "reason": "core::range (the new_range_api) is entirely unstable; item-level stability screening misses it because these helper iterator structs aren't individually marked #[unstable]"
+  },
+  {
+    "path": "core::range::RangeInclusiveIter",
+    "reason": "core::range (the new_range_api) is entirely unstable; item-level stability screening misses it"
+  },
+  {
+    "path": "core::range::RangeIter",
+    "reason": "core::range (the new_range_api) is entirely unstable; item-level stability screening misses it"
+  },
+  {
+    "path": "core::slice::ArrayWindows",
+    "reason": "unstable (array_windows) and const-generic (<'a, T, const N: usize>); no macro models a const parameter, and item-level stability screening misses the unstable marker"
+  },
+  {
+    "path": "core::str::MatchIndices",
+    "reason": "bounded by the unstable Pattern trait on its own struct definition; Pattern can't be named or bounded by from a stable toolchain even though MatchIndices itself isn't marked #[unstable]"
+  },
+  {
+    "path": "core::str::Matches",
+    "reason": "bounded by the unstable Pattern trait on its own struct definition"
+  },
+  {
+    "path": "core::str::RMatchIndices",
+    "reason": "bounded by the unstable Pattern trait on its own struct definition"
+  },
+  {
+    "path": "core::str::RMatches",
+    "reason": "bounded by the unstable Pattern trait on its own struct definition"
+  },
+  {
+    "path": "core::str::RSplitTerminator",
+    "reason": "bounded by the unstable Pattern trait on its own struct definition"
+  },
+  {
+    "path": "core::str::SplitTerminator",
+    "reason": "bounded by the unstable Pattern trait on its own struct definition"
+  },
+  {
+    "path": "std::os::linux::raw::stat",
+    "reason": "deprecated (\"these type aliases are no longer supported by the standard library, the libc crate on crates.io should be used instead\"), confirmed via a real cross-target check against x86_64-unknown-linux-gnu; dropped deliberately rather than covered with a warning"
+  },
+  {
+    "path": "std::os::raw::c_char",
+    "reason": "two-hop alias chain (std::os::raw::c_char -> core::ffi::c_char -> i8) that doesn't resolve: each rustdoc JSON file has its own local Id space, so a re-export's alias target Id doesn't reliably resolve back to the defining crate's own path entry across separate JSON documents"
+  },
+  {
+    "path": "std::os::raw::c_double",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_float",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_int",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_long",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_longlong",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_schar",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_short",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_uchar",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_uint",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_ulong",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_ulonglong",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::raw::c_ushort",
+    "reason": "same cross-JSON alias-Id resolution limitation as std::os::raw::c_char"
+  },
+  {
+    "path": "std::os::unix::prelude::BorrowedFd",
+    "reason": "covered in amenable_std's rust_std/os_unix.rs (#[cfg(unix)]), but that impl is invisible when the coverage check itself is built on Windows (this host); verified via cargo check -p amenable_std --target x86_64-unknown-linux-gnu"
+  },
+  {
+    "path": "std::os::unix::prelude::OwnedFd",
+    "reason": "covered in amenable_std's rust_std/os_unix.rs (#[cfg(unix)]), invisible when checked from Windows; see BorrowedFd"
+  },
+  {
+    "path": "std::os::unix::prelude::RawFd",
+    "reason": "type alias resolving to i32 (covered) via os_unix.rs's cfg(unix) impls, but resolution is only visible when the coverage check is built on a unix target"
+  },
+  {
+    "path": "std::os::unix::raw::pthread_t",
+    "reason": "platform-specific type alias only resolvable when the coverage check is built on a unix target"
+  },
+  {
+    "path": "std::os::unix::thread::RawPthread",
+    "reason": "platform-specific type alias only resolvable when the coverage check is built on a unix target"
+  },
+  {
+    "path": "std::os::windows::prelude::RawHandle",
+    "reason": "alias to a raw pointer type (*mut c_void), not a scalar primitive; alias_target_path only resolves ResolvedPath/Primitive rustdoc Type variants, and there is no impl RustStdType for *mut c_void to write"
+  },
+  {
+    "path": "std::os::windows::raw::HANDLE",
+    "reason": "alias to a raw pointer type (*mut c_void); see std::os::windows::prelude::RawHandle"
+  }
+]

@@ -9,7 +9,7 @@ use tracing::{debug, instrument};
 
 use crate::error::{ElicitDocError, ElicitDocResult};
 use crate::impl_coverage::ProofHarness;
-use crate::inventory::{Inventory, Item, ItemKind};
+use crate::inventory::{Inventory, Item, ItemKind, Stability};
 
 const ELICIT_COMPLETE_SUPERTRAITS: &[&str] = &[
     "Serialize",
@@ -1905,7 +1905,7 @@ fn build_inventory_item_with_path(
     let alias_target = if kind == ItemKind::TypeAlias {
         index_item.and_then(|item| {
             if let rustdoc_types::ItemEnum::TypeAlias(ta) = &item.inner {
-                alias_target_path(&ta.type_)
+                alias_target_path(krate, &ta.type_)
             } else {
                 None
             }
@@ -1913,6 +1913,8 @@ fn build_inventory_item_with_path(
     } else {
         None
     };
+
+    let stability = item_stability(index_item.and_then(|item| item.stability.as_deref()));
 
     Some(Item {
         path,
@@ -1922,15 +1924,51 @@ fn build_inventory_item_with_path(
         lifetime_params,
         type_params,
         alias_target,
+        stability,
     })
 }
 
-/// Extract a human-readable path string from a rustdoc `Type`, used to record
-/// what a type alias resolves to. Only handles the common `ResolvedPath` case;
-/// returns `None` for function pointers, tuples, and other complex types.
-fn alias_target_path(ty: &rustdoc_types::Type) -> Option<String> {
+/// Translate rustdoc JSON's `#[stable]`/`#[unstable]` tracking into
+/// [`Stability`]. Absent for most third-party crates (see
+/// `rustdoc_types::Item::stability`'s doc comment), in which case the item
+/// is treated as stable.
+fn item_stability(stability: Option<&rustdoc_types::Stability>) -> Stability {
+    match stability {
+        Some(s) if matches!(s.level, rustdoc_types::StabilityLevel::Unstable) => {
+            Stability::Unstable {
+                feature_name: s.feature.clone(),
+            }
+        }
+        _ => Stability::Stable,
+    }
+}
+
+/// Extract a canonical path string from a rustdoc `Type`, used to record
+/// what a type alias resolves to. Only handles `ResolvedPath` (a named
+/// struct/enum, e.g. `NonZero<i8>` for `type NonZeroI8 = NonZero<i8>`) and
+/// `Primitive` (e.g. `i8` for `type c_char = i8`); returns `None` for
+/// function pointers, tuples, and other complex types.
+///
+/// For `ResolvedPath`, resolves through `krate.paths` by the type's `Id`
+/// rather than using `Path::path` directly: `Path::path` is "the path that
+/// is *used*" at the alias definition site (per its own doc comment), which
+/// can be a bare name like `"NonZero"` rather than a canonical module path,
+/// and — crucially — carries no generic arguments, so `NonZero<i8>` and
+/// `NonZero<u64>` both resolve to the same target here. That's intentional:
+/// `find_types_implementing_trait`'s coverage scan has the identical
+/// limitation (rustdoc gives one `Id` per generic type definition, not one
+/// per monomorphization), so resolving both sides through `Id` is what
+/// makes them actually comparable.
+fn alias_target_path(krate: &rustdoc_types::Crate, ty: &rustdoc_types::Type) -> Option<String> {
     match ty {
-        rustdoc_types::Type::ResolvedPath(p) => Some(p.path.clone()),
+        rustdoc_types::Type::ResolvedPath(p) => Some(
+            krate
+                .paths
+                .get(&p.id)
+                .map(|summary| summary.path.join("::"))
+                .unwrap_or_else(|| p.path.clone()),
+        ),
+        rustdoc_types::Type::Primitive(name) => Some(name.clone()),
         _ => None,
     }
 }

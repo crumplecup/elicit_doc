@@ -43,6 +43,13 @@ pub struct Item {
     /// `None` for all non-alias items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alias_target: Option<String>,
+    /// Whether this item is on stable Rust, or gated behind an unstable
+    /// feature. Sourced from rustdoc JSON's `#[stable]`/`#[unstable]`
+    /// tracking, which is populated for standard-library items but rarely
+    /// for third-party crates (see `rustdoc_types::Item::stability`) — for
+    /// crates that don't set it, treat items as [`Stability::Stable`].
+    #[serde(default)]
+    pub stability: Stability,
 }
 
 impl Item {
@@ -50,6 +57,20 @@ impl Item {
     pub fn path_str(&self) -> String {
         self.path.join("::")
     }
+}
+
+/// Whether an item is available on a stable Rust toolchain, or requires
+/// opting into an unstable feature gate.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Stability {
+    #[default]
+    Stable,
+    /// Gated behind `#![feature(feature_name)]`, not nameable from a
+    /// stable toolchain.
+    Unstable {
+        /// The feature-gate name, e.g. `"sync_unsafe_cell"`.
+        feature_name: String,
+    },
 }
 
 /// The kind of a public item.

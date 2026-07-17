@@ -16,6 +16,7 @@ use crate::pipeline::{
     stage_extract, stage_inventory, stage_report, summarize_from_cache,
 };
 use crate::report::{write_amenable_coverage_csv, write_amenable_gaps_checklist_md};
+use crate::skip_list::load_skip_map;
 
 /// Determine elicit_doc's own repo root via `cargo metadata`.
 fn own_root() -> ElicitDocResult<PathBuf> {
@@ -296,6 +297,14 @@ pub fn run() -> ElicitDocResult<()> {
 /// std-universe inventory, `amenable_std`'s `RustStdType` coverage, and
 /// the live proof registry, join them, and write the CSV + checklist
 /// reports.
+///
+/// Consults the same intentional-gap patch mechanism the elicitation
+/// pipeline uses (`crate::skip_list`): entries in `patches/amenable.json`
+/// (a sibling of `output_dir`) are excluded from the actionable checklist
+/// and instead listed in a dedicated "Skipped" section with their reason —
+/// for gaps that are permanent (an item genuinely unnameable from stable)
+/// or an accepted property of the checking host (e.g. a `cfg(unix)` impl
+/// that's real in source but invisible when checked from Windows).
 fn run_amenable_coverage(amenable_workspace: &Path, output_dir: &Path) -> ElicitDocResult<()> {
     tracing::info!(workspace = %amenable_workspace.display(), "starting amenable coverage analysis");
 
@@ -306,11 +315,14 @@ fn run_amenable_coverage(amenable_workspace: &Path, output_dir: &Path) -> Elicit
     let report = build_amenable_coverage_report(&universe, &rust_std_type_coverage, &registry);
     let gaps = build_amenable_gaps(&report);
 
+    let patches_dir = output_dir.parent().unwrap_or(output_dir).join("patches");
+    let skip = load_skip_map(&patches_dir, "amenable");
+
     let coverage_csv = output_dir.join("amenable-coverage.csv");
     let gaps_md = output_dir.join("amenable-gaps.md");
 
     write_amenable_coverage_csv(&report, &coverage_csv)?;
-    write_amenable_gaps_checklist_md(&gaps, &gaps_md)?;
+    write_amenable_gaps_checklist_md(&gaps, Some(&skip), &gaps_md)?;
 
     tracing::info!(
         types = report.entries.len(),
