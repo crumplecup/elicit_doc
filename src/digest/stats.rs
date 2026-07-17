@@ -39,6 +39,7 @@ pub struct KindCounts {
     pub macros: usize,
     pub constants: usize,
     pub modules: usize,
+    pub primitives: usize,
     pub other: usize,
 }
 
@@ -55,6 +56,7 @@ impl KindCounts {
             + self.functions
             + self.macros
             + self.constants
+            + self.primitives
             + self.other
     }
 }
@@ -123,6 +125,7 @@ pub fn inventory_surface_stats(
             ItemKind::Macro => kinds.macros += 1,
             ItemKind::Constant => kinds.constants += 1,
             ItemKind::Module => kinds.modules += 1,
+            ItemKind::Primitive => kinds.primitives += 1,
             ItemKind::Method | ItemKind::Other => kinds.other += 1,
         }
     }

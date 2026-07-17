@@ -64,6 +64,14 @@ pub enum ItemKind {
     Macro,
     Constant,
     Module,
+    /// A built-in scalar (`bool`, `i8`, `char`, ...). Rustdoc JSON documents
+    /// these as their own item kind (`core::primitive::bool`'s own page,
+    /// for instance) — distinct from `Struct`/`Enum`, and not covered by
+    /// [`ItemKind::is_type`], since existing impl-coverage consumers treat
+    /// "type items" as struct/enum/alias only. Callers that specifically
+    /// want scalars too (e.g. std-lib carrier coverage) filter for this
+    /// variant explicitly.
+    Primitive,
     Other,
 }
 
@@ -98,6 +106,7 @@ impl std::fmt::Display for ItemKind {
             Self::Macro => write!(f, "Macro"),
             Self::Constant => write!(f, "Constant"),
             Self::Module => write!(f, "Module"),
+            Self::Primitive => write!(f, "Primitive"),
             Self::Other => write!(f, "Other"),
         }
     }
