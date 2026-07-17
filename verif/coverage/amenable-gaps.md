@@ -1,717 +1,1557 @@
 # amenable std-lib coverage gaps
 
-708 actionable item(s).
+1242 actionable item(s).
+255 additional type(s) blocked on nightly-only features (not actionable on a stable toolchain).
+39 additional type(s) reviewed and recorded as exceptions (see below).
 
-## Missing Provenance (708 type(s))
+## Missing proofs (1242 item(s))
 
-No `impl RustStdType for X` at all — nothing else can be checked until this exists.
+`Provenance` is already covered for these — only a verifier-specific proof is missing.
 
-- [ ] `alloc::alloc::Global` (Struct): add `impl RustStdType`
-- [ ] `alloc::borrow::Cow` (Enum): add `impl RustStdType`
-- [ ] `alloc::boxed::Box` (Struct): add `impl RustStdType`
-- [ ] `alloc::boxed::BoxedArrayIntoIter` (Struct): add `impl RustStdType`
-- [ ] `alloc::boxed::ThinBox` (Struct): add `impl RustStdType`
-- [ ] `alloc::bstr::ByteString` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::BTreeMap` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::BTreeSet` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::BinaryHeap` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::LinkedList` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::TryReserveError` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::TryReserveErrorKind` (Enum): add `impl RustStdType`
-- [ ] `alloc::collections::VecDeque` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::binary_heap::Drain` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::binary_heap::DrainSorted` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::binary_heap::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::binary_heap::IntoIterSorted` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::binary_heap::Iter` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::binary_heap::PeekMut` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::linked_list::Cursor` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::linked_list::CursorMut` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::linked_list::ExtractIf` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::linked_list::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::linked_list::Iter` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::linked_list::IterMut` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::vec_deque::Drain` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::vec_deque::ExtractIf` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::vec_deque::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::vec_deque::Iter` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::vec_deque::IterMut` (Struct): add `impl RustStdType`
-- [ ] `alloc::collections::vec_deque::Splice` (Struct): add `impl RustStdType`
-- [ ] `alloc::ffi::CString` (Struct): add `impl RustStdType`
-- [ ] `alloc::ffi::FromVecWithNulError` (Struct): add `impl RustStdType`
-- [ ] `alloc::ffi::IntoStringError` (Struct): add `impl RustStdType`
-- [ ] `alloc::ffi::NulError` (Struct): add `impl RustStdType`
-- [ ] `alloc::rc::Rc` (Struct): add `impl RustStdType`
-- [ ] `alloc::rc::UniqueRc` (Struct): add `impl RustStdType`
-- [ ] `alloc::rc::Weak` (Struct): add `impl RustStdType`
-- [ ] `alloc::string::Drain` (Struct): add `impl RustStdType`
-- [ ] `alloc::string::FromUtf16Error` (Struct): add `impl RustStdType`
-- [ ] `alloc::string::FromUtf8Error` (Struct): add `impl RustStdType`
-- [ ] `alloc::string::IntoChars` (Struct): add `impl RustStdType`
-- [ ] `alloc::string::ParseError` (TypeAlias): add `impl RustStdType`
-- [ ] `alloc::sync::Arc` (Struct): add `impl RustStdType`
-- [ ] `alloc::sync::UniqueArc` (Struct): add `impl RustStdType`
-- [ ] `alloc::sync::Weak` (Struct): add `impl RustStdType`
-- [ ] `alloc::vec::Drain` (Struct): add `impl RustStdType`
-- [ ] `alloc::vec::ExtractIf` (Struct): add `impl RustStdType`
-- [ ] `alloc::vec::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `alloc::vec::PeekMut` (Struct): add `impl RustStdType`
-- [ ] `alloc::vec::Splice` (Struct): add `impl RustStdType`
-- [ ] `alloc::vec::Vec` (Struct): add `impl RustStdType`
-- [ ] `core::alloc::AllocError` (Struct): add `impl RustStdType`
-- [ ] `core::alloc::Layout` (Struct): add `impl RustStdType`
-- [ ] `core::alloc::LayoutErr` (TypeAlias): add `impl RustStdType`
-- [ ] `core::alloc::LayoutError` (Struct): add `impl RustStdType`
-- [ ] `core::any::TypeId` (Struct): add `impl RustStdType`
-- [ ] `core::array::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `core::array::TryFromSliceError` (Struct): add `impl RustStdType`
-- [ ] `core::ascii::Char` (Enum): add `impl RustStdType`
-- [ ] `core::ascii::EscapeDefault` (Struct): add `impl RustStdType`
-- [ ] `core::async_iter::FromIter` (Struct): add `impl RustStdType`
-- [ ] `core::bstr::ByteStr` (Struct): add `impl RustStdType`
-- [ ] `core::cell::BorrowError` (Struct): add `impl RustStdType`
-- [ ] `core::cell::BorrowMutError` (Struct): add `impl RustStdType`
-- [ ] `core::cell::Cell` (Struct): add `impl RustStdType`
-- [ ] `core::cell::LazyCell` (Struct): add `impl RustStdType`
-- [ ] `core::cell::OnceCell` (Struct): add `impl RustStdType`
-- [ ] `core::cell::Ref` (Struct): add `impl RustStdType`
-- [ ] `core::cell::RefCell` (Struct): add `impl RustStdType`
-- [ ] `core::cell::RefMut` (Struct): add `impl RustStdType`
-- [ ] `core::cell::SyncUnsafeCell` (Struct): add `impl RustStdType`
-- [ ] `core::cell::UnsafeCell` (Struct): add `impl RustStdType`
-- [ ] `core::char::CharCase` (Enum): add `impl RustStdType`
-- [ ] `core::char::CharTryFromError` (Struct): add `impl RustStdType`
-- [ ] `core::char::DecodeUtf16` (Struct): add `impl RustStdType`
-- [ ] `core::char::DecodeUtf16Error` (Struct): add `impl RustStdType`
-- [ ] `core::char::EscapeDebug` (Struct): add `impl RustStdType`
-- [ ] `core::char::EscapeDefault` (Struct): add `impl RustStdType`
-- [ ] `core::char::EscapeUnicode` (Struct): add `impl RustStdType`
-- [ ] `core::char::ParseCharError` (Struct): add `impl RustStdType`
-- [ ] `core::char::ToCasefold` (Struct): add `impl RustStdType`
-- [ ] `core::char::ToLowercase` (Struct): add `impl RustStdType`
-- [ ] `core::char::ToTitlecase` (Struct): add `impl RustStdType`
-- [ ] `core::char::ToUppercase` (Struct): add `impl RustStdType`
-- [ ] `core::char::TryFromCharError` (Struct): add `impl RustStdType`
-- [ ] `core::cmp::Ordering` (Enum): add `impl RustStdType`
-- [ ] `core::cmp::Reverse` (Struct): add `impl RustStdType`
-- [ ] `core::convert::Infallible` (Enum): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::Mask` (Struct): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::Simd` (Struct): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f16x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f16x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f16x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f16x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f16x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f16x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f16x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f32x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f32x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f32x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f32x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f32x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f32x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f32x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f64x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f64x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f64x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f64x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f64x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f64x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::f64x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i16x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i16x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i16x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i16x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i16x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i16x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i16x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i32x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i32x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i32x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i32x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i32x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i32x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i32x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i64x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i64x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i64x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i64x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i64x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i64x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i64x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i8x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i8x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i8x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i8x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i8x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i8x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::i8x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::isizex1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::isizex16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::isizex2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::isizex32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::isizex4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::isizex64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::isizex8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask16x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask16x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask16x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask16x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask16x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask16x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask16x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask32x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask32x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask32x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask32x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask32x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask32x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask32x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask64x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask64x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask64x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask64x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask64x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask64x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask64x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask8x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask8x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask8x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask8x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask8x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask8x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::mask8x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::masksizex1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::masksizex16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::masksizex2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::masksizex32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::masksizex4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::masksizex64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::masksizex8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u16x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u16x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u16x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u16x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u16x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u16x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u16x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u32x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u32x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u32x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u32x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u32x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u32x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u32x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u64x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u64x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u64x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u64x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u64x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u64x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u64x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u8x1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u8x16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u8x2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u8x32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u8x4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u8x64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::u8x8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::usizex1` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::usizex16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::usizex2` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::usizex32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::usizex4` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::usizex64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::core_simd::simd::prelude::usizex8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::error::Request` (Struct): add `impl RustStdType`
-- [ ] `core::error::Source` (Struct): add `impl RustStdType`
-- [ ] `core::ffi::CStr` (Struct): add `impl RustStdType`
-- [ ] `core::ffi::FromBytesUntilNulError` (Struct): add `impl RustStdType`
-- [ ] `core::ffi::FromBytesWithNulError` (Enum): add `impl RustStdType`
-- [ ] `core::ffi::VaList` (Struct): add `impl RustStdType`
-- [ ] `core::ffi::c_char` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_double` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_float` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_int` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_long` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_longlong` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_ptrdiff_t` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_schar` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_short` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_size_t` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_ssize_t` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_str::Bytes` (Struct): add `impl RustStdType`
-- [ ] `core::ffi::c_uchar` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_uint` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_ulong` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_ulonglong` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_ushort` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ffi::c_void` (Enum): add `impl RustStdType`
-- [ ] `core::field::FieldRepresentingType` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::Alignment` (Enum): add `impl RustStdType`
-- [ ] `core::fmt::Arguments` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::DebugAsHex` (Enum): add `impl RustStdType`
-- [ ] `core::fmt::DebugList` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::DebugMap` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::DebugSet` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::DebugStruct` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::DebugTuple` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::Error` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::Formatter` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::FormattingOptions` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::FromFn` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::NumBuffer` (Struct): add `impl RustStdType`
-- [ ] `core::fmt::Result` (TypeAlias): add `impl RustStdType`
-- [ ] `core::fmt::Sign` (Enum): add `impl RustStdType`
-- [ ] `core::future::Pending` (Struct): add `impl RustStdType`
-- [ ] `core::future::PollFn` (Struct): add `impl RustStdType`
-- [ ] `core::future::Ready` (Struct): add `impl RustStdType`
-- [ ] `core::hash::BuildHasherDefault` (Struct): add `impl RustStdType`
-- [ ] `core::hash::SipHasher` (Struct): add `impl RustStdType`
-- [ ] `core::hint::Locality` (Enum): add `impl RustStdType`
-- [ ] `core::index::Clamp` (Struct): add `impl RustStdType`
-- [ ] `core::index::Last` (Struct): add `impl RustStdType`
-- [ ] `core::intrinsics::AtomicOrdering` (Enum): add `impl RustStdType`
-- [ ] `core::intrinsics::mir::BasicBlock` (Enum): add `impl RustStdType`
-- [ ] `core::intrinsics::mir::ReturnToArg` (Struct): add `impl RustStdType`
-- [ ] `core::intrinsics::mir::UnwindActionArg` (Struct): add `impl RustStdType`
-- [ ] `core::intrinsics::mir::UnwindTerminateReason` (Enum): add `impl RustStdType`
-- [ ] `core::intrinsics::simd::SimdAlign` (Enum): add `impl RustStdType`
-- [ ] `core::io::BorrowedBuf` (Struct): add `impl RustStdType`
-- [ ] `core::io::BorrowedCursor` (Struct): add `impl RustStdType`
-- [ ] `core::io::Chain` (Struct): add `impl RustStdType`
-- [ ] `core::io::Cursor` (Struct): add `impl RustStdType`
-- [ ] `core::io::Empty` (Struct): add `impl RustStdType`
-- [ ] `core::io::Error` (Struct): add `impl RustStdType`
-- [ ] `core::io::ErrorKind` (Enum): add `impl RustStdType`
-- [ ] `core::io::IoSlice` (Struct): add `impl RustStdType`
-- [ ] `core::io::IoSliceMut` (Struct): add `impl RustStdType`
-- [ ] `core::io::RawOsError` (TypeAlias): add `impl RustStdType`
-- [ ] `core::io::Repeat` (Struct): add `impl RustStdType`
-- [ ] `core::io::Result` (TypeAlias): add `impl RustStdType`
-- [ ] `core::io::SeekFrom` (Enum): add `impl RustStdType`
-- [ ] `core::io::Sink` (Struct): add `impl RustStdType`
-- [ ] `core::io::Take` (Struct): add `impl RustStdType`
-- [ ] `core::iter::ArrayChunks` (Struct): add `impl RustStdType`
-- [ ] `core::iter::ByRefSized` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Chain` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Cloned` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Copied` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Cycle` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Empty` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Enumerate` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Filter` (Struct): add `impl RustStdType`
-- [ ] `core::iter::FilterMap` (Struct): add `impl RustStdType`
-- [ ] `core::iter::FlatMap` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Flatten` (Struct): add `impl RustStdType`
-- [ ] `core::iter::FromCoroutine` (Struct): add `impl RustStdType`
-- [ ] `core::iter::FromFn` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Fuse` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Inspect` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Intersperse` (Struct): add `impl RustStdType`
-- [ ] `core::iter::IntersperseWith` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Map` (Struct): add `impl RustStdType`
-- [ ] `core::iter::MapWhile` (Struct): add `impl RustStdType`
-- [ ] `core::iter::MapWindows` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Once` (Struct): add `impl RustStdType`
-- [ ] `core::iter::OnceWith` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Peekable` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Repeat` (Struct): add `impl RustStdType`
-- [ ] `core::iter::RepeatN` (Struct): add `impl RustStdType`
-- [ ] `core::iter::RepeatWith` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Rev` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Scan` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Skip` (Struct): add `impl RustStdType`
-- [ ] `core::iter::SkipWhile` (Struct): add `impl RustStdType`
-- [ ] `core::iter::StepBy` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Successors` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Take` (Struct): add `impl RustStdType`
-- [ ] `core::iter::TakeWhile` (Struct): add `impl RustStdType`
-- [ ] `core::iter::Zip` (Struct): add `impl RustStdType`
-- [ ] `core::marker::PhantomContravariant` (Struct): add `impl RustStdType`
-- [ ] `core::marker::PhantomContravariantLifetime` (Struct): add `impl RustStdType`
-- [ ] `core::marker::PhantomCovariant` (Struct): add `impl RustStdType`
-- [ ] `core::marker::PhantomCovariantLifetime` (Struct): add `impl RustStdType`
-- [ ] `core::marker::PhantomData` (Struct): add `impl RustStdType`
-- [ ] `core::marker::PhantomInvariant` (Struct): add `impl RustStdType`
-- [ ] `core::marker::PhantomInvariantLifetime` (Struct): add `impl RustStdType`
-- [ ] `core::marker::PhantomPinned` (Struct): add `impl RustStdType`
-- [ ] `core::mem::Alignment` (Struct): add `impl RustStdType`
-- [ ] `core::mem::Assume` (Struct): add `impl RustStdType`
-- [ ] `core::mem::Discriminant` (Struct): add `impl RustStdType`
-- [ ] `core::mem::DropGuard` (Struct): add `impl RustStdType`
-- [ ] `core::mem::ManuallyDrop` (Struct): add `impl RustStdType`
-- [ ] `core::mem::MaybeDangling` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Abi` (Enum): add `impl RustStdType`
-- [ ] `core::mem::type_info::Array` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Bool` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Char` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Const` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::DynTrait` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::DynTraitPredicate` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Enum` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Field` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::FieldId` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Float` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::FnPtr` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Generic` (Enum): add `impl RustStdType`
-- [ ] `core::mem::type_info::GenericType` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Int` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Lifetime` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Pointer` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Reference` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Slice` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Str` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Struct` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Trait` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::TraitImpl` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Tuple` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Type` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::TypeKind` (Enum): add `impl RustStdType`
-- [ ] `core::mem::type_info::Union` (Struct): add `impl RustStdType`
-- [ ] `core::mem::type_info::Variant` (Struct): add `impl RustStdType`
-- [ ] `core::net::AddrParseError` (Struct): add `impl RustStdType`
-- [ ] `core::net::IpAddr` (Enum): add `impl RustStdType`
-- [ ] `core::net::Ipv4Addr` (Struct): add `impl RustStdType`
-- [ ] `core::net::Ipv6Addr` (Struct): add `impl RustStdType`
-- [ ] `core::net::Ipv6MulticastScope` (Enum): add `impl RustStdType`
-- [ ] `core::net::SocketAddr` (Enum): add `impl RustStdType`
-- [ ] `core::net::SocketAddrV4` (Struct): add `impl RustStdType`
-- [ ] `core::net::SocketAddrV6` (Struct): add `impl RustStdType`
-- [ ] `core::num::FpCategory` (Enum): add `impl RustStdType`
-- [ ] `core::num::IntErrorKind` (Enum): add `impl RustStdType`
-- [ ] `core::num::NonZero` (Struct): add `impl RustStdType`
-- [ ] `core::num::NonZeroI128` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroI16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroI32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroI64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroI8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroIsize` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroU128` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroU16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroU32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroU64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroU8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::NonZeroUsize` (TypeAlias): add `impl RustStdType`
-- [ ] `core::num::ParseFloatError` (Struct): add `impl RustStdType`
-- [ ] `core::num::ParseIntError` (Struct): add `impl RustStdType`
-- [ ] `core::num::Saturating` (Struct): add `impl RustStdType`
-- [ ] `core::num::TryFromIntError` (Struct): add `impl RustStdType`
-- [ ] `core::num::Wrapping` (Struct): add `impl RustStdType`
-- [ ] `core::ops::Bound` (Enum): add `impl RustStdType`
-- [ ] `core::ops::ControlFlow` (Enum): add `impl RustStdType`
-- [ ] `core::ops::CoroutineState` (Enum): add `impl RustStdType`
-- [ ] `core::ops::OneSidedRangeBound` (Enum): add `impl RustStdType`
-- [ ] `core::ops::Range` (Struct): add `impl RustStdType`
-- [ ] `core::ops::RangeFrom` (Struct): add `impl RustStdType`
-- [ ] `core::ops::RangeFull` (Struct): add `impl RustStdType`
-- [ ] `core::ops::RangeInclusive` (Struct): add `impl RustStdType`
-- [ ] `core::ops::RangeTo` (Struct): add `impl RustStdType`
-- [ ] `core::ops::RangeToInclusive` (Struct): add `impl RustStdType`
-- [ ] `core::ops::Yeet` (Struct): add `impl RustStdType`
-- [ ] `core::option::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `core::option::Iter` (Struct): add `impl RustStdType`
-- [ ] `core::option::IterMut` (Struct): add `impl RustStdType`
-- [ ] `core::option::OptionFlatten` (Struct): add `impl RustStdType`
-- [ ] `core::os::darwin::objc::Class` (TypeAlias): add `impl RustStdType`
-- [ ] `core::os::darwin::objc::SEL` (TypeAlias): add `impl RustStdType`
-- [ ] `core::os::darwin::objc::objc_class` (Enum): add `impl RustStdType`
-- [ ] `core::os::darwin::objc::objc_selector` (Enum): add `impl RustStdType`
-- [ ] `core::panic::AssertUnwindSafe` (Struct): add `impl RustStdType`
-- [ ] `core::panic::Location` (Struct): add `impl RustStdType`
-- [ ] `core::panic::PanicInfo` (Struct): add `impl RustStdType`
-- [ ] `core::panic::PanicMessage` (Struct): add `impl RustStdType`
-- [ ] `core::pin::Pin` (Struct): add `impl RustStdType`
-- [ ] `core::pin::UnsafePinned` (Struct): add `impl RustStdType`
-- [ ] `core::prelude::v1::Option` (Enum): add `impl RustStdType`
-- [ ] `core::prelude::v1::Result` (Enum): add `impl RustStdType`
-- [ ] `core::ptr::Alignment` (TypeAlias): add `impl RustStdType`
-- [ ] `core::ptr::DynMetadata` (Struct): add `impl RustStdType`
-- [ ] `core::ptr::NonNull` (Struct): add `impl RustStdType`
-- [ ] `core::range::Range` (Struct): add `impl RustStdType`
-- [ ] `core::range::RangeFrom` (Struct): add `impl RustStdType`
-- [ ] `core::range::RangeFromIter` (Struct): add `impl RustStdType`
-- [ ] `core::range::RangeInclusive` (Struct): add `impl RustStdType`
-- [ ] `core::range::RangeInclusiveIter` (Struct): add `impl RustStdType`
-- [ ] `core::range::RangeIter` (Struct): add `impl RustStdType`
-- [ ] `core::range::RangeToInclusive` (Struct): add `impl RustStdType`
-- [ ] `core::result::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `core::result::Iter` (Struct): add `impl RustStdType`
-- [ ] `core::result::IterMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::ArrayWindows` (Struct): add `impl RustStdType`
-- [ ] `core::slice::ChunkBy` (Struct): add `impl RustStdType`
-- [ ] `core::slice::ChunkByMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::Chunks` (Struct): add `impl RustStdType`
-- [ ] `core::slice::ChunksExact` (Struct): add `impl RustStdType`
-- [ ] `core::slice::ChunksExactMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::ChunksMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::EscapeAscii` (Struct): add `impl RustStdType`
-- [ ] `core::slice::GetDisjointMutError` (Enum): add `impl RustStdType`
-- [ ] `core::slice::Iter` (Struct): add `impl RustStdType`
-- [ ] `core::slice::IterMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::RChunks` (Struct): add `impl RustStdType`
-- [ ] `core::slice::RChunksExact` (Struct): add `impl RustStdType`
-- [ ] `core::slice::RChunksExactMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::RChunksMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::RSplit` (Struct): add `impl RustStdType`
-- [ ] `core::slice::RSplitMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::RSplitN` (Struct): add `impl RustStdType`
-- [ ] `core::slice::RSplitNMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::Split` (Struct): add `impl RustStdType`
-- [ ] `core::slice::SplitInclusive` (Struct): add `impl RustStdType`
-- [ ] `core::slice::SplitInclusiveMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::SplitMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::SplitN` (Struct): add `impl RustStdType`
-- [ ] `core::slice::SplitNMut` (Struct): add `impl RustStdType`
-- [ ] `core::slice::Windows` (Struct): add `impl RustStdType`
-- [ ] `core::str::Bytes` (Struct): add `impl RustStdType`
-- [ ] `core::str::CharIndices` (Struct): add `impl RustStdType`
-- [ ] `core::str::Chars` (Struct): add `impl RustStdType`
-- [ ] `core::str::EncodeUtf16` (Struct): add `impl RustStdType`
-- [ ] `core::str::EscapeDebug` (Struct): add `impl RustStdType`
-- [ ] `core::str::EscapeDefault` (Struct): add `impl RustStdType`
-- [ ] `core::str::EscapeUnicode` (Struct): add `impl RustStdType`
-- [ ] `core::str::Lines` (Struct): add `impl RustStdType`
-- [ ] `core::str::LinesAny` (Struct): add `impl RustStdType`
-- [ ] `core::str::MatchIndices` (Struct): add `impl RustStdType`
-- [ ] `core::str::Matches` (Struct): add `impl RustStdType`
-- [ ] `core::str::ParseBoolError` (Struct): add `impl RustStdType`
-- [ ] `core::str::RMatchIndices` (Struct): add `impl RustStdType`
-- [ ] `core::str::RMatches` (Struct): add `impl RustStdType`
-- [ ] `core::str::RSplit` (Struct): add `impl RustStdType`
-- [ ] `core::str::RSplitN` (Struct): add `impl RustStdType`
-- [ ] `core::str::RSplitTerminator` (Struct): add `impl RustStdType`
-- [ ] `core::str::Split` (Struct): add `impl RustStdType`
-- [ ] `core::str::SplitAsciiWhitespace` (Struct): add `impl RustStdType`
-- [ ] `core::str::SplitInclusive` (Struct): add `impl RustStdType`
-- [ ] `core::str::SplitN` (Struct): add `impl RustStdType`
-- [ ] `core::str::SplitTerminator` (Struct): add `impl RustStdType`
-- [ ] `core::str::SplitWhitespace` (Struct): add `impl RustStdType`
-- [ ] `core::str::Utf8Chunk` (Struct): add `impl RustStdType`
-- [ ] `core::str::Utf8Chunks` (Struct): add `impl RustStdType`
-- [ ] `core::str::Utf8Error` (Struct): add `impl RustStdType`
-- [ ] `core::str::pattern::CharArrayRefSearcher` (Struct): add `impl RustStdType`
-- [ ] `core::str::pattern::CharArraySearcher` (Struct): add `impl RustStdType`
-- [ ] `core::str::pattern::CharPredicateSearcher` (Struct): add `impl RustStdType`
-- [ ] `core::str::pattern::CharSearcher` (Struct): add `impl RustStdType`
-- [ ] `core::str::pattern::CharSliceSearcher` (Struct): add `impl RustStdType`
-- [ ] `core::str::pattern::SearchStep` (Enum): add `impl RustStdType`
-- [ ] `core::str::pattern::StrSearcher` (Struct): add `impl RustStdType`
-- [ ] `core::str::pattern::Utf8Pattern` (Enum): add `impl RustStdType`
-- [ ] `core::sync::SyncView` (Struct): add `impl RustStdType`
-- [ ] `core::sync::atomic::Atomic` (Struct): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicBool` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicI128` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicI16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicI32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicI64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicI8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicIsize` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicPtr` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicU128` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicU16` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicU32` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicU64` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicU8` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::AtomicUsize` (TypeAlias): add `impl RustStdType`
-- [ ] `core::sync::atomic::Ordering` (Enum): add `impl RustStdType`
-- [ ] `core::task::Context` (Struct): add `impl RustStdType`
-- [ ] `core::task::ContextBuilder` (Struct): add `impl RustStdType`
-- [ ] `core::task::LocalWaker` (Struct): add `impl RustStdType`
-- [ ] `core::task::Poll` (Enum): add `impl RustStdType`
-- [ ] `core::task::RawWaker` (Struct): add `impl RustStdType`
-- [ ] `core::task::RawWakerVTable` (Struct): add `impl RustStdType`
-- [ ] `core::task::Waker` (Struct): add `impl RustStdType`
-- [ ] `core::time::Duration` (Struct): add `impl RustStdType`
-- [ ] `core::time::TryFromFloatSecsError` (Struct): add `impl RustStdType`
-- [ ] `std::alloc::System` (Struct): add `impl RustStdType`
-- [ ] `std::backtrace::Backtrace` (Struct): add `impl RustStdType`
-- [ ] `std::backtrace::BacktraceFrame` (Struct): add `impl RustStdType`
-- [ ] `std::backtrace::BacktraceStatus` (Enum): add `impl RustStdType`
-- [ ] `std::collections::HashMap` (Struct): add `impl RustStdType`
-- [ ] `std::collections::HashSet` (Struct): add `impl RustStdType`
-- [ ] `std::env::Args` (Struct): add `impl RustStdType`
-- [ ] `std::env::ArgsOs` (Struct): add `impl RustStdType`
-- [ ] `std::env::JoinPathsError` (Struct): add `impl RustStdType`
-- [ ] `std::env::SplitPaths` (Struct): add `impl RustStdType`
-- [ ] `std::env::VarError` (Enum): add `impl RustStdType`
-- [ ] `std::env::Vars` (Struct): add `impl RustStdType`
-- [ ] `std::env::VarsOs` (Struct): add `impl RustStdType`
-- [ ] `std::error::Report` (Struct): add `impl RustStdType`
-- [ ] `std::ffi::OsStr` (Struct): add `impl RustStdType`
-- [ ] `std::ffi::OsString` (Struct): add `impl RustStdType`
-- [ ] `std::ffi::os_str::Display` (Struct): add `impl RustStdType`
-- [ ] `std::fs::Dir` (Struct): add `impl RustStdType`
-- [ ] `std::fs::DirBuilder` (Struct): add `impl RustStdType`
-- [ ] `std::fs::DirEntry` (Struct): add `impl RustStdType`
-- [ ] `std::fs::File` (Struct): add `impl RustStdType`
-- [ ] `std::fs::FileTimes` (Struct): add `impl RustStdType`
-- [ ] `std::fs::FileType` (Struct): add `impl RustStdType`
-- [ ] `std::fs::Metadata` (Struct): add `impl RustStdType`
-- [ ] `std::fs::OpenOptions` (Struct): add `impl RustStdType`
-- [ ] `std::fs::Permissions` (Struct): add `impl RustStdType`
-- [ ] `std::fs::ReadDir` (Struct): add `impl RustStdType`
-- [ ] `std::fs::TryLockError` (Enum): add `impl RustStdType`
-- [ ] `std::hash::DefaultHasher` (Struct): add `impl RustStdType`
-- [ ] `std::hash::RandomState` (Struct): add `impl RustStdType`
-- [ ] `std::io::BufReader` (Struct): add `impl RustStdType`
-- [ ] `std::io::BufWriter` (Struct): add `impl RustStdType`
-- [ ] `std::io::Bytes` (Struct): add `impl RustStdType`
-- [ ] `std::io::IntoInnerError` (Struct): add `impl RustStdType`
-- [ ] `std::io::LineWriter` (Struct): add `impl RustStdType`
-- [ ] `std::io::Lines` (Struct): add `impl RustStdType`
-- [ ] `std::io::PipeReader` (Struct): add `impl RustStdType`
-- [ ] `std::io::PipeWriter` (Struct): add `impl RustStdType`
-- [ ] `std::io::Split` (Struct): add `impl RustStdType`
-- [ ] `std::io::Stderr` (Struct): add `impl RustStdType`
-- [ ] `std::io::StderrLock` (Struct): add `impl RustStdType`
-- [ ] `std::io::Stdin` (Struct): add `impl RustStdType`
-- [ ] `std::io::StdinLock` (Struct): add `impl RustStdType`
-- [ ] `std::io::Stdout` (Struct): add `impl RustStdType`
-- [ ] `std::io::StdoutLock` (Struct): add `impl RustStdType`
-- [ ] `std::io::WriterPanicked` (Struct): add `impl RustStdType`
-- [ ] `std::net::Incoming` (Struct): add `impl RustStdType`
-- [ ] `std::net::IntoIncoming` (Struct): add `impl RustStdType`
-- [ ] `std::net::Shutdown` (Enum): add `impl RustStdType`
-- [ ] `std::net::TcpListener` (Struct): add `impl RustStdType`
-- [ ] `std::net::TcpStream` (Struct): add `impl RustStdType`
-- [ ] `std::net::UdpSocket` (Struct): add `impl RustStdType`
-- [ ] `std::os::linux::process::PidFd` (Struct): add `impl RustStdType`
-- [ ] `std::os::linux::raw::blkcnt_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::linux::raw::blksize_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::linux::raw::ino_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::linux::raw::nlink_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::linux::raw::off_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::linux::raw::stat` (Struct): add `impl RustStdType`
-- [ ] `std::os::linux::raw::time_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_char` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_double` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_float` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_int` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_long` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_longlong` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_schar` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_short` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_uchar` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_uint` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_ulong` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_ulonglong` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_ushort` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::raw::c_void` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::prelude::BorrowedFd` (Struct): add `impl RustStdType`
-- [ ] `std::os::unix::prelude::OwnedFd` (Struct): add `impl RustStdType`
-- [ ] `std::os::unix::prelude::RawFd` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::raw::dev_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::raw::gid_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::raw::mode_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::raw::pid_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::raw::pthread_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::raw::uid_t` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::thread::RawPthread` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::unix::xdg::XdgDirsIter` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::ffi::EncodeWide` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::prelude::BorrowedHandle` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::prelude::BorrowedSocket` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::prelude::HandleOrInvalid` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::prelude::OwnedHandle` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::prelude::OwnedSocket` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::prelude::RawHandle` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::windows::prelude::RawSocket` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::windows::process::ProcThreadAttributeList` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::process::ProcThreadAttributeListBuilder` (Struct): add `impl RustStdType`
-- [ ] `std::os::windows::raw::HANDLE` (TypeAlias): add `impl RustStdType`
-- [ ] `std::os::windows::raw::SOCKET` (TypeAlias): add `impl RustStdType`
-- [ ] `std::panic::BacktraceStyle` (Enum): add `impl RustStdType`
-- [ ] `std::panic::PanicHookInfo` (Struct): add `impl RustStdType`
-- [ ] `std::panic::PanicInfo` (TypeAlias): add `impl RustStdType`
-- [ ] `std::path::Ancestors` (Struct): add `impl RustStdType`
-- [ ] `std::path::Component` (Enum): add `impl RustStdType`
-- [ ] `std::path::Components` (Struct): add `impl RustStdType`
-- [ ] `std::path::Display` (Struct): add `impl RustStdType`
-- [ ] `std::path::Iter` (Struct): add `impl RustStdType`
-- [ ] `std::path::NormalizeError` (Struct): add `impl RustStdType`
-- [ ] `std::path::Path` (Struct): add `impl RustStdType`
-- [ ] `std::path::PathBuf` (Struct): add `impl RustStdType`
-- [ ] `std::path::Prefix` (Enum): add `impl RustStdType`
-- [ ] `std::path::PrefixComponent` (Struct): add `impl RustStdType`
-- [ ] `std::path::StripPrefixError` (Struct): add `impl RustStdType`
-- [ ] `std::process::Child` (Struct): add `impl RustStdType`
-- [ ] `std::process::ChildStderr` (Struct): add `impl RustStdType`
-- [ ] `std::process::ChildStdin` (Struct): add `impl RustStdType`
-- [ ] `std::process::ChildStdout` (Struct): add `impl RustStdType`
-- [ ] `std::process::Command` (Struct): add `impl RustStdType`
-- [ ] `std::process::CommandArgs` (Struct): add `impl RustStdType`
-- [ ] `std::process::CommandEnvs` (Struct): add `impl RustStdType`
-- [ ] `std::process::CommandResolvedEnvs` (Struct): add `impl RustStdType`
-- [ ] `std::process::ExitCode` (Struct): add `impl RustStdType`
-- [ ] `std::process::ExitStatus` (Struct): add `impl RustStdType`
-- [ ] `std::process::ExitStatusError` (Struct): add `impl RustStdType`
-- [ ] `std::process::Output` (Struct): add `impl RustStdType`
-- [ ] `std::process::Stdio` (Struct): add `impl RustStdType`
-- [ ] `std::random::SystemRng` (Struct): add `impl RustStdType`
-- [ ] `std::sync::Barrier` (Struct): add `impl RustStdType`
-- [ ] `std::sync::BarrierWaitResult` (Struct): add `impl RustStdType`
-- [ ] `std::sync::Condvar` (Struct): add `impl RustStdType`
-- [ ] `std::sync::LazyLock` (Struct): add `impl RustStdType`
-- [ ] `std::sync::LockResult` (TypeAlias): add `impl RustStdType`
-- [ ] `std::sync::MappedMutexGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::MappedRwLockReadGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::MappedRwLockWriteGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::Mutex` (Struct): add `impl RustStdType`
-- [ ] `std::sync::MutexGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::Once` (Struct): add `impl RustStdType`
-- [ ] `std::sync::OnceLock` (Struct): add `impl RustStdType`
-- [ ] `std::sync::OnceState` (Struct): add `impl RustStdType`
-- [ ] `std::sync::PoisonError` (Struct): add `impl RustStdType`
-- [ ] `std::sync::ReentrantLock` (Struct): add `impl RustStdType`
-- [ ] `std::sync::ReentrantLockGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::RwLock` (Struct): add `impl RustStdType`
-- [ ] `std::sync::RwLockReadGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::RwLockWriteGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::TryLockError` (Enum): add `impl RustStdType`
-- [ ] `std::sync::TryLockResult` (TypeAlias): add `impl RustStdType`
-- [ ] `std::sync::WaitTimeoutResult` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpmc::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpmc::Iter` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpmc::Receiver` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpmc::Sender` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpmc::TryIter` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::IntoIter` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::Iter` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::Receiver` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::RecvError` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::RecvTimeoutError` (Enum): add `impl RustStdType`
-- [ ] `std::sync::mpsc::SendError` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::Sender` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::SyncSender` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::TryIter` (Struct): add `impl RustStdType`
-- [ ] `std::sync::mpsc::TryRecvError` (Enum): add `impl RustStdType`
-- [ ] `std::sync::mpsc::TrySendError` (Enum): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::Condvar` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::MappedMutexGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::MappedRwLockReadGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::MappedRwLockWriteGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::Mutex` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::MutexGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::RwLock` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::RwLockReadGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::RwLockWriteGuard` (Struct): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::TryLockResult` (TypeAlias): add `impl RustStdType`
-- [ ] `std::sync::nonpoison::WouldBlock` (Struct): add `impl RustStdType`
-- [ ] `std::sync::oneshot::Receiver` (Struct): add `impl RustStdType`
-- [ ] `std::sync::oneshot::RecvTimeoutError` (Enum): add `impl RustStdType`
-- [ ] `std::sync::oneshot::Sender` (Struct): add `impl RustStdType`
-- [ ] `std::sync::oneshot::TryRecvError` (Enum): add `impl RustStdType`
-- [ ] `std::thread::AccessError` (Struct): add `impl RustStdType`
-- [ ] `std::thread::Builder` (Struct): add `impl RustStdType`
-- [ ] `std::thread::JoinHandle` (Struct): add `impl RustStdType`
-- [ ] `std::thread::LocalKey` (Struct): add `impl RustStdType`
-- [ ] `std::thread::Result` (TypeAlias): add `impl RustStdType`
-- [ ] `std::thread::Scope` (Struct): add `impl RustStdType`
-- [ ] `std::thread::ScopedJoinHandle` (Struct): add `impl RustStdType`
-- [ ] `std::thread::Thread` (Struct): add `impl RustStdType`
-- [ ] `std::thread::ThreadId` (Struct): add `impl RustStdType`
-- [ ] `std::time::Instant` (Struct): add `impl RustStdType`
-- [ ] `std::time::SystemTime` (Struct): add `impl RustStdType`
-- [ ] `std::time::SystemTimeError` (Struct): add `impl RustStdType`
+- [ ] `alloc::borrow::Cow` (Enum): add a kani proof
+- [ ] `alloc::borrow::Cow` (Enum): add a creusot proof
+- [ ] `alloc::borrow::Cow` (Enum): add a verus proof
+- [ ] `alloc::boxed::Box` (Struct): add a kani proof
+- [ ] `alloc::boxed::Box` (Struct): add a creusot proof
+- [ ] `alloc::boxed::Box` (Struct): add a verus proof
+- [ ] `alloc::collections::BTreeMap` (Struct): add a kani proof
+- [ ] `alloc::collections::BTreeMap` (Struct): add a creusot proof
+- [ ] `alloc::collections::BTreeMap` (Struct): add a verus proof
+- [ ] `alloc::collections::BTreeSet` (Struct): add a kani proof
+- [ ] `alloc::collections::BTreeSet` (Struct): add a creusot proof
+- [ ] `alloc::collections::BTreeSet` (Struct): add a verus proof
+- [ ] `alloc::collections::BinaryHeap` (Struct): add a kani proof
+- [ ] `alloc::collections::BinaryHeap` (Struct): add a creusot proof
+- [ ] `alloc::collections::BinaryHeap` (Struct): add a verus proof
+- [ ] `alloc::collections::LinkedList` (Struct): add a kani proof
+- [ ] `alloc::collections::LinkedList` (Struct): add a creusot proof
+- [ ] `alloc::collections::LinkedList` (Struct): add a verus proof
+- [ ] `alloc::collections::TryReserveError` (Struct): add a kani proof
+- [ ] `alloc::collections::TryReserveError` (Struct): add a creusot proof
+- [ ] `alloc::collections::TryReserveError` (Struct): add a verus proof
+- [ ] `alloc::collections::VecDeque` (Struct): add a kani proof
+- [ ] `alloc::collections::VecDeque` (Struct): add a creusot proof
+- [ ] `alloc::collections::VecDeque` (Struct): add a verus proof
+- [ ] `alloc::collections::binary_heap::Drain` (Struct): add a kani proof
+- [ ] `alloc::collections::binary_heap::Drain` (Struct): add a creusot proof
+- [ ] `alloc::collections::binary_heap::Drain` (Struct): add a verus proof
+- [ ] `alloc::collections::binary_heap::IntoIter` (Struct): add a kani proof
+- [ ] `alloc::collections::binary_heap::IntoIter` (Struct): add a creusot proof
+- [ ] `alloc::collections::binary_heap::IntoIter` (Struct): add a verus proof
+- [ ] `alloc::collections::binary_heap::Iter` (Struct): add a kani proof
+- [ ] `alloc::collections::binary_heap::Iter` (Struct): add a creusot proof
+- [ ] `alloc::collections::binary_heap::Iter` (Struct): add a verus proof
+- [ ] `alloc::collections::binary_heap::PeekMut` (Struct): add a kani proof
+- [ ] `alloc::collections::binary_heap::PeekMut` (Struct): add a creusot proof
+- [ ] `alloc::collections::binary_heap::PeekMut` (Struct): add a verus proof
+- [ ] `alloc::collections::linked_list::ExtractIf` (Struct): add a kani proof
+- [ ] `alloc::collections::linked_list::ExtractIf` (Struct): add a creusot proof
+- [ ] `alloc::collections::linked_list::ExtractIf` (Struct): add a verus proof
+- [ ] `alloc::collections::linked_list::IntoIter` (Struct): add a kani proof
+- [ ] `alloc::collections::linked_list::IntoIter` (Struct): add a creusot proof
+- [ ] `alloc::collections::linked_list::IntoIter` (Struct): add a verus proof
+- [ ] `alloc::collections::linked_list::Iter` (Struct): add a kani proof
+- [ ] `alloc::collections::linked_list::Iter` (Struct): add a creusot proof
+- [ ] `alloc::collections::linked_list::Iter` (Struct): add a verus proof
+- [ ] `alloc::collections::linked_list::IterMut` (Struct): add a kani proof
+- [ ] `alloc::collections::linked_list::IterMut` (Struct): add a creusot proof
+- [ ] `alloc::collections::linked_list::IterMut` (Struct): add a verus proof
+- [ ] `alloc::collections::vec_deque::Drain` (Struct): add a kani proof
+- [ ] `alloc::collections::vec_deque::Drain` (Struct): add a creusot proof
+- [ ] `alloc::collections::vec_deque::Drain` (Struct): add a verus proof
+- [ ] `alloc::collections::vec_deque::ExtractIf` (Struct): add a kani proof
+- [ ] `alloc::collections::vec_deque::ExtractIf` (Struct): add a creusot proof
+- [ ] `alloc::collections::vec_deque::ExtractIf` (Struct): add a verus proof
+- [ ] `alloc::collections::vec_deque::IntoIter` (Struct): add a kani proof
+- [ ] `alloc::collections::vec_deque::IntoIter` (Struct): add a creusot proof
+- [ ] `alloc::collections::vec_deque::IntoIter` (Struct): add a verus proof
+- [ ] `alloc::collections::vec_deque::Iter` (Struct): add a kani proof
+- [ ] `alloc::collections::vec_deque::Iter` (Struct): add a creusot proof
+- [ ] `alloc::collections::vec_deque::Iter` (Struct): add a verus proof
+- [ ] `alloc::collections::vec_deque::IterMut` (Struct): add a kani proof
+- [ ] `alloc::collections::vec_deque::IterMut` (Struct): add a creusot proof
+- [ ] `alloc::collections::vec_deque::IterMut` (Struct): add a verus proof
+- [ ] `alloc::collections::vec_deque::Splice` (Struct): add a kani proof
+- [ ] `alloc::collections::vec_deque::Splice` (Struct): add a creusot proof
+- [ ] `alloc::collections::vec_deque::Splice` (Struct): add a verus proof
+- [ ] `alloc::ffi::CString` (Struct): add a kani proof
+- [ ] `alloc::ffi::CString` (Struct): add a creusot proof
+- [ ] `alloc::ffi::CString` (Struct): add a verus proof
+- [ ] `alloc::ffi::FromVecWithNulError` (Struct): add a kani proof
+- [ ] `alloc::ffi::FromVecWithNulError` (Struct): add a creusot proof
+- [ ] `alloc::ffi::FromVecWithNulError` (Struct): add a verus proof
+- [ ] `alloc::ffi::IntoStringError` (Struct): add a kani proof
+- [ ] `alloc::ffi::IntoStringError` (Struct): add a creusot proof
+- [ ] `alloc::ffi::IntoStringError` (Struct): add a verus proof
+- [ ] `alloc::ffi::NulError` (Struct): add a kani proof
+- [ ] `alloc::ffi::NulError` (Struct): add a creusot proof
+- [ ] `alloc::ffi::NulError` (Struct): add a verus proof
+- [ ] `alloc::rc::Rc` (Struct): add a kani proof
+- [ ] `alloc::rc::Rc` (Struct): add a creusot proof
+- [ ] `alloc::rc::Rc` (Struct): add a verus proof
+- [ ] `alloc::rc::Weak` (Struct): add a kani proof
+- [ ] `alloc::rc::Weak` (Struct): add a creusot proof
+- [ ] `alloc::rc::Weak` (Struct): add a verus proof
+- [ ] `alloc::string::Drain` (Struct): add a kani proof
+- [ ] `alloc::string::Drain` (Struct): add a creusot proof
+- [ ] `alloc::string::Drain` (Struct): add a verus proof
+- [ ] `alloc::string::FromUtf16Error` (Struct): add a kani proof
+- [ ] `alloc::string::FromUtf16Error` (Struct): add a creusot proof
+- [ ] `alloc::string::FromUtf16Error` (Struct): add a verus proof
+- [ ] `alloc::string::FromUtf8Error` (Struct): add a kani proof
+- [ ] `alloc::string::FromUtf8Error` (Struct): add a creusot proof
+- [ ] `alloc::string::FromUtf8Error` (Struct): add a verus proof
+- [ ] `alloc::string::ParseError` (TypeAlias): add a kani proof
+- [ ] `alloc::string::ParseError` (TypeAlias): add a creusot proof
+- [ ] `alloc::string::ParseError` (TypeAlias): add a verus proof
+- [ ] `alloc::sync::Arc` (Struct): add a kani proof
+- [ ] `alloc::sync::Arc` (Struct): add a creusot proof
+- [ ] `alloc::sync::Arc` (Struct): add a verus proof
+- [ ] `alloc::sync::Weak` (Struct): add a kani proof
+- [ ] `alloc::sync::Weak` (Struct): add a creusot proof
+- [ ] `alloc::sync::Weak` (Struct): add a verus proof
+- [ ] `alloc::vec::Drain` (Struct): add a kani proof
+- [ ] `alloc::vec::Drain` (Struct): add a creusot proof
+- [ ] `alloc::vec::Drain` (Struct): add a verus proof
+- [ ] `alloc::vec::ExtractIf` (Struct): add a kani proof
+- [ ] `alloc::vec::ExtractIf` (Struct): add a creusot proof
+- [ ] `alloc::vec::ExtractIf` (Struct): add a verus proof
+- [ ] `alloc::vec::IntoIter` (Struct): add a kani proof
+- [ ] `alloc::vec::IntoIter` (Struct): add a creusot proof
+- [ ] `alloc::vec::IntoIter` (Struct): add a verus proof
+- [ ] `alloc::vec::PeekMut` (Struct): add a kani proof
+- [ ] `alloc::vec::PeekMut` (Struct): add a creusot proof
+- [ ] `alloc::vec::PeekMut` (Struct): add a verus proof
+- [ ] `alloc::vec::Splice` (Struct): add a kani proof
+- [ ] `alloc::vec::Splice` (Struct): add a creusot proof
+- [ ] `alloc::vec::Splice` (Struct): add a verus proof
+- [ ] `alloc::vec::Vec` (Struct): add a kani proof
+- [ ] `alloc::vec::Vec` (Struct): add a creusot proof
+- [ ] `alloc::vec::Vec` (Struct): add a verus proof
+- [ ] `core::alloc::Layout` (Struct): add a kani proof
+- [ ] `core::alloc::Layout` (Struct): add a creusot proof
+- [ ] `core::alloc::Layout` (Struct): add a verus proof
+- [ ] `core::alloc::LayoutErr` (TypeAlias): add a kani proof
+- [ ] `core::alloc::LayoutErr` (TypeAlias): add a creusot proof
+- [ ] `core::alloc::LayoutErr` (TypeAlias): add a verus proof
+- [ ] `core::alloc::LayoutError` (Struct): add a kani proof
+- [ ] `core::alloc::LayoutError` (Struct): add a creusot proof
+- [ ] `core::alloc::LayoutError` (Struct): add a verus proof
+- [ ] `core::any::TypeId` (Struct): add a kani proof
+- [ ] `core::any::TypeId` (Struct): add a creusot proof
+- [ ] `core::any::TypeId` (Struct): add a verus proof
+- [ ] `core::array::IntoIter` (Struct): add a kani proof
+- [ ] `core::array::IntoIter` (Struct): add a creusot proof
+- [ ] `core::array::IntoIter` (Struct): add a verus proof
+- [ ] `core::array::TryFromSliceError` (Struct): add a kani proof
+- [ ] `core::array::TryFromSliceError` (Struct): add a creusot proof
+- [ ] `core::array::TryFromSliceError` (Struct): add a verus proof
+- [ ] `core::ascii::EscapeDefault` (Struct): add a kani proof
+- [ ] `core::ascii::EscapeDefault` (Struct): add a creusot proof
+- [ ] `core::ascii::EscapeDefault` (Struct): add a verus proof
+- [ ] `core::cell::BorrowError` (Struct): add a kani proof
+- [ ] `core::cell::BorrowError` (Struct): add a creusot proof
+- [ ] `core::cell::BorrowError` (Struct): add a verus proof
+- [ ] `core::cell::BorrowMutError` (Struct): add a kani proof
+- [ ] `core::cell::BorrowMutError` (Struct): add a creusot proof
+- [ ] `core::cell::BorrowMutError` (Struct): add a verus proof
+- [ ] `core::cell::Cell` (Struct): add a kani proof
+- [ ] `core::cell::Cell` (Struct): add a creusot proof
+- [ ] `core::cell::Cell` (Struct): add a verus proof
+- [ ] `core::cell::LazyCell` (Struct): add a kani proof
+- [ ] `core::cell::LazyCell` (Struct): add a creusot proof
+- [ ] `core::cell::LazyCell` (Struct): add a verus proof
+- [ ] `core::cell::OnceCell` (Struct): add a kani proof
+- [ ] `core::cell::OnceCell` (Struct): add a creusot proof
+- [ ] `core::cell::OnceCell` (Struct): add a verus proof
+- [ ] `core::cell::Ref` (Struct): add a kani proof
+- [ ] `core::cell::Ref` (Struct): add a creusot proof
+- [ ] `core::cell::Ref` (Struct): add a verus proof
+- [ ] `core::cell::RefCell` (Struct): add a kani proof
+- [ ] `core::cell::RefCell` (Struct): add a creusot proof
+- [ ] `core::cell::RefCell` (Struct): add a verus proof
+- [ ] `core::cell::RefMut` (Struct): add a kani proof
+- [ ] `core::cell::RefMut` (Struct): add a creusot proof
+- [ ] `core::cell::RefMut` (Struct): add a verus proof
+- [ ] `core::cell::UnsafeCell` (Struct): add a kani proof
+- [ ] `core::cell::UnsafeCell` (Struct): add a creusot proof
+- [ ] `core::cell::UnsafeCell` (Struct): add a verus proof
+- [ ] `core::char::CharTryFromError` (Struct): add a kani proof
+- [ ] `core::char::CharTryFromError` (Struct): add a creusot proof
+- [ ] `core::char::CharTryFromError` (Struct): add a verus proof
+- [ ] `core::char::DecodeUtf16` (Struct): add a kani proof
+- [ ] `core::char::DecodeUtf16` (Struct): add a creusot proof
+- [ ] `core::char::DecodeUtf16` (Struct): add a verus proof
+- [ ] `core::char::DecodeUtf16Error` (Struct): add a kani proof
+- [ ] `core::char::DecodeUtf16Error` (Struct): add a creusot proof
+- [ ] `core::char::DecodeUtf16Error` (Struct): add a verus proof
+- [ ] `core::char::EscapeDebug` (Struct): add a kani proof
+- [ ] `core::char::EscapeDebug` (Struct): add a creusot proof
+- [ ] `core::char::EscapeDebug` (Struct): add a verus proof
+- [ ] `core::char::EscapeDefault` (Struct): add a kani proof
+- [ ] `core::char::EscapeDefault` (Struct): add a creusot proof
+- [ ] `core::char::EscapeDefault` (Struct): add a verus proof
+- [ ] `core::char::EscapeUnicode` (Struct): add a kani proof
+- [ ] `core::char::EscapeUnicode` (Struct): add a creusot proof
+- [ ] `core::char::EscapeUnicode` (Struct): add a verus proof
+- [ ] `core::char::ParseCharError` (Struct): add a kani proof
+- [ ] `core::char::ParseCharError` (Struct): add a creusot proof
+- [ ] `core::char::ParseCharError` (Struct): add a verus proof
+- [ ] `core::char::ToLowercase` (Struct): add a kani proof
+- [ ] `core::char::ToLowercase` (Struct): add a creusot proof
+- [ ] `core::char::ToLowercase` (Struct): add a verus proof
+- [ ] `core::char::ToUppercase` (Struct): add a kani proof
+- [ ] `core::char::ToUppercase` (Struct): add a creusot proof
+- [ ] `core::char::ToUppercase` (Struct): add a verus proof
+- [ ] `core::char::TryFromCharError` (Struct): add a kani proof
+- [ ] `core::char::TryFromCharError` (Struct): add a creusot proof
+- [ ] `core::char::TryFromCharError` (Struct): add a verus proof
+- [ ] `core::cmp::Ordering` (Enum): add a kani proof
+- [ ] `core::cmp::Ordering` (Enum): add a creusot proof
+- [ ] `core::cmp::Ordering` (Enum): add a verus proof
+- [ ] `core::cmp::Reverse` (Struct): add a kani proof
+- [ ] `core::cmp::Reverse` (Struct): add a creusot proof
+- [ ] `core::cmp::Reverse` (Struct): add a verus proof
+- [ ] `core::convert::Infallible` (Enum): add a kani proof
+- [ ] `core::convert::Infallible` (Enum): add a creusot proof
+- [ ] `core::convert::Infallible` (Enum): add a verus proof
+- [ ] `core::ffi::CStr` (Struct): add a kani proof
+- [ ] `core::ffi::CStr` (Struct): add a creusot proof
+- [ ] `core::ffi::CStr` (Struct): add a verus proof
+- [ ] `core::ffi::FromBytesUntilNulError` (Struct): add a kani proof
+- [ ] `core::ffi::FromBytesUntilNulError` (Struct): add a creusot proof
+- [ ] `core::ffi::FromBytesUntilNulError` (Struct): add a verus proof
+- [ ] `core::ffi::FromBytesWithNulError` (Enum): add a kani proof
+- [ ] `core::ffi::FromBytesWithNulError` (Enum): add a creusot proof
+- [ ] `core::ffi::FromBytesWithNulError` (Enum): add a verus proof
+- [ ] `core::ffi::c_char` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_char` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_char` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_double` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_double` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_double` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_float` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_float` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_float` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_int` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_int` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_int` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_long` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_long` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_long` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_longlong` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_longlong` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_longlong` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_ptrdiff_t` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_ptrdiff_t` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_ptrdiff_t` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_schar` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_schar` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_schar` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_short` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_short` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_short` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_size_t` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_size_t` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_size_t` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_ssize_t` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_ssize_t` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_ssize_t` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_str::Bytes` (Struct): add a kani proof
+- [ ] `core::ffi::c_str::Bytes` (Struct): add a creusot proof
+- [ ] `core::ffi::c_str::Bytes` (Struct): add a verus proof
+- [ ] `core::ffi::c_uchar` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_uchar` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_uchar` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_uint` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_uint` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_uint` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_ulong` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_ulong` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_ulong` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_ulonglong` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_ulonglong` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_ulonglong` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_ushort` (TypeAlias): add a kani proof
+- [ ] `core::ffi::c_ushort` (TypeAlias): add a creusot proof
+- [ ] `core::ffi::c_ushort` (TypeAlias): add a verus proof
+- [ ] `core::ffi::c_void` (Enum): add a kani proof
+- [ ] `core::ffi::c_void` (Enum): add a creusot proof
+- [ ] `core::ffi::c_void` (Enum): add a verus proof
+- [ ] `core::fmt::Alignment` (Enum): add a kani proof
+- [ ] `core::fmt::Alignment` (Enum): add a creusot proof
+- [ ] `core::fmt::Alignment` (Enum): add a verus proof
+- [ ] `core::fmt::Arguments` (Struct): add a kani proof
+- [ ] `core::fmt::Arguments` (Struct): add a creusot proof
+- [ ] `core::fmt::Arguments` (Struct): add a verus proof
+- [ ] `core::fmt::DebugList` (Struct): add a kani proof
+- [ ] `core::fmt::DebugList` (Struct): add a creusot proof
+- [ ] `core::fmt::DebugList` (Struct): add a verus proof
+- [ ] `core::fmt::DebugMap` (Struct): add a kani proof
+- [ ] `core::fmt::DebugMap` (Struct): add a creusot proof
+- [ ] `core::fmt::DebugMap` (Struct): add a verus proof
+- [ ] `core::fmt::DebugSet` (Struct): add a kani proof
+- [ ] `core::fmt::DebugSet` (Struct): add a creusot proof
+- [ ] `core::fmt::DebugSet` (Struct): add a verus proof
+- [ ] `core::fmt::DebugStruct` (Struct): add a kani proof
+- [ ] `core::fmt::DebugStruct` (Struct): add a creusot proof
+- [ ] `core::fmt::DebugStruct` (Struct): add a verus proof
+- [ ] `core::fmt::DebugTuple` (Struct): add a kani proof
+- [ ] `core::fmt::DebugTuple` (Struct): add a creusot proof
+- [ ] `core::fmt::DebugTuple` (Struct): add a verus proof
+- [ ] `core::fmt::Error` (Struct): add a kani proof
+- [ ] `core::fmt::Error` (Struct): add a creusot proof
+- [ ] `core::fmt::Error` (Struct): add a verus proof
+- [ ] `core::fmt::Formatter` (Struct): add a kani proof
+- [ ] `core::fmt::Formatter` (Struct): add a creusot proof
+- [ ] `core::fmt::Formatter` (Struct): add a verus proof
+- [ ] `core::fmt::FromFn` (Struct): add a kani proof
+- [ ] `core::fmt::FromFn` (Struct): add a creusot proof
+- [ ] `core::fmt::FromFn` (Struct): add a verus proof
+- [ ] `core::fmt::Result` (TypeAlias): add a kani proof
+- [ ] `core::fmt::Result` (TypeAlias): add a creusot proof
+- [ ] `core::fmt::Result` (TypeAlias): add a verus proof
+- [ ] `core::future::Pending` (Struct): add a kani proof
+- [ ] `core::future::Pending` (Struct): add a creusot proof
+- [ ] `core::future::Pending` (Struct): add a verus proof
+- [ ] `core::future::PollFn` (Struct): add a kani proof
+- [ ] `core::future::PollFn` (Struct): add a creusot proof
+- [ ] `core::future::PollFn` (Struct): add a verus proof
+- [ ] `core::future::Ready` (Struct): add a kani proof
+- [ ] `core::future::Ready` (Struct): add a creusot proof
+- [ ] `core::future::Ready` (Struct): add a verus proof
+- [ ] `core::hash::BuildHasherDefault` (Struct): add a kani proof
+- [ ] `core::hash::BuildHasherDefault` (Struct): add a creusot proof
+- [ ] `core::hash::BuildHasherDefault` (Struct): add a verus proof
+- [ ] `core::hash::SipHasher` (Struct): add a kani proof
+- [ ] `core::hash::SipHasher` (Struct): add a creusot proof
+- [ ] `core::hash::SipHasher` (Struct): add a verus proof
+- [ ] `core::io::Chain` (Struct): add a kani proof
+- [ ] `core::io::Chain` (Struct): add a creusot proof
+- [ ] `core::io::Chain` (Struct): add a verus proof
+- [ ] `core::io::Empty` (Struct): add a kani proof
+- [ ] `core::io::Empty` (Struct): add a creusot proof
+- [ ] `core::io::Empty` (Struct): add a verus proof
+- [ ] `core::io::Error` (Struct): add a kani proof
+- [ ] `core::io::Error` (Struct): add a creusot proof
+- [ ] `core::io::Error` (Struct): add a verus proof
+- [ ] `core::io::RawOsError` (TypeAlias): add a kani proof
+- [ ] `core::io::RawOsError` (TypeAlias): add a creusot proof
+- [ ] `core::io::RawOsError` (TypeAlias): add a verus proof
+- [ ] `core::io::Repeat` (Struct): add a kani proof
+- [ ] `core::io::Repeat` (Struct): add a creusot proof
+- [ ] `core::io::Repeat` (Struct): add a verus proof
+- [ ] `core::io::Result` (TypeAlias): add a kani proof
+- [ ] `core::io::Result` (TypeAlias): add a creusot proof
+- [ ] `core::io::Result` (TypeAlias): add a verus proof
+- [ ] `core::io::Take` (Struct): add a kani proof
+- [ ] `core::io::Take` (Struct): add a creusot proof
+- [ ] `core::io::Take` (Struct): add a verus proof
+- [ ] `core::iter::Chain` (Struct): add a kani proof
+- [ ] `core::iter::Chain` (Struct): add a creusot proof
+- [ ] `core::iter::Chain` (Struct): add a verus proof
+- [ ] `core::iter::Cloned` (Struct): add a kani proof
+- [ ] `core::iter::Cloned` (Struct): add a creusot proof
+- [ ] `core::iter::Cloned` (Struct): add a verus proof
+- [ ] `core::iter::Copied` (Struct): add a kani proof
+- [ ] `core::iter::Copied` (Struct): add a creusot proof
+- [ ] `core::iter::Copied` (Struct): add a verus proof
+- [ ] `core::iter::Cycle` (Struct): add a kani proof
+- [ ] `core::iter::Cycle` (Struct): add a creusot proof
+- [ ] `core::iter::Cycle` (Struct): add a verus proof
+- [ ] `core::iter::Empty` (Struct): add a kani proof
+- [ ] `core::iter::Empty` (Struct): add a creusot proof
+- [ ] `core::iter::Empty` (Struct): add a verus proof
+- [ ] `core::iter::Enumerate` (Struct): add a kani proof
+- [ ] `core::iter::Enumerate` (Struct): add a creusot proof
+- [ ] `core::iter::Enumerate` (Struct): add a verus proof
+- [ ] `core::iter::Filter` (Struct): add a kani proof
+- [ ] `core::iter::Filter` (Struct): add a creusot proof
+- [ ] `core::iter::Filter` (Struct): add a verus proof
+- [ ] `core::iter::FilterMap` (Struct): add a kani proof
+- [ ] `core::iter::FilterMap` (Struct): add a creusot proof
+- [ ] `core::iter::FilterMap` (Struct): add a verus proof
+- [ ] `core::iter::FlatMap` (Struct): add a kani proof
+- [ ] `core::iter::FlatMap` (Struct): add a creusot proof
+- [ ] `core::iter::FlatMap` (Struct): add a verus proof
+- [ ] `core::iter::Flatten` (Struct): add a kani proof
+- [ ] `core::iter::Flatten` (Struct): add a creusot proof
+- [ ] `core::iter::Flatten` (Struct): add a verus proof
+- [ ] `core::iter::FromFn` (Struct): add a kani proof
+- [ ] `core::iter::FromFn` (Struct): add a creusot proof
+- [ ] `core::iter::FromFn` (Struct): add a verus proof
+- [ ] `core::iter::Fuse` (Struct): add a kani proof
+- [ ] `core::iter::Fuse` (Struct): add a creusot proof
+- [ ] `core::iter::Fuse` (Struct): add a verus proof
+- [ ] `core::iter::Inspect` (Struct): add a kani proof
+- [ ] `core::iter::Inspect` (Struct): add a creusot proof
+- [ ] `core::iter::Inspect` (Struct): add a verus proof
+- [ ] `core::iter::Map` (Struct): add a kani proof
+- [ ] `core::iter::Map` (Struct): add a creusot proof
+- [ ] `core::iter::Map` (Struct): add a verus proof
+- [ ] `core::iter::MapWhile` (Struct): add a kani proof
+- [ ] `core::iter::MapWhile` (Struct): add a creusot proof
+- [ ] `core::iter::MapWhile` (Struct): add a verus proof
+- [ ] `core::iter::Once` (Struct): add a kani proof
+- [ ] `core::iter::Once` (Struct): add a creusot proof
+- [ ] `core::iter::Once` (Struct): add a verus proof
+- [ ] `core::iter::OnceWith` (Struct): add a kani proof
+- [ ] `core::iter::OnceWith` (Struct): add a creusot proof
+- [ ] `core::iter::OnceWith` (Struct): add a verus proof
+- [ ] `core::iter::Peekable` (Struct): add a kani proof
+- [ ] `core::iter::Peekable` (Struct): add a creusot proof
+- [ ] `core::iter::Peekable` (Struct): add a verus proof
+- [ ] `core::iter::Repeat` (Struct): add a kani proof
+- [ ] `core::iter::Repeat` (Struct): add a creusot proof
+- [ ] `core::iter::Repeat` (Struct): add a verus proof
+- [ ] `core::iter::RepeatN` (Struct): add a kani proof
+- [ ] `core::iter::RepeatN` (Struct): add a creusot proof
+- [ ] `core::iter::RepeatN` (Struct): add a verus proof
+- [ ] `core::iter::RepeatWith` (Struct): add a kani proof
+- [ ] `core::iter::RepeatWith` (Struct): add a creusot proof
+- [ ] `core::iter::RepeatWith` (Struct): add a verus proof
+- [ ] `core::iter::Rev` (Struct): add a kani proof
+- [ ] `core::iter::Rev` (Struct): add a creusot proof
+- [ ] `core::iter::Rev` (Struct): add a verus proof
+- [ ] `core::iter::Scan` (Struct): add a kani proof
+- [ ] `core::iter::Scan` (Struct): add a creusot proof
+- [ ] `core::iter::Scan` (Struct): add a verus proof
+- [ ] `core::iter::Skip` (Struct): add a kani proof
+- [ ] `core::iter::Skip` (Struct): add a creusot proof
+- [ ] `core::iter::Skip` (Struct): add a verus proof
+- [ ] `core::iter::SkipWhile` (Struct): add a kani proof
+- [ ] `core::iter::SkipWhile` (Struct): add a creusot proof
+- [ ] `core::iter::SkipWhile` (Struct): add a verus proof
+- [ ] `core::iter::StepBy` (Struct): add a kani proof
+- [ ] `core::iter::StepBy` (Struct): add a creusot proof
+- [ ] `core::iter::StepBy` (Struct): add a verus proof
+- [ ] `core::iter::Successors` (Struct): add a kani proof
+- [ ] `core::iter::Successors` (Struct): add a creusot proof
+- [ ] `core::iter::Successors` (Struct): add a verus proof
+- [ ] `core::iter::Take` (Struct): add a kani proof
+- [ ] `core::iter::Take` (Struct): add a creusot proof
+- [ ] `core::iter::Take` (Struct): add a verus proof
+- [ ] `core::iter::TakeWhile` (Struct): add a kani proof
+- [ ] `core::iter::TakeWhile` (Struct): add a creusot proof
+- [ ] `core::iter::TakeWhile` (Struct): add a verus proof
+- [ ] `core::iter::Zip` (Struct): add a kani proof
+- [ ] `core::iter::Zip` (Struct): add a creusot proof
+- [ ] `core::iter::Zip` (Struct): add a verus proof
+- [ ] `core::marker::PhantomData` (Struct): add a kani proof
+- [ ] `core::marker::PhantomData` (Struct): add a creusot proof
+- [ ] `core::marker::PhantomData` (Struct): add a verus proof
+- [ ] `core::marker::PhantomPinned` (Struct): add a kani proof
+- [ ] `core::marker::PhantomPinned` (Struct): add a creusot proof
+- [ ] `core::marker::PhantomPinned` (Struct): add a verus proof
+- [ ] `core::mem::Alignment` (Struct): add a kani proof
+- [ ] `core::mem::Alignment` (Struct): add a creusot proof
+- [ ] `core::mem::Alignment` (Struct): add a verus proof
+- [ ] `core::mem::Discriminant` (Struct): add a kani proof
+- [ ] `core::mem::Discriminant` (Struct): add a creusot proof
+- [ ] `core::mem::Discriminant` (Struct): add a verus proof
+- [ ] `core::mem::ManuallyDrop` (Struct): add a kani proof
+- [ ] `core::mem::ManuallyDrop` (Struct): add a creusot proof
+- [ ] `core::mem::ManuallyDrop` (Struct): add a verus proof
+- [ ] `core::net::AddrParseError` (Struct): add a kani proof
+- [ ] `core::net::AddrParseError` (Struct): add a creusot proof
+- [ ] `core::net::AddrParseError` (Struct): add a verus proof
+- [ ] `core::net::IpAddr` (Enum): add a kani proof
+- [ ] `core::net::IpAddr` (Enum): add a creusot proof
+- [ ] `core::net::IpAddr` (Enum): add a verus proof
+- [ ] `core::net::Ipv4Addr` (Struct): add a kani proof
+- [ ] `core::net::Ipv4Addr` (Struct): add a creusot proof
+- [ ] `core::net::Ipv4Addr` (Struct): add a verus proof
+- [ ] `core::net::Ipv6Addr` (Struct): add a kani proof
+- [ ] `core::net::Ipv6Addr` (Struct): add a creusot proof
+- [ ] `core::net::Ipv6Addr` (Struct): add a verus proof
+- [ ] `core::net::SocketAddr` (Enum): add a kani proof
+- [ ] `core::net::SocketAddr` (Enum): add a creusot proof
+- [ ] `core::net::SocketAddr` (Enum): add a verus proof
+- [ ] `core::net::SocketAddrV4` (Struct): add a kani proof
+- [ ] `core::net::SocketAddrV4` (Struct): add a creusot proof
+- [ ] `core::net::SocketAddrV4` (Struct): add a verus proof
+- [ ] `core::net::SocketAddrV6` (Struct): add a kani proof
+- [ ] `core::net::SocketAddrV6` (Struct): add a creusot proof
+- [ ] `core::net::SocketAddrV6` (Struct): add a verus proof
+- [ ] `core::num::FpCategory` (Enum): add a kani proof
+- [ ] `core::num::FpCategory` (Enum): add a creusot proof
+- [ ] `core::num::FpCategory` (Enum): add a verus proof
+- [ ] `core::num::IntErrorKind` (Enum): add a kani proof
+- [ ] `core::num::IntErrorKind` (Enum): add a creusot proof
+- [ ] `core::num::IntErrorKind` (Enum): add a verus proof
+- [ ] `core::num::NonZero` (Struct): add a kani proof
+- [ ] `core::num::NonZero` (Struct): add a creusot proof
+- [ ] `core::num::NonZero` (Struct): add a verus proof
+- [ ] `core::num::NonZeroI128` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroI128` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroI128` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroI16` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroI16` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroI16` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroI32` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroI32` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroI32` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroI64` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroI64` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroI64` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroI8` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroI8` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroI8` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroIsize` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroIsize` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroIsize` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroU128` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroU128` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroU128` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroU16` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroU16` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroU16` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroU32` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroU32` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroU32` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroU64` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroU64` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroU64` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroU8` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroU8` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroU8` (TypeAlias): add a verus proof
+- [ ] `core::num::NonZeroUsize` (TypeAlias): add a kani proof
+- [ ] `core::num::NonZeroUsize` (TypeAlias): add a creusot proof
+- [ ] `core::num::NonZeroUsize` (TypeAlias): add a verus proof
+- [ ] `core::num::ParseFloatError` (Struct): add a kani proof
+- [ ] `core::num::ParseFloatError` (Struct): add a creusot proof
+- [ ] `core::num::ParseFloatError` (Struct): add a verus proof
+- [ ] `core::num::ParseIntError` (Struct): add a kani proof
+- [ ] `core::num::ParseIntError` (Struct): add a creusot proof
+- [ ] `core::num::ParseIntError` (Struct): add a verus proof
+- [ ] `core::num::Saturating` (Struct): add a kani proof
+- [ ] `core::num::Saturating` (Struct): add a creusot proof
+- [ ] `core::num::Saturating` (Struct): add a verus proof
+- [ ] `core::num::TryFromIntError` (Struct): add a kani proof
+- [ ] `core::num::TryFromIntError` (Struct): add a creusot proof
+- [ ] `core::num::TryFromIntError` (Struct): add a verus proof
+- [ ] `core::num::Wrapping` (Struct): add a kani proof
+- [ ] `core::num::Wrapping` (Struct): add a creusot proof
+- [ ] `core::num::Wrapping` (Struct): add a verus proof
+- [ ] `core::ops::Bound` (Enum): add a kani proof
+- [ ] `core::ops::Bound` (Enum): add a creusot proof
+- [ ] `core::ops::Bound` (Enum): add a verus proof
+- [ ] `core::ops::ControlFlow` (Enum): add a kani proof
+- [ ] `core::ops::ControlFlow` (Enum): add a creusot proof
+- [ ] `core::ops::ControlFlow` (Enum): add a verus proof
+- [ ] `core::ops::Range` (Struct): add a kani proof
+- [ ] `core::ops::Range` (Struct): add a creusot proof
+- [ ] `core::ops::Range` (Struct): add a verus proof
+- [ ] `core::ops::RangeFrom` (Struct): add a kani proof
+- [ ] `core::ops::RangeFrom` (Struct): add a creusot proof
+- [ ] `core::ops::RangeFrom` (Struct): add a verus proof
+- [ ] `core::ops::RangeFull` (Struct): add a kani proof
+- [ ] `core::ops::RangeFull` (Struct): add a creusot proof
+- [ ] `core::ops::RangeFull` (Struct): add a verus proof
+- [ ] `core::ops::RangeInclusive` (Struct): add a kani proof
+- [ ] `core::ops::RangeInclusive` (Struct): add a creusot proof
+- [ ] `core::ops::RangeInclusive` (Struct): add a verus proof
+- [ ] `core::ops::RangeTo` (Struct): add a kani proof
+- [ ] `core::ops::RangeTo` (Struct): add a creusot proof
+- [ ] `core::ops::RangeTo` (Struct): add a verus proof
+- [ ] `core::ops::RangeToInclusive` (Struct): add a kani proof
+- [ ] `core::ops::RangeToInclusive` (Struct): add a creusot proof
+- [ ] `core::ops::RangeToInclusive` (Struct): add a verus proof
+- [ ] `core::option::IntoIter` (Struct): add a kani proof
+- [ ] `core::option::IntoIter` (Struct): add a creusot proof
+- [ ] `core::option::IntoIter` (Struct): add a verus proof
+- [ ] `core::option::Iter` (Struct): add a kani proof
+- [ ] `core::option::Iter` (Struct): add a creusot proof
+- [ ] `core::option::Iter` (Struct): add a verus proof
+- [ ] `core::option::IterMut` (Struct): add a kani proof
+- [ ] `core::option::IterMut` (Struct): add a creusot proof
+- [ ] `core::option::IterMut` (Struct): add a verus proof
+- [ ] `core::panic::AssertUnwindSafe` (Struct): add a kani proof
+- [ ] `core::panic::AssertUnwindSafe` (Struct): add a creusot proof
+- [ ] `core::panic::AssertUnwindSafe` (Struct): add a verus proof
+- [ ] `core::panic::Location` (Struct): add a kani proof
+- [ ] `core::panic::Location` (Struct): add a creusot proof
+- [ ] `core::panic::Location` (Struct): add a verus proof
+- [ ] `core::panic::PanicInfo` (Struct): add a kani proof
+- [ ] `core::panic::PanicInfo` (Struct): add a creusot proof
+- [ ] `core::panic::PanicInfo` (Struct): add a verus proof
+- [ ] `core::panic::PanicMessage` (Struct): add a kani proof
+- [ ] `core::panic::PanicMessage` (Struct): add a creusot proof
+- [ ] `core::panic::PanicMessage` (Struct): add a verus proof
+- [ ] `core::pin::Pin` (Struct): add a kani proof
+- [ ] `core::pin::Pin` (Struct): add a creusot proof
+- [ ] `core::pin::Pin` (Struct): add a verus proof
+- [ ] `core::prelude::v1::Option` (Enum): add a kani proof
+- [ ] `core::prelude::v1::Option` (Enum): add a creusot proof
+- [ ] `core::prelude::v1::Option` (Enum): add a verus proof
+- [ ] `core::prelude::v1::Result` (Enum): add a kani proof
+- [ ] `core::prelude::v1::Result` (Enum): add a creusot proof
+- [ ] `core::prelude::v1::Result` (Enum): add a verus proof
+- [ ] `core::ptr::Alignment` (TypeAlias): add a kani proof
+- [ ] `core::ptr::Alignment` (TypeAlias): add a creusot proof
+- [ ] `core::ptr::Alignment` (TypeAlias): add a verus proof
+- [ ] `core::ptr::NonNull` (Struct): add a kani proof
+- [ ] `core::ptr::NonNull` (Struct): add a creusot proof
+- [ ] `core::ptr::NonNull` (Struct): add a verus proof
+- [ ] `core::range::Range` (Struct): add a kani proof
+- [ ] `core::range::Range` (Struct): add a creusot proof
+- [ ] `core::range::Range` (Struct): add a verus proof
+- [ ] `core::range::RangeFrom` (Struct): add a kani proof
+- [ ] `core::range::RangeFrom` (Struct): add a creusot proof
+- [ ] `core::range::RangeFrom` (Struct): add a verus proof
+- [ ] `core::range::RangeInclusive` (Struct): add a kani proof
+- [ ] `core::range::RangeInclusive` (Struct): add a creusot proof
+- [ ] `core::range::RangeInclusive` (Struct): add a verus proof
+- [ ] `core::range::RangeToInclusive` (Struct): add a kani proof
+- [ ] `core::range::RangeToInclusive` (Struct): add a creusot proof
+- [ ] `core::range::RangeToInclusive` (Struct): add a verus proof
+- [ ] `core::result::IntoIter` (Struct): add a kani proof
+- [ ] `core::result::IntoIter` (Struct): add a creusot proof
+- [ ] `core::result::IntoIter` (Struct): add a verus proof
+- [ ] `core::result::Iter` (Struct): add a kani proof
+- [ ] `core::result::Iter` (Struct): add a creusot proof
+- [ ] `core::result::Iter` (Struct): add a verus proof
+- [ ] `core::result::IterMut` (Struct): add a kani proof
+- [ ] `core::result::IterMut` (Struct): add a creusot proof
+- [ ] `core::result::IterMut` (Struct): add a verus proof
+- [ ] `core::slice::ChunkBy` (Struct): add a kani proof
+- [ ] `core::slice::ChunkBy` (Struct): add a creusot proof
+- [ ] `core::slice::ChunkBy` (Struct): add a verus proof
+- [ ] `core::slice::ChunkByMut` (Struct): add a kani proof
+- [ ] `core::slice::ChunkByMut` (Struct): add a creusot proof
+- [ ] `core::slice::ChunkByMut` (Struct): add a verus proof
+- [ ] `core::slice::Chunks` (Struct): add a kani proof
+- [ ] `core::slice::Chunks` (Struct): add a creusot proof
+- [ ] `core::slice::Chunks` (Struct): add a verus proof
+- [ ] `core::slice::ChunksExact` (Struct): add a kani proof
+- [ ] `core::slice::ChunksExact` (Struct): add a creusot proof
+- [ ] `core::slice::ChunksExact` (Struct): add a verus proof
+- [ ] `core::slice::ChunksExactMut` (Struct): add a kani proof
+- [ ] `core::slice::ChunksExactMut` (Struct): add a creusot proof
+- [ ] `core::slice::ChunksExactMut` (Struct): add a verus proof
+- [ ] `core::slice::ChunksMut` (Struct): add a kani proof
+- [ ] `core::slice::ChunksMut` (Struct): add a creusot proof
+- [ ] `core::slice::ChunksMut` (Struct): add a verus proof
+- [ ] `core::slice::EscapeAscii` (Struct): add a kani proof
+- [ ] `core::slice::EscapeAscii` (Struct): add a creusot proof
+- [ ] `core::slice::EscapeAscii` (Struct): add a verus proof
+- [ ] `core::slice::GetDisjointMutError` (Enum): add a kani proof
+- [ ] `core::slice::GetDisjointMutError` (Enum): add a creusot proof
+- [ ] `core::slice::GetDisjointMutError` (Enum): add a verus proof
+- [ ] `core::slice::Iter` (Struct): add a kani proof
+- [ ] `core::slice::Iter` (Struct): add a creusot proof
+- [ ] `core::slice::Iter` (Struct): add a verus proof
+- [ ] `core::slice::IterMut` (Struct): add a kani proof
+- [ ] `core::slice::IterMut` (Struct): add a creusot proof
+- [ ] `core::slice::IterMut` (Struct): add a verus proof
+- [ ] `core::slice::RChunks` (Struct): add a kani proof
+- [ ] `core::slice::RChunks` (Struct): add a creusot proof
+- [ ] `core::slice::RChunks` (Struct): add a verus proof
+- [ ] `core::slice::RChunksExact` (Struct): add a kani proof
+- [ ] `core::slice::RChunksExact` (Struct): add a creusot proof
+- [ ] `core::slice::RChunksExact` (Struct): add a verus proof
+- [ ] `core::slice::RChunksExactMut` (Struct): add a kani proof
+- [ ] `core::slice::RChunksExactMut` (Struct): add a creusot proof
+- [ ] `core::slice::RChunksExactMut` (Struct): add a verus proof
+- [ ] `core::slice::RChunksMut` (Struct): add a kani proof
+- [ ] `core::slice::RChunksMut` (Struct): add a creusot proof
+- [ ] `core::slice::RChunksMut` (Struct): add a verus proof
+- [ ] `core::slice::RSplit` (Struct): add a kani proof
+- [ ] `core::slice::RSplit` (Struct): add a creusot proof
+- [ ] `core::slice::RSplit` (Struct): add a verus proof
+- [ ] `core::slice::RSplitMut` (Struct): add a kani proof
+- [ ] `core::slice::RSplitMut` (Struct): add a creusot proof
+- [ ] `core::slice::RSplitMut` (Struct): add a verus proof
+- [ ] `core::slice::RSplitN` (Struct): add a kani proof
+- [ ] `core::slice::RSplitN` (Struct): add a creusot proof
+- [ ] `core::slice::RSplitN` (Struct): add a verus proof
+- [ ] `core::slice::RSplitNMut` (Struct): add a kani proof
+- [ ] `core::slice::RSplitNMut` (Struct): add a creusot proof
+- [ ] `core::slice::RSplitNMut` (Struct): add a verus proof
+- [ ] `core::slice::Split` (Struct): add a kani proof
+- [ ] `core::slice::Split` (Struct): add a creusot proof
+- [ ] `core::slice::Split` (Struct): add a verus proof
+- [ ] `core::slice::SplitInclusive` (Struct): add a kani proof
+- [ ] `core::slice::SplitInclusive` (Struct): add a creusot proof
+- [ ] `core::slice::SplitInclusive` (Struct): add a verus proof
+- [ ] `core::slice::SplitInclusiveMut` (Struct): add a kani proof
+- [ ] `core::slice::SplitInclusiveMut` (Struct): add a creusot proof
+- [ ] `core::slice::SplitInclusiveMut` (Struct): add a verus proof
+- [ ] `core::slice::SplitMut` (Struct): add a kani proof
+- [ ] `core::slice::SplitMut` (Struct): add a creusot proof
+- [ ] `core::slice::SplitMut` (Struct): add a verus proof
+- [ ] `core::slice::SplitN` (Struct): add a kani proof
+- [ ] `core::slice::SplitN` (Struct): add a creusot proof
+- [ ] `core::slice::SplitN` (Struct): add a verus proof
+- [ ] `core::slice::SplitNMut` (Struct): add a kani proof
+- [ ] `core::slice::SplitNMut` (Struct): add a creusot proof
+- [ ] `core::slice::SplitNMut` (Struct): add a verus proof
+- [ ] `core::slice::Windows` (Struct): add a kani proof
+- [ ] `core::slice::Windows` (Struct): add a creusot proof
+- [ ] `core::slice::Windows` (Struct): add a verus proof
+- [ ] `core::str::Bytes` (Struct): add a kani proof
+- [ ] `core::str::Bytes` (Struct): add a creusot proof
+- [ ] `core::str::Bytes` (Struct): add a verus proof
+- [ ] `core::str::CharIndices` (Struct): add a kani proof
+- [ ] `core::str::CharIndices` (Struct): add a creusot proof
+- [ ] `core::str::CharIndices` (Struct): add a verus proof
+- [ ] `core::str::Chars` (Struct): add a kani proof
+- [ ] `core::str::Chars` (Struct): add a creusot proof
+- [ ] `core::str::Chars` (Struct): add a verus proof
+- [ ] `core::str::EncodeUtf16` (Struct): add a kani proof
+- [ ] `core::str::EncodeUtf16` (Struct): add a creusot proof
+- [ ] `core::str::EncodeUtf16` (Struct): add a verus proof
+- [ ] `core::str::EscapeDebug` (Struct): add a kani proof
+- [ ] `core::str::EscapeDebug` (Struct): add a creusot proof
+- [ ] `core::str::EscapeDebug` (Struct): add a verus proof
+- [ ] `core::str::EscapeDefault` (Struct): add a kani proof
+- [ ] `core::str::EscapeDefault` (Struct): add a creusot proof
+- [ ] `core::str::EscapeDefault` (Struct): add a verus proof
+- [ ] `core::str::EscapeUnicode` (Struct): add a kani proof
+- [ ] `core::str::EscapeUnicode` (Struct): add a creusot proof
+- [ ] `core::str::EscapeUnicode` (Struct): add a verus proof
+- [ ] `core::str::Lines` (Struct): add a kani proof
+- [ ] `core::str::Lines` (Struct): add a creusot proof
+- [ ] `core::str::Lines` (Struct): add a verus proof
+- [ ] `core::str::LinesAny` (Struct): add a kani proof
+- [ ] `core::str::LinesAny` (Struct): add a creusot proof
+- [ ] `core::str::LinesAny` (Struct): add a verus proof
+- [ ] `core::str::ParseBoolError` (Struct): add a kani proof
+- [ ] `core::str::ParseBoolError` (Struct): add a creusot proof
+- [ ] `core::str::ParseBoolError` (Struct): add a verus proof
+- [ ] `core::str::RSplit` (Struct): add a kani proof
+- [ ] `core::str::RSplit` (Struct): add a creusot proof
+- [ ] `core::str::RSplit` (Struct): add a verus proof
+- [ ] `core::str::RSplitN` (Struct): add a kani proof
+- [ ] `core::str::RSplitN` (Struct): add a creusot proof
+- [ ] `core::str::RSplitN` (Struct): add a verus proof
+- [ ] `core::str::Split` (Struct): add a kani proof
+- [ ] `core::str::Split` (Struct): add a creusot proof
+- [ ] `core::str::Split` (Struct): add a verus proof
+- [ ] `core::str::SplitAsciiWhitespace` (Struct): add a kani proof
+- [ ] `core::str::SplitAsciiWhitespace` (Struct): add a creusot proof
+- [ ] `core::str::SplitAsciiWhitespace` (Struct): add a verus proof
+- [ ] `core::str::SplitInclusive` (Struct): add a kani proof
+- [ ] `core::str::SplitInclusive` (Struct): add a creusot proof
+- [ ] `core::str::SplitInclusive` (Struct): add a verus proof
+- [ ] `core::str::SplitN` (Struct): add a kani proof
+- [ ] `core::str::SplitN` (Struct): add a creusot proof
+- [ ] `core::str::SplitN` (Struct): add a verus proof
+- [ ] `core::str::SplitWhitespace` (Struct): add a kani proof
+- [ ] `core::str::SplitWhitespace` (Struct): add a creusot proof
+- [ ] `core::str::SplitWhitespace` (Struct): add a verus proof
+- [ ] `core::str::Utf8Chunk` (Struct): add a kani proof
+- [ ] `core::str::Utf8Chunk` (Struct): add a creusot proof
+- [ ] `core::str::Utf8Chunk` (Struct): add a verus proof
+- [ ] `core::str::Utf8Chunks` (Struct): add a kani proof
+- [ ] `core::str::Utf8Chunks` (Struct): add a creusot proof
+- [ ] `core::str::Utf8Chunks` (Struct): add a verus proof
+- [ ] `core::str::Utf8Error` (Struct): add a kani proof
+- [ ] `core::str::Utf8Error` (Struct): add a creusot proof
+- [ ] `core::str::Utf8Error` (Struct): add a verus proof
+- [ ] `core::sync::atomic::AtomicBool` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicBool` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicBool` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicI16` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicI16` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicI16` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicI32` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicI32` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicI32` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicI64` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicI64` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicI64` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicI8` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicI8` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicI8` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicIsize` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicIsize` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicIsize` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicPtr` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicPtr` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicPtr` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicU16` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicU16` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicU16` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicU32` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicU32` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicU32` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicU64` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicU64` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicU64` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicU8` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicU8` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicU8` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::AtomicUsize` (TypeAlias): add a kani proof
+- [ ] `core::sync::atomic::AtomicUsize` (TypeAlias): add a creusot proof
+- [ ] `core::sync::atomic::AtomicUsize` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::Ordering` (Enum): add a kani proof
+- [ ] `core::sync::atomic::Ordering` (Enum): add a creusot proof
+- [ ] `core::sync::atomic::Ordering` (Enum): add a verus proof
+- [ ] `core::task::Context` (Struct): add a kani proof
+- [ ] `core::task::Context` (Struct): add a creusot proof
+- [ ] `core::task::Context` (Struct): add a verus proof
+- [ ] `core::task::Poll` (Enum): add a kani proof
+- [ ] `core::task::Poll` (Enum): add a creusot proof
+- [ ] `core::task::Poll` (Enum): add a verus proof
+- [ ] `core::task::RawWaker` (Struct): add a kani proof
+- [ ] `core::task::RawWaker` (Struct): add a creusot proof
+- [ ] `core::task::RawWaker` (Struct): add a verus proof
+- [ ] `core::task::RawWakerVTable` (Struct): add a kani proof
+- [ ] `core::task::RawWakerVTable` (Struct): add a creusot proof
+- [ ] `core::task::RawWakerVTable` (Struct): add a verus proof
+- [ ] `core::task::Waker` (Struct): add a kani proof
+- [ ] `core::task::Waker` (Struct): add a creusot proof
+- [ ] `core::task::Waker` (Struct): add a verus proof
+- [ ] `core::time::Duration` (Struct): add a kani proof
+- [ ] `core::time::Duration` (Struct): add a creusot proof
+- [ ] `core::time::Duration` (Struct): add a verus proof
+- [ ] `core::time::TryFromFloatSecsError` (Struct): add a kani proof
+- [ ] `core::time::TryFromFloatSecsError` (Struct): add a creusot proof
+- [ ] `core::time::TryFromFloatSecsError` (Struct): add a verus proof
+- [ ] `std::alloc::System` (Struct): add a kani proof
+- [ ] `std::alloc::System` (Struct): add a creusot proof
+- [ ] `std::alloc::System` (Struct): add a verus proof
+- [ ] `std::backtrace::Backtrace` (Struct): add a kani proof
+- [ ] `std::backtrace::Backtrace` (Struct): add a creusot proof
+- [ ] `std::backtrace::Backtrace` (Struct): add a verus proof
+- [ ] `std::backtrace::BacktraceStatus` (Enum): add a kani proof
+- [ ] `std::backtrace::BacktraceStatus` (Enum): add a creusot proof
+- [ ] `std::backtrace::BacktraceStatus` (Enum): add a verus proof
+- [ ] `std::collections::HashMap` (Struct): add a kani proof
+- [ ] `std::collections::HashMap` (Struct): add a creusot proof
+- [ ] `std::collections::HashMap` (Struct): add a verus proof
+- [ ] `std::collections::HashSet` (Struct): add a kani proof
+- [ ] `std::collections::HashSet` (Struct): add a creusot proof
+- [ ] `std::collections::HashSet` (Struct): add a verus proof
+- [ ] `std::env::Args` (Struct): add a kani proof
+- [ ] `std::env::Args` (Struct): add a creusot proof
+- [ ] `std::env::Args` (Struct): add a verus proof
+- [ ] `std::env::ArgsOs` (Struct): add a kani proof
+- [ ] `std::env::ArgsOs` (Struct): add a creusot proof
+- [ ] `std::env::ArgsOs` (Struct): add a verus proof
+- [ ] `std::env::JoinPathsError` (Struct): add a kani proof
+- [ ] `std::env::JoinPathsError` (Struct): add a creusot proof
+- [ ] `std::env::JoinPathsError` (Struct): add a verus proof
+- [ ] `std::env::SplitPaths` (Struct): add a kani proof
+- [ ] `std::env::SplitPaths` (Struct): add a creusot proof
+- [ ] `std::env::SplitPaths` (Struct): add a verus proof
+- [ ] `std::env::VarError` (Enum): add a kani proof
+- [ ] `std::env::VarError` (Enum): add a creusot proof
+- [ ] `std::env::VarError` (Enum): add a verus proof
+- [ ] `std::env::Vars` (Struct): add a kani proof
+- [ ] `std::env::Vars` (Struct): add a creusot proof
+- [ ] `std::env::Vars` (Struct): add a verus proof
+- [ ] `std::env::VarsOs` (Struct): add a kani proof
+- [ ] `std::env::VarsOs` (Struct): add a creusot proof
+- [ ] `std::env::VarsOs` (Struct): add a verus proof
+- [ ] `std::ffi::OsStr` (Struct): add a kani proof
+- [ ] `std::ffi::OsStr` (Struct): add a creusot proof
+- [ ] `std::ffi::OsStr` (Struct): add a verus proof
+- [ ] `std::ffi::OsString` (Struct): add a kani proof
+- [ ] `std::ffi::OsString` (Struct): add a creusot proof
+- [ ] `std::ffi::OsString` (Struct): add a verus proof
+- [ ] `std::ffi::os_str::Display` (Struct): add a kani proof
+- [ ] `std::ffi::os_str::Display` (Struct): add a creusot proof
+- [ ] `std::ffi::os_str::Display` (Struct): add a verus proof
+- [ ] `std::fs::DirBuilder` (Struct): add a kani proof
+- [ ] `std::fs::DirBuilder` (Struct): add a creusot proof
+- [ ] `std::fs::DirBuilder` (Struct): add a verus proof
+- [ ] `std::fs::DirEntry` (Struct): add a kani proof
+- [ ] `std::fs::DirEntry` (Struct): add a creusot proof
+- [ ] `std::fs::DirEntry` (Struct): add a verus proof
+- [ ] `std::fs::File` (Struct): add a kani proof
+- [ ] `std::fs::File` (Struct): add a creusot proof
+- [ ] `std::fs::File` (Struct): add a verus proof
+- [ ] `std::fs::FileTimes` (Struct): add a kani proof
+- [ ] `std::fs::FileTimes` (Struct): add a creusot proof
+- [ ] `std::fs::FileTimes` (Struct): add a verus proof
+- [ ] `std::fs::FileType` (Struct): add a kani proof
+- [ ] `std::fs::FileType` (Struct): add a creusot proof
+- [ ] `std::fs::FileType` (Struct): add a verus proof
+- [ ] `std::fs::Metadata` (Struct): add a kani proof
+- [ ] `std::fs::Metadata` (Struct): add a creusot proof
+- [ ] `std::fs::Metadata` (Struct): add a verus proof
+- [ ] `std::fs::OpenOptions` (Struct): add a kani proof
+- [ ] `std::fs::OpenOptions` (Struct): add a creusot proof
+- [ ] `std::fs::OpenOptions` (Struct): add a verus proof
+- [ ] `std::fs::Permissions` (Struct): add a kani proof
+- [ ] `std::fs::Permissions` (Struct): add a creusot proof
+- [ ] `std::fs::Permissions` (Struct): add a verus proof
+- [ ] `std::fs::ReadDir` (Struct): add a kani proof
+- [ ] `std::fs::ReadDir` (Struct): add a creusot proof
+- [ ] `std::fs::ReadDir` (Struct): add a verus proof
+- [ ] `std::fs::TryLockError` (Enum): add a kani proof
+- [ ] `std::fs::TryLockError` (Enum): add a creusot proof
+- [ ] `std::fs::TryLockError` (Enum): add a verus proof
+- [ ] `std::hash::DefaultHasher` (Struct): add a kani proof
+- [ ] `std::hash::DefaultHasher` (Struct): add a creusot proof
+- [ ] `std::hash::DefaultHasher` (Struct): add a verus proof
+- [ ] `std::hash::RandomState` (Struct): add a kani proof
+- [ ] `std::hash::RandomState` (Struct): add a creusot proof
+- [ ] `std::hash::RandomState` (Struct): add a verus proof
+- [ ] `std::io::BufReader` (Struct): add a kani proof
+- [ ] `std::io::BufReader` (Struct): add a creusot proof
+- [ ] `std::io::BufReader` (Struct): add a verus proof
+- [ ] `std::io::BufWriter` (Struct): add a kani proof
+- [ ] `std::io::BufWriter` (Struct): add a creusot proof
+- [ ] `std::io::BufWriter` (Struct): add a verus proof
+- [ ] `std::io::Bytes` (Struct): add a kani proof
+- [ ] `std::io::Bytes` (Struct): add a creusot proof
+- [ ] `std::io::Bytes` (Struct): add a verus proof
+- [ ] `std::io::IntoInnerError` (Struct): add a kani proof
+- [ ] `std::io::IntoInnerError` (Struct): add a creusot proof
+- [ ] `std::io::IntoInnerError` (Struct): add a verus proof
+- [ ] `std::io::LineWriter` (Struct): add a kani proof
+- [ ] `std::io::LineWriter` (Struct): add a creusot proof
+- [ ] `std::io::LineWriter` (Struct): add a verus proof
+- [ ] `std::io::Lines` (Struct): add a kani proof
+- [ ] `std::io::Lines` (Struct): add a creusot proof
+- [ ] `std::io::Lines` (Struct): add a verus proof
+- [ ] `std::io::PipeReader` (Struct): add a kani proof
+- [ ] `std::io::PipeReader` (Struct): add a creusot proof
+- [ ] `std::io::PipeReader` (Struct): add a verus proof
+- [ ] `std::io::PipeWriter` (Struct): add a kani proof
+- [ ] `std::io::PipeWriter` (Struct): add a creusot proof
+- [ ] `std::io::PipeWriter` (Struct): add a verus proof
+- [ ] `std::io::Split` (Struct): add a kani proof
+- [ ] `std::io::Split` (Struct): add a creusot proof
+- [ ] `std::io::Split` (Struct): add a verus proof
+- [ ] `std::io::Stderr` (Struct): add a kani proof
+- [ ] `std::io::Stderr` (Struct): add a creusot proof
+- [ ] `std::io::Stderr` (Struct): add a verus proof
+- [ ] `std::io::StderrLock` (Struct): add a kani proof
+- [ ] `std::io::StderrLock` (Struct): add a creusot proof
+- [ ] `std::io::StderrLock` (Struct): add a verus proof
+- [ ] `std::io::Stdin` (Struct): add a kani proof
+- [ ] `std::io::Stdin` (Struct): add a creusot proof
+- [ ] `std::io::Stdin` (Struct): add a verus proof
+- [ ] `std::io::StdinLock` (Struct): add a kani proof
+- [ ] `std::io::StdinLock` (Struct): add a creusot proof
+- [ ] `std::io::StdinLock` (Struct): add a verus proof
+- [ ] `std::io::Stdout` (Struct): add a kani proof
+- [ ] `std::io::Stdout` (Struct): add a creusot proof
+- [ ] `std::io::Stdout` (Struct): add a verus proof
+- [ ] `std::io::StdoutLock` (Struct): add a kani proof
+- [ ] `std::io::StdoutLock` (Struct): add a creusot proof
+- [ ] `std::io::StdoutLock` (Struct): add a verus proof
+- [ ] `std::io::WriterPanicked` (Struct): add a kani proof
+- [ ] `std::io::WriterPanicked` (Struct): add a creusot proof
+- [ ] `std::io::WriterPanicked` (Struct): add a verus proof
+- [ ] `std::net::Incoming` (Struct): add a kani proof
+- [ ] `std::net::Incoming` (Struct): add a creusot proof
+- [ ] `std::net::Incoming` (Struct): add a verus proof
+- [ ] `std::net::Shutdown` (Enum): add a kani proof
+- [ ] `std::net::Shutdown` (Enum): add a creusot proof
+- [ ] `std::net::Shutdown` (Enum): add a verus proof
+- [ ] `std::net::TcpListener` (Struct): add a kani proof
+- [ ] `std::net::TcpListener` (Struct): add a creusot proof
+- [ ] `std::net::TcpListener` (Struct): add a verus proof
+- [ ] `std::net::TcpStream` (Struct): add a kani proof
+- [ ] `std::net::TcpStream` (Struct): add a creusot proof
+- [ ] `std::net::TcpStream` (Struct): add a verus proof
+- [ ] `std::net::UdpSocket` (Struct): add a kani proof
+- [ ] `std::net::UdpSocket` (Struct): add a creusot proof
+- [ ] `std::net::UdpSocket` (Struct): add a verus proof
+- [ ] `std::os::linux::raw::blkcnt_t` (TypeAlias): add a kani proof
+- [ ] `std::os::linux::raw::blkcnt_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::linux::raw::blkcnt_t` (TypeAlias): add a verus proof
+- [ ] `std::os::linux::raw::blksize_t` (TypeAlias): add a kani proof
+- [ ] `std::os::linux::raw::blksize_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::linux::raw::blksize_t` (TypeAlias): add a verus proof
+- [ ] `std::os::linux::raw::ino_t` (TypeAlias): add a kani proof
+- [ ] `std::os::linux::raw::ino_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::linux::raw::ino_t` (TypeAlias): add a verus proof
+- [ ] `std::os::linux::raw::nlink_t` (TypeAlias): add a kani proof
+- [ ] `std::os::linux::raw::nlink_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::linux::raw::nlink_t` (TypeAlias): add a verus proof
+- [ ] `std::os::linux::raw::off_t` (TypeAlias): add a kani proof
+- [ ] `std::os::linux::raw::off_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::linux::raw::off_t` (TypeAlias): add a verus proof
+- [ ] `std::os::linux::raw::time_t` (TypeAlias): add a kani proof
+- [ ] `std::os::linux::raw::time_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::linux::raw::time_t` (TypeAlias): add a verus proof
+- [ ] `std::os::raw::c_void` (TypeAlias): add a kani proof
+- [ ] `std::os::raw::c_void` (TypeAlias): add a creusot proof
+- [ ] `std::os::raw::c_void` (TypeAlias): add a verus proof
+- [ ] `std::os::unix::raw::dev_t` (TypeAlias): add a kani proof
+- [ ] `std::os::unix::raw::dev_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::unix::raw::dev_t` (TypeAlias): add a verus proof
+- [ ] `std::os::unix::raw::gid_t` (TypeAlias): add a kani proof
+- [ ] `std::os::unix::raw::gid_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::unix::raw::gid_t` (TypeAlias): add a verus proof
+- [ ] `std::os::unix::raw::mode_t` (TypeAlias): add a kani proof
+- [ ] `std::os::unix::raw::mode_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::unix::raw::mode_t` (TypeAlias): add a verus proof
+- [ ] `std::os::unix::raw::pid_t` (TypeAlias): add a kani proof
+- [ ] `std::os::unix::raw::pid_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::unix::raw::pid_t` (TypeAlias): add a verus proof
+- [ ] `std::os::unix::raw::uid_t` (TypeAlias): add a kani proof
+- [ ] `std::os::unix::raw::uid_t` (TypeAlias): add a creusot proof
+- [ ] `std::os::unix::raw::uid_t` (TypeAlias): add a verus proof
+- [ ] `std::os::windows::ffi::EncodeWide` (Struct): add a kani proof
+- [ ] `std::os::windows::ffi::EncodeWide` (Struct): add a creusot proof
+- [ ] `std::os::windows::ffi::EncodeWide` (Struct): add a verus proof
+- [ ] `std::os::windows::prelude::BorrowedHandle` (Struct): add a kani proof
+- [ ] `std::os::windows::prelude::BorrowedHandle` (Struct): add a creusot proof
+- [ ] `std::os::windows::prelude::BorrowedHandle` (Struct): add a verus proof
+- [ ] `std::os::windows::prelude::BorrowedSocket` (Struct): add a kani proof
+- [ ] `std::os::windows::prelude::BorrowedSocket` (Struct): add a creusot proof
+- [ ] `std::os::windows::prelude::BorrowedSocket` (Struct): add a verus proof
+- [ ] `std::os::windows::prelude::HandleOrInvalid` (Struct): add a kani proof
+- [ ] `std::os::windows::prelude::HandleOrInvalid` (Struct): add a creusot proof
+- [ ] `std::os::windows::prelude::HandleOrInvalid` (Struct): add a verus proof
+- [ ] `std::os::windows::prelude::OwnedHandle` (Struct): add a kani proof
+- [ ] `std::os::windows::prelude::OwnedHandle` (Struct): add a creusot proof
+- [ ] `std::os::windows::prelude::OwnedHandle` (Struct): add a verus proof
+- [ ] `std::os::windows::prelude::OwnedSocket` (Struct): add a kani proof
+- [ ] `std::os::windows::prelude::OwnedSocket` (Struct): add a creusot proof
+- [ ] `std::os::windows::prelude::OwnedSocket` (Struct): add a verus proof
+- [ ] `std::os::windows::prelude::RawSocket` (TypeAlias): add a kani proof
+- [ ] `std::os::windows::prelude::RawSocket` (TypeAlias): add a creusot proof
+- [ ] `std::os::windows::prelude::RawSocket` (TypeAlias): add a verus proof
+- [ ] `std::os::windows::raw::SOCKET` (TypeAlias): add a kani proof
+- [ ] `std::os::windows::raw::SOCKET` (TypeAlias): add a creusot proof
+- [ ] `std::os::windows::raw::SOCKET` (TypeAlias): add a verus proof
+- [ ] `std::panic::PanicHookInfo` (Struct): add a kani proof
+- [ ] `std::panic::PanicHookInfo` (Struct): add a creusot proof
+- [ ] `std::panic::PanicHookInfo` (Struct): add a verus proof
+- [ ] `std::panic::PanicInfo` (TypeAlias): add a kani proof
+- [ ] `std::panic::PanicInfo` (TypeAlias): add a creusot proof
+- [ ] `std::panic::PanicInfo` (TypeAlias): add a verus proof
+- [ ] `std::path::Ancestors` (Struct): add a kani proof
+- [ ] `std::path::Ancestors` (Struct): add a creusot proof
+- [ ] `std::path::Ancestors` (Struct): add a verus proof
+- [ ] `std::path::Component` (Enum): add a kani proof
+- [ ] `std::path::Component` (Enum): add a creusot proof
+- [ ] `std::path::Component` (Enum): add a verus proof
+- [ ] `std::path::Components` (Struct): add a kani proof
+- [ ] `std::path::Components` (Struct): add a creusot proof
+- [ ] `std::path::Components` (Struct): add a verus proof
+- [ ] `std::path::Display` (Struct): add a kani proof
+- [ ] `std::path::Display` (Struct): add a creusot proof
+- [ ] `std::path::Display` (Struct): add a verus proof
+- [ ] `std::path::Iter` (Struct): add a kani proof
+- [ ] `std::path::Iter` (Struct): add a creusot proof
+- [ ] `std::path::Iter` (Struct): add a verus proof
+- [ ] `std::path::Path` (Struct): add a kani proof
+- [ ] `std::path::Path` (Struct): add a creusot proof
+- [ ] `std::path::Path` (Struct): add a verus proof
+- [ ] `std::path::PathBuf` (Struct): add a kani proof
+- [ ] `std::path::PathBuf` (Struct): add a creusot proof
+- [ ] `std::path::PathBuf` (Struct): add a verus proof
+- [ ] `std::path::Prefix` (Enum): add a kani proof
+- [ ] `std::path::Prefix` (Enum): add a creusot proof
+- [ ] `std::path::Prefix` (Enum): add a verus proof
+- [ ] `std::path::PrefixComponent` (Struct): add a kani proof
+- [ ] `std::path::PrefixComponent` (Struct): add a creusot proof
+- [ ] `std::path::PrefixComponent` (Struct): add a verus proof
+- [ ] `std::path::StripPrefixError` (Struct): add a kani proof
+- [ ] `std::path::StripPrefixError` (Struct): add a creusot proof
+- [ ] `std::path::StripPrefixError` (Struct): add a verus proof
+- [ ] `std::process::Child` (Struct): add a kani proof
+- [ ] `std::process::Child` (Struct): add a creusot proof
+- [ ] `std::process::Child` (Struct): add a verus proof
+- [ ] `std::process::ChildStderr` (Struct): add a kani proof
+- [ ] `std::process::ChildStderr` (Struct): add a creusot proof
+- [ ] `std::process::ChildStderr` (Struct): add a verus proof
+- [ ] `std::process::ChildStdin` (Struct): add a kani proof
+- [ ] `std::process::ChildStdin` (Struct): add a creusot proof
+- [ ] `std::process::ChildStdin` (Struct): add a verus proof
+- [ ] `std::process::ChildStdout` (Struct): add a kani proof
+- [ ] `std::process::ChildStdout` (Struct): add a creusot proof
+- [ ] `std::process::ChildStdout` (Struct): add a verus proof
+- [ ] `std::process::Command` (Struct): add a kani proof
+- [ ] `std::process::Command` (Struct): add a creusot proof
+- [ ] `std::process::Command` (Struct): add a verus proof
+- [ ] `std::process::CommandArgs` (Struct): add a kani proof
+- [ ] `std::process::CommandArgs` (Struct): add a creusot proof
+- [ ] `std::process::CommandArgs` (Struct): add a verus proof
+- [ ] `std::process::CommandEnvs` (Struct): add a kani proof
+- [ ] `std::process::CommandEnvs` (Struct): add a creusot proof
+- [ ] `std::process::CommandEnvs` (Struct): add a verus proof
+- [ ] `std::process::ExitCode` (Struct): add a kani proof
+- [ ] `std::process::ExitCode` (Struct): add a creusot proof
+- [ ] `std::process::ExitCode` (Struct): add a verus proof
+- [ ] `std::process::ExitStatus` (Struct): add a kani proof
+- [ ] `std::process::ExitStatus` (Struct): add a creusot proof
+- [ ] `std::process::ExitStatus` (Struct): add a verus proof
+- [ ] `std::process::Output` (Struct): add a kani proof
+- [ ] `std::process::Output` (Struct): add a creusot proof
+- [ ] `std::process::Output` (Struct): add a verus proof
+- [ ] `std::process::Stdio` (Struct): add a kani proof
+- [ ] `std::process::Stdio` (Struct): add a creusot proof
+- [ ] `std::process::Stdio` (Struct): add a verus proof
+- [ ] `std::sync::Barrier` (Struct): add a kani proof
+- [ ] `std::sync::Barrier` (Struct): add a creusot proof
+- [ ] `std::sync::Barrier` (Struct): add a verus proof
+- [ ] `std::sync::BarrierWaitResult` (Struct): add a kani proof
+- [ ] `std::sync::BarrierWaitResult` (Struct): add a creusot proof
+- [ ] `std::sync::BarrierWaitResult` (Struct): add a verus proof
+- [ ] `std::sync::Condvar` (Struct): add a kani proof
+- [ ] `std::sync::Condvar` (Struct): add a creusot proof
+- [ ] `std::sync::Condvar` (Struct): add a verus proof
+- [ ] `std::sync::LazyLock` (Struct): add a kani proof
+- [ ] `std::sync::LazyLock` (Struct): add a creusot proof
+- [ ] `std::sync::LazyLock` (Struct): add a verus proof
+- [ ] `std::sync::LockResult` (TypeAlias): add a kani proof
+- [ ] `std::sync::LockResult` (TypeAlias): add a creusot proof
+- [ ] `std::sync::LockResult` (TypeAlias): add a verus proof
+- [ ] `std::sync::Mutex` (Struct): add a kani proof
+- [ ] `std::sync::Mutex` (Struct): add a creusot proof
+- [ ] `std::sync::Mutex` (Struct): add a verus proof
+- [ ] `std::sync::MutexGuard` (Struct): add a kani proof
+- [ ] `std::sync::MutexGuard` (Struct): add a creusot proof
+- [ ] `std::sync::MutexGuard` (Struct): add a verus proof
+- [ ] `std::sync::Once` (Struct): add a kani proof
+- [ ] `std::sync::Once` (Struct): add a creusot proof
+- [ ] `std::sync::Once` (Struct): add a verus proof
+- [ ] `std::sync::OnceLock` (Struct): add a kani proof
+- [ ] `std::sync::OnceLock` (Struct): add a creusot proof
+- [ ] `std::sync::OnceLock` (Struct): add a verus proof
+- [ ] `std::sync::OnceState` (Struct): add a kani proof
+- [ ] `std::sync::OnceState` (Struct): add a creusot proof
+- [ ] `std::sync::OnceState` (Struct): add a verus proof
+- [ ] `std::sync::PoisonError` (Struct): add a kani proof
+- [ ] `std::sync::PoisonError` (Struct): add a creusot proof
+- [ ] `std::sync::PoisonError` (Struct): add a verus proof
+- [ ] `std::sync::RwLock` (Struct): add a kani proof
+- [ ] `std::sync::RwLock` (Struct): add a creusot proof
+- [ ] `std::sync::RwLock` (Struct): add a verus proof
+- [ ] `std::sync::RwLockReadGuard` (Struct): add a kani proof
+- [ ] `std::sync::RwLockReadGuard` (Struct): add a creusot proof
+- [ ] `std::sync::RwLockReadGuard` (Struct): add a verus proof
+- [ ] `std::sync::RwLockWriteGuard` (Struct): add a kani proof
+- [ ] `std::sync::RwLockWriteGuard` (Struct): add a creusot proof
+- [ ] `std::sync::RwLockWriteGuard` (Struct): add a verus proof
+- [ ] `std::sync::TryLockError` (Enum): add a kani proof
+- [ ] `std::sync::TryLockError` (Enum): add a creusot proof
+- [ ] `std::sync::TryLockError` (Enum): add a verus proof
+- [ ] `std::sync::TryLockResult` (TypeAlias): add a kani proof
+- [ ] `std::sync::TryLockResult` (TypeAlias): add a creusot proof
+- [ ] `std::sync::TryLockResult` (TypeAlias): add a verus proof
+- [ ] `std::sync::WaitTimeoutResult` (Struct): add a kani proof
+- [ ] `std::sync::WaitTimeoutResult` (Struct): add a creusot proof
+- [ ] `std::sync::WaitTimeoutResult` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::IntoIter` (Struct): add a kani proof
+- [ ] `std::sync::mpmc::IntoIter` (Struct): add a creusot proof
+- [ ] `std::sync::mpmc::IntoIter` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::Iter` (Struct): add a kani proof
+- [ ] `std::sync::mpmc::Iter` (Struct): add a creusot proof
+- [ ] `std::sync::mpmc::Iter` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::Receiver` (Struct): add a kani proof
+- [ ] `std::sync::mpmc::Receiver` (Struct): add a creusot proof
+- [ ] `std::sync::mpmc::Receiver` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::Sender` (Struct): add a kani proof
+- [ ] `std::sync::mpmc::Sender` (Struct): add a creusot proof
+- [ ] `std::sync::mpmc::Sender` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::TryIter` (Struct): add a kani proof
+- [ ] `std::sync::mpmc::TryIter` (Struct): add a creusot proof
+- [ ] `std::sync::mpmc::TryIter` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::IntoIter` (Struct): add a kani proof
+- [ ] `std::sync::mpsc::IntoIter` (Struct): add a creusot proof
+- [ ] `std::sync::mpsc::IntoIter` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::Iter` (Struct): add a kani proof
+- [ ] `std::sync::mpsc::Iter` (Struct): add a creusot proof
+- [ ] `std::sync::mpsc::Iter` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::Receiver` (Struct): add a kani proof
+- [ ] `std::sync::mpsc::Receiver` (Struct): add a creusot proof
+- [ ] `std::sync::mpsc::Receiver` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::RecvError` (Struct): add a kani proof
+- [ ] `std::sync::mpsc::RecvError` (Struct): add a creusot proof
+- [ ] `std::sync::mpsc::RecvError` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::RecvTimeoutError` (Enum): add a kani proof
+- [ ] `std::sync::mpsc::RecvTimeoutError` (Enum): add a creusot proof
+- [ ] `std::sync::mpsc::RecvTimeoutError` (Enum): add a verus proof
+- [ ] `std::sync::mpsc::SendError` (Struct): add a kani proof
+- [ ] `std::sync::mpsc::SendError` (Struct): add a creusot proof
+- [ ] `std::sync::mpsc::SendError` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::Sender` (Struct): add a kani proof
+- [ ] `std::sync::mpsc::Sender` (Struct): add a creusot proof
+- [ ] `std::sync::mpsc::Sender` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::SyncSender` (Struct): add a kani proof
+- [ ] `std::sync::mpsc::SyncSender` (Struct): add a creusot proof
+- [ ] `std::sync::mpsc::SyncSender` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::TryIter` (Struct): add a kani proof
+- [ ] `std::sync::mpsc::TryIter` (Struct): add a creusot proof
+- [ ] `std::sync::mpsc::TryIter` (Struct): add a verus proof
+- [ ] `std::sync::mpsc::TryRecvError` (Enum): add a kani proof
+- [ ] `std::sync::mpsc::TryRecvError` (Enum): add a creusot proof
+- [ ] `std::sync::mpsc::TryRecvError` (Enum): add a verus proof
+- [ ] `std::sync::mpsc::TrySendError` (Enum): add a kani proof
+- [ ] `std::sync::mpsc::TrySendError` (Enum): add a creusot proof
+- [ ] `std::sync::mpsc::TrySendError` (Enum): add a verus proof
+- [ ] `std::sync::nonpoison::Condvar` (Struct): add a kani proof
+- [ ] `std::sync::nonpoison::Condvar` (Struct): add a creusot proof
+- [ ] `std::sync::nonpoison::Condvar` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::Mutex` (Struct): add a kani proof
+- [ ] `std::sync::nonpoison::Mutex` (Struct): add a creusot proof
+- [ ] `std::sync::nonpoison::Mutex` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::MutexGuard` (Struct): add a kani proof
+- [ ] `std::sync::nonpoison::MutexGuard` (Struct): add a creusot proof
+- [ ] `std::sync::nonpoison::MutexGuard` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::RwLock` (Struct): add a kani proof
+- [ ] `std::sync::nonpoison::RwLock` (Struct): add a creusot proof
+- [ ] `std::sync::nonpoison::RwLock` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::RwLockReadGuard` (Struct): add a kani proof
+- [ ] `std::sync::nonpoison::RwLockReadGuard` (Struct): add a creusot proof
+- [ ] `std::sync::nonpoison::RwLockReadGuard` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::RwLockWriteGuard` (Struct): add a kani proof
+- [ ] `std::sync::nonpoison::RwLockWriteGuard` (Struct): add a creusot proof
+- [ ] `std::sync::nonpoison::RwLockWriteGuard` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::TryLockResult` (TypeAlias): add a kani proof
+- [ ] `std::sync::nonpoison::TryLockResult` (TypeAlias): add a creusot proof
+- [ ] `std::sync::nonpoison::TryLockResult` (TypeAlias): add a verus proof
+- [ ] `std::sync::oneshot::Receiver` (Struct): add a kani proof
+- [ ] `std::sync::oneshot::Receiver` (Struct): add a creusot proof
+- [ ] `std::sync::oneshot::Receiver` (Struct): add a verus proof
+- [ ] `std::sync::oneshot::RecvTimeoutError` (Enum): add a kani proof
+- [ ] `std::sync::oneshot::RecvTimeoutError` (Enum): add a creusot proof
+- [ ] `std::sync::oneshot::RecvTimeoutError` (Enum): add a verus proof
+- [ ] `std::sync::oneshot::Sender` (Struct): add a kani proof
+- [ ] `std::sync::oneshot::Sender` (Struct): add a creusot proof
+- [ ] `std::sync::oneshot::Sender` (Struct): add a verus proof
+- [ ] `std::sync::oneshot::TryRecvError` (Enum): add a kani proof
+- [ ] `std::sync::oneshot::TryRecvError` (Enum): add a creusot proof
+- [ ] `std::sync::oneshot::TryRecvError` (Enum): add a verus proof
+- [ ] `std::thread::AccessError` (Struct): add a kani proof
+- [ ] `std::thread::AccessError` (Struct): add a creusot proof
+- [ ] `std::thread::AccessError` (Struct): add a verus proof
+- [ ] `std::thread::Builder` (Struct): add a kani proof
+- [ ] `std::thread::Builder` (Struct): add a creusot proof
+- [ ] `std::thread::Builder` (Struct): add a verus proof
+- [ ] `std::thread::JoinHandle` (Struct): add a kani proof
+- [ ] `std::thread::JoinHandle` (Struct): add a creusot proof
+- [ ] `std::thread::JoinHandle` (Struct): add a verus proof
+- [ ] `std::thread::LocalKey` (Struct): add a kani proof
+- [ ] `std::thread::LocalKey` (Struct): add a creusot proof
+- [ ] `std::thread::LocalKey` (Struct): add a verus proof
+- [ ] `std::thread::Result` (TypeAlias): add a kani proof
+- [ ] `std::thread::Result` (TypeAlias): add a creusot proof
+- [ ] `std::thread::Result` (TypeAlias): add a verus proof
+- [ ] `std::thread::Scope` (Struct): add a kani proof
+- [ ] `std::thread::Scope` (Struct): add a creusot proof
+- [ ] `std::thread::Scope` (Struct): add a verus proof
+- [ ] `std::thread::ScopedJoinHandle` (Struct): add a kani proof
+- [ ] `std::thread::ScopedJoinHandle` (Struct): add a creusot proof
+- [ ] `std::thread::ScopedJoinHandle` (Struct): add a verus proof
+- [ ] `std::thread::Thread` (Struct): add a kani proof
+- [ ] `std::thread::Thread` (Struct): add a creusot proof
+- [ ] `std::thread::Thread` (Struct): add a verus proof
+- [ ] `std::thread::ThreadId` (Struct): add a kani proof
+- [ ] `std::thread::ThreadId` (Struct): add a creusot proof
+- [ ] `std::thread::ThreadId` (Struct): add a verus proof
+- [ ] `std::time::Instant` (Struct): add a kani proof
+- [ ] `std::time::Instant` (Struct): add a creusot proof
+- [ ] `std::time::Instant` (Struct): add a verus proof
+- [ ] `std::time::SystemTime` (Struct): add a kani proof
+- [ ] `std::time::SystemTime` (Struct): add a creusot proof
+- [ ] `std::time::SystemTime` (Struct): add a verus proof
+- [ ] `std::time::SystemTimeError` (Struct): add a kani proof
+- [ ] `std::time::SystemTimeError` (Struct): add a creusot proof
+- [ ] `std::time::SystemTimeError` (Struct): add a verus proof
+
+## Blocked on nightly (255 type(s))
+
+Not actionable: gated behind an unstable feature not nameable from a stable toolchain. Not counted in the actionable total above.
+
+- `alloc::alloc::Global` (Struct): blocked on unstable feature `allocator_api`
+- `alloc::boxed::ThinBox` (Struct): blocked on unstable feature `thin_box`
+- `alloc::bstr::ByteString` (Struct): blocked on unstable feature `bstr`
+- `alloc::collections::TryReserveErrorKind` (Enum): blocked on unstable feature `try_reserve_kind`
+- `alloc::collections::binary_heap::DrainSorted` (Struct): blocked on unstable feature `binary_heap_drain_sorted`
+- `alloc::collections::binary_heap::IntoIterSorted` (Struct): blocked on unstable feature `binary_heap_into_iter_sorted`
+- `alloc::collections::linked_list::Cursor` (Struct): blocked on unstable feature `linked_list_cursors`
+- `alloc::collections::linked_list::CursorMut` (Struct): blocked on unstable feature `linked_list_cursors`
+- `alloc::rc::UniqueRc` (Struct): blocked on unstable feature `unique_rc_arc`
+- `alloc::string::IntoChars` (Struct): blocked on unstable feature `string_into_chars`
+- `alloc::sync::UniqueArc` (Struct): blocked on unstable feature `unique_rc_arc`
+- `core::alloc::AllocError` (Struct): blocked on unstable feature `allocator_api`
+- `core::ascii::Char` (Enum): blocked on unstable feature `ascii_char`
+- `core::async_iter::FromIter` (Struct): blocked on unstable feature `async_iter_from_iter`
+- `core::bstr::ByteStr` (Struct): blocked on unstable feature `bstr`
+- `core::cell::SyncUnsafeCell` (Struct): blocked on unstable feature `sync_unsafe_cell`
+- `core::char::CharCase` (Enum): blocked on unstable feature `titlecase`
+- `core::char::ToCasefold` (Struct): blocked on unstable feature `casefold`
+- `core::char::ToTitlecase` (Struct): blocked on unstable feature `titlecase`
+- `core::core_simd::simd::prelude::Mask` (Struct): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::Simd` (Struct): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f16x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f16x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f16x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f16x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f16x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f16x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f16x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f32x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f32x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f32x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f32x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f32x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f32x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f32x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f64x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f64x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f64x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f64x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f64x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f64x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::f64x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i16x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i16x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i16x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i16x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i16x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i16x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i16x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i32x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i32x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i32x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i32x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i32x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i32x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i32x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i64x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i64x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i64x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i64x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i64x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i64x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i64x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i8x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i8x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i8x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i8x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i8x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i8x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::i8x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::isizex1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::isizex16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::isizex2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::isizex32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::isizex4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::isizex64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::isizex8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask16x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask16x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask16x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask16x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask16x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask16x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask16x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask32x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask32x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask32x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask32x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask32x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask32x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask32x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask64x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask64x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask64x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask64x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask64x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask64x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask64x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask8x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask8x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask8x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask8x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask8x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask8x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::mask8x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::masksizex1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::masksizex16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::masksizex2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::masksizex32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::masksizex4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::masksizex64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::masksizex8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u16x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u16x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u16x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u16x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u16x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u16x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u16x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u32x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u32x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u32x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u32x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u32x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u32x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u32x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u64x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u64x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u64x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u64x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u64x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u64x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u64x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u8x1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u8x16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u8x2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u8x32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u8x4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u8x64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::u8x8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::usizex1` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::usizex16` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::usizex2` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::usizex32` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::usizex4` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::usizex64` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::core_simd::simd::prelude::usizex8` (TypeAlias): blocked on unstable feature `portable_simd`
+- `core::error::Request` (Struct): blocked on unstable feature `error_generic_member_access`
+- `core::error::Source` (Struct): blocked on unstable feature `error_iter`
+- `core::ffi::VaList` (Struct): blocked on unstable feature `c_variadic`
+- `core::field::FieldRepresentingType` (Struct): blocked on unstable feature `field_representing_type_raw`
+- `core::fmt::DebugAsHex` (Enum): blocked on unstable feature `formatting_options`
+- `core::fmt::FormattingOptions` (Struct): blocked on unstable feature `formatting_options`
+- `core::fmt::Sign` (Enum): blocked on unstable feature `formatting_options`
+- `core::hint::Locality` (Enum): blocked on unstable feature `hint_prefetch`
+- `core::index::Clamp` (Struct): blocked on unstable feature `sliceindex_wrappers`
+- `core::index::Last` (Struct): blocked on unstable feature `sliceindex_wrappers`
+- `core::intrinsics::AtomicOrdering` (Enum): blocked on unstable feature `core_intrinsics`
+- `core::intrinsics::mir::BasicBlock` (Enum): blocked on unstable feature `custom_mir`
+- `core::intrinsics::mir::ReturnToArg` (Struct): blocked on unstable feature `custom_mir`
+- `core::intrinsics::mir::UnwindActionArg` (Struct): blocked on unstable feature `custom_mir`
+- `core::intrinsics::mir::UnwindTerminateReason` (Enum): blocked on unstable feature `custom_mir`
+- `core::intrinsics::simd::SimdAlign` (Enum): blocked on unstable feature `core_intrinsics`
+- `core::io::BorrowedBuf` (Struct): blocked on unstable feature `core_io_borrowed_buf`
+- `core::io::BorrowedCursor` (Struct): blocked on unstable feature `core_io_borrowed_buf`
+- `core::iter::ArrayChunks` (Struct): blocked on unstable feature `iter_array_chunks`
+- `core::iter::ByRefSized` (Struct): blocked on unstable feature `std_internals`
+- `core::iter::FromCoroutine` (Struct): blocked on unstable feature `iter_from_coroutine`
+- `core::iter::Intersperse` (Struct): blocked on unstable feature `iter_intersperse`
+- `core::iter::IntersperseWith` (Struct): blocked on unstable feature `iter_intersperse`
+- `core::iter::MapWindows` (Struct): blocked on unstable feature `iter_map_windows`
+- `core::marker::PhantomContravariant` (Struct): blocked on unstable feature `phantom_variance_markers`
+- `core::marker::PhantomContravariantLifetime` (Struct): blocked on unstable feature `phantom_variance_markers`
+- `core::marker::PhantomCovariant` (Struct): blocked on unstable feature `phantom_variance_markers`
+- `core::marker::PhantomCovariantLifetime` (Struct): blocked on unstable feature `phantom_variance_markers`
+- `core::marker::PhantomInvariant` (Struct): blocked on unstable feature `phantom_variance_markers`
+- `core::marker::PhantomInvariantLifetime` (Struct): blocked on unstable feature `phantom_variance_markers`
+- `core::mem::Assume` (Struct): blocked on unstable feature `transmutability`
+- `core::mem::DropGuard` (Struct): blocked on unstable feature `drop_guard`
+- `core::mem::MaybeDangling` (Struct): blocked on unstable feature `maybe_dangling`
+- `core::mem::type_info::Abi` (Enum): blocked on unstable feature `type_info`
+- `core::mem::type_info::Array` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Bool` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Char` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Const` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::DynTrait` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::DynTraitPredicate` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Enum` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Field` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::FieldId` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Float` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::FnPtr` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Generic` (Enum): blocked on unstable feature `type_info`
+- `core::mem::type_info::GenericType` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Int` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Lifetime` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Pointer` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Reference` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Slice` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Str` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Struct` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Trait` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::TraitImpl` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Tuple` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Type` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::TypeKind` (Enum): blocked on unstable feature `type_info`
+- `core::mem::type_info::Union` (Struct): blocked on unstable feature `type_info`
+- `core::mem::type_info::Variant` (Struct): blocked on unstable feature `type_info`
+- `core::net::Ipv6MulticastScope` (Enum): blocked on unstable feature `ip`
+- `core::ops::CoroutineState` (Enum): blocked on unstable feature `coroutine_trait`
+- `core::ops::OneSidedRangeBound` (Enum): blocked on unstable feature `one_sided_range`
+- `core::ops::Yeet` (Struct): blocked on unstable feature `try_trait_v2_yeet`
+- `core::option::OptionFlatten` (Struct): blocked on unstable feature `option_into_flat_iter`
+- `core::os::darwin::objc::Class` (TypeAlias): blocked on unstable feature `darwin_objc`
+- `core::os::darwin::objc::SEL` (TypeAlias): blocked on unstable feature `darwin_objc`
+- `core::os::darwin::objc::objc_class` (Enum): blocked on unstable feature `darwin_objc`
+- `core::os::darwin::objc::objc_selector` (Enum): blocked on unstable feature `darwin_objc`
+- `core::pin::UnsafePinned` (Struct): blocked on unstable feature `unsafe_pinned`
+- `core::ptr::DynMetadata` (Struct): blocked on unstable feature `ptr_metadata`
+- `core::str::pattern::CharArrayRefSearcher` (Struct): blocked on unstable feature `pattern`
+- `core::str::pattern::CharArraySearcher` (Struct): blocked on unstable feature `pattern`
+- `core::str::pattern::CharPredicateSearcher` (Struct): blocked on unstable feature `pattern`
+- `core::str::pattern::CharSearcher` (Struct): blocked on unstable feature `pattern`
+- `core::str::pattern::CharSliceSearcher` (Struct): blocked on unstable feature `pattern`
+- `core::str::pattern::SearchStep` (Enum): blocked on unstable feature `pattern`
+- `core::str::pattern::StrSearcher` (Struct): blocked on unstable feature `pattern`
+- `core::str::pattern::Utf8Pattern` (Enum): blocked on unstable feature `pattern`
+- `core::sync::SyncView` (Struct): blocked on unstable feature `exclusive_wrapper`
+- `core::sync::atomic::Atomic` (Struct): blocked on unstable feature `generic_atomic`
+- `core::sync::atomic::AtomicI128` (TypeAlias): blocked on unstable feature `integer_atomics`
+- `core::sync::atomic::AtomicU128` (TypeAlias): blocked on unstable feature `integer_atomics`
+- `core::task::ContextBuilder` (Struct): blocked on unstable feature `local_waker`
+- `core::task::LocalWaker` (Struct): blocked on unstable feature `local_waker`
+- `std::backtrace::BacktraceFrame` (Struct): blocked on unstable feature `backtrace_frames`
+- `std::error::Report` (Struct): blocked on unstable feature `error_reporter`
+- `std::fs::Dir` (Struct): blocked on unstable feature `dirfd`
+- `std::net::IntoIncoming` (Struct): blocked on unstable feature `tcplistener_into_incoming`
+- `std::os::linux::process::PidFd` (Struct): blocked on unstable feature `linux_pidfd`
+- `std::os::unix::xdg::XdgDirsIter` (Struct): blocked on unstable feature `xdg_basedir`
+- `std::os::windows::process::ProcThreadAttributeList` (Struct): blocked on unstable feature `windows_process_extensions_raw_attribute`
+- `std::os::windows::process::ProcThreadAttributeListBuilder` (Struct): blocked on unstable feature `windows_process_extensions_raw_attribute`
+- `std::panic::BacktraceStyle` (Enum): blocked on unstable feature `panic_backtrace_config`
+- `std::path::NormalizeError` (Struct): blocked on unstable feature `normalize_lexically`
+- `std::process::CommandResolvedEnvs` (Struct): blocked on unstable feature `command_resolved_envs`
+- `std::process::ExitStatusError` (Struct): blocked on unstable feature `exit_status_error`
+- `std::random::SystemRng` (Struct): blocked on unstable feature `random`
+- `std::sync::MappedMutexGuard` (Struct): blocked on unstable feature `mapped_lock_guards`
+- `std::sync::MappedRwLockReadGuard` (Struct): blocked on unstable feature `mapped_lock_guards`
+- `std::sync::MappedRwLockWriteGuard` (Struct): blocked on unstable feature `mapped_lock_guards`
+- `std::sync::ReentrantLock` (Struct): blocked on unstable feature `reentrant_lock`
+- `std::sync::ReentrantLockGuard` (Struct): blocked on unstable feature `reentrant_lock`
+- `std::sync::nonpoison::MappedMutexGuard` (Struct): blocked on unstable feature `mapped_lock_guards`
+- `std::sync::nonpoison::MappedRwLockReadGuard` (Struct): blocked on unstable feature `mapped_lock_guards`
+- `std::sync::nonpoison::MappedRwLockWriteGuard` (Struct): blocked on unstable feature `mapped_lock_guards`
+- `std::sync::nonpoison::WouldBlock` (Struct): blocked on unstable feature `sync_nonpoison`
+
+## Exceptions (39 type(s))
+
+Reviewed and recorded with a reason in the patch set — not counted in the actionable total above.
+
+- `alloc::boxed::BoxedArrayIntoIter` (Struct): missing Provenance (impl RustStdType) — does not resolve via std::boxed::BoxedArrayIntoIter on the current stable toolchain (error[E0425]: cannot find type, verified empirically) — not merely deprecated or feature-gated-with-a-warning, genuinely unnameable from outside alloc
+- `core::fmt::NumBuffer` (Struct): missing Provenance (impl RustStdType) — unstable (int_format_into) and generic over the sealed NumBufferTrait; item-level stability screening misses it because the struct itself isn't marked #[unstable], only its usage is
+- `core::io::Cursor` (Struct): missing Provenance (impl RustStdType) — core::io is entirely unstable (core_io, rust-lang/rust#154046); a very recent no_std-compatible mirror of a std::io subset
+- `core::io::ErrorKind` (Enum): missing Provenance (impl RustStdType) — core::io is entirely unstable (core_io, rust-lang/rust#154046)
+- `core::io::IoSlice` (Struct): missing Provenance (impl RustStdType) — core::io is entirely unstable (core_io, rust-lang/rust#154046)
+- `core::io::IoSliceMut` (Struct): missing Provenance (impl RustStdType) — core::io is entirely unstable (core_io, rust-lang/rust#154046)
+- `core::io::SeekFrom` (Enum): missing Provenance (impl RustStdType) — core::io is entirely unstable (core_io, rust-lang/rust#154046)
+- `core::io::Sink` (Struct): missing Provenance (impl RustStdType) — core::io is entirely unstable (core_io, rust-lang/rust#154046)
+- `core::range::RangeFromIter` (Struct): missing Provenance (impl RustStdType) — core::range (the new_range_api) is entirely unstable; item-level stability screening misses it because these helper iterator structs aren't individually marked #[unstable]
+- `core::range::RangeInclusiveIter` (Struct): missing Provenance (impl RustStdType) — core::range (the new_range_api) is entirely unstable; item-level stability screening misses it
+- `core::range::RangeIter` (Struct): missing Provenance (impl RustStdType) — core::range (the new_range_api) is entirely unstable; item-level stability screening misses it
+- `core::slice::ArrayWindows` (Struct): missing Provenance (impl RustStdType) — unstable (array_windows) and const-generic (<'a, T, const N: usize>); no macro models a const parameter, and item-level stability screening misses the unstable marker
+- `core::str::MatchIndices` (Struct): missing Provenance (impl RustStdType) — bounded by the unstable Pattern trait on its own struct definition; Pattern can't be named or bounded by from a stable toolchain even though MatchIndices itself isn't marked #[unstable]
+- `core::str::Matches` (Struct): missing Provenance (impl RustStdType) — bounded by the unstable Pattern trait on its own struct definition
+- `core::str::RMatchIndices` (Struct): missing Provenance (impl RustStdType) — bounded by the unstable Pattern trait on its own struct definition
+- `core::str::RMatches` (Struct): missing Provenance (impl RustStdType) — bounded by the unstable Pattern trait on its own struct definition
+- `core::str::RSplitTerminator` (Struct): missing Provenance (impl RustStdType) — bounded by the unstable Pattern trait on its own struct definition
+- `core::str::SplitTerminator` (Struct): missing Provenance (impl RustStdType) — bounded by the unstable Pattern trait on its own struct definition
+- `std::os::linux::raw::stat` (Struct): missing Provenance (impl RustStdType) — deprecated ("these type aliases are no longer supported by the standard library, the libc crate on crates.io should be used instead"), confirmed via a real cross-target check against x86_64-unknown-linux-gnu; dropped deliberately rather than covered with a warning
+- `std::os::raw::c_char` (TypeAlias): missing Provenance (impl RustStdType) — two-hop alias chain (std::os::raw::c_char -> core::ffi::c_char -> i8) that doesn't resolve: each rustdoc JSON file has its own local Id space, so a re-export's alias target Id doesn't reliably resolve back to the defining crate's own path entry across separate JSON documents
+- `std::os::raw::c_double` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_float` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_int` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_long` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_longlong` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_schar` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_short` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_uchar` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_uint` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_ulong` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_ulonglong` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::raw::c_ushort` (TypeAlias): missing Provenance (impl RustStdType) — same cross-JSON alias-Id resolution limitation as std::os::raw::c_char
+- `std::os::unix::prelude::BorrowedFd` (Struct): missing Provenance (impl RustStdType) — covered in amenable_std's rust_std/os_unix.rs (#[cfg(unix)]), but that impl is invisible when the coverage check itself is built on Windows (this host); verified via cargo check -p amenable_std --target x86_64-unknown-linux-gnu
+- `std::os::unix::prelude::OwnedFd` (Struct): missing Provenance (impl RustStdType) — covered in amenable_std's rust_std/os_unix.rs (#[cfg(unix)]), invisible when checked from Windows; see BorrowedFd
+- `std::os::unix::prelude::RawFd` (TypeAlias): missing Provenance (impl RustStdType) — type alias resolving to i32 (covered) via os_unix.rs's cfg(unix) impls, but resolution is only visible when the coverage check is built on a unix target
+- `std::os::unix::raw::pthread_t` (TypeAlias): missing Provenance (impl RustStdType) — platform-specific type alias only resolvable when the coverage check is built on a unix target
+- `std::os::unix::thread::RawPthread` (TypeAlias): missing Provenance (impl RustStdType) — platform-specific type alias only resolvable when the coverage check is built on a unix target
+- `std::os::windows::prelude::RawHandle` (TypeAlias): missing Provenance (impl RustStdType) — alias to a raw pointer type (*mut c_void), not a scalar primitive; alias_target_path only resolves ResolvedPath/Primitive rustdoc Type variants, and there is no impl RustStdType for *mut c_void to write
+- `std::os::windows::raw::HANDLE` (TypeAlias): missing Provenance (impl RustStdType) — alias to a raw pointer type (*mut c_void); see std::os::windows::prelude::RawHandle
 
