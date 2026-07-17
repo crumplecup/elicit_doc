@@ -27,16 +27,22 @@ fn nightly_cargo() -> Command {
     if let Some(cargo) = resolve_nightly_cargo_binary() {
         let mut cmd = Command::new(&cargo);
         if let Some(bin_dir) = cargo.parent() {
-            let path = std::env::var_os("PATH").map_or_else(
-                || bin_dir.as_os_str().to_owned(),
-                |existing| {
-                    let mut combined = bin_dir.as_os_str().to_owned();
-                    combined.push(":");
-                    combined.push(existing);
-                    combined
-                },
-            );
-            cmd.env("PATH", path);
+            // `cargo` resolves its own co-located `rustc` (needed for `-Z
+            // unstable-options`) by searching `PATH` — a hand-joined `:`
+            // separator is Unix-only and silently corrupts `PATH` on
+            // Windows (where it's `;`, and `:` also appears inside drive
+            // letters), making this cargo fall back to whatever `rustc`
+            // happens to be found first instead of its own nightly one.
+            // `std::env::join_paths` picks the right separator per platform.
+            let path_var = std::env::var_os("PATH");
+            let existing = path_var
+                .iter()
+                .flat_map(|p| std::env::split_paths(p))
+                .collect::<Vec<_>>();
+            let dirs = std::iter::once(bin_dir.to_path_buf()).chain(existing);
+            if let Ok(path) = std::env::join_paths(dirs) {
+                cmd.env("PATH", path);
+            }
         }
         cmd
     } else {
@@ -46,17 +52,35 @@ fn nightly_cargo() -> Command {
     }
 }
 
-fn resolve_nightly_cargo_binary() -> Option<PathBuf> {
+/// The user's home directory env var: `RUSTUP_HOME`'s own default
+/// location (`$HOME/.rustup` on Unix, `%USERPROFILE%\.rustup` on Windows)
+/// depends on it, and the two platforms don't agree on the variable name.
+/// Resolved at compile time via `cfg`, not by probing both at runtime —
+/// the compiled target's platform is a fact, not a guess.
+#[cfg(windows)]
+fn home_dir() -> Option<PathBuf> {
+    std::env::var_os("USERPROFILE").map(PathBuf::from)
+}
+
+#[cfg(not(windows))]
+fn home_dir() -> Option<PathBuf> {
+    std::env::var_os("HOME").map(PathBuf::from)
+}
+
+pub(crate) fn resolve_nightly_cargo_binary() -> Option<PathBuf> {
+    // `RUSTUP_HOME` is a real, explicit override rustup itself respects;
+    // fall back to its documented per-platform default only if unset.
     let rustup_home = std::env::var_os("RUSTUP_HOME")
         .map(PathBuf::from)
-        .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".rustup")))?;
+        .or_else(|| home_dir().map(|home| home.join(".rustup")))?;
     let toolchains = rustup_home.join("toolchains");
     let entries = std::fs::read_dir(&toolchains).ok()?;
     for entry in entries.flatten() {
         let name = entry.file_name();
         let name = name.to_string_lossy();
         if name.starts_with("nightly-") {
-            let cargo = entry.path().join("bin/cargo");
+            let cargo_name = format!("cargo{}", std::env::consts::EXE_SUFFIX);
+            let cargo = entry.path().join("bin").join(cargo_name);
             if cargo.is_file() {
                 return Some(cargo);
             }
@@ -2425,6 +2449,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Module(Module {
                     is_crate: true,
                     items: vec![use_id],
@@ -2444,6 +2470,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Use(Use {
                     source: "http::header::HeaderName".to_string(),
                     name: "HeaderName".to_string(),
@@ -2539,6 +2567,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Module(Module {
                     is_crate: true,
                     items: vec![function_id],
@@ -2558,6 +2588,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Function(Function {
                     sig: FunctionSignature {
                         inputs: vec![("self".to_string(), Type::Generic("Self".to_string()))],
@@ -2591,6 +2623,7 @@ mod tests {
                         abi: Abi::Rust,
                     },
                     has_body: true,
+                    default_unstable: None,
                 }),
             },
         );
@@ -2683,6 +2716,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Module(Module {
                     is_crate: true,
                     items: vec![reexport_id],
@@ -2702,6 +2737,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Module(Module {
                     is_crate: false,
                     items: vec![internal_client_id],
@@ -2721,6 +2758,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Struct(rustdoc_types::Struct {
                     kind: rustdoc_types::StructKind::Unit,
                     generics: Generics {
@@ -2743,6 +2782,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Use(Use {
                     source: "reqwest::async_impl::client::Client".to_string(),
                     name: "Client".to_string(),
@@ -2830,6 +2871,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Module(Module {
                     is_crate: true,
                     items: vec![sealed_type_id],
@@ -2849,6 +2892,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Struct(rustdoc_types::Struct {
                     kind: rustdoc_types::StructKind::Unit,
                     generics: Generics {
@@ -2928,6 +2973,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Module(Module {
                     is_crate: true,
                     items: vec![wrapper_id, impl_id],
@@ -2947,6 +2994,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Struct(rustdoc_types::Struct {
                     kind: rustdoc_types::StructKind::Unit,
                     generics: Generics {
@@ -2969,6 +3018,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Impl(rustdoc_types::Impl {
                     is_unsafe: false,
                     generics: Generics {
@@ -3001,6 +3052,8 @@ mod tests {
                 links: HashMap::new(),
                 attrs: Vec::new(),
                 deprecation: None,
+                stability: None,
+                const_stability: None,
                 inner: ItemEnum::Function(Function {
                     sig: FunctionSignature {
                         inputs: vec![(
@@ -3038,6 +3091,7 @@ mod tests {
                         abi: Abi::Rust,
                     },
                     has_body: true,
+                    default_unstable: None,
                 }),
             },
         );
@@ -3365,6 +3419,7 @@ fn classify_item(item: &rustdoc_types::Item) -> (ItemKind, bool, Vec<String>, Ve
         rustdoc_types::ItemEnum::Macro(_) => (ItemKind::Macro, false, vec![], vec![]),
         rustdoc_types::ItemEnum::Constant { .. } => (ItemKind::Constant, false, vec![], vec![]),
         rustdoc_types::ItemEnum::Module(_) => (ItemKind::Module, false, vec![], vec![]),
+        rustdoc_types::ItemEnum::Primitive(_) => (ItemKind::Primitive, false, vec![], vec![]),
         _ => (ItemKind::Other, false, vec![], vec![]),
     }
 }

@@ -269,6 +269,8 @@ fn write_minimal_rustdoc(path: &Path, crate_name: &str, type_name: &str) -> Elic
             links: HashMap::new(),
             attrs: Vec::new(),
             deprecation: None,
+            stability: None,
+            const_stability: None,
             inner: ItemEnum::Module(Module {
                 is_crate: true,
                 items: vec![struct_id],
@@ -288,6 +290,8 @@ fn write_minimal_rustdoc(path: &Path, crate_name: &str, type_name: &str) -> Elic
             links: HashMap::new(),
             attrs: Vec::new(),
             deprecation: None,
+            stability: None,
+            const_stability: None,
             inner: ItemEnum::Struct(Struct {
                 kind: StructKind::Unit,
                 impls: Vec::new(),
