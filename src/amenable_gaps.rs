@@ -77,11 +77,17 @@ impl AmenableCoverageReport {
 /// literal token written at the impl site, which is the short name, and for
 /// a generic carrier, a *witness* instantiation of it (a proof can only ever
 /// be written against one concrete monomorphization — see
-/// [`strip_generic_args`]'s own doc comment for why). Bare-name-only is a
-/// real simplification — two std types sharing a bare name in different
-/// modules would collide — acceptable for today's coverage (no such
-/// collision exists among covered types) but worth widening later if
-/// coverage grows to include more struct-shaped carriers.
+/// [`strip_generic_args`]'s own doc comment for why). Bare-name-only was
+/// briefly treated as an acceptable simplification, until it produced a
+/// real false-positive bug in review: `alloc::string::Drain`'s own
+/// unqualified proof was silently "covering" `alloc::vec::Drain`,
+/// `alloc::collections::binary_heap::Drain`, and others, purely because
+/// they share the same bare name — a same-named-in-different-modules
+/// collision, exactly like the `Weak` case in the next paragraph, just via
+/// an unqualified registration instead of a same-spelled qualified one.
+/// See [`proof_axis_covers`]'s own doc comment for the fix: bare-name
+/// matches are only trusted for names that are actually unique across the
+/// whole std universe, computed from the inventory data itself.
 ///
 /// The provenance axis has a related but different join-key wrinkle:
 /// rustdoc's own docs note that "items can appear in multiple paths, and the
@@ -90,12 +96,14 @@ impl AmenableCoverageReport {
 /// `core::cell::lazy::LazyCell`) rather than the public re-export path the
 /// std-universe inventory uses (`core::cell::LazyCell`), even though both
 /// documents describe the same underlying item. Falling back to a bare
-/// short-name match when the full path misses handles this; it carries the
-/// same narrow collision risk as the proof-axis join above. Unlike the proof
-/// axis, provenance impls (`impl<T> RustStdType for BTreeMap<T, V>`) are
-/// already generic in rustdoc's own representation — one `Id` per type
-/// definition, not per monomorphization — so no generic-stripping is needed
-/// on that side.
+/// short-name match when the full path misses handles this; it has the same
+/// narrow collision risk as the proof-axis join above, in principle, but no
+/// real instance of it has been found here (provenance impls are one-per-
+/// generic-definition, not one-per-witness, so there are far fewer bare
+/// names in play than on the proof axis). Unlike the proof axis, provenance
+/// impls (`impl<T> RustStdType for BTreeMap<T, V>`) are already generic in
+/// rustdoc's own representation — one `Id` per type definition, not per
+/// monomorphization — so no generic-stripping is needed on that side.
 ///
 /// Both axes need to follow type-alias chains (e.g. `core::num::NonZeroI8`
 /// -> `core::num::NonZero` -> a proof registered as `NonZero<i8>`, stripped
@@ -128,6 +136,20 @@ pub fn build_amenable_coverage_report(
         .map(|path| path.rsplit("::").next().unwrap_or(path.as_str()))
         .collect();
 
+    // Any bare short name shared by two or more std-universe items can
+    // never be trusted as an unqualified proof-axis match — see
+    // `proof_axis_covers`'s own doc comment for why this has to be
+    // computed from the data rather than hand-maintained.
+    let mut short_name_counts: HashMap<&str, usize> = HashMap::new();
+    for item in &universe.items {
+        *short_name_counts.entry(item.name.as_str()).or_insert(0) += 1;
+    }
+    let ambiguous_short_names: HashSet<&str> = short_name_counts
+        .into_iter()
+        .filter(|(_, count)| *count > 1)
+        .map(|(name, _)| name)
+        .collect();
+
     // A type alias can point at another type alias (e.g. `std::os::raw::
     // c_char` -> `core::ffi::c_char` -> the actual primitive), so resolving
     // provenance needs to follow the chain, not just one hop.
@@ -148,9 +170,9 @@ pub fn build_amenable_coverage_report(
 
             let has_provenance_direct =
                 rust_std_type_coverage.contains(&path) || covered_short_names.contains(short_name);
-            let kani_direct = proof_axis_covers(&path, &kani_covered);
-            let creusot_direct = proof_axis_covers(&path, &creusot_covered);
-            let verus_direct = proof_axis_covers(&path, &verus_covered);
+            let kani_direct = proof_axis_covers(&path, &kani_covered, &ambiguous_short_names);
+            let creusot_direct = proof_axis_covers(&path, &creusot_covered, &ambiguous_short_names);
+            let verus_direct = proof_axis_covers(&path, &verus_covered, &ambiguous_short_names);
 
             let target = item.alias_target.as_deref();
             let has_provenance = has_provenance_direct
@@ -168,7 +190,7 @@ pub fn build_amenable_coverage_report(
                 || target.is_some_and(|target| {
                     alias_chain_is_covered(
                         target,
-                        &|name| proof_axis_covers(name, &kani_covered),
+                        &|name| proof_axis_covers(name, &kani_covered, &ambiguous_short_names),
                         &alias_targets,
                     )
                 });
@@ -176,7 +198,7 @@ pub fn build_amenable_coverage_report(
                 || target.is_some_and(|target| {
                     alias_chain_is_covered(
                         target,
-                        &|name| proof_axis_covers(name, &creusot_covered),
+                        &|name| proof_axis_covers(name, &creusot_covered, &ambiguous_short_names),
                         &alias_targets,
                     )
                 });
@@ -184,7 +206,7 @@ pub fn build_amenable_coverage_report(
                 || target.is_some_and(|target| {
                     alias_chain_is_covered(
                         target,
-                        &|name| proof_axis_covers(name, &verus_covered),
+                        &|name| proof_axis_covers(name, &verus_covered, &ambiguous_short_names),
                         &alias_targets,
                     )
                 });
@@ -211,17 +233,34 @@ pub fn build_amenable_coverage_report(
 /// [`build_amenable_coverage_report`]) contains `path`'s bare short name
 /// (`"BTreeMap"`) or its own last-two-segments form (`"rc::Weak"`).
 ///
-/// Bare short name is enough for the overwhelming majority of covered
-/// types, which have no same-named sibling anywhere else in `core`/
-/// `alloc`/`std`. Last-two-segments exists specifically for the types that
-/// do — `alloc::rc::Weak` and `alloc::sync::Weak` both being named `Weak`
-/// is the concrete case this was built for — where the immediately
+/// Bare short name is trusted *only* when `ambiguous_short_names` doesn't
+/// contain it — i.e. only when exactly one item anywhere in the std
+/// universe has that name, so there's no other type a same-named
+/// registration could actually mean. `Drain`/`IntoIter`/`Iter`/`IterMut`/
+/// `PeekMut`/`ExtractIf` all recur across multiple containers
+/// (`alloc::vec`, `alloc::collections::binary_heap`, ...); trusting a bare
+/// match for any of them would silently credit e.g. `alloc::vec::Drain`
+/// with coverage because `alloc::string::Drain` happens to have an
+/// unrelated, unqualified proof registered under the same bare name — a
+/// real false positive this project shipped and caught in review.
+/// Ambiguity is computed from the universe data itself (see its call
+/// site), not hand-maintained, so a *future* collision is caught
+/// automatically instead of silently reintroducing this bug.
+///
+/// Last-two-segments has no equivalent ambiguity risk and is always
+/// tried: `alloc::rc::Weak` and `alloc::sync::Weak` both being named
+/// `Weak` is the concrete case it was built for, where the immediately
 /// containing module is what actually disambiguates them, both in
 /// `amenable`'s own registered evidence strings (`std::rc::Weak<i32>` vs
 /// `std::sync::Weak<i32>`) and here.
-fn proof_axis_covers(path: &str, covered: &HashSet<String>) -> bool {
+fn proof_axis_covers(
+    path: &str,
+    covered: &HashSet<String>,
+    ambiguous_short_names: &HashSet<&str>,
+) -> bool {
     let short_name = path.rsplit("::").next().unwrap_or(path);
-    covered.contains(short_name) || covered.contains(&last_two_segments(path))
+    let bare_match = !ambiguous_short_names.contains(short_name) && covered.contains(short_name);
+    bare_match || covered.contains(&last_two_segments(path))
 }
 
 /// Follow a type-alias chain (e.g. `std::os::raw::c_char` ->
@@ -758,5 +797,57 @@ mod tests {
             !sync_weak.kani,
             "sync::Weak has no proof of its own and must not inherit rc::Weak's"
         );
+    }
+
+    #[test]
+    fn an_ambiguous_bare_name_is_trusted_for_neither_colliding_type() {
+        // alloc::string::Drain and alloc::vec::Drain share a bare name.
+        // A proof registered under the unqualified bare name "Drain" (no
+        // "::" -- last_two_segments is a no-op on it) genuinely can't be
+        // attributed to either one from the string alone, so *neither*
+        // should read as covered until amenable's own registration is
+        // qualified enough to disambiguate -- silently crediting the
+        // "obviously intended" owner (String, since it's the one that
+        // actually registered it bare) would just be a quieter version of
+        // the same false-positive bug, trading "which of two types gets
+        // the wrong answer" for "only one of two types gets the wrong
+        // answer" instead of fixing the actual ambiguity.
+        let universe = Inventory {
+            crate_name: "alloc".to_string(),
+            crate_version: "test".to_string(),
+            items: vec![
+                item("alloc::string::Drain", ItemKind::Struct),
+                item("alloc::vec::Drain", ItemKind::Struct),
+            ],
+        };
+        let covered = HashSet::new();
+        let registry = RegistryDump {
+            evidence_links: Vec::new(),
+            // Registered bare, exactly as alloc_string.rs really does --
+            // no qualification, no prefix alias.
+            proof_records: vec![proof(
+                "amenable_std::rust_std::RustStdStandard<Drain<'static>>",
+                "kani",
+            )],
+        };
+
+        let report = build_amenable_coverage_report(&universe, &covered, &registry);
+
+        let string_drain = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "alloc::string::Drain")
+            .expect("alloc::string::Drain entry");
+        assert!(
+            !string_drain.kani,
+            "an ambiguous bare name can't be trusted even for its \"real\" owner"
+        );
+
+        let vec_drain = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "alloc::vec::Drain")
+            .expect("alloc::vec::Drain entry");
+        assert!(!vec_drain.kani, "Vec::Drain has no proof of its own");
     }
 }
