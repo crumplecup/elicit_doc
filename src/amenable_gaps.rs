@@ -69,25 +69,38 @@ impl AmenableCoverageReport {
 /// live proof registry into one [`AmenableCoverageReport`], one entry per
 /// std type.
 ///
-/// The join key for the proof axis is each type's *bare* name (`"bool"`,
-/// `"String"`), not its full canonical path (`"alloc::string::String"`):
-/// `amenable_std`'s own registration macros build `RustStdStandard<$ty>`
-/// evidence names from `stringify!($ty)` on the literal token written at
-/// the impl site, which is always the short name. This is a real
-/// simplification — two std types sharing a bare name in different
+/// The join key for the proof axis is each type's *bare, generic-stripped*
+/// name (`"bool"`, `"BTreeMap"`), not its full canonical path
+/// (`"alloc::string::String"`) and not its registered instantiation
+/// (`"BTreeMap<i32, i32>"`): `amenable_std`'s own registration macros build
+/// `RustStdStandard<$ty>` evidence names from `stringify!($ty)` on the
+/// literal token written at the impl site, which is the short name, and for
+/// a generic carrier, a *witness* instantiation of it (a proof can only ever
+/// be written against one concrete monomorphization — see
+/// [`strip_generic_args`]'s own doc comment for why). Bare-name-only is a
+/// real simplification — two std types sharing a bare name in different
 /// modules would collide — acceptable for today's coverage (no such
 /// collision exists among covered types) but worth widening later if
 /// coverage grows to include more struct-shaped carriers.
 ///
-/// The provenance axis has the same kind of join-key wrinkle: rustdoc's own
-/// docs note that "items can appear in multiple paths, and the one chosen
-/// is implementation defined" — so `amenable_std`'s rustdoc JSON can record
-/// a foreign type's path as its internal defining module (e.g.
+/// The provenance axis has a related but different join-key wrinkle:
+/// rustdoc's own docs note that "items can appear in multiple paths, and the
+/// one chosen is implementation defined" — so `amenable_std`'s rustdoc JSON
+/// can record a foreign type's path as its internal defining module (e.g.
 /// `core::cell::lazy::LazyCell`) rather than the public re-export path the
 /// std-universe inventory uses (`core::cell::LazyCell`), even though both
 /// documents describe the same underlying item. Falling back to a bare
 /// short-name match when the full path misses handles this; it carries the
-/// same narrow collision risk as the proof-axis join above.
+/// same narrow collision risk as the proof-axis join above. Unlike the proof
+/// axis, provenance impls (`impl<T> RustStdType for BTreeMap<T, V>`) are
+/// already generic in rustdoc's own representation — one `Id` per type
+/// definition, not per monomorphization — so no generic-stripping is needed
+/// on that side.
+///
+/// Both axes need to follow type-alias chains (e.g. `core::num::NonZeroI8`
+/// -> `core::num::NonZero` -> a proof registered as `NonZero<i8>`, stripped
+/// to bare `NonZero`) since a type alias's own name never appears as
+/// evidence — only its resolved target does.
 pub fn build_amenable_coverage_report(
     universe: &Inventory,
     rust_std_type_coverage: &HashSet<String>,
@@ -107,7 +120,7 @@ pub fn build_amenable_coverage_report(
             "verus" => &mut verus_covered,
             _ => continue,
         };
-        bucket.insert(inner.to_string());
+        bucket.insert(last_two_segments(strip_generic_args(inner)));
     }
 
     let covered_short_names: HashSet<&str> = rust_std_type_coverage
@@ -133,25 +146,57 @@ pub fn build_amenable_coverage_report(
             let path = item.path_str();
             let short_name = item.name.as_str();
 
-            let alias_covered = item.alias_target.as_deref().is_some_and(|target| {
-                alias_chain_is_covered(
-                    target,
-                    rust_std_type_coverage,
-                    &covered_short_names,
-                    &alias_targets,
-                )
-            });
+            let has_provenance_direct =
+                rust_std_type_coverage.contains(&path) || covered_short_names.contains(short_name);
+            let kani_direct = proof_axis_covers(&path, &kani_covered);
+            let creusot_direct = proof_axis_covers(&path, &creusot_covered);
+            let verus_direct = proof_axis_covers(&path, &verus_covered);
+
+            let target = item.alias_target.as_deref();
+            let has_provenance = has_provenance_direct
+                || target.is_some_and(|target| {
+                    alias_chain_is_covered(
+                        target,
+                        &|name| {
+                            rust_std_type_coverage.contains(name)
+                                || covered_short_names.contains(name)
+                        },
+                        &alias_targets,
+                    )
+                });
+            let kani = kani_direct
+                || target.is_some_and(|target| {
+                    alias_chain_is_covered(
+                        target,
+                        &|name| proof_axis_covers(name, &kani_covered),
+                        &alias_targets,
+                    )
+                });
+            let creusot = creusot_direct
+                || target.is_some_and(|target| {
+                    alias_chain_is_covered(
+                        target,
+                        &|name| proof_axis_covers(name, &creusot_covered),
+                        &alias_targets,
+                    )
+                });
+            let verus = verus_direct
+                || target.is_some_and(|target| {
+                    alias_chain_is_covered(
+                        target,
+                        &|name| proof_axis_covers(name, &verus_covered),
+                        &alias_targets,
+                    )
+                });
 
             AmenableCoverageEntry {
                 type_path: path.clone(),
                 type_kind: item.kind,
                 stability: item.stability.clone(),
-                has_provenance: rust_std_type_coverage.contains(&path)
-                    || covered_short_names.contains(short_name)
-                    || alias_covered,
-                kani: kani_covered.contains(short_name),
-                creusot: creusot_covered.contains(short_name),
-                verus: verus_covered.contains(short_name),
+                has_provenance,
+                kani,
+                creusot,
+                verus,
             }
         })
         .collect();
@@ -161,20 +206,43 @@ pub fn build_amenable_coverage_report(
     AmenableCoverageReport { entries }
 }
 
+/// True if `covered` (a proof-axis set, whose members are always already
+/// in [`last_two_segments`] canonical form — see the insertion loop in
+/// [`build_amenable_coverage_report`]) contains `path`'s bare short name
+/// (`"BTreeMap"`) or its own last-two-segments form (`"rc::Weak"`).
+///
+/// Bare short name is enough for the overwhelming majority of covered
+/// types, which have no same-named sibling anywhere else in `core`/
+/// `alloc`/`std`. Last-two-segments exists specifically for the types that
+/// do — `alloc::rc::Weak` and `alloc::sync::Weak` both being named `Weak`
+/// is the concrete case this was built for — where the immediately
+/// containing module is what actually disambiguates them, both in
+/// `amenable`'s own registered evidence strings (`std::rc::Weak<i32>` vs
+/// `std::sync::Weak<i32>`) and here.
+fn proof_axis_covers(path: &str, covered: &HashSet<String>) -> bool {
+    let short_name = path.rsplit("::").next().unwrap_or(path);
+    covered.contains(short_name) || covered.contains(&last_two_segments(path))
+}
+
 /// Follow a type-alias chain (e.g. `std::os::raw::c_char` ->
-/// `core::ffi::c_char` -> `i8`) until it resolves to a covered type, or the
-/// chain runs out. Bounded to guard against a cycle in malformed input;
-/// real std alias chains are only ever a couple of hops deep.
+/// `core::ffi::c_char` -> `i8`) until `is_covered` reports true for the
+/// resolved name (checked at both its full canonical form and its bare
+/// short name) or the chain runs out. Bounded to guard against a cycle in
+/// malformed input; real std alias chains are only ever a couple of hops
+/// deep. Shared by all four coverage axes (provenance, kani, creusot,
+/// verus) — each just supplies its own `is_covered` set-membership check
+/// (the proof axes pass [`proof_axis_covers`], which already tries the
+/// last-two-segments form; provenance's own check has no equivalent
+/// collision risk, since it resolves via rustdoc's `Id`, not raw text).
 fn alias_chain_is_covered(
     target: &str,
-    rust_std_type_coverage: &HashSet<String>,
-    covered_short_names: &HashSet<&str>,
+    is_covered: &impl Fn(&str) -> bool,
     alias_targets: &HashMap<&str, &str>,
 ) -> bool {
     let mut current = target;
     for _ in 0..8 {
         let short_name = current.rsplit("::").next().unwrap_or(current);
-        if rust_std_type_coverage.contains(current) || covered_short_names.contains(short_name) {
+        if is_covered(current) || is_covered(short_name) {
             return true;
         }
         match alias_targets.get(current) {
@@ -190,6 +258,47 @@ fn rust_std_standard_inner_type(evidence: &str) -> Option<&str> {
     let start = evidence.find("RustStdStandard<")? + "RustStdStandard<".len();
     let end = evidence.rfind('>')?;
     (start < end).then(|| &evidence[start..end])
+}
+
+/// Strip a type name's generic-argument/lifetime suffix (`"BTreeMap<i32,
+/// i32>"` -> `"BTreeMap"`, `"MutexGuard<'static, i32>"` -> `"MutexGuard"`),
+/// so a proof registered against one concrete *witness* instantiation
+/// still matches the generic carrier it's evidence for.
+///
+/// Kani (like any MIR-level bounded model checker) can't verify
+/// universally-quantified generic code — a proof harness has to compile
+/// something concrete, so `amenable_kani` always registers a proof against
+/// one witness instantiation of a generic type, never the bare generic
+/// itself. rustdoc's own type inventory, meanwhile, gives one entry per
+/// generic type *definition* (`alloc::collections::BTreeMap`), not one per
+/// monomorphization — so without stripping, a real, correctly-registered
+/// proof for `BTreeMap<i32, i32>` would never match the inventory's bare
+/// `BTreeMap` entry, and the type would incorrectly show up as an
+/// uncovered gap.
+///
+/// Rust's grammar guarantees the type's own name always comes before any
+/// `<...>` generic-argument list, so truncating at the first `<` is safe
+/// for every registered evidence string in practice — including nested
+/// generics (`"Splice<'static, VecIntoIter<i32>>"` -> `"Splice"`) and
+/// non-generic types (no `<` present, so this is a no-op).
+fn strip_generic_args(name: &str) -> &str {
+    name.split('<').next().unwrap_or(name).trim()
+}
+
+/// Reduce a `::`-separated path to at most its last two segments
+/// (`"alloc::rc::Weak"` -> `"rc::Weak"`, `"std::rc::Weak"` -> `"rc::Weak"`,
+/// `"BTreeMap"` -> `"BTreeMap"` unchanged). The immediately-containing
+/// module plus the type's own name is exactly the disambiguating
+/// information `amenable`'s registration code adds when two std types
+/// share a bare name (see [`proof_axis_covers`]) — and it's deliberately
+/// *not* the full path, since `amenable_kani`'s evidence strings and
+/// rustdoc's own canonical paths can legitimately disagree above the
+/// module level (`std::rc::Weak` vs `alloc::rc::Weak` — same type, same
+/// last two segments, different crate-qualified prefix).
+fn last_two_segments(path: &str) -> String {
+    let segments: Vec<&str> = path.split("::").collect();
+    let start = segments.len().saturating_sub(2);
+    segments[start..].join("::")
 }
 
 /// One actionable gap: a concrete next step for one type.
@@ -498,5 +607,156 @@ mod tests {
             .find(|e| e.type_path == "std::os::raw::c_char")
             .expect("std::os::raw::c_char entry");
         assert!(raw_c_char.has_provenance);
+    }
+
+    #[test]
+    fn strip_generic_args_truncates_at_the_first_angle_bracket() {
+        assert_eq!(strip_generic_args("BTreeMap<i32, i32>"), "BTreeMap");
+        assert_eq!(strip_generic_args("MutexGuard<'static, i32>"), "MutexGuard");
+        assert_eq!(
+            strip_generic_args("Splice<'static, VecIntoIter<i32>>"),
+            "Splice"
+        );
+        assert_eq!(strip_generic_args("bool"), "bool");
+        assert_eq!(strip_generic_args("i64"), "i64");
+    }
+
+    #[test]
+    fn a_proof_registered_against_a_witness_instantiation_covers_the_generic_carrier() {
+        // BTreeMap<i32, i32> is a witness instantiation — the generic
+        // BTreeMap itself is what the universe inventory (and a human
+        // reading the gap report) actually cares about.
+        let universe = Inventory {
+            crate_name: "alloc".to_string(),
+            crate_version: "test".to_string(),
+            items: vec![item("alloc::collections::BTreeMap", ItemKind::Struct)],
+        };
+        let covered = HashSet::new();
+        let registry = RegistryDump {
+            evidence_links: Vec::new(),
+            proof_records: vec![proof(
+                "amenable_std::rust_std::RustStdStandard<BTreeMap<i32, i32>>",
+                "kani",
+            )],
+        };
+
+        let report = build_amenable_coverage_report(&universe, &covered, &registry);
+        let gaps = build_amenable_gaps(&report);
+
+        let entry = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "alloc::collections::BTreeMap")
+            .expect("BTreeMap entry");
+        assert!(
+            entry.kani,
+            "a BTreeMap<i32, i32> proof should cover generic BTreeMap"
+        );
+        assert!(
+            gaps.iter()
+                .all(|g| !matches!(g.kind, AmenableGapKind::MissingProof { verifier: "kani" })),
+            "gaps: {gaps:#?}"
+        );
+    }
+
+    #[test]
+    fn a_type_alias_inherits_a_proof_registered_against_its_resolved_targets_witness() {
+        // NonZeroI8 is a type alias for NonZero<i8> — the alias's own name
+        // never appears as evidence, only its resolved target's witness
+        // instantiation does, so covering NonZero<i8> should cover
+        // NonZeroI8 too, via the alias chain.
+        let universe = Inventory {
+            crate_name: "core".to_string(),
+            crate_version: "test".to_string(),
+            items: vec![
+                item("core::num::nonzero::NonZero", ItemKind::Struct),
+                alias_item("core::num::NonZeroI8", "core::num::nonzero::NonZero"),
+            ],
+        };
+        let covered: HashSet<String> = ["core::num::nonzero::NonZero".to_string()]
+            .into_iter()
+            .collect();
+        let registry = RegistryDump {
+            evidence_links: Vec::new(),
+            proof_records: vec![proof(
+                "amenable_std::rust_std::RustStdStandard<NonZero<i8>>",
+                "kani",
+            )],
+        };
+
+        let report = build_amenable_coverage_report(&universe, &covered, &registry);
+        let gaps = build_amenable_gaps(&report);
+
+        let nonzero_entry = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "core::num::nonzero::NonZero")
+            .expect("NonZero entry");
+        assert!(nonzero_entry.kani);
+
+        let alias_entry = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "core::num::NonZeroI8")
+            .expect("NonZeroI8 entry");
+        assert!(
+            alias_entry.kani,
+            "NonZeroI8 should inherit kani coverage from its resolved target's witness proof"
+        );
+        assert!(
+            gaps.iter()
+                .all(|g| !matches!(g.kind, AmenableGapKind::MissingProof { verifier: "kani" })),
+            "gaps: {gaps:#?}"
+        );
+    }
+
+    #[test]
+    fn last_two_segments_reduces_a_path_to_its_containing_module_and_own_name() {
+        assert_eq!(last_two_segments("alloc::rc::Weak"), "rc::Weak");
+        assert_eq!(last_two_segments("std::rc::Weak"), "rc::Weak");
+        assert_eq!(last_two_segments("BTreeMap"), "BTreeMap");
+        assert_eq!(last_two_segments("i64"), "i64");
+    }
+
+    #[test]
+    fn same_named_types_in_different_modules_are_disambiguated_by_their_qualified_evidence() {
+        // alloc::rc::Weak and alloc::sync::Weak share a bare name — only a
+        // proof registered against the qualified path (as amenable_kani's
+        // alloc_rc.rs/alloc_sync.rs now do) can tell them apart.
+        let universe = Inventory {
+            crate_name: "alloc".to_string(),
+            crate_version: "test".to_string(),
+            items: vec![
+                item("alloc::rc::Weak", ItemKind::Struct),
+                item("alloc::sync::Weak", ItemKind::Struct),
+            ],
+        };
+        let covered = HashSet::new();
+        let registry = RegistryDump {
+            evidence_links: Vec::new(),
+            proof_records: vec![proof(
+                "amenable_std::rust_std::RustStdStandard<std::rc::Weak<i32>>",
+                "kani",
+            )],
+        };
+
+        let report = build_amenable_coverage_report(&universe, &covered, &registry);
+
+        let rc_weak = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "alloc::rc::Weak")
+            .expect("alloc::rc::Weak entry");
+        assert!(rc_weak.kani, "rc::Weak's own proof should cover it");
+
+        let sync_weak = report
+            .entries
+            .iter()
+            .find(|e| e.type_path == "alloc::sync::Weak")
+            .expect("alloc::sync::Weak entry");
+        assert!(
+            !sync_weak.kani,
+            "sync::Weak has no proof of its own and must not inherit rc::Weak's"
+        );
     }
 }
