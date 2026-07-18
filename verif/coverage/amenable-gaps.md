@@ -1,10 +1,10 @@
 # amenable std-lib coverage gaps
 
-807 actionable item(s).
+847 actionable item(s).
 255 additional type(s) blocked on nightly-only features (not actionable on a stable toolchain).
 39 additional type(s) reviewed and recorded as exceptions (see below).
 
-## Missing proofs (807 item(s))
+## Missing proofs (847 item(s))
 
 `Provenance` is already covered for these — only a verifier-specific proof is missing.
 
@@ -31,10 +31,8 @@
 - [ ] `alloc::collections::binary_heap::IntoIter` (Struct): add a verus proof
 - [ ] `alloc::collections::binary_heap::Iter` (Struct): add a creusot proof
 - [ ] `alloc::collections::binary_heap::Iter` (Struct): add a verus proof
-- [ ] `alloc::collections::binary_heap::PeekMut` (Struct): add a kani proof
 - [ ] `alloc::collections::binary_heap::PeekMut` (Struct): add a creusot proof
 - [ ] `alloc::collections::binary_heap::PeekMut` (Struct): add a verus proof
-- [ ] `alloc::collections::linked_list::ExtractIf` (Struct): add a kani proof
 - [ ] `alloc::collections::linked_list::ExtractIf` (Struct): add a creusot proof
 - [ ] `alloc::collections::linked_list::ExtractIf` (Struct): add a verus proof
 - [ ] `alloc::collections::linked_list::IntoIter` (Struct): add a creusot proof
@@ -54,6 +52,7 @@
 - [ ] `alloc::collections::vec_deque::Iter` (Struct): add a verus proof
 - [ ] `alloc::collections::vec_deque::IterMut` (Struct): add a creusot proof
 - [ ] `alloc::collections::vec_deque::IterMut` (Struct): add a verus proof
+- [ ] `alloc::collections::vec_deque::Splice` (Struct): add a kani proof
 - [ ] `alloc::collections::vec_deque::Splice` (Struct): add a creusot proof
 - [ ] `alloc::collections::vec_deque::Splice` (Struct): add a verus proof
 - [ ] `alloc::ffi::CString` (Struct): add a creusot proof
@@ -82,7 +81,6 @@
 - [ ] `alloc::sync::Weak` (Struct): add a verus proof
 - [ ] `alloc::vec::Drain` (Struct): add a creusot proof
 - [ ] `alloc::vec::Drain` (Struct): add a verus proof
-- [ ] `alloc::vec::ExtractIf` (Struct): add a kani proof
 - [ ] `alloc::vec::ExtractIf` (Struct): add a creusot proof
 - [ ] `alloc::vec::ExtractIf` (Struct): add a verus proof
 - [ ] `alloc::vec::IntoIter` (Struct): add a creusot proof
@@ -106,10 +104,12 @@
 - [ ] `core::any::TypeId` (Struct): add a kani proof
 - [ ] `core::any::TypeId` (Struct): add a creusot proof
 - [ ] `core::any::TypeId` (Struct): add a verus proof
+- [ ] `core::array::IntoIter` (Struct): add a kani proof
 - [ ] `core::array::IntoIter` (Struct): add a creusot proof
 - [ ] `core::array::IntoIter` (Struct): add a verus proof
 - [ ] `core::array::TryFromSliceError` (Struct): add a creusot proof
 - [ ] `core::array::TryFromSliceError` (Struct): add a verus proof
+- [ ] `core::ascii::EscapeDefault` (Struct): add a kani proof
 - [ ] `core::ascii::EscapeDefault` (Struct): add a creusot proof
 - [ ] `core::ascii::EscapeDefault` (Struct): add a verus proof
 - [ ] `core::cell::BorrowError` (Struct): add a creusot proof
@@ -139,10 +139,13 @@
 - [ ] `core::char::DecodeUtf16Error` (Struct): add a kani proof
 - [ ] `core::char::DecodeUtf16Error` (Struct): add a creusot proof
 - [ ] `core::char::DecodeUtf16Error` (Struct): add a verus proof
+- [ ] `core::char::EscapeDebug` (Struct): add a kani proof
 - [ ] `core::char::EscapeDebug` (Struct): add a creusot proof
 - [ ] `core::char::EscapeDebug` (Struct): add a verus proof
+- [ ] `core::char::EscapeDefault` (Struct): add a kani proof
 - [ ] `core::char::EscapeDefault` (Struct): add a creusot proof
 - [ ] `core::char::EscapeDefault` (Struct): add a verus proof
+- [ ] `core::char::EscapeUnicode` (Struct): add a kani proof
 - [ ] `core::char::EscapeUnicode` (Struct): add a creusot proof
 - [ ] `core::char::EscapeUnicode` (Struct): add a verus proof
 - [ ] `core::char::ParseCharError` (Struct): add a kani proof
@@ -169,6 +172,7 @@
 - [ ] `core::ffi::FromBytesUntilNulError` (Struct): add a verus proof
 - [ ] `core::ffi::FromBytesWithNulError` (Enum): add a creusot proof
 - [ ] `core::ffi::FromBytesWithNulError` (Enum): add a verus proof
+- [ ] `core::ffi::c_str::Bytes` (Struct): add a kani proof
 - [ ] `core::ffi::c_str::Bytes` (Struct): add a creusot proof
 - [ ] `core::ffi::c_str::Bytes` (Struct): add a verus proof
 - [ ] `core::ffi::c_void` (Enum): add a creusot proof
@@ -191,6 +195,7 @@
 - [ ] `core::fmt::Error` (Struct): add a verus proof
 - [ ] `core::fmt::Formatter` (Struct): add a creusot proof
 - [ ] `core::fmt::Formatter` (Struct): add a verus proof
+- [ ] `core::fmt::FromFn` (Struct): add a kani proof
 - [ ] `core::fmt::FromFn` (Struct): add a creusot proof
 - [ ] `core::fmt::FromFn` (Struct): add a verus proof
 - [ ] `core::fmt::Result` (TypeAlias): add a creusot proof
@@ -205,16 +210,21 @@
 - [ ] `core::hash::BuildHasherDefault` (Struct): add a verus proof
 - [ ] `core::hash::SipHasher` (Struct): add a creusot proof
 - [ ] `core::hash::SipHasher` (Struct): add a verus proof
+- [ ] `core::io::Chain` (Struct): add a kani proof
 - [ ] `core::io::Chain` (Struct): add a creusot proof
 - [ ] `core::io::Chain` (Struct): add a verus proof
+- [ ] `core::io::Empty` (Struct): add a kani proof
 - [ ] `core::io::Empty` (Struct): add a creusot proof
 - [ ] `core::io::Empty` (Struct): add a verus proof
+- [ ] `core::io::Error` (Struct): add a kani proof
 - [ ] `core::io::Error` (Struct): add a creusot proof
 - [ ] `core::io::Error` (Struct): add a verus proof
+- [ ] `core::io::Repeat` (Struct): add a kani proof
 - [ ] `core::io::Repeat` (Struct): add a creusot proof
 - [ ] `core::io::Repeat` (Struct): add a verus proof
 - [ ] `core::io::Result` (TypeAlias): add a creusot proof
 - [ ] `core::io::Result` (TypeAlias): add a verus proof
+- [ ] `core::io::Take` (Struct): add a kani proof
 - [ ] `core::io::Take` (Struct): add a creusot proof
 - [ ] `core::io::Take` (Struct): add a verus proof
 - [ ] `core::iter::Chain` (Struct): add a creusot proof
@@ -281,6 +291,7 @@
 - [ ] `core::marker::PhantomData` (Struct): add a verus proof
 - [ ] `core::marker::PhantomPinned` (Struct): add a creusot proof
 - [ ] `core::marker::PhantomPinned` (Struct): add a verus proof
+- [ ] `core::mem::Alignment` (Struct): add a kani proof
 - [ ] `core::mem::Alignment` (Struct): add a creusot proof
 - [ ] `core::mem::Alignment` (Struct): add a verus proof
 - [ ] `core::mem::Discriminant` (Struct): add a creusot proof
@@ -374,6 +385,7 @@
 - [ ] `core::panic::AssertUnwindSafe` (Struct): add a verus proof
 - [ ] `core::panic::Location` (Struct): add a creusot proof
 - [ ] `core::panic::Location` (Struct): add a verus proof
+- [ ] `core::panic::PanicInfo` (Struct): add a kani proof
 - [ ] `core::panic::PanicInfo` (Struct): add a creusot proof
 - [ ] `core::panic::PanicInfo` (Struct): add a verus proof
 - [ ] `core::panic::PanicMessage` (Struct): add a creusot proof
@@ -382,18 +394,24 @@
 - [ ] `core::pin::Pin` (Struct): add a verus proof
 - [ ] `core::prelude::v1::Option` (Enum): add a creusot proof
 - [ ] `core::prelude::v1::Option` (Enum): add a verus proof
+- [ ] `core::prelude::v1::Result` (Enum): add a kani proof
 - [ ] `core::prelude::v1::Result` (Enum): add a creusot proof
 - [ ] `core::prelude::v1::Result` (Enum): add a verus proof
+- [ ] `core::ptr::Alignment` (TypeAlias): add a kani proof
 - [ ] `core::ptr::Alignment` (TypeAlias): add a creusot proof
 - [ ] `core::ptr::Alignment` (TypeAlias): add a verus proof
 - [ ] `core::ptr::NonNull` (Struct): add a creusot proof
 - [ ] `core::ptr::NonNull` (Struct): add a verus proof
+- [ ] `core::range::Range` (Struct): add a kani proof
 - [ ] `core::range::Range` (Struct): add a creusot proof
 - [ ] `core::range::Range` (Struct): add a verus proof
+- [ ] `core::range::RangeFrom` (Struct): add a kani proof
 - [ ] `core::range::RangeFrom` (Struct): add a creusot proof
 - [ ] `core::range::RangeFrom` (Struct): add a verus proof
+- [ ] `core::range::RangeInclusive` (Struct): add a kani proof
 - [ ] `core::range::RangeInclusive` (Struct): add a creusot proof
 - [ ] `core::range::RangeInclusive` (Struct): add a verus proof
+- [ ] `core::range::RangeToInclusive` (Struct): add a kani proof
 - [ ] `core::range::RangeToInclusive` (Struct): add a creusot proof
 - [ ] `core::range::RangeToInclusive` (Struct): add a verus proof
 - [ ] `core::result::IntoIter` (Struct): add a creusot proof
@@ -472,16 +490,21 @@
 - [ ] `core::str::LinesAny` (Struct): add a verus proof
 - [ ] `core::str::ParseBoolError` (Struct): add a creusot proof
 - [ ] `core::str::ParseBoolError` (Struct): add a verus proof
+- [ ] `core::str::RSplit` (Struct): add a kani proof
 - [ ] `core::str::RSplit` (Struct): add a creusot proof
 - [ ] `core::str::RSplit` (Struct): add a verus proof
+- [ ] `core::str::RSplitN` (Struct): add a kani proof
 - [ ] `core::str::RSplitN` (Struct): add a creusot proof
 - [ ] `core::str::RSplitN` (Struct): add a verus proof
+- [ ] `core::str::Split` (Struct): add a kani proof
 - [ ] `core::str::Split` (Struct): add a creusot proof
 - [ ] `core::str::Split` (Struct): add a verus proof
 - [ ] `core::str::SplitAsciiWhitespace` (Struct): add a creusot proof
 - [ ] `core::str::SplitAsciiWhitespace` (Struct): add a verus proof
+- [ ] `core::str::SplitInclusive` (Struct): add a kani proof
 - [ ] `core::str::SplitInclusive` (Struct): add a creusot proof
 - [ ] `core::str::SplitInclusive` (Struct): add a verus proof
+- [ ] `core::str::SplitN` (Struct): add a kani proof
 - [ ] `core::str::SplitN` (Struct): add a creusot proof
 - [ ] `core::str::SplitN` (Struct): add a verus proof
 - [ ] `core::str::SplitWhitespace` (Struct): add a creusot proof
@@ -528,6 +551,7 @@
 - [ ] `core::sync::atomic::AtomicUsize` (TypeAlias): add a kani proof
 - [ ] `core::sync::atomic::AtomicUsize` (TypeAlias): add a creusot proof
 - [ ] `core::sync::atomic::AtomicUsize` (TypeAlias): add a verus proof
+- [ ] `core::sync::atomic::Ordering` (Enum): add a kani proof
 - [ ] `core::sync::atomic::Ordering` (Enum): add a creusot proof
 - [ ] `core::sync::atomic::Ordering` (Enum): add a verus proof
 - [ ] `core::task::Context` (Struct): add a creusot proof
@@ -575,6 +599,7 @@
 - [ ] `std::ffi::OsStr` (Struct): add a verus proof
 - [ ] `std::ffi::OsString` (Struct): add a creusot proof
 - [ ] `std::ffi::OsString` (Struct): add a verus proof
+- [ ] `std::ffi::os_str::Display` (Struct): add a kani proof
 - [ ] `std::ffi::os_str::Display` (Struct): add a creusot proof
 - [ ] `std::ffi::os_str::Display` (Struct): add a verus proof
 - [ ] `std::fs::DirBuilder` (Struct): add a creusot proof
@@ -737,14 +762,19 @@
 - [ ] `std::sync::TryLockResult` (TypeAlias): add a verus proof
 - [ ] `std::sync::WaitTimeoutResult` (Struct): add a creusot proof
 - [ ] `std::sync::WaitTimeoutResult` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::IntoIter` (Struct): add a kani proof
 - [ ] `std::sync::mpmc::IntoIter` (Struct): add a creusot proof
 - [ ] `std::sync::mpmc::IntoIter` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::Iter` (Struct): add a kani proof
 - [ ] `std::sync::mpmc::Iter` (Struct): add a creusot proof
 - [ ] `std::sync::mpmc::Iter` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::Receiver` (Struct): add a kani proof
 - [ ] `std::sync::mpmc::Receiver` (Struct): add a creusot proof
 - [ ] `std::sync::mpmc::Receiver` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::Sender` (Struct): add a kani proof
 - [ ] `std::sync::mpmc::Sender` (Struct): add a creusot proof
 - [ ] `std::sync::mpmc::Sender` (Struct): add a verus proof
+- [ ] `std::sync::mpmc::TryIter` (Struct): add a kani proof
 - [ ] `std::sync::mpmc::TryIter` (Struct): add a creusot proof
 - [ ] `std::sync::mpmc::TryIter` (Struct): add a verus proof
 - [ ] `std::sync::mpsc::IntoIter` (Struct): add a creusot proof
@@ -769,26 +799,36 @@
 - [ ] `std::sync::mpsc::TryRecvError` (Enum): add a verus proof
 - [ ] `std::sync::mpsc::TrySendError` (Enum): add a creusot proof
 - [ ] `std::sync::mpsc::TrySendError` (Enum): add a verus proof
+- [ ] `std::sync::nonpoison::Condvar` (Struct): add a kani proof
 - [ ] `std::sync::nonpoison::Condvar` (Struct): add a creusot proof
 - [ ] `std::sync::nonpoison::Condvar` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::Mutex` (Struct): add a kani proof
 - [ ] `std::sync::nonpoison::Mutex` (Struct): add a creusot proof
 - [ ] `std::sync::nonpoison::Mutex` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::MutexGuard` (Struct): add a kani proof
 - [ ] `std::sync::nonpoison::MutexGuard` (Struct): add a creusot proof
 - [ ] `std::sync::nonpoison::MutexGuard` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::RwLock` (Struct): add a kani proof
 - [ ] `std::sync::nonpoison::RwLock` (Struct): add a creusot proof
 - [ ] `std::sync::nonpoison::RwLock` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::RwLockReadGuard` (Struct): add a kani proof
 - [ ] `std::sync::nonpoison::RwLockReadGuard` (Struct): add a creusot proof
 - [ ] `std::sync::nonpoison::RwLockReadGuard` (Struct): add a verus proof
+- [ ] `std::sync::nonpoison::RwLockWriteGuard` (Struct): add a kani proof
 - [ ] `std::sync::nonpoison::RwLockWriteGuard` (Struct): add a creusot proof
 - [ ] `std::sync::nonpoison::RwLockWriteGuard` (Struct): add a verus proof
 - [ ] `std::sync::nonpoison::TryLockResult` (TypeAlias): add a creusot proof
 - [ ] `std::sync::nonpoison::TryLockResult` (TypeAlias): add a verus proof
+- [ ] `std::sync::oneshot::Receiver` (Struct): add a kani proof
 - [ ] `std::sync::oneshot::Receiver` (Struct): add a creusot proof
 - [ ] `std::sync::oneshot::Receiver` (Struct): add a verus proof
+- [ ] `std::sync::oneshot::RecvTimeoutError` (Enum): add a kani proof
 - [ ] `std::sync::oneshot::RecvTimeoutError` (Enum): add a creusot proof
 - [ ] `std::sync::oneshot::RecvTimeoutError` (Enum): add a verus proof
+- [ ] `std::sync::oneshot::Sender` (Struct): add a kani proof
 - [ ] `std::sync::oneshot::Sender` (Struct): add a creusot proof
 - [ ] `std::sync::oneshot::Sender` (Struct): add a verus proof
+- [ ] `std::sync::oneshot::TryRecvError` (Enum): add a kani proof
 - [ ] `std::sync::oneshot::TryRecvError` (Enum): add a creusot proof
 - [ ] `std::sync::oneshot::TryRecvError` (Enum): add a verus proof
 - [ ] `std::thread::AccessError` (Struct): add a creusot proof
