@@ -8,6 +8,7 @@ mod error_chain;
 mod error_sites;
 mod internal_error_chain;
 mod inventory;
+mod modularity;
 mod panics;
 mod report;
 mod run;
@@ -78,6 +79,12 @@ pub use error_sites::{
 };
 pub use inventory::{
     FunctionKind, FunctionRecord, FunctionRecordBuilder, ScanOptions, ScanReport, VisibilityLabel,
+};
+pub use modularity::{
+    ModularityFinding, ModularityKind, ModularityScanReport, ModularityThresholds,
+    WorkspaceModularitySummary, build_workspace_modularity_summary, run_quality_modularity,
+    scan_crate_modularity, scan_modularity_rust_source, write_modularity_checklist,
+    write_modularity_csv, write_modularity_quality_summary, write_modularity_scan_cache,
 };
 pub use panics::{
     PanicFinding, PanicScanReport, PanicSourceKind, WorkspacePanicsSummary,
