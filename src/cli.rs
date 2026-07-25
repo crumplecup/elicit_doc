@@ -1,19 +1,21 @@
 //! CLI commands for `elicit_doc`.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use clap::{Parser, Subcommand};
 use tracing::instrument;
 
-use crate::error::ElicitDocResult;
+use crate::error::{ElicitDocError, ElicitDocResult};
 use crate::logging::init_file_logging;
 use crate::pipeline::{
     PipelineContext, PipelineUi, ReportKind, StageOptions, run_all, stage_assess, stage_build,
     stage_extract, stage_inventory, stage_report, summarize_from_cache,
 };
 use crate::quality::{
-    resolve_quality_output_dir, run_quality_allows, run_quality_antipatterns, run_quality_derives,
-    run_quality_error_sites, run_quality_panics, run_quality_tracing,
+    ModularityThresholds, default_tracing_checklist_path, resolve_elicitation_workspace,
+    resolve_quality_output_dir, run_quality_all, run_quality_allows, run_quality_antipatterns,
+    run_quality_derives, run_quality_error_sites, run_quality_modularity, run_quality_panics,
+    run_quality_tracing, run_quality_tracing_apply,
 };
 
 /// Determine elicit_doc's own repo root via `cargo metadata`.
@@ -31,19 +33,19 @@ fn own_root() -> ElicitDocResult<PathBuf> {
 struct Cli {
     /// Path to the elicitation workspace root.
     ///
-    /// Defaults to the ELICITATION_WORKSPACE env var, then
-    /// `../elicitation` relative to this repo.
-    #[arg(long, env = "ELICITATION_WORKSPACE")]
+    /// Reads `ELICITATION_WORKSPACE` (typically from `.env` in this repo). Required
+    /// unless that variable is already set in the environment.
+    #[arg(long, env = "ELICITATION_WORKSPACE", global = true)]
     workspace: Option<PathBuf>,
 
     /// Output directory for CSV reports (default: verif/coverage/ inside elicit_doc).
-    #[arg(long)]
+    #[arg(long, global = true)]
     output_dir: Option<PathBuf>,
 
     /// Directory for inspectable intermediate pipeline artifacts.
     ///
     /// Defaults to `verif/cache/` inside elicit_doc (local-only, not checked in).
-    #[arg(long)]
+    #[arg(long, global = true)]
     cache_dir: Option<PathBuf>,
 
     /// Append-only log file for tracing output (default: `{cache_dir}/elicit_doc.log`).
@@ -112,68 +114,116 @@ enum Commands {
     /// Stage 6: write executive summary from assessed artifacts.
     Summarize,
     /// Quality heuristics (no rustdoc required).
+    ///
+    /// Scans `elicit_doc` plus workspace members under `--workspace` / `ELICITATION_WORKSPACE`.
+    /// Use `--crate-name` to restrict to one crate.
     Quality {
         #[command(subcommand)]
         command: QualityCommands,
     },
 }
 
+/// Shared options for all `quality` subcommands.
+#[derive(clap::Args, Clone, Debug)]
+struct QualityScanArgs {
+    /// Run only for a specific crate name.
+    #[arg(long)]
+    crate_name: Option<String>,
+
+    /// Output directory for quality reports (default: verif/quality/).
+    #[arg(long)]
+    output_dir: Option<PathBuf>,
+}
+
 #[derive(Subcommand)]
 enum QualityCommands {
     /// Scan crate sources for missing `#[instrument]` attributes.
     Tracing {
-        /// Run only for a specific crate name.
+        #[command(flatten)]
+        scan: QualityScanArgs,
+
+        /// Patch source files from checklist open items instead of regenerating reports.
         #[arg(long)]
-        crate_name: Option<String>,
-        /// Output directory for quality reports (default: verif/quality/).
+        apply: bool,
+
+        /// Checklist path (default: `{output_dir}/tracing-instrument.checklist.md`).
         #[arg(long)]
-        output_dir: Option<PathBuf>,
+        checklist: Option<PathBuf>,
+
+        /// Print changes without writing source files.
+        #[arg(long)]
+        dry_run: bool,
     },
     /// Scan crate sources for manual builders, getters, setters, and `new()`.
     Derives {
-        /// Run only for a specific crate name.
-        #[arg(long)]
-        crate_name: Option<String>,
-        /// Output directory for quality reports (default: verif/quality/).
-        #[arg(long)]
-        output_dir: Option<PathBuf>,
+        #[command(flatten)]
+        scan: QualityScanArgs,
     },
     /// Scan crate sources for panic, unreachable, expect, and compile_error sites.
     Panics {
-        /// Run only for a specific crate name.
-        #[arg(long)]
-        crate_name: Option<String>,
-        /// Output directory for quality reports (default: verif/quality/).
-        #[arg(long)]
-        output_dir: Option<PathBuf>,
+        #[command(flatten)]
+        scan: QualityScanArgs,
     },
-    /// Scan crate sources for antipattern probes (starting with `Box<dyn Error>`).
+    /// Scan crate sources for antipattern probes (`Box<dyn Error>`, `&'static` struct fields, …).
     Antipatterns {
-        /// Run only for a specific crate name.
-        #[arg(long)]
-        crate_name: Option<String>,
-        /// Output directory for quality reports (default: verif/quality/).
-        #[arg(long)]
-        output_dir: Option<PathBuf>,
+        #[command(flatten)]
+        scan: QualityScanArgs,
     },
     /// Scan crate sources and tests for `#[allow(...)]` attributes.
     Allows {
-        /// Run only for a specific crate name.
-        #[arg(long)]
-        crate_name: Option<String>,
-        /// Output directory for quality reports (default: verif/quality/).
-        #[arg(long)]
-        output_dir: Option<PathBuf>,
+        #[command(flatten)]
+        scan: QualityScanArgs,
     },
     /// Inventory error-producing control-flow sites (intermediate artifact).
     ErrorSites {
-        /// Run only for a specific crate name.
-        #[arg(long)]
-        crate_name: Option<String>,
-        /// Output directory for quality reports (default: verif/quality/).
-        #[arg(long)]
-        output_dir: Option<PathBuf>,
+        #[command(flatten)]
+        scan: QualityScanArgs,
     },
+    /// Rank oversized source files and functions by line count.
+    Modularity {
+        #[command(flatten)]
+        scan: ModularityScanArgs,
+    },
+    /// Run every quality scanner and write `quality-report.md`.
+    All {
+        #[command(flatten)]
+        scan: ModularityScanArgs,
+    },
+}
+
+/// Threshold and output options for modularity scans.
+#[derive(clap::Args, Clone, Debug)]
+struct ModularityScanArgs {
+    #[command(flatten)]
+    base: QualityScanArgs,
+
+    /// Minimum lines for a file to appear on the action checklist.
+    #[arg(long, default_value_t = 1000)]
+    file_checklist_min_lines: u32,
+
+    /// Minimum lines for a function to appear on the action checklist.
+    #[arg(long, default_value_t = 300)]
+    function_checklist_min_lines: u32,
+
+    /// Minimum lines for a file row in the CSV inventory.
+    #[arg(long, default_value_t = 500)]
+    file_inventory_min_lines: u32,
+
+    /// Minimum lines for a function row in the CSV inventory.
+    #[arg(long, default_value_t = 150)]
+    function_inventory_min_lines: u32,
+}
+
+impl ModularityScanArgs {
+    #[instrument(skip(self))]
+    fn thresholds(&self) -> ModularityThresholds {
+        ModularityThresholds {
+            file_inventory_min_lines: self.file_inventory_min_lines,
+            function_inventory_min_lines: self.function_inventory_min_lines,
+            file_checklist_min_lines: self.file_checklist_min_lines,
+            function_checklist_min_lines: self.function_checklist_min_lines,
+        }
+    }
 }
 
 #[derive(Clone, clap::ValueEnum, Debug)]
@@ -211,11 +261,7 @@ fn resolve_paths(cli: &Cli) -> ElicitDocResult<ResolvedPaths> {
         .clone()
         .unwrap_or_else(|| own.join("verif/cache"));
     let snapshots_dir = own.join("verif/snapshots");
-    let elicitation_workspace = cli.workspace.clone().unwrap_or_else(|| {
-        own.join("../elicitation")
-            .canonicalize()
-            .unwrap_or_else(|_| own.join("../elicitation"))
-    });
+    let elicitation_workspace = resolve_elicitation_workspace(cli.workspace.clone())?;
     Ok(ResolvedPaths {
         elicitation_workspace,
         output_dir,
@@ -237,9 +283,46 @@ fn stage_options(
     }
 }
 
+#[instrument(skip(scan, own_root, cache_dir))]
+fn resolve_quality_scan_paths(
+    scan: &QualityScanArgs,
+    own_root: &Path,
+    cache_dir: &Path,
+) -> (PathBuf, PathBuf) {
+    let output_dir = scan
+        .output_dir
+        .clone()
+        .unwrap_or_else(|| resolve_quality_output_dir(own_root));
+    (output_dir, cache_dir.to_path_buf())
+}
+
+type QualityRunner = fn(&Path, &Path, &Path, &Path, Option<&str>) -> ElicitDocResult<()>;
+
+#[instrument(skip(scan, own_root, elicitation_workspace, cache_dir, ui, run))]
+fn run_quality_scan(
+    stage: &str,
+    scan: &QualityScanArgs,
+    own_root: &Path,
+    elicitation_workspace: &Path,
+    cache_dir: &Path,
+    ui: &PipelineUi,
+    run: QualityRunner,
+) -> ElicitDocResult<()> {
+    ui.begin_stage(stage);
+    let (output_dir, cache_dir) = resolve_quality_scan_paths(scan, own_root, cache_dir);
+    run(
+        own_root,
+        elicitation_workspace,
+        &output_dir,
+        &cache_dir,
+        scan.crate_name.as_deref(),
+    )
+}
+
 /// Entry point called from `main.rs`.
 #[instrument]
 pub fn run() -> ElicitDocResult<()> {
+    load_dotenv()?;
     let cli = Cli::parse();
     let paths = resolve_paths(&cli)?;
     let log_path = cli
@@ -312,100 +395,124 @@ pub fn run() -> ElicitDocResult<()> {
             let own = own_root()?;
             match command {
                 QualityCommands::Tracing {
-                    crate_name,
-                    output_dir,
+                    scan,
+                    apply,
+                    checklist,
+                    dry_run,
                 } => {
-                    ui.begin_stage("Quality tracing");
-                    let quality_output = output_dir
-                        .clone()
-                        .unwrap_or_else(|| resolve_quality_output_dir(&own));
-                    run_quality_tracing(
-                        &own,
-                        &elicitation_workspace,
-                        &quality_output,
-                        &cache_dir,
-                        crate_name.as_deref(),
-                    )
+                    if *apply {
+                        ui.begin_stage("Quality tracing apply");
+                        let checklist_path = checklist.as_ref().cloned().unwrap_or_else(|| {
+                            scan.output_dir.as_ref().map_or_else(
+                                || default_tracing_checklist_path(&own),
+                                |output| output.join("tracing-instrument.checklist.md"),
+                            )
+                        });
+                        run_quality_tracing_apply(
+                            &own,
+                            &elicitation_workspace,
+                            &checklist_path,
+                            scan.crate_name.as_deref(),
+                            *dry_run,
+                        )
+                        .map(|_| ())
+                    } else {
+                        run_quality_scan(
+                            "Quality tracing",
+                            scan,
+                            &own,
+                            &elicitation_workspace,
+                            &cache_dir,
+                            &ui,
+                            |own_root, workspace, output, cache, crate_name| {
+                                run_quality_tracing(own_root, workspace, output, cache, crate_name)
+                                    .map(|_| ())
+                            },
+                        )
+                    }
                 }
-                QualityCommands::Derives {
-                    crate_name,
-                    output_dir,
-                } => {
-                    ui.begin_stage("Quality derives");
-                    let quality_output = output_dir
-                        .clone()
-                        .unwrap_or_else(|| resolve_quality_output_dir(&own));
-                    run_quality_derives(
+                QualityCommands::Derives { scan } => run_quality_scan(
+                    "Quality derives",
+                    scan,
+                    &own,
+                    &elicitation_workspace,
+                    &cache_dir,
+                    &ui,
+                    |own_root, workspace, output, cache, crate_name| {
+                        run_quality_derives(own_root, workspace, output, cache, crate_name).map(|_| ())
+                    },
+                ),
+                QualityCommands::Panics { scan } => run_quality_scan(
+                    "Quality panics",
+                    scan,
+                    &own,
+                    &elicitation_workspace,
+                    &cache_dir,
+                    &ui,
+                    |own_root, workspace, output, cache, crate_name| {
+                        run_quality_panics(own_root, workspace, output, cache, crate_name).map(|_| ())
+                    },
+                ),
+                QualityCommands::Antipatterns { scan } => run_quality_scan(
+                    "Quality antipatterns",
+                    scan,
+                    &own,
+                    &elicitation_workspace,
+                    &cache_dir,
+                    &ui,
+                    |own_root, workspace, output, cache, crate_name| {
+                        run_quality_antipatterns(own_root, workspace, output, cache, crate_name)
+                            .map(|_| ())
+                    },
+                ),
+                QualityCommands::Allows { scan } => run_quality_scan(
+                    "Quality allows",
+                    scan,
+                    &own,
+                    &elicitation_workspace,
+                    &cache_dir,
+                    &ui,
+                    |own_root, workspace, output, cache, crate_name| {
+                        run_quality_allows(own_root, workspace, output, cache, crate_name).map(|_| ())
+                    },
+                ),
+                QualityCommands::ErrorSites { scan } => run_quality_scan(
+                    "Quality error sites",
+                    scan,
+                    &own,
+                    &elicitation_workspace,
+                    &cache_dir,
+                    &ui,
+                    |own_root, workspace, output, cache, crate_name| {
+                        run_quality_error_sites(own_root, workspace, output, cache, crate_name)
+                            .map(|_| ())
+                    },
+                ),
+                QualityCommands::Modularity { scan } => {
+                    ui.begin_stage("Quality modularity");
+                    let (output_dir, cache_dir) =
+                        resolve_quality_scan_paths(&scan.base, &own, &cache_dir);
+                    run_quality_modularity(
                         &own,
                         &elicitation_workspace,
-                        &quality_output,
+                        &output_dir,
                         &cache_dir,
-                        crate_name.as_deref(),
-                    )
-                }
-                QualityCommands::Panics {
-                    crate_name,
-                    output_dir,
-                } => {
-                    ui.begin_stage("Quality panics");
-                    let quality_output = output_dir
-                        .clone()
-                        .unwrap_or_else(|| resolve_quality_output_dir(&own));
-                    run_quality_panics(
-                        &own,
-                        &elicitation_workspace,
-                        &quality_output,
-                        &cache_dir,
-                        crate_name.as_deref(),
-                    )
-                }
-                QualityCommands::Antipatterns {
-                    crate_name,
-                    output_dir,
-                } => {
-                    ui.begin_stage("Quality antipatterns");
-                    let quality_output = output_dir
-                        .clone()
-                        .unwrap_or_else(|| resolve_quality_output_dir(&own));
-                    run_quality_antipatterns(
-                        &own,
-                        &elicitation_workspace,
-                        &quality_output,
-                        &cache_dir,
-                        crate_name.as_deref(),
-                    )
-                }
-                QualityCommands::Allows {
-                    crate_name,
-                    output_dir,
-                } => {
-                    ui.begin_stage("Quality allows");
-                    let quality_output = output_dir
-                        .clone()
-                        .unwrap_or_else(|| resolve_quality_output_dir(&own));
-                    run_quality_allows(
-                        &own,
-                        &elicitation_workspace,
-                        &quality_output,
-                        &cache_dir,
-                        crate_name.as_deref(),
+                        scan.base.crate_name.as_deref(),
+                        scan.thresholds(),
                     )
                     .map(|_| ())
                 }
-                QualityCommands::ErrorSites {
-                    crate_name,
-                    output_dir,
-                } => {
-                    ui.begin_stage("Quality error sites");
-                    let quality_output = output_dir
-                        .clone()
-                        .unwrap_or_else(|| resolve_quality_output_dir(&own));
-                    run_quality_error_sites(
+                QualityCommands::All { scan } => {
+                    ui.begin_stage("Quality all");
+                    let (output_dir, cache_dir) =
+                        resolve_quality_scan_paths(&scan.base, &own, &cache_dir);
+                    run_quality_all(
                         &own,
                         &elicitation_workspace,
-                        &quality_output,
+                        &output_dir,
                         &cache_dir,
-                        crate_name.as_deref(),
+                        scan.base.crate_name.as_deref(),
+                        scan.thresholds(),
                     )
                 }
             }
@@ -417,4 +524,13 @@ pub fn run() -> ElicitDocResult<()> {
     }
 
     result
+}
+
+/// Load `.env` from the current working directory when present.
+#[instrument]
+fn load_dotenv() -> ElicitDocResult<()> {
+    match dotenvy::dotenv() {
+        Ok(_) | Err(dotenvy::Error::Io(_)) => Ok(()),
+        Err(err) => Err(ElicitDocError::invariant(format!("failed to load .env: {err}"))),
+    }
 }

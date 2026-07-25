@@ -1,3 +1,4 @@
+mod all;
 mod allows;
 mod antipatterns;
 mod assess;
@@ -7,6 +8,7 @@ mod error_attenuator;
 mod error_chain;
 mod error_sites;
 mod internal_error_chain;
+mod instrument_apply;
 mod inventory;
 mod modularity;
 mod panics;
@@ -15,6 +17,7 @@ mod run;
 mod scan;
 mod targets;
 
+pub use all::run_quality_all;
 pub use allows::{
     AllowFinding, AllowRuleId, AllowScanReport, WorkspaceAllowsSummary,
     build_workspace_allows_summary, run_quality_allows, scan_allows_rust_source,
@@ -23,16 +26,15 @@ pub use allows::{
 };
 pub use antipatterns::{
     AntipatternExceptionEntry, AntipatternExceptionSet, AntipatternFinding, AntipatternRuleId,
-    AntipatternScanReport, AntipatternScanReportWithExceptions, WorkspaceAntipatternsSummary,
-    apply_antipattern_exceptions, build_workspace_antipatterns_summary, load_antipattern_exceptions,
-    resolve_antipattern_patches_dir, run_quality_antipatterns, scan_antipatterns_rust_source,
-    scan_crate_antipatterns, write_antipatterns_checklist, write_antipatterns_csv,
-    write_antipatterns_quality_summary, write_antipatterns_scan_cache,
+    AntipatternScanReport, AntipatternScanReportWithExceptions, WorkspaceAntipatternsSummary, apply_antipattern_exceptions, build_workspace_antipatterns_summary,
+    load_antipattern_exceptions, resolve_antipattern_patches_dir, run_quality_antipatterns,
+    scan_crate_antipatterns, scan_antipatterns_rust_source, write_antipatterns_checklist, write_antipatterns_csv, write_antipatterns_quality_summary,
+    write_antipatterns_scan_cache,
 };
 pub use assess::{GapReport, WorkspaceTracingSummary, assess_scan, build_workspace_summary};
 pub use code_quality::{
     CodeQualityReportInputs, ErrorHandlingScanSummaries, build_code_quality_report,
-    write_code_quality_report,
+    write_code_quality_report, write_quality_workspace_summary,
 };
 pub use derives::{
     DeriveFinding, DeriveRuleId, DeriveScanReport, WorkspaceDerivesSummary,
@@ -77,6 +79,10 @@ pub use error_sites::{
     write_foreign_error_types_csv, write_foreign_error_types_summary,
     write_foreign_errors_checklist,
 };
+pub use instrument_apply::{
+    InstrumentApplySummary, default_tracing_checklist_path, parse_tracing_instrument_checklist,
+    parse_tracing_instrument_checklist_text, run_quality_tracing_apply,
+};
 pub use inventory::{
     FunctionKind, FunctionRecord, FunctionRecordBuilder, ScanOptions, ScanReport, VisibilityLabel,
 };
@@ -98,6 +104,6 @@ pub use report::{
 pub use run::run_quality_tracing;
 pub use scan::{scan_crate_sources, scan_rust_source};
 pub use targets::{
-    ScanTarget, list_scan_targets, resolve_quality_cache_dir, resolve_quality_output_dir,
-    write_scan_cache,
+    ScanTarget, list_scan_targets, resolve_elicitation_workspace, resolve_quality_cache_dir,
+    resolve_quality_output_dir, write_scan_cache,
 };

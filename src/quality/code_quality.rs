@@ -10,7 +10,7 @@ use crate::error::ElicitDocResult;
 use crate::quality::{
     WorkspaceAllowsSummary, WorkspaceAntipatternsSummary, WorkspaceDerivesSummary,
     WorkspaceForeignErrorAttenuationSummary, WorkspaceInternalErrorChainSummary,
-    WorkspacePanicsSummary, WorkspaceTracingSummary,
+    WorkspaceModularitySummary, WorkspacePanicsSummary, WorkspaceTracingSummary,
 };
 
 /// Summaries produced by the error-handling scan pipeline.
@@ -31,6 +31,7 @@ pub struct CodeQualityReportInputs {
     derives: WorkspaceDerivesSummary,
     allows: WorkspaceAllowsSummary,
     instrument: WorkspaceTracingSummary,
+    modularity: WorkspaceModularitySummary,
 }
 
 /// One resolution-priority area in the code quality report.
@@ -92,6 +93,7 @@ pub fn build_code_quality_report(inputs: &CodeQualityReportInputs) -> CodeQualit
 
     let allows = inputs.allows();
     let instrument = inputs.instrument();
+    let modularity = inputs.modularity();
 
     let areas = vec![
         CodeQualityAreaSummary {
@@ -135,6 +137,18 @@ pub fn build_code_quality_report(inputs: &CodeQualityReportInputs) -> CodeQualit
             detail: format!(
                 "**{}** / **{}** public functions instrumented ({:.1}% coverage)",
                 instrument.instrumented, instrument.total, instrument.coverage_pct
+            ),
+        },
+        CodeQualityAreaSummary {
+            priority: 6,
+            title: "Modularity".to_string(),
+            open_items: modularity.checklist_total,
+            checklist: "modularity.checklist.md".to_string(),
+            summary: "modularity-summary.md".to_string(),
+            detail: format!(
+                "large files **{}**, large functions **{}** (checklist cutoffs; \
+                 **{}** inventory rows tracked in CSV)",
+                modularity.large_files, modularity.large_functions, modularity.inventory_total
             ),
         },
     ];
@@ -207,5 +221,57 @@ pub fn write_code_quality_report(report: &CodeQualityReport, path: &Path) -> Eli
 
     std::fs::write(path, out)?;
     tracing::info!(path = %path.display(), "wrote code quality report");
+    Ok(())
+}
+
+/// Write the bird's-eye workspace rollup across all quality heuristics.
+#[instrument(fields(path = %path.display()))]
+pub fn write_quality_workspace_summary(
+    report: &CodeQualityReport,
+    path: &Path,
+) -> ElicitDocResult<()> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+
+    let mut out = String::new();
+    writeln!(out, "# Quality workspace summary")?;
+    writeln!(
+        out,
+        "\n_Generated: {}_\n",
+        crate::summary::today_string_for_reports()
+    )?;
+    writeln!(out, "**Total open items:** {}\n", report.total_open_items())?;
+    writeln!(
+        out,
+        "Bird's-eye view after running quality heuristics on the workspace. \
+         Per-heuristic rollups live in `*-summary.md` files; resolution priority and \
+         area notes are in [`quality-report.md`](quality-report.md).\n"
+    )?;
+
+    writeln!(out, "## Heuristics\n")?;
+    writeln!(
+        out,
+        "| Priority | Heuristic | Open items | Checklist | Rollup | Notes |"
+    )?;
+    writeln!(out, "| ---: | --- | ---: | --- | --- | --- |")?;
+    for area in report.areas() {
+        writeln!(
+            out,
+            "| {} | {} | {} | [`{}`]({}) | [`{}`]({}) | {} |",
+            area.priority(),
+            area.title(),
+            area.open_items(),
+            area.checklist(),
+            area.checklist(),
+            area.summary(),
+            area.summary(),
+            area.detail(),
+        )?;
+    }
+    writeln!(out)?;
+
+    std::fs::write(path, out)?;
+    tracing::info!(path = %path.display(), "wrote quality workspace summary");
     Ok(())
 }

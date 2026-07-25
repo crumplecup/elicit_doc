@@ -20,7 +20,7 @@ pub fn run_quality_tracing(
     output_dir: &Path,
     cache_dir: &Path,
     only_crate: Option<&str>,
-) -> ElicitDocResult<()> {
+) -> ElicitDocResult<crate::quality::WorkspaceTracingSummary> {
     let targets = list_scan_targets(own_root, elicitation_workspace, only_crate)?;
     let options = ScanOptions::default();
     let quality_cache = resolve_quality_cache_dir(cache_dir);
@@ -45,7 +45,7 @@ pub fn run_quality_tracing(
         &gap_reports,
         &output_dir.join("tracing-instrument.checklist.md"),
     )?;
-    write_tracing_quality_summary(&summary, &output_dir.join("summary.md"))?;
+    write_tracing_quality_summary(&summary, &output_dir.join("tracing-summary.md"))?;
 
     tracing::info!(
         crates = targets.len(),
@@ -53,5 +53,5 @@ pub fn run_quality_tracing(
         output = %output_dir.display(),
         "quality tracing scan complete"
     );
-    Ok(())
+    Ok(summary)
 }

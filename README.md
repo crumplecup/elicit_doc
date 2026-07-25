@@ -166,21 +166,32 @@ typed error chains, and stay observable?*
 Syn scan JSON is cached under `verif/cache/quality/` (gitignored). Regenerate with:
 
 ```sh
+# Default: elicit_doc + all crates under ELICITATION_WORKSPACE (see `.env`)
 just quality-tracing              # #[instrument] gaps
+just quality-tracing-apply        # patch sources from tracing-instrument.checklist.md
 just quality-derives              # manual builders / getters / setters / new()
-just quality-panics               # panic! / unreachable! / expect / unwrap / compile_error!
-just quality-antipatterns         # Box<dyn Error> and similar
+just quality-panics               # panic! / unreachable! / expect / compile_error!
+just quality-antipatterns         # Box<dyn Error>, underscore args, etc.
+just quality-modularity           # large files and functions ranked by line count
+just quality-all                  # every scanner + unified quality-report.md
 just quality-error-sites          # full error-site pipeline (all phases below)
+
+# Point at a different workspace (same flag as coverage pipeline)
+elicit_doc quality tracing --workspace /path/to/elicitation
+just quality-tracing -- --workspace /path/to/elicitation
 
 # Single crate (elicit_doc only — omit for full workspace rollup)
 elicit_doc quality tracing --crate-name elicit_doc
 elicit_doc quality derives --crate-name elicit_doc
 elicit_doc quality panics --crate-name elicit_doc
 elicit_doc quality antipatterns --crate-name elicit_doc
+elicit_doc quality all            # full workspace rollup → quality-report.md
 elicit_doc quality error-sites --crate-name elicit_doc
 ```
 
-`just quality-*` runs against `elicit_doc` plus the elicitation workspace when present.
+`just quality-*` runs against `elicit_doc` plus workspace members under `--workspace` /
+`ELICITATION_WORKSPACE` (set in `.env`; copy from `.env.example`). Global flags such as
+`--workspace` and `--cache-dir` may appear before or after the subcommand.
 Always run workspace-wide `just quality-error-sites` before committing baselines — a
 scoped `--crate-name` run overwrites workspace CSVs with a single-crate subset.
 
@@ -188,19 +199,25 @@ scoped `--crate-name` run overwrites workspace CSVs with a single-crate subset.
 
 | Scan | Key outputs | What it finds |
 | --- | --- | --- |
-| Tracing | `tracing-instrument.csv`, `.checklist.md`, `summary.md` | Public fns/methods missing `#[instrument]` |
+| Tracing | `tracing-instrument.csv`, `.checklist.md`, `tracing-summary.md` | Public fns/methods missing `#[instrument]` |
 | Derives | `derives.csv`, `.checklist.md`, `derives-summary.md` | Manual patterns that should use derives |
 | Panics | `panics.csv`, `.checklist.md`, `panics-summary.md` | Non-`Result` failure sites in `src/` and `tests/`; documented exceptions in `verif/quality/patches/panics/` |
-| Antipatterns | `antipatterns.csv`, `.checklist.md`, `antipatterns-summary.md` | Erased error carriers |
+| Antipatterns | `antipatterns.csv`, `.checklist.md`, `antipatterns-summary.md` | Erased error carriers; `&'static` struct fields; underscore-prefixed fn params |
+| Modularity | `modularity.csv`, `.checklist.md`, `modularity-summary.md` | Large `src/` files and functions ranked by line count |
 | Error sites | `error-sites*.csv/md`, `foreign-error-*.csv/md`, `internal-error-*.csv/md` | Control-flow sites + foreign typing + chain hygiene |
 
-Workspace rollups live in per-scan `*-summary.md` files and `verif/quality/summary.md`
-(tracing totals).
+Workspace rollups live in per-scan `*-summary.md` files and **`summary.md`**
+(bird's-eye totals from `just quality-all`), with resolution priority in
+**`quality-report.md`**.
 
 ### Tracing (instrumentation gaps)
 
 Every function and method under `src/` is inventoried with an `instrumented` column.
 The checklist groups gaps by module for incremental cleanup.
+
+To bulk-apply `#[instrument]` (with `skip(...)` for large or sensitive parameters), run
+`just quality-tracing-apply` or `elicit_doc quality tracing --apply` after generating the
+checklist. Use `--dry-run` to preview edits without writing files.
 
 ### Derives (`DERIVE-*`)
 
@@ -255,6 +272,43 @@ Optional `line` and `kind` narrow the match; omit them to patch a whole file.
 | Rule ID | Trigger |
 | --- | --- |
 | `ANTIPATTERN-BOX-DYN-ERROR-001` | `Box<dyn Error>` or `Box<dyn std::error::Error>` as an error carrier |
+| `ANTIPATTERN-STRUCT-STATIC-REF-001` | Struct field, enum variant tuple payload, or enum variant struct payload typed as `&'static T` (prefer owning `String`, `Arc`, etc.) |
+| `ANTIPATTERN-UNUSED-UNDERSCORE-ARG-001` | Function parameter bound as `_` or `_name` (common in stub trait impls) |
+
+Document accepted sites in `verif/quality/patches/antipatterns/{crate}.json`:
+
+```json
+[
+  {
+    "file": "src/agent/handler.rs",
+    "line": 42,
+    "context": "Bot::handle",
+    "rule_id": "unused_underscore_arg",
+    "reason": "Upstream trait requires the parameter; value forwarded in a later PR"
+  }
+]
+```
+
+Optional `line`, `rule_id`, and `context` narrow the match; omit them to patch a whole file.
+
+### Modularity (`MODULARITY-*`)
+
+Ranks `src/**/*.rs` files and functions by line count. The CSV inventory includes
+everything above the inventory floor; the checklist only lists items above the
+“small fry” cutoffs.
+
+| Default | Value | Meaning |
+| --- | ---: | --- |
+| File inventory floor | 500 lines | Appears in `modularity.csv` |
+| Function inventory floor | 150 lines | Appears in `modularity.csv` |
+| File checklist cutoff | 1000 lines | Action item in `.checklist.md` |
+| Function checklist cutoff | 300 lines | Action item in `.checklist.md` |
+
+Override thresholds:
+
+```sh
+just quality-modularity -- --file-checklist-min-lines 800 --function-checklist-min-lines 200
+```
 
 ### Error sites — multi-phase pipeline
 
@@ -493,10 +547,14 @@ rebuild anyway.
 
 ### Configuration
 
+Copy `.env.example` to `.env` and set `ELICITATION_WORKSPACE` to your local
+elicitation checkout. The CLI loads `.env` on startup; without that variable or
+an explicit `--workspace` flag, commands fail fast.
+
 | Flag | Env var | Default |
 |---|---|---|
-| `--workspace` | `ELICITATION_WORKSPACE` | `../elicitation` relative to this repo |
-| `--output-dir` | — | `verif/coverage/` inside this repo |
+| `--workspace` | `ELICITATION_WORKSPACE` | **Required** — set in `.env` or pass explicitly (coverage + quality scans) |
+| `--output-dir` | — | `verif/coverage/` for pipeline commands; quality subcommands default to `verif/quality/` |
 | `--cache-dir` | — | `verif/cache/` inside this repo (local-only) |
 | `--log-file` | — | `{cache_dir}/elicit_doc.log` |
 

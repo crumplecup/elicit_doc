@@ -6,7 +6,7 @@ use tracing::instrument;
 
 use crate::error::ElicitDocResult;
 use crate::quality::{
-    build_error_site_partition_report, build_foreign_error_attenuation_report,
+    ErrorHandlingScanSummaries, build_error_site_partition_report, build_foreign_error_attenuation_report,
     build_foreign_error_type_report, build_workspace_error_chain_summary,
     build_workspace_error_site_partition_summary, build_workspace_error_sites_summary,
     build_workspace_foreign_error_attenuation_summary, build_workspace_foreign_error_type_summary,
@@ -33,7 +33,7 @@ pub fn run_quality_error_sites(
     output_dir: &Path,
     cache_dir: &Path,
     only_crate: Option<&str>,
-) -> ElicitDocResult<()> {
+) -> ElicitDocResult<ErrorHandlingScanSummaries> {
     let targets = list_scan_targets(own_root, elicitation_workspace, only_crate)?;
     let quality_cache = resolve_quality_cache_dir(cache_dir);
     let mut reports = Vec::with_capacity(targets.len());
@@ -156,5 +156,8 @@ pub fn run_quality_error_sites(
         output = %output_dir.display(),
         "quality error-sites scan complete"
     );
-    Ok(())
+    Ok(ErrorHandlingScanSummaries::new(
+        attenuation_summary,
+        internal_error_chain_summary,
+    ))
 }

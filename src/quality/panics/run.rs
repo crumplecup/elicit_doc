@@ -19,7 +19,7 @@ pub fn run_quality_panics(
     output_dir: &Path,
     cache_dir: &Path,
     only_crate: Option<&str>,
-) -> ElicitDocResult<()> {
+) -> ElicitDocResult<crate::quality::WorkspacePanicsSummary> {
     let targets = list_scan_targets(own_root, elicitation_workspace, only_crate)?;
     let quality_cache = resolve_quality_cache_dir(cache_dir);
     let mut reports = Vec::with_capacity(targets.len());
@@ -42,5 +42,5 @@ pub fn run_quality_panics(
         output = %output_dir.display(),
         "quality panics scan complete"
     );
-    Ok(())
+    Ok(summary)
 }
