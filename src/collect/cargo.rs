@@ -11,6 +11,10 @@ pub(crate) fn nightly_cargo() -> Command {
     if let Some(cargo) = resolve_nightly_cargo_binary() {
         let mut cmd = Command::new(&cargo);
         if let Some(bin_dir) = cargo.parent() {
+            let rustc = bin_dir.join("rustc");
+            if rustc.is_file() {
+                cmd.env("RUSTC", &rustc);
+            }
             let path = std::env::var_os("PATH").map_or_else(
                 || bin_dir.as_os_str().to_owned(),
                 |existing| {
@@ -30,8 +34,86 @@ pub(crate) fn nightly_cargo() -> Command {
     }
 }
 
+/// Path to the nightly `rustc` binary used for rustdoc JSON collection.
 #[instrument]
-fn resolve_nightly_cargo_binary() -> Option<PathBuf> {
+pub(crate) fn resolve_nightly_rustc_binary() -> ElicitDocResult<PathBuf> {
+    if let Some(cargo) = resolve_nightly_cargo_binary() {
+        let rustc = cargo
+            .parent()
+            .map(|bin_dir| bin_dir.join("rustc"))
+            .filter(|path| path.is_file())
+            .ok_or_else(|| {
+                ElicitDocError::cargo_invocation(
+                    "nightly toolchain cargo found but rustc binary missing".to_string(),
+                )
+            })?;
+        return Ok(rustc);
+    }
+
+    Ok(PathBuf::from("rustc"))
+}
+
+/// Host target triple for the active nightly toolchain (`rustc -vV`).
+#[instrument]
+pub(crate) fn nightly_host_target() -> ElicitDocResult<String> {
+    let mut cmd = Command::new(resolve_nightly_rustc_binary()?);
+    if resolve_nightly_cargo_binary().is_none() {
+        cmd.env("RUSTUP_TOOLCHAIN", "nightly");
+    }
+    let output = cmd.arg("-vV").output()?;
+    if !output.status.success() {
+        return Err(ElicitDocError::cargo_invocation(format!(
+            "rustc -vV exited with {}",
+            output.status
+        )));
+    }
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    stdout
+        .lines()
+        .find_map(|line| line.strip_prefix("host: "))
+        .map(str::trim)
+        .filter(|host| !host.is_empty())
+        .map(str::to_string)
+        .ok_or_else(|| {
+            ElicitDocError::cargo_invocation(
+                "rustc -vV output missing host target triple".to_string(),
+            )
+        })
+}
+
+/// Stable identity for the active nightly toolchain (commit hash from `rustc -vV`).
+#[instrument]
+pub(crate) fn nightly_toolchain_identity() -> ElicitDocResult<String> {
+    let mut cmd = Command::new(resolve_nightly_rustc_binary()?);
+    if resolve_nightly_cargo_binary().is_none() {
+        cmd.env("RUSTUP_TOOLCHAIN", "nightly");
+    }
+    let output = cmd.arg("-vV").output()?;
+    if !output.status.success() {
+        return Err(ElicitDocError::cargo_invocation(format!(
+            "rustc -vV exited with {}",
+            output.status
+        )));
+    }
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    for line in stdout.lines() {
+        if let Some(commit) = line.strip_prefix("commit-hash: ") {
+            return Ok(commit.trim().to_string());
+        }
+    }
+    stdout
+        .lines()
+        .find_map(|line| line.strip_prefix("release: "))
+        .map(|release| release.trim().to_string())
+        .ok_or_else(|| {
+            ElicitDocError::cargo_invocation(
+                "rustc -vV output missing commit-hash or release".to_string(),
+            )
+        })
+}
+
+#[instrument]
+pub(crate) fn resolve_nightly_cargo_binary() -> Option<PathBuf> {
     let rustup_home = std::env::var_os("RUSTUP_HOME")
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".rustup")))?;
@@ -58,11 +140,8 @@ pub(crate) fn run_cargo_rustdoc(
     crate_name: &str,
     features: &[&str],
 ) -> ElicitDocResult<PathBuf> {
-    // Reuse a target dir under elicit_doc so report generation never writes into
-    // the sibling elicitation workspace.
-    let own_target = std::env::current_dir()
-        .unwrap_or_else(|_| PathBuf::from("."))
-        .join("target");
+    // Reuse the project workspace target directory when building rustdoc JSON.
+    let project_target = workspace_root.join("target");
 
     let mut cmd = nightly_cargo();
     cmd.current_dir(workspace_root)
@@ -75,7 +154,7 @@ pub(crate) fn run_cargo_rustdoc(
     }
 
     cmd.arg("--target-dir")
-        .arg(&own_target)
+        .arg(&project_target)
         .arg("--")
         .arg("--output-format")
         .arg("json")
@@ -93,7 +172,7 @@ pub(crate) fn run_cargo_rustdoc(
 
     // Rustdoc writes to target/doc/<crate_name>.json (underscores, not hyphens)
     let normalized = crate_name.replace('-', "_");
-    let json_path = own_target.join("doc").join(format!("{normalized}.json"));
+    let json_path = project_target.join("doc").join(format!("{normalized}.json"));
 
     if !json_path.exists() {
         return Err(ElicitDocError::rustdoc_missing(

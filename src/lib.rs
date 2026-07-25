@@ -1,6 +1,6 @@
 //! `elicit_doc` — coverage and drift analysis for the elicitation ecosystem.
 //!
-//! Produces CSV reports in `verif/coverage/` tracking:
+//! Produces CSV reports tracking:
 //!
 //! - **Impl coverage**: which std / third-party types have `ElicitComplete` impls
 //!   in `elicitation`, and which are covered by the proof harness tests.
@@ -8,17 +8,19 @@
 //! - **Shadow coverage**: how much of an upstream crate's API surface is covered
 //!   by the corresponding `elicit_*` shadow crate.
 //!
-//! The CLI runs as a segmented pipeline; bulk artifacts land in `verif/cache/`
-//! (local-only) and lightweight snapshots in `verif/snapshots/` (see README).
+//! Run from a target workspace; artifacts land in `~/.elicit_doc/{project}/`
+//! (coverage, quality, cache, snapshots). Use `elicit_doc view` to read reports.
 
 mod collect;
 mod digest;
 mod error;
+mod framework_std;
 mod gaps;
 mod impl_coverage;
 mod inventory;
 mod logging;
 mod pipeline;
+mod project;
 mod quality;
 mod report;
 mod shadow;
@@ -26,18 +28,30 @@ mod skip_list;
 mod summary;
 mod trenchcoat;
 
+pub mod cli;
+
 pub mod testing;
 
-pub mod cli;
+pub use project::{
+    ProjectContext, ProjectOptions, actionable_report_paths, clean_all_stores,
+    clean_project_store, list_actionable_reports, list_store_files, resolve_project,
+    resolve_project_root, resolve_store_home, view_store_file,
+};
 
 pub use collect::{
     DepBuildConfig, ElicitCompleteSet, TraitPrereqs, TypeFeatureProbe, collect_dep_build_config,
     collect_dep_inventory, collect_dep_inventory_with_json_path, collect_dep_serde_features,
     collect_inventory, collect_inventory_with_json_path, collect_member_dep_build_config,
     collect_member_dep_inventory, collect_member_dep_inventory_with_json_path,
-    collect_proof_harness, collect_trait_impl_map, collect_trait_prereqs,
-    collect_trait_prereqs_for_inventory, collect_trenchcoat_pairs, collect_type_methods,
-    parse_rustdoc_json,
+    collect_proof_harness, collect_trait_impl_map, collect_trait_impl_paths,
+    collect_trait_prereqs, collect_trait_prereqs_for_inventory, collect_trenchcoat_pairs,
+    collect_type_methods, parse_rustdoc_json, type_has_trait_impl,
+};
+pub use framework_std::{
+    FrameworkGapEntry, FrameworkTraitEntry, FrameworkTraitReport, FrameworkTraitStatus,
+    build_framework_gaps, build_framework_trait_report, merge_std_inventories,
+    write_framework_checklist_md, write_framework_coverage_csv, write_framework_gaps_csv,
+    write_framework_summary_md,
 };
 pub use digest::{
     ShadowCoreSupportDigest, ShadowCoreSupportStatus, ShadowCoreSupportSummary,
@@ -58,9 +72,9 @@ pub use impl_coverage::{
 };
 pub use inventory::{Inventory, Item, ItemKind};
 pub use pipeline::{
-    BuildArtifact, CacheKey, CacheLayout, INTERFACE_SHADOW_CRATES, PipelineContext, PipelineUi,
-    ReportKind, RunManifest, StageOptions, TRACKED_TARGETS, TrackedTarget,
-    compare_tracked_target_roster, is_interface_shadow_crate, list_elicit_workspace_members,
+    BuildArtifact, CacheKey, CacheLayout, CoverageProfile, INTERFACE_SHADOW_CRATES,
+    PipelineContext, PipelineUi, ReportKind, RunManifest, StageOptions, TRACKED_TARGETS,
+    TrackedTarget, compare_tracked_target_roster, is_interface_shadow_crate, list_elicit_workspace_members,
     load_cached_inventory, read_json, resolve_rustdoc_json_path, run_all, stage_assess,
     stage_build, stage_extract, stage_inventory, stage_report, stage_summarize,
     summarize_from_cache, tracked_target_for_shadow, tracked_target_for_upstream,
@@ -94,10 +108,9 @@ pub use quality::{
     apply_antipattern_exceptions, build_code_quality_report, build_workspace_allows_summary, CodeQualityReportInputs,
     ErrorHandlingScanSummaries, write_code_quality_report, write_quality_workspace_summary,
     list_scan_targets,
-    partition_error_site_finding, partition_error_site_findings, resolve_quality_cache_dir,
-    resolve_quality_output_dir, run_quality_all, run_quality_allows, run_quality_antipatterns,
-    run_quality_derives, run_quality_error_sites, run_quality_modularity, run_quality_panics,
-    run_quality_tracing, run_quality_tracing_apply, default_tracing_checklist_path,
+    partition_error_site_finding, partition_error_site_findings, run_quality_all, run_quality_allows,
+    run_quality_antipatterns, run_quality_derives, run_quality_error_sites, run_quality_modularity,
+    run_quality_panics, run_quality_tracing, run_quality_tracing_apply,
     parse_tracing_instrument_checklist, parse_tracing_instrument_checklist_text,
     InstrumentApplySummary,
     scan_antipatterns_rust_source, scan_allows_rust_source, scan_crate_antipatterns, scan_crate_allows,

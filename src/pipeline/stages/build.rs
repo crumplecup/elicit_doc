@@ -1,6 +1,7 @@
 use super::context::{PipelineContext, StageOptions};
 use crate::collect::{
     DepBuildConfig, collect_inventory_with_json_path, collect_member_dep_inventory_with_json_path,
+    collect_sysroot_inventory_with_json_path,
 };
 use tracing::instrument;
 use crate::error::ElicitDocResult;
@@ -145,6 +146,68 @@ pub(super) fn build_member_dep(
         reference_member: Some(member_crate.to_string()),
         features: dep_config.activated_features.clone(),
         uses_default_features: dep_config.uses_default_features,
+        rustdoc_json: rustdoc_record,
+        inventory_path: None,
+        built_at,
+        fingerprint: Some(fingerprint),
+    });
+    ui.cached(format!("build {}", artifact_path.display()));
+    Ok(())
+}
+
+#[instrument(skip(ctx, key, options, ui))]
+pub(super) fn build_sysroot(
+    ctx: &mut PipelineContext,
+    key: &CacheKey,
+    crate_name: &str,
+    options: &StageOptions,
+    ui: &PipelineUi,
+) -> ElicitDocResult<()> {
+    let artifact_path = ctx.cache.build_artifact(key);
+    let inputs = crate::pipeline::resolve_sysroot_build_inputs(&key.stem(), crate_name)?;
+
+    if !options.force
+        && let Ok(existing) = read_json::<BuildArtifact>(&artifact_path)
+    {
+        let rustdoc_path = resolve_rustdoc_json_path(&ctx.cache, key, &existing.rustdoc_json);
+        if let CacheStatus::Valid(fingerprint) =
+            validate_build_cache(&inputs, &rustdoc_path, existing.fingerprint.as_ref())
+        {
+            ui.cache_hit(&artifact_path, &short_hash(&fingerprint.rustdoc_sha256));
+            upsert_build_from_artifact(ctx, key, &existing);
+            return Ok(());
+        }
+    }
+
+    let spinner = ui.spinner(format!("building docs: {crate_name} (sysroot)…"));
+    let (_inventory, json_path) =
+        collect_sysroot_inventory_with_json_path(&ctx.workspace, crate_name)?;
+    spinner.finish_with_message(format!("✓ {crate_name} docs built"));
+
+    let cached_rustdoc = persist_rustdoc_to_cache(&ctx.cache, key, &json_path)?;
+    let fingerprint = fingerprint_rustdoc_json(&inputs, &cached_rustdoc)?;
+    let rustdoc_record = ctx.cache.rustdoc_relative_path(key);
+    let built_at = RunManifest::new(ctx.workspace.clone()).generated_at;
+    let build_kind = BuildKind::SysrootLibrary;
+    let artifact = BuildArtifact {
+        cache_key: key.stem(),
+        crate_name: crate_name.to_string(),
+        build_kind: build_kind.clone(),
+        reference_member: None,
+        features: Vec::new(),
+        uses_default_features: true,
+        rustdoc_json: rustdoc_record.clone(),
+        built_at: built_at.clone(),
+        fingerprint: Some(fingerprint.clone()),
+    };
+    write_json(&artifact_path, &artifact)?;
+    ctx.manifest.upsert_build(BuildRecord {
+        cache_key: key.stem(),
+        crate_name: crate_name.to_string(),
+        build_kind,
+        reference_member: None,
+        features: Vec::new(),
+        uses_default_features: true,
         rustdoc_json: rustdoc_record,
         inventory_path: None,
         built_at,

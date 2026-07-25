@@ -15,6 +15,8 @@ pub const MANIFEST_VERSION: u32 = 2;
 pub enum BuildKind {
     WorkspaceMember,
     MemberDependency,
+    /// Std-family library (`std`, `core`, `alloc`) from the nightly sysroot.
+    SysrootLibrary,
 }
 
 /// One rustdoc build recorded in the manifest.

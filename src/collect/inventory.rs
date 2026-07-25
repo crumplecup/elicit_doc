@@ -307,6 +307,7 @@ fn build_inventory_item_with_path(
         rustdoc_types::ItemKind::Macro => ItemKind::Macro,
         rustdoc_types::ItemKind::Constant => ItemKind::Constant,
         rustdoc_types::ItemKind::Module => ItemKind::Module,
+        rustdoc_types::ItemKind::Primitive => ItemKind::Other,
         _ => return None,
     };
 

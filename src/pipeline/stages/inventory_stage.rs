@@ -54,7 +54,10 @@ pub(super) fn inventory_from_build(
         }
     }
 
-    let prefix_match = matches!(build.build_kind, BuildKind::MemberDependency);
+    let prefix_match = matches!(
+        build.build_kind,
+        BuildKind::MemberDependency | BuildKind::SysrootLibrary
+    );
     let inventory =
         crate::collect::parse_rustdoc_json(&rustdoc_path, &build.crate_name, prefix_match)?;
 

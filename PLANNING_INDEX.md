@@ -13,6 +13,7 @@ criteria, and links to artifacts.
 | [Error chain preservation probe](docs/planning/error-chain-preservation-probe.md) | **Phase 1** | positive pattern: wrapper `source` + `?` propagation |
 | [Foreign error attenuation](docs/planning/foreign-error-attenuation.md) | **Phase 3** | good vs bad join + resolution metrics |
 | [Error reporting boundary](docs/planning/error-reporting-boundary.md) | **In progress** | miette in main/tests; typed errors in lib |
+| [Framework trait coverage](docs/planning/framework-trait-coverage.md) | **Planned** | std type lists for amenable Provenance/Witness and homecoming `Code` |
 
 ## Completed / archived
 

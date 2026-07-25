@@ -1,7 +1,7 @@
 //! Tracked crate lists shared by all pipeline stages.
 
 use std::collections::HashSet;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use tracing::instrument;
 
 use crate::error::ElicitDocResult;
@@ -16,6 +16,176 @@ pub const INTERFACE_SHADOW_CRATES: &[&str] = &[
     "elicit_temporal",
     "elicit_server",
 ];
+
+/// Resolved coverage pipeline settings for the current Cargo workspace.
+#[derive(Debug, Clone)]
+pub struct WorkspacePipelineConfig {
+    hub_crate: Option<String>,
+    workspace_members: HashSet<String>,
+}
+
+/// How the coverage pipeline interprets a workspace hub crate.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CoverageProfile {
+    /// Upstream crates + shadow mirrors + `ElicitComplete` (elicitation workspace).
+    Elicitation,
+    /// Std/core/alloc inventory vs multi-layer registrations (amenable).
+    AmenableStd,
+    /// Std/core/alloc inventory vs `Code` impls in `homecoming_core`.
+    HomecomingStd,
+}
+
+impl WorkspacePipelineConfig {
+    /// Inspect workspace metadata and select hub crate plus applicable targets.
+    #[instrument(skip(workspace))]
+    pub fn resolve(workspace: &Path) -> ElicitDocResult<Self> {
+        let meta = cargo_metadata::MetadataCommand::new()
+            .current_dir(workspace)
+            .exec()?;
+        let workspace_members: HashSet<String> = meta
+            .workspace_members
+            .iter()
+            .filter_map(|id| {
+                meta.packages
+                    .iter()
+                    .find(|pkg| &pkg.id == id)
+                    .map(|pkg| pkg.name.to_string())
+            })
+            .collect();
+        let hub_crate = resolve_hub_crate(&workspace_members);
+        Ok(Self {
+            hub_crate,
+            workspace_members,
+        })
+    }
+
+    /// Coverage model selected from the hub crate.
+    #[instrument]
+    pub fn coverage_profile(&self) -> CoverageProfile {
+        match self.hub_crate.as_deref() {
+            Some("amenable") => CoverageProfile::AmenableStd,
+            Some("homecoming") => CoverageProfile::HomecomingStd,
+            _ => CoverageProfile::Elicitation,
+        }
+    }
+
+    /// Crate whose rustdoc is scanned for framework trait impls (std-coverage mode).
+    #[instrument]
+    pub fn framework_impl_crate(&self) -> Option<&'static str> {
+        match self.coverage_profile() {
+            CoverageProfile::AmenableStd => Some("amenable_std"),
+            CoverageProfile::HomecomingStd => Some("homecoming_core"),
+            CoverageProfile::Elicitation => None,
+        }
+    }
+
+    /// Patch-set basename for std-coverage skip lists (`{name}.json`).
+    #[instrument]
+    pub fn framework_patch_set(&self) -> Option<&'static str> {
+        match self.coverage_profile() {
+            CoverageProfile::AmenableStd => Some("amenable"),
+            CoverageProfile::HomecomingStd => Some("homecoming"),
+            CoverageProfile::Elicitation => None,
+        }
+    }
+
+    /// Whether this workspace uses std-inventory framework trait coverage.
+    #[instrument]
+    pub fn is_framework_std(&self) -> bool {
+        matches!(
+            self.coverage_profile(),
+            CoverageProfile::AmenableStd | CoverageProfile::HomecomingStd
+        )
+    }
+
+    /// Rustdoc crates that supply the std type denominator.
+    #[instrument]
+    pub fn framework_std_sources(&self) -> &'static [&'static str] {
+        &["std", "core", "alloc"]
+    }
+
+    /// Primary trait scanned in the impl crate (homecoming `Code`; amenable phase 2).
+    #[instrument]
+    pub fn framework_primary_trait(&self) -> Option<&'static str> {
+        match self.coverage_profile() {
+            CoverageProfile::HomecomingStd => Some("Code"),
+            CoverageProfile::AmenableStd | CoverageProfile::Elicitation => None,
+        }
+    }
+
+    /// Primary framework crate whose rustdoc drives impl coverage (`elicitation`, `amenable`, …).
+    #[instrument]
+    pub fn hub_crate(&self) -> Option<&str> {
+        self.hub_crate.as_deref()
+    }
+
+    /// Features passed to `cargo rustdoc` when documenting the hub crate.
+    #[instrument]
+    pub fn hub_build_features(&self) -> &'static [&'static str] {
+        match self.hub_crate.as_deref() {
+            Some("elicitation") => &["full"],
+            _ => &[],
+        }
+    }
+
+    /// Whether trenchcoat and wrapper-coverage extracts apply to this workspace.
+    #[instrument]
+    pub fn supports_trenchcoats(&self) -> bool {
+        self.hub_crate.as_deref() == Some("elicitation")
+    }
+
+    /// Tracked shadow targets whose mirror crate exists in this workspace.
+    #[instrument]
+    pub fn active_tracked_targets(&self) -> Vec<&'static TrackedTarget> {
+        TRACKED_TARGETS
+            .iter()
+            .filter(|target| self.workspace_members.contains(target.shadow))
+            .collect()
+    }
+
+    /// Tracked targets eligible for impl-dep builds via the hub crate.
+    #[instrument]
+    pub fn active_impl_targets(&self) -> Vec<&'static TrackedTarget> {
+        if self.hub_crate.is_none() {
+            return Vec::new();
+        }
+        self.active_tracked_targets()
+            .into_iter()
+            .filter(|target| target.elicitation_impl)
+            .collect()
+    }
+
+    /// Proof harness test files to scan for Kani coverage markers.
+    #[instrument(skip(workspace))]
+    pub fn proof_harness_paths(&self, workspace: &Path) -> Vec<PathBuf> {
+        match self.hub_crate.as_deref() {
+            Some("elicitation") => vec![
+                workspace.join("crates/elicitation/tests/proof_non_empty_test.rs"),
+                workspace.join("crates/elicitation/tests/proof_composition_test.rs"),
+            ],
+            Some("amenable") => vec![
+                workspace.join("crates/amenable/tests/proof_assessment_test.rs"),
+                workspace.join("crates/amenable/tests/proof_chain_test.rs"),
+            ],
+            Some("homecoming") => vec![
+                workspace.join("crates/homecoming_core/tests/code_test.rs"),
+                workspace.join("crates/homecoming_core/tests/scope_test.rs"),
+                workspace.join("crates/homecoming_core/tests/calculator_test.rs"),
+            ],
+            _ => Vec::new(),
+        }
+    }
+}
+
+#[instrument]
+fn resolve_hub_crate(members: &HashSet<String>) -> Option<String> {
+    for candidate in ["elicitation", "amenable", "homecoming"] {
+        if members.contains(candidate) {
+            return Some(candidate.to_string());
+        }
+    }
+    None
+}
 
 /// One upstream crate tracked for both core impl coverage and shadow mirror coverage.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -356,6 +526,23 @@ pub fn compare_tracked_target_roster(workspace_members: &[String]) -> TrackedTar
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn homecoming_selects_std_code_profile() {
+        let members: HashSet<String> = ["homecoming", "homecoming_core"]
+            .into_iter()
+            .map(str::to_string)
+            .collect();
+        let hub = resolve_hub_crate(&members).expect("hub");
+        assert_eq!(hub, "homecoming");
+        let config = WorkspacePipelineConfig {
+            hub_crate: Some(hub),
+            workspace_members: members,
+        };
+        assert_eq!(config.coverage_profile(), CoverageProfile::HomecomingStd);
+        assert_eq!(config.framework_impl_crate(), Some("homecoming_core"));
+        assert_eq!(config.framework_patch_set(), Some("homecoming"));
+    }
 
     #[test]
     fn tracked_targets_have_unique_upstream_and_shadow_names() {

@@ -4,6 +4,7 @@ mod assessment;
 mod build;
 mod context;
 mod extract_stage;
+mod framework_stages;
 mod impl_stages;
 mod inventory_stage;
 mod options;

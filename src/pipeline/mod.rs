@@ -13,14 +13,16 @@ pub use artifacts::{
     BuildArtifact, artifact_exists, read_json, read_manifest, write_json, write_manifest,
 };
 pub use config::{
-    INTERFACE_SHADOW_CRATES, TRACKED_TARGETS, TrackedTarget, compare_tracked_target_roster,
-    is_interface_shadow_crate, list_elicit_workspace_members, tracked_target_for_shadow,
-    tracked_target_for_upstream, tracked_upstream_crates,
+    CoverageProfile, INTERFACE_SHADOW_CRATES, TRACKED_TARGETS, TrackedTarget,
+    WorkspacePipelineConfig, compare_tracked_target_roster, is_interface_shadow_crate,
+    list_elicit_workspace_members, tracked_target_for_shadow, tracked_target_for_upstream,
+    tracked_upstream_crates,
 };
 pub use fingerprint::{
     BuildInputs, CacheStatus, DocFingerprint, InventoryCache, fingerprint_rustdoc_json,
     load_cached_inventory, persist_rustdoc_to_cache, read_inventory_cache, resolve_build_inputs,
-    resolve_dep_build_inputs, resolve_member_build_inputs, resolve_rustdoc_json_path, short_hash,
+    resolve_dep_build_inputs, resolve_member_build_inputs, resolve_rustdoc_json_path,
+    resolve_sysroot_build_inputs, short_hash,
     validate_build_cache, validate_inventory_cache, write_inventory_cache,
 };
 pub use layout::{CacheKey, CacheLayout};

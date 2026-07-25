@@ -111,6 +111,37 @@ pub fn resolve_member_build_inputs(
     })
 }
 
+/// Resolve build inputs for a std-family sysroot library (`std`, `core`, `alloc`).
+#[instrument(skip(cache_key, crate_name))]
+pub fn resolve_sysroot_build_inputs(
+    cache_key: &str,
+    crate_name: &str,
+) -> ElicitDocResult<BuildInputs> {
+    if !crate::collect::is_std_family_crate(crate_name) {
+        return Err(ElicitDocError::artifact_detail(format!(
+            "sysroot build inputs requested for non-std-family crate `{crate_name}`"
+        )));
+    }
+    let manifest = crate::collect::resolve_sysroot_library_manifest(crate_name)?;
+    let manifest_sha256 = fs::read(&manifest)
+        .ok()
+        .map(|bytes| hash_bytes(&bytes));
+    let toolchain_identity = crate::collect::sysroot_toolchain_identity()?;
+    Ok(BuildInputs {
+        workspace_identity: toolchain_identity.clone(),
+        cache_key: cache_key.to_string(),
+        crate_name: crate_name.to_string(),
+        build_kind: BuildKind::SysrootLibrary,
+        reference_member: None,
+        features: Vec::new(),
+        uses_default_features: true,
+        resolved_version: toolchain_identity,
+        package_checksum: None,
+        manifest_sha256,
+        src_tree_hash: None,
+    })
+}
+
 /// Resolve build inputs for an external dependency built via a workspace member.
 ///
 /// `workspace_identity` (which hashes `Cargo.lock`) is intentionally omitted here.
@@ -248,6 +279,7 @@ pub fn resolve_build_inputs(
             };
             resolve_dep_build_inputs(workspace, cache_key, member, crate_name, &dep_config)
         }
+        BuildKind::SysrootLibrary => resolve_sysroot_build_inputs(cache_key, crate_name),
     }
 }
 

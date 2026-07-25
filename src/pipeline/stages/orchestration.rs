@@ -10,6 +10,11 @@ use super::assessment::{
 };
 use super::build::rehydrate_manifest_builds;
 use super::context::ReportKind;
+use super::framework_stages::{
+    is_framework_std_pipeline, run_framework_std_pipeline, stage_assess_framework,
+    stage_build_framework, stage_extract_framework, stage_inventory_framework,
+    stage_report_framework,
+};
 use super::impl_stages::{
     stage_assess_impl, stage_build_impl, stage_extract_impl, stage_inventory_impl,
     stage_report_impl,
@@ -27,6 +32,10 @@ pub fn run_all(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
+    if is_framework_std_pipeline(ctx) {
+        return run_framework_std_pipeline(ctx, options, ui);
+    }
+
     let run_impls = matches!(options.kind, None | Some(ReportKind::Impls));
     let run_shadows = matches!(options.kind, None | Some(ReportKind::Shadows));
 
@@ -82,6 +91,11 @@ pub fn stage_build(
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
     rehydrate_manifest_builds(ctx)?;
+    if is_framework_std_pipeline(ctx) {
+        stage_build_framework(ctx, options, ui)?;
+        ctx.persist_manifest()?;
+        return Ok(());
+    }
     let run_impls = matches!(options.kind, None | Some(ReportKind::Impls));
     let run_shadows = matches!(options.kind, None | Some(ReportKind::Shadows));
 
@@ -101,6 +115,11 @@ pub fn stage_inventory(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
+    if is_framework_std_pipeline(ctx) {
+        stage_inventory_framework(ctx, options, ui)?;
+        ctx.persist_manifest()?;
+        return Ok(());
+    }
     let run_impls = matches!(options.kind, None | Some(ReportKind::Impls));
     let run_shadows = matches!(options.kind, None | Some(ReportKind::Shadows));
 
@@ -117,10 +136,13 @@ pub fn stage_inventory(
 
 #[instrument(skip(ctx, options, ui))]
 pub fn stage_extract(
-    ctx: &mut PipelineContext,
+    ctx: &PipelineContext,
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
+    if is_framework_std_pipeline(ctx) {
+        return stage_extract_framework(ctx, options, ui);
+    }
     let run_impls = matches!(options.kind, None | Some(ReportKind::Impls));
     let run_shadows = matches!(options.kind, None | Some(ReportKind::Shadows));
 
@@ -138,10 +160,13 @@ pub fn stage_extract(
 
 #[instrument(skip(ctx, options, ui))]
 pub fn stage_assess(
-    ctx: &mut PipelineContext,
+    ctx: &PipelineContext,
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
+    if is_framework_std_pipeline(ctx) {
+        return stage_assess_framework(ctx, options, ui);
+    }
     let run_impls = matches!(options.kind, None | Some(ReportKind::Impls));
     let run_shadows = matches!(options.kind, None | Some(ReportKind::Shadows));
 
@@ -160,6 +185,9 @@ pub fn stage_report(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
+    if is_framework_std_pipeline(ctx) {
+        return stage_report_framework(ctx, options, ui);
+    }
     let run_impls = matches!(options.kind, None | Some(ReportKind::Impls));
     let run_shadows = matches!(options.kind, None | Some(ReportKind::Shadows));
 
