@@ -1,16 +1,6214 @@
 # Derive patterns checklist
 
-_Generated: 2026-07-07_
+_Generated: 2026-07-09_
 
-**Open items:** 0
+**Open items:** 2932
 
-**Documented exceptions:** 1
+Replace manual builders, getters, setters, simple `new()`, and public struct fields with `derive_builder`, `derive_getters`, `derive_setters`, or `derive_new`.
 
-Replace manual builders, getters, setters, simple `new()`, and public struct fields with `derive_builder`, `derive_getters`, `derive_setters`, or `derive_new`. Documented custom initialization lives in `verif/quality/patches/derives/{crate}.json`.
+## `elicit_accesskit`
+
+### DERIVE-BUILDER-001
+
+- [ ] `node::NodeJson::push_child` `push_child` — `src/node.rs:655` — Use #[derive(derive_builder::Builder)] on the built type
+  - _`NodeJson` has 2 fluent setter methods (e.g. `push_child`)_
+- [ ] `tree_update::TreeUpdateJson::push_node` `push_node` — `src/tree_update.rs:61` — Use #[derive(derive_builder::Builder)] on the built type
+  - _`TreeUpdateJson` has 3 fluent setter methods (e.g. `push_node`)_
+
+### DERIVE-NEW-001
+
+- [ ] `node::NodeJson::new` `new` — `src/node.rs:553` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NodeJson` via struct literal (≤4 params)_
+- [ ] `status_bar::KeyBinding::new` `new` — `src/status_bar.rs:80` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `KeyBinding` via struct literal (≤4 params)_
+- [ ] `status_bar::StatusBarDescriptor::new` `new` — `src/status_bar.rs:119` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `StatusBarDescriptor` via struct literal (≤4 params)_
+- [ ] `tree_update::TreeUpdateJson::new` `new` — `src/tree_update.rs:51` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TreeUpdateJson` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `geometry::Rect` — `src/geometry.rs:6` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `geometry::Point` — `src/geometry.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `geometry::Size` — `src/geometry.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `geometry::Vec2` — `src/geometry.rs:123` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `geometry::Affine` — `src/geometry.rs:162` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `node::NodeJson` — `src/node.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `role`, `children`, `actions`, `label`, `description`, `value`, `placeholder`, `tooltip`, `url`, `access_key`, `keyboard_shortcut`, `role_description`, `state_description`, `author_id`, `class_name`, `html_tag`, `font_family`, `font_path`, `language`, `inner_html`, `is_hidden`, `is_disabled`, `is_read_only`, `is_required`, `is_multiselectable`, `is_modal`, `is_busy`, `is_live_atomic`, `clips_children`, `is_italic`, `is_line_breaking_object`, `is_visited`, `is_touch_transparent`, `is_selected`, `rich_text`, `invalid`, `toggled`, `orientation`, `text_direction`, `sort_direction`, `aria_current`, `auto_complete`, `live`, `has_popup`, `list_style`, `text_align`, `vertical_offset`, `numeric_value`, `min_numeric_value`, `max_numeric_value`, `numeric_value_step`, `numeric_value_jump`, `font_size`, `font_weight`, `row_count`, `column_count`, `row_index`, `column_index`, `row_span`, `column_span`, `level`, `position_in_set`, `size_of_set`, `scroll_x`, `scroll_x_min`, `scroll_x_max`, `scroll_y`, `scroll_y_min`, `scroll_y_max`, `foreground_color`, `background_color`, `overline`, `strikethrough`, `underline`, `bounds`, `transform`, `controls`, `details`, `described_by`, `flow_to`, `labelled_by`, `owns`, `radio_group`, `active_descendant`, `error_message`, `in_page_link_target`, `member_of`, `next_on_line`, `previous_on_line`, `popup_for`, `tree_id`, `text_selection`, `custom_actions`_
+- [ ] `node_id::NodeId` — `src/node_id.rs:7` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `node_id::TreeId` — `src/node_id.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `sql::SqlToken` — `src/sql.rs:22` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `kind`_
+- [ ] `status_bar::KeyBinding` — `src/status_bar.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`, `action`_
+- [ ] `status_bar::StatusBarDescriptor` — `src/status_bar.rs:91` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bindings`, `theme`_
+- [ ] `structs::CustomAction` — `src/structs.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `structs::TextPosition` — `src/structs.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `structs::TextSelection` — `src/structs.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `structs::Color` — `src/structs.rs:125` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `red`, `green`, `blue`, `alpha`_
+- [ ] `structs::TextDecoration` — `src/structs.rs:161` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `style`, `color`_
+- [ ] `structs::Tree` — `src/structs.rs:189` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `root`, `toolkit_name`, `toolkit_version`_
+- [ ] `tree_update::NodeEntry` — `src/tree_update.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `node`_
+- [ ] `tree_update::TreeUpdateJson` — `src/tree_update.rs:20` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nodes`, `tree_id`, `tree`, `focus`_
+
+### DERIVE-SETTER-001
+
+- [ ] `tree_update::TreeUpdateJson::with_tree` `with_tree` — `src/tree_update.rs:67` — Use #[derive(derive_setters::Setters)] with #[setters(prefix = "with_")]
+  - _manual setter `with_tree` on `TreeUpdateJson`_
+- [ ] `tree_update::TreeUpdateJson::with_tree_id` `with_tree_id` — `src/tree_update.rs:73` — Use #[derive(derive_setters::Setters)] with #[setters(prefix = "with_")]
+  - _manual setter `with_tree_id` on `TreeUpdateJson`_
+
+## `elicit_axum`
+
+### DERIVE-NEW-001
+
+- [ ] `handler::AxumHandlerCtx::new` `new` — `src/handler.rs:113` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `AxumHandlerCtx` via struct literal (≤4 params)_
+- [ ] `response::AxumResponseCtx::new` `new` — `src/response.rs:81` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `AxumResponseCtx` via struct literal (≤4 params)_
+- [ ] `router::AxumRouterCtx::new` `new` — `src/router.rs:120` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `AxumRouterCtx` via struct literal (≤4 params)_
+- [ ] `serve::AxumServeCtx::new` `new` — `src/serve.rs:75` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `AxumServeCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `handler::HandlerNewParams` — `src/handler.rs:124` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `return_type`_
+- [ ] `handler::HandlerAddExtractorParams` — `src/handler.rs:133` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `handler_id`, `var_name`, `kind`, `type_name`_
+- [ ] `handler::HandlerSetBodyParams` — `src/handler.rs:146` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `handler_id`, `body`_
+- [ ] `handler::HandlerDescribeParams` — `src/handler.rs:155` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `handler_id`_
+- [ ] `handler::HandlerEmitParams` — `src/handler.rs:162` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `handler_id`_
+- [ ] `handler::HandlerIdResult` — `src/handler.rs:169` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `handler_id`_
+- [ ] `response::ResponseJsonParams` — `src/response.rs:92` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `status_code`, `body_expr`_
+- [ ] `response::ResponseHtmlParams` — `src/response.rs:101` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `status_code`, `body_expr`_
+- [ ] `response::ResponseRedirectPermanentParams` — `src/response.rs:110` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `uri`_
+- [ ] `response::ResponseRedirectTemporaryParams` — `src/response.rs:117` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `uri`_
+- [ ] `response::ResponseStatusParams` — `src/response.rs:128` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `status_code`, `body_expr`_
+- [ ] `response::ResponseDescribeParams` — `src/response.rs:137` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `response_id`_
+- [ ] `response::ResponseEmitParams` — `src/response.rs:144` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `response_id`_
+- [ ] `response::ResponseIdResult` — `src/response.rs:151` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `response_id`_
+- [ ] `router::AxumRouterCtx` — `src/router.rs:110` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `items`_
+- [ ] `router::RouterNewParams` — `src/router.rs:140` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state_type`_
+- [ ] `router::RouterAddRouteParams` — `src/router.rs:147` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`, `method`, `path`, `handler`_
+- [ ] `router::RouterAddLayerParams` — `src/router.rs:160` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`, `layer_expr`_
+- [ ] `router::RouterSetFallbackParams` — `src/router.rs:169` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`, `handler`_
+- [ ] `router::RouterSetDbSlotParams` — `src/router.rs:178` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`, `pool_type`, `var_name`, `provide_leptos_context`_
+- [ ] `router::RouterSetCustomStateParams` — `src/router.rs:192` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`, `state_type`, `state_expr`_
+- [ ] `router::RouterDescribeParams` — `src/router.rs:203` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`_
+- [ ] `router::RouterEmitParams` — `src/router.rs:210` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`_
+- [ ] `router::RouterIdResult` — `src/router.rs:217` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`_
+- [ ] `serve::ServeNewParams` — `src/serve.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `router_id`, `addr`_
+- [ ] `serve::ServeGracefulParams` — `src/serve.rs:95` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `serve_id`, `signal_expr`_
+- [ ] `serve::ServeDescribeParams` — `src/serve.rs:104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `serve_id`_
+- [ ] `serve::ServeEmitMainParams` — `src/serve.rs:111` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `serve_id`_
+- [ ] `serve::ServeIdResult` — `src/serve.rs:118` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `serve_id`_
+
+## `elicit_bevy`
+
+### DERIVE-BUILDER-001
+
+- [ ] `app::App::add_plugins` `add_plugins` — `src/app.rs:39` — Use #[derive(derive_builder::Builder)] on the built type
+  - _`App` has 3 fluent setter methods (e.g. `add_plugins`)_
+
+### DERIVE-NEW-001
+
+- [ ] `app_plugin::BevyAppCtx::new` `new` — `src/app_plugin.rs:74` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevyAppCtx` via struct literal (≤4 params)_
+- [ ] `gis_render_backend::BevyGisBackend::new` `new` — `src/gis_render_backend/mod.rs:29` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevyGisBackend` via struct literal (≤4 params)_
+- [ ] `gis_render_plugin::BevyGisPlugin::new` `new` — `src/gis_render_plugin.rs:132` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevyGisPlugin` via struct literal (≤4 params)_
+- [ ] `gis_vector_layer_plugin::BevyGisVectorLayerPlugin::new` `new` — `src/gis_vector_layer_plugin.rs:28` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevyGisVectorLayerPlugin` via struct literal (≤4 params)_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowCtx::new` `new` — `src/render_atmosphere_workflow_plugin.rs:31` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevyRenderAtmosphereWorkflowCtx` via struct literal (≤4 params)_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowCtx::new` `new` — `src/render_mesh_workflow_plugin.rs:63` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevyRenderMeshWorkflowCtx` via struct literal (≤4 params)_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowCtx::new` `new` — `src/render_workflow_plugin.rs:77` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevyRenderWorkflowCtx` via struct literal (≤4 params)_
+- [ ] `scene_plugin::BevySceneCtx::new` `new` — `src/scene_plugin.rs:61` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevySceneCtx` via struct literal (≤4 params)_
+- [ ] `scene_setup_plugin::BevySceneSetupPlugin::new` `new` — `src/scene_setup_plugin.rs:55` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BevySceneSetupPlugin` via struct literal (≤4 params)_
+- [ ] `text::FontGenerator::new` `new` — `src/text.rs:1360` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `FontGenerator` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `app::App` — `src/app.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `app_plugin::BevyAppDescriptor` — `src/app_plugin.rs:22` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `default_plugins`, `plugins`, `schedules`, `runner_expr`_
+- [ ] `app_plugin::BevyDefaultPluginsDescriptor` — `src/app_plugin.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window_plugin_expr`_
+- [ ] `app_plugin::BevyScheduleDescriptor` — `src/app_plugin.rs:44` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label_expr`, `startup`, `after`, `before`_
+- [ ] `app_plugin::BevyStateHook` — `src/app_plugin.rs:58` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state`, `system_expr`_
+- [ ] `app_plugin::BevyAppNewParams` — `src/app_plugin.rs:89` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `app_plugin::BevyAppAddDefaultPluginsParams` — `src/app_plugin.rs:96` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `window_plugin_expr`_
+- [ ] `app_plugin::BevyAppAddPluginParams` — `src/app_plugin.rs:106` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `plugin_expr`_
+- [ ] `app_plugin::BevyAppAddScheduleParams` — `src/app_plugin.rs:115` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `label_expr`, `startup`, `after`, `before`_
+- [ ] `app_plugin::BevyAppSetRunnerParams` — `src/app_plugin.rs:133` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `runner_expr`_
+- [ ] `app_plugin::BevyAppDescribeParams` — `src/app_plugin.rs:142` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `app_plugin::BevyAppEmitParams` — `src/app_plugin.rs:149` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `app_plugin::BevyPluginStructParams` — `src/app_plugin.rs:156` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `body`_
+- [ ] `app_plugin::BevyPluginGroupParams` — `src/app_plugin.rs:166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `plugins`_
+- [ ] `app_plugin::BevyStateMachineParams` — `src/app_plugin.rs:176` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_var`, `enum_name`, `visibility`, `variants`, `initial_state`, `on_enter`, `on_exit`_
+- [ ] `app_plugin::BevyAppNewResult` — `src/app_plugin.rs:200` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `audio::SpatialListener` — `src/audio.rs:602` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_ear_offset`, `right_ear_offset`_
+- [ ] `audio::GlobalVolume` — `src/audio.rs:661` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `volume`_
+- [ ] `audio::DefaultSpatialScale` — `src/audio.rs:705` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `camera::Camera3d` — `src/camera.rs:1045` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `depth_load_op`, `depth_texture_usages`_
+- [ ] `camera::ScreenSpaceTransmission` — `src/camera.rs:1100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `steps`, `quality`_
+- [ ] `camera::PhysicalCameraParameters` — `src/camera.rs:1271` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `aperture_f_stops`, `shutter_speed_s`, `sensitivity_iso`, `sensor_height`_
+- [ ] `derive_plugin::ItemTemplate` — `src/derive_plugin.rs:17` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `visibility`, `docs`, `attrs`, `extra_derives`, `shape`_
+- [ ] `derive_plugin::NamedFieldSpec` — `src/derive_plugin.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `ty`, `docs`, `attrs`_
+- [ ] `derive_plugin::EnumVariantSpec` — `src/derive_plugin.rs:79` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `docs`, `attrs`, `shape`_
+- [ ] `derive_plugin::ComponentDeriveParams` — `src/derive_plugin.rs:116` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `derive_plugin::ResourceDeriveParams` — `src/derive_plugin.rs:123` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `derive_plugin::AssetDeriveParams` — `src/derive_plugin.rs:130` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `derive_plugin::EventDeriveParams` — `src/derive_plugin.rs:137` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `derive_plugin::BundleDeriveParams` — `src/derive_plugin.rs:144` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `derive_plugin::StatesDeriveParams` — `src/derive_plugin.rs:151` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `derive_plugin::SystemSetDeriveParams` — `src/derive_plugin.rs:158` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `derive_plugin::ScheduleLabelDeriveParams` — `src/derive_plugin.rs:165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `derive_plugin::ReflectDeriveParams` — `src/derive_plugin.rs:172` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`, `reflect_traits`, `type_path`_
+- [ ] `ecs_plugin::QueryItemSpec` — `src/ecs_plugin.rs:17` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ty`, `mutable`_
+- [ ] `ecs_plugin::AddSystemsParams` — `src/ecs_plugin.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_var`, `schedule`, `systems`, `chain`, `run_if`, `in_set`, `before`, `after`_
+- [ ] `ecs_plugin::AddPluginsParams` — `src/ecs_plugin.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_var`, `plugins`_
+- [ ] `ecs_plugin::InsertResourceParams` — `src/ecs_plugin.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_var`, `resource_expr`_
+- [ ] `ecs_plugin::InitResourceParams` — `src/ecs_plugin.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_var`, `resource_type`_
+- [ ] `ecs_plugin::AddEventParams` — `src/ecs_plugin.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_var`, `event_type`_
+- [ ] `ecs_plugin::RegisterTypeParams` — `src/ecs_plugin.rs:94` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_var`, `reflected_type`_
+- [ ] `ecs_plugin::SpawnEntityParams` — `src/ecs_plugin.rs:104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `components`_
+- [ ] `ecs_plugin::SpawnBundleParams` — `src/ecs_plugin.rs:114` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `bundle_expr`_
+- [ ] `ecs_plugin::WithChildrenParams` — `src/ecs_plugin.rs:124` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `parent_expr`, `children`_
+- [ ] `ecs_plugin::InsertComponentParams` — `src/ecs_plugin.rs:137` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `entity_expr`, `component_expr`_
+- [ ] `ecs_plugin::RemoveComponentParams` — `src/ecs_plugin.rs:149` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `entity_expr`, `component_type`_
+- [ ] `ecs_plugin::DespawnParams` — `src/ecs_plugin.rs:161` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `entity_expr`, `recursive`_
+- [ ] `ecs_plugin::QueryForParams` — `src/ecs_plugin.rs:174` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `items`, `filters`_
+- [ ] `ecs_plugin::RunCriteriaParams` — `src/ecs_plugin.rs:184` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `system_expr`, `condition_expr`_
+- [ ] `ecs_plugin::InSetParams` — `src/ecs_plugin.rs:193` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `system_expr`, `set_expr`_
+- [ ] `ecs_plugin::ChainParams` — `src/ecs_plugin.rs:202` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `systems`_
+- [ ] `ecs_plugin::PipeParams` — `src/ecs_plugin.rs:209` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left`, `right`_
+- [ ] `ecs_plugin::ObserverParams` — `src/ecs_plugin.rs:218` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_var`, `observer_expr`_
+- [ ] `ecs_plugin::TriggerParams` — `src/ecs_plugin.rs:228` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `event_expr`_
+- [ ] `gis_render_backend::BevyGisBackend` — `src/gis_render_backend/mod.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ctx`_
+- [ ] `gis_render_plugin::BevyGisTileLayerState` — `src/gis_render_plugin.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `requests_in_flight`, `cache_utilization`_
+- [ ] `gis_render_plugin::BevyGisSceneState` — `src/gis_render_plugin.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tile_layers`_
+- [ ] `gis_render_plugin::BevyGisRenderCtx` — `src/gis_render_plugin.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scenes`_
+- [ ] `gizmos::ShowAabbGizmo` — `src/gizmos.rs:533` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`_
+- [ ] `gizmos::ShowLightGizmo` — `src/gizmos.rs:575` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`_
+- [ ] `gizmos::LightGizmoConfigGroup` — `src/gizmos.rs:617` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `draw_all`, `color`, `point_light_color`, `spot_light_color`, `directional_light_color`, `rect_light_color`_
+- [ ] `gizmos::AabbGizmoConfigGroup` — `src/gizmos.rs:695` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `draw_all`, `default_color`_
+- [ ] `image::ImageSamplerDescriptor` — `src/image.rs:354` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `address_mode_u`, `address_mode_v`, `address_mode_w`, `mag_filter`, `min_filter`, `mipmap_filter`, `lod_min_clamp`, `lod_max_clamp`, `compare`, `anisotropy_clamp`, `border_color`_
+- [ ] `input::GamepadRumbleIntensity` — `src/input.rs:684` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `strong_motor`, `weak_motor`_
+- [ ] `input_focus::InputFocusVisible` — `src/input_focus.rs:198` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `input_focus::TabIndex` — `src/input_focus.rs:234` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `input_focus::TabGroup` — `src/input_focus.rs:271` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `order`, `modal`_
+- [ ] `input_focus::AutoNavigationConfig` — `src/input_focus.rs:324` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_alignment_factor`, `max_search_distance`, `prefer_aligned`_
+- [ ] `light::LightProbe` — `src/light.rs:734` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `falloff`_
+- [ ] `pbr::ForwardDecalMaterialExt` — `src/pbr.rs:1215` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `depth_fade_factor`_
+- [ ] `pbr::AtmosphereSettings` — `src/pbr.rs:1328` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `transmittance_lut_size`, `multiscattering_lut_size`, `sky_view_lut_size`, `aerial_view_lut_size`, `transmittance_lut_samples`, `multiscattering_lut_dirs`, `multiscattering_lut_samples`, `sky_view_lut_samples`, `aerial_view_lut_samples`, `aerial_view_lut_max_distance`, `sky_max_samples`, `rendering_method`_
+- [ ] `picking::Hovered` — `src/picking.rs:469` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `picking::DirectlyHovered` — `src/picking.rs:512` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `picking::PickingSettings` — `src/picking.rs:555` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `is_enabled`, `is_input_enabled`, `is_hover_enabled`, `is_window_picking_enabled`, `multi_click_interval_ms`_
+- [ ] `plugin_group::PluginGroupBuilder` — `src/plugin_group.rs:22` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `query_plugin::BevyQueryItemSpec` — `src/query_plugin.rs:30` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ty`, `access`_
+- [ ] `query_plugin::DefineComponentQueryParams` — `src/query_plugin.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `binding`, `mutable_binding`, `items`, `filters`_
+- [ ] `query_plugin::DefineResourceParams` — `src/query_plugin.rs:69` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `binding`, `resource_type`, `mutable`_
+- [ ] `query_plugin::DefineEventReaderParams` — `src/query_plugin.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `binding`, `event_type`_
+- [ ] `query_plugin::DefineEventWriterParams` — `src/query_plugin.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `binding`, `event_type`_
+- [ ] `query_plugin::DefineHandleParams` — `src/query_plugin.rs:99` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `visibility`, `binding`, `asset_type`_
+- [ ] `query_plugin::DefineLocalParams` — `src/query_plugin.rs:111` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `binding`, `local_type`, `mutable_binding`_
+- [ ] `query_plugin::DefineTimeParams` — `src/query_plugin.rs:123` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `binding`, `time_generic`, `mutable`_
+- [ ] `query_plugin::FilterParams` — `src/query_plugin.rs:136` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `type_name`_
+- [ ] `query_plugin::SystemSignatureParams` — `src/query_plugin.rs:145` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `visibility`, `function_name`, `params`, `return_type`, `body`_
+- [ ] `render::MipBias` — `src/render.rs:195` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `render::ColorGradingSection` — `src/render.rs:366` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `saturation`, `contrast`, `gamma`, `gain`, `lift`_
+- [ ] `render::ColorGradingGlobal` — `src/render.rs:449` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exposure`, `temperature`, `tint`, `hue`, `post_saturation`, `midtones_range_start`, `midtones_range_end`_
+- [ ] `render::ColorGrading` — `src/render.rs:545` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `global`, `shadows`, `midtones`, `highlights`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowNewResult` — `src/render_atmosphere_workflow_plugin.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowSetScatteringMediaVarParams` — `src/render_atmosphere_workflow_plugin.rs:60` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`, `scattering_media_var`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowSetAtmosphereParams` — `src/render_atmosphere_workflow_plugin.rs:69` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`, `atmosphere`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowSetMediumLabelParams` — `src/render_atmosphere_workflow_plugin.rs:79` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`, `medium_label`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowSetResolutionsParams` — `src/render_atmosphere_workflow_plugin.rs:89` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`, `falloff_resolution`, `phase_resolution`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowSetDensityMultiplierParams` — `src/render_atmosphere_workflow_plugin.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`, `density_multiplier`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowAddTermParams` — `src/render_atmosphere_workflow_plugin.rs:110` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`, `term`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowReplaceTermParams` — `src/render_atmosphere_workflow_plugin.rs:119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`, `index`, `term`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowRemoveTermParams` — `src/render_atmosphere_workflow_plugin.rs:130` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`, `index`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowClearTermsParams` — `src/render_atmosphere_workflow_plugin.rs:139` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowDescribeParams` — `src/render_atmosphere_workflow_plugin.rs:146` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`_
+- [ ] `render_atmosphere_workflow_plugin::BevyRenderAtmosphereWorkflowEmitCodeParams` — `src/render_atmosphere_workflow_plugin.rs:153` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_id`_
+- [ ] `render_context::BevyRenderArea` — `src/render_context.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowDescriptor` — `src/render_mesh_workflow_plugin.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `name`, `mesh_expr`, `material_expr`, `wireframe_material_expr`, `transform_expr`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowNewParams` — `src/render_mesh_workflow_plugin.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowNewResult` — `src/render_mesh_workflow_plugin.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_id`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowSetMeshParams` — `src/render_mesh_workflow_plugin.rs:95` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_id`, `mesh_expr`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowSetMaterialParams` — `src/render_mesh_workflow_plugin.rs:105` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_id`, `material_expr`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowSetWireframeMaterialParams` — `src/render_mesh_workflow_plugin.rs:115` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_id`, `wireframe_material_expr`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowSetTransformParams` — `src/render_mesh_workflow_plugin.rs:125` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_id`, `transform_expr`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowDescribeParams` — `src/render_mesh_workflow_plugin.rs:135` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_id`_
+- [ ] `render_mesh_workflow_plugin::BevyRenderMeshWorkflowEmitSpawnCodeParams` — `src/render_mesh_workflow_plugin.rs:142` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_id`, `commands_var`_
+- [ ] `render_plugin::BevyRenderTargetFields` — `src/render_plugin.rs:92` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `target_expr`_
+- [ ] `render_plugin::BevyTonemappingParams` — `src/render_plugin.rs:112` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyDebandDitherParams` — `src/render_plugin.rs:141` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyOrderIndependentTransparencySettingsParams` — `src/render_plugin.rs:149` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_count`, `alpha_threshold`_
+- [ ] `render_plugin::BevyPerspectiveProjectionParams` — `src/render_plugin.rs:225` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fov`, `aspect_ratio`, `near`, `far`, `near_clip_plane_expr`_
+- [ ] `render_plugin::BevyOrthographicProjectionFields` — `src/render_plugin.rs:255` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `use_2d_defaults`, `near`, `far`, `viewport_origin_expr`, `scaling_mode_expr`, `scale`, `area_expr`_
+- [ ] `render_plugin::BevyOrthographicProjectionParams` — `src/render_plugin.rs:281` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fields`_
+- [ ] `render_plugin::BevyMsaaWritebackParams` — `src/render_plugin.rs:339` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyClearColorParams` — `src/render_plugin.rs:380` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`_
+- [ ] `render_plugin::BevyScreenSpaceTransmissionQualityParams` — `src/render_plugin.rs:452` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyColorParams` — `src/render_plugin.rs:536` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`_
+- [ ] `render_plugin::BevyUvChannelParams` — `src/render_plugin.rs:581` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyOpaqueRendererMethodParams` — `src/render_plugin.rs:627` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyDefaultOpaqueRendererMethodParams` — `src/render_plugin.rs:647` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyStandardMaterialParams` — `src/render_plugin.rs:683` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base_color_expr`, `base_color_channel`, `base_color_texture_expr`, `emissive_expr`, `emissive_channel`, `emissive_texture_expr`, `emissive_exposure_weight`, `metallic`, `perceptual_roughness`, `metallic_roughness_channel`, `metallic_roughness_texture_expr`, `reflectance`, `specular_tint_expr`, `diffuse_transmission`, `diffuse_transmission_channel`, `diffuse_transmission_texture_expr`, `specular_transmission`, `specular_transmission_channel`, `specular_transmission_texture_expr`, `thickness`, `thickness_channel`, `thickness_texture_expr`, `ior`, `attenuation_distance`, `attenuation_color_expr`, `clearcoat`, `clearcoat_channel`, `clearcoat_texture_expr`, `clearcoat_perceptual_roughness`, `clearcoat_roughness_channel`, `clearcoat_roughness_texture_expr`, `clearcoat_normal_channel`, `clearcoat_normal_texture_expr`, `anisotropy_strength`, `anisotropy_rotation`, `anisotropy_channel`, `anisotropy_texture_expr`, `normal_map_channel`, `normal_map_texture_expr`, `flip_normal_map_y`, `occlusion_channel`, `occlusion_texture_expr`, `specular_channel`, `specular_texture_expr`, `specular_tint_channel`, `specular_tint_texture_expr`, `alpha_mode_expr`, `double_sided`, `unlit`, `fog_enabled`, `cull_mode_expr`, `depth_bias`, `depth_map_expr`, `parallax_depth_scale`, `parallax_mapping_method_expr`, `max_parallax_layer_count`, `lightmap_exposure`, `opaque_render_method_expr`, `deferred_lighting_pass_id`, `uv_transform_expr`_
+- [ ] `render_plugin::BevyLightmapParams` — `src/render_plugin.rs:965` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_expr`, `uv_rect_expr`, `bicubic_sampling`_
+- [ ] `render_plugin::BevyColorMaterialParams` — `src/render_plugin.rs:982` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`, `alpha_mode_expr`, `uv_transform_expr`, `texture_expr`_
+- [ ] `render_plugin::BevySkyboxParams` — `src/render_plugin.rs:1004` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_expr`, `brightness`, `rotation_expr`_
+- [ ] `render_plugin::BevyAmbientLightParams` — `src/render_plugin.rs:1051` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`, `brightness`, `affects_lightmapped_meshes`_
+- [ ] `render_plugin::BevyDirectionalLightParams` — `src/render_plugin.rs:1069` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`, `illuminance`, `shadow_maps_enabled`, `contact_shadows_enabled`_
+- [ ] `render_plugin::BevyGlobalAmbientLightParams` — `src/render_plugin.rs:1091` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`, `brightness`, `affects_lightmapped_meshes`_
+- [ ] `render_plugin::BevyPointLightParams` — `src/render_plugin.rs:1109` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`, `intensity`, `range`, `radius`, `shadow_maps_enabled`, `contact_shadows_enabled`, `soft_shadows_enabled`_
+- [ ] `render_plugin::BevySpotLightParams` — `src/render_plugin.rs:1143` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`, `intensity`, `range`, `radius`, `inner_angle`, `outer_angle`, `shadow_maps_enabled`, `contact_shadows_enabled`, `soft_shadows_enabled`_
+- [ ] `render_plugin::BevyDirectionalLightShadowMapParams` — `src/render_plugin.rs:1185` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `size`_
+- [ ] `render_plugin::BevyPointLightShadowMapParams` — `src/render_plugin.rs:1198` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `size`_
+- [ ] `render_plugin::BevyEnvironmentMapLightParams` — `src/render_plugin.rs:1211` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `diffuse_map_expr`, `specular_map_expr`, `intensity`, `rotation_expr`, `affects_lightmapped_mesh_diffuse`_
+- [ ] `render_plugin::BevyGeneratedEnvironmentMapLightParams` — `src/render_plugin.rs:1235` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `environment_map_expr`, `intensity`, `rotation_expr`, `affects_lightmapped_mesh_diffuse`_
+- [ ] `render_plugin::BevyAtmosphereEnvironmentMapLightParams` — `src/render_plugin.rs:1256` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `intensity`, `affects_lightmapped_mesh_diffuse`, `size`_
+- [ ] `render_plugin::BevyVolumetricFogParams` — `src/render_plugin.rs:1283` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ambient_color_expr`, `ambient_intensity`, `jitter`, `step_count`_
+- [ ] `render_plugin::BevyFogVolumeParams` — `src/render_plugin.rs:1305` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_color_expr`, `density_factor`, `density_texture_expr`, `density_texture_offset_expr`, `absorption`, `scattering`, `scattering_asymmetry`, `light_tint_expr`, `light_intensity`_
+- [ ] `render_plugin::BevyIrradianceVolumeParams` — `src/render_plugin.rs:1352` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `voxels_expr`, `intensity`, `affects_lightmapped_meshes`_
+- [ ] `render_plugin::BevySunDiskParams` — `src/render_plugin.rs:1369` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `angular_size`, `intensity`_
+- [ ] `render_plugin::BevyParallaxCorrectionParams` — `src/render_plugin.rs:1383` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `render_plugin::BevyScreenSpaceTransmissionParams` — `src/render_plugin.rs:1388` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `steps`, `quality`_
+- [ ] `render_plugin::BevyVignetteParams` — `src/render_plugin.rs:1401` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `intensity`, `radius`, `smoothness`, `roundness`, `center`, `edge_compensation`_
+- [ ] `render_plugin::BevyLensDistortionParams` — `src/render_plugin.rs:1435` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `intensity`, `scale`, `multiplier`, `center`, `edge_curvature`_
+- [ ] `render_plugin::BevyShadowFilteringMethodParams` — `src/render_plugin.rs:1503` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyClusterZConfigParams` — `src/render_plugin.rs:1534` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `first_slice_depth`, `far_z_mode`_
+- [ ] `render_plugin::BevyScreenSpaceReflectionsParams` — `src/render_plugin.rs:1589` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `perceptual_roughness_threshold`, `thickness`, `linear_steps`, `linear_march_exponent`, `bisection_steps`, `use_secant`_
+- [ ] `render_plugin::BevyClusteredDecalParams` — `src/render_plugin.rs:1619` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base_color_texture_expr`, `normal_map_texture_expr`, `metallic_roughness_texture_expr`, `emissive_texture_expr`, `tag`_
+- [ ] `render_plugin::BevyMesh3dParams` — `src/render_plugin.rs:1657` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_expr`_
+- [ ] `render_plugin::BevyMesh2dParams` — `src/render_plugin.rs:1666` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mesh_expr`_
+- [ ] `render_plugin::BevyMeshMaterial3dParams` — `src/render_plugin.rs:1675` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_expr`_
+- [ ] `render_plugin::BevyMeshMaterial2dParams` — `src/render_plugin.rs:1684` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_expr`_
+- [ ] `render_plugin::BevyWireframeColorParams` — `src/render_plugin.rs:1698` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`_
+- [ ] `render_plugin::BevyWireframeConfigParams` — `src/render_plugin.rs:1712` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `global`, `default_color_expr`_
+- [ ] `render_plugin::BevyMesh3dWireframeParams` — `src/render_plugin.rs:1730` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_expr`_
+- [ ] `render_plugin::BevyWireframe2dColorParams` — `src/render_plugin.rs:1744` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`_
+- [ ] `render_plugin::BevyWireframe2dConfigParams` — `src/render_plugin.rs:1758` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `global`, `default_color_expr`_
+- [ ] `render_plugin::BevyMesh2dWireframeParams` — `src/render_plugin.rs:1776` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_expr`_
+- [ ] `render_plugin::BevyCamera3dParams` — `src/render_plugin.rs:1785` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `transform_expr`, `fov`, `near`, `far`, `hdr`, `render_target`, `tonemapping_expr`_
+- [ ] `render_plugin::BevyCamera2dParams` — `src/render_plugin.rs:1814` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `transform_expr`, `near`, `far`, `scale`, `hdr`, `render_target`, `tonemapping_expr`_
+- [ ] `render_plugin::BevyViewportParams` — `src/render_plugin.rs:1843` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `physical_position`, `physical_size`, `depth`_
+- [ ] `render_plugin::BevyFogSettingsParams` — `src/render_plugin.rs:1859` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_expr`, `directional_light_color_expr`, `directional_light_exponent`, `falloff_expr`_
+- [ ] `render_plugin::BevyBloomCompositeModeParams` — `src/render_plugin.rs:1920` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant`_
+- [ ] `render_plugin::BevyBloomSettingsParams` — `src/render_plugin.rs:1928` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `preset`, `intensity`, `low_frequency_boost`, `low_frequency_boost_curvature`, `high_pass_frequency`, `prefilter_threshold`, `prefilter_threshold_softness`, `composite_mode`, `max_mip_dimension`, `scale_expr`_
+- [ ] `render_plugin::BevySpriteParams` — `src/render_plugin.rs:1963` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_expr`, `color_expr`, `flip_x`, `flip_y`, `custom_size_expr`_
+- [ ] `render_plugin::BevySsaoParams` — `src/render_plugin.rs:2089` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `quality_level`, `constant_object_thickness`_
+- [ ] `render_plugin::BevyTemporalAntiAliasingParams` — `src/render_plugin.rs:2103` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reset`_
+- [ ] `render_plugin::BevyCascadeShadowConfigParams` — `src/render_plugin.rs:2119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `overlap_proportion`, `minimum_distance`_
+- [ ] `render_plugin::BevyCascadeShadowConfigBuilderParams` — `src/render_plugin.rs:2145` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num_cascades`, `minimum_distance`, `maximum_distance`, `first_cascade_far_bound`, `overlap_proportion`_
+- [ ] `render_plugin::BevyAtmosphereParams` — `src/render_plugin.rs:2195` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scattering_media_var`, `atmosphere`, `medium_label`, `falloff_resolution`, `phase_resolution`, `terms`, `density_multiplier`_
+- [ ] `render_plugin::BevyFullscreenMaterialParams` — `src/render_plugin.rs:2221` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_type`, `shader_path`, `graph`, `start_node_expr`, `end_node_expr`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowCameraDescriptor` — `src/render_workflow_plugin.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `name`, `transform_expr`, `hdr`, `render_target`, `tonemapping_expr`, `perspective`, `orthographic`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowNewCameraParams` — `src/render_workflow_plugin.rs:94` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowNewResult` — `src/render_workflow_plugin.rs:102` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowSetTransformParams` — `src/render_workflow_plugin.rs:109` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`, `transform_expr`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowSetHdrParams` — `src/render_workflow_plugin.rs:119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`, `hdr`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowSetRenderTargetParams` — `src/render_workflow_plugin.rs:129` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`, `render_target`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowSetTonemappingParams` — `src/render_workflow_plugin.rs:139` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`, `tonemapping_expr`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowSetPerspectiveProjectionParams` — `src/render_workflow_plugin.rs:149` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`, `projection`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowSetOrthographicProjectionParams` — `src/render_workflow_plugin.rs:158` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`, `projection`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowDescribeParams` — `src/render_workflow_plugin.rs:167` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`_
+- [ ] `render_workflow_plugin::BevyRenderWorkflowEmitSpawnCodeParams` — `src/render_workflow_plugin.rs:174` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera_id`, `commands_var`_
+- [ ] `scene_plugin::BevySceneValueDescriptor` — `src/scene_plugin.rs:25` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `type_path`, `value_expr`_
+- [ ] `scene_plugin::BevySceneEntityDescriptor` — `src/scene_plugin.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `components`_
+- [ ] `scene_plugin::BevySceneDescriptor` — `src/scene_plugin.rs:43` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `resources`, `entities`_
+- [ ] `scene_plugin::BevySceneNewParams` — `src/scene_plugin.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `scene_plugin::BevySceneAddEntityParams` — `src/scene_plugin.rs:83` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id`, `name`, `components`_
+- [ ] `scene_plugin::BevySceneAddResourceParams` — `src/scene_plugin.rs:95` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id`, `resource`_
+- [ ] `scene_plugin::BevySceneEmitRonParams` — `src/scene_plugin.rs:104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id`_
+- [ ] `scene_plugin::BevySceneEmitSpawnCodeParams` — `src/scene_plugin.rs:111` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id`, `commands_var`_
+- [ ] `scene_plugin::BevySceneNewResult` — `src/scene_plugin.rs:121` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id`_
+- [ ] `scene_setup_plugin::SceneSetupDescriptor` — `src/scene_setup_plugin.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `camera`, `camera_transform`, `directional_light`, `directional_light_transform`, `global_ambient_light`_
+- [ ] `sprite::SpritePickingSettings` — `src/sprite.rs:1297` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `require_markers`, `picking_mode`_
+- [ ] `sprite::TextureSliceGenerator` — `src/sprite.rs:1349` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect_min`, `rect_max`, `draw_size`, `offset`_
+- [ ] `text::TextBounds` — `src/text.rs:869` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+- [ ] `text::FontWidth` — `src/text.rs:1142` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `text::FontGenerator` — `src/text.rs:1330` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `transform_plugin::TransformFromXyzParams` — `src/transform_plugin.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `transform_plugin::TransformFromScaleParams` — `src/transform_plugin.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scale`_
+- [ ] `transform_plugin::TransformFromXyzLookingAtParams` — `src/transform_plugin.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`, `target_x`, `target_y`, `target_z`_
+- [ ] `ui::AutoDirectionalNavigation` — `src/ui.rs:3375` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `respect_tab_order`_
+- [ ] `ui::Text` — `src/ui.rs:3488` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `ui::ImageNode` — `src/ui.rs:3686` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `flip_x`, `flip_y`, `image_mode`_
+- [ ] `ui_plugin::BevyUiNodeParams` — `src/ui_plugin.rs:36` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `display_expr`, `position_type_expr`, `overflow_expr`, `left_expr`, `right_expr`, `top_expr`, `bottom_expr`, `width_expr`, `height_expr`, `min_width_expr`, `min_height_expr`, `max_width_expr`, `max_height_expr`, `aspect_ratio`, `margin_expr`, `padding_expr`, `border_expr`, `border_radius_expr`, `flex_direction_expr`, `flex_wrap_expr`, `align_items_expr`, `justify_items_expr`, `align_self_expr`, `justify_self_expr`, `align_content_expr`, `justify_content_expr`, `flex_grow`, `flex_shrink`, `flex_basis_expr`, `row_gap_expr`, `column_gap_expr`, `grid_auto_flow_expr`, `grid_template_rows_exprs`, `grid_template_columns_exprs`, `grid_auto_rows_exprs`, `grid_auto_columns_exprs`, `grid_row_expr`, `grid_column_expr`_
+- [ ] `ui_plugin::BevyUiRectParams` — `src/ui_plugin.rs:155` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_expr`, `right_expr`, `top_expr`, `bottom_expr`_
+- [ ] `ui_plugin::BevyGridPlacementFields` — `src/ui_plugin.rs:177` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `start`, `end`, `span`_
+- [ ] `ui_plugin::BevyUiNodeLiteralParams` — `src/ui_plugin.rs:202` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `node`_
+- [ ] `ui_plugin::BevyUiTextParams` — `src/ui_plugin.rs:209` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `font_handle_expr`, `font_size`, `color_expr`, `justify_expr`, `linebreak_expr`_
+- [ ] `ui_plugin::BevyUiImageParams` — `src/ui_plugin.rs:231` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_expr`, `color_expr`, `flip_x`, `flip_y`_
+- [ ] `ui_plugin::BevyUiButtonBundleParams` — `src/ui_plugin.rs:248` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `label`, `node`, `background_color_expr`, `font_handle_expr`, `font_size`, `text_color_expr`_
+- [ ] `ui_plugin::BevyUiFlexContainerParams` — `src/ui_plugin.rs:273` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `node`, `children`_
+- [ ] `ui_plugin::BevyUiGridContainerParams` — `src/ui_plugin.rs:287` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `commands_var`, `node`, `children`_
+
+## `elicit_chrono`
+
+### DERIVE-NEW-001
+
+- [ ] `date_iters::NaiveDateDaysIterator::new` `new` — `src/date_iters.rs:25` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NaiveDateDaysIterator` via struct literal (≤4 params)_
+- [ ] `date_iters::NaiveDateWeeksIterator::new` `new` — `src/date_iters.rs:66` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NaiveDateWeeksIterator` via struct literal (≤4 params)_
+- [ ] `date_time_registry::DateTimeCtx::new` `new` — `src/date_time_registry.rs:35` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `DateTimeCtx` via struct literal (≤4 params)_
+- [ ] `naive_date_iter::NaiveDateIterCtx::new` `new` — `src/naive_date_iter.rs:61` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NaiveDateIterCtx` via struct literal (≤4 params)_
+- [ ] `naive_date_registry::NaiveDateCtx::new` `new` — `src/naive_date_registry.rs:35` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NaiveDateCtx` via struct literal (≤4 params)_
+- [ ] `naive_date_time_registry::NaiveDateTimeCtx::new` `new` — `src/naive_date_time_registry.rs:35` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NaiveDateTimeCtx` via struct literal (≤4 params)_
+- [ ] `naive_time_registry::NaiveTimeCtx::new` `new` — `src/naive_time_registry.rs:35` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NaiveTimeCtx` via struct literal (≤4 params)_
+- [ ] `strftime_registry::StrftimeItemsCtx::new` `new` — `src/strftime_registry.rs:37` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `StrftimeItemsCtx` via struct literal (≤4 params)_
+- [ ] `workflow::UnvalidatedDateStr::new` `new` — `src/workflow.rs:95` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UnvalidatedDateStr` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `constructors::WeekdayFromI64Params` — `src/constructors.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `n`_
+- [ ] `constructors::WeekdayFromU64Params` — `src/constructors.rs:62` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `n`_
+- [ ] `constructors::WeekdaySetFromArrayParams` — `src/constructors.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `days`_
+- [ ] `constructors::WeekdaySetSingleParams` — `src/constructors.rs:104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `day`_
+- [ ] `constructors::MonthFromU32Params` — `src/constructors.rs:139` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `n`_
+- [ ] `constructors::MonthFromI64Params` — `src/constructors.rs:146` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `n`_
+- [ ] `constructors::MonthFromU64Params` — `src/constructors.rs:153` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `n`_
+- [ ] `constructors::MonthsNewParams` — `src/constructors.rs:195` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num`_
+- [ ] `constructors::DaysNewParams` — `src/constructors.rs:215` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `days`_
+- [ ] `constructors::FixedOffsetEastOptParams` — `src/constructors.rs:235` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `secs`_
+- [ ] `constructors::FixedOffsetWestOptParams` — `src/constructors.rs:242` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `secs`_
+- [ ] `constructors::TimeDeltaNewParams` — `src/constructors.rs:277` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `secs`, `nanos`_
+- [ ] `constructors::TimeDeltaWeeksParams` — `src/constructors.rs:286` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `weeks`_
+- [ ] `constructors::TimeDeltaDaysParams` — `src/constructors.rs:293` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `days`_
+- [ ] `constructors::TimeDeltaHoursParams` — `src/constructors.rs:300` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hours`_
+- [ ] `constructors::TimeDeltaMinutesParams` — `src/constructors.rs:307` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mins`_
+- [ ] `constructors::TimeDeltaSecondsParams` — `src/constructors.rs:314` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `secs`_
+- [ ] `constructors::TimeDeltaMillisecondsParams` — `src/constructors.rs:321` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `millis`_
+- [ ] `constructors::TimeDeltaMicrosecondsParams` — `src/constructors.rs:328` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `micros`_
+- [ ] `constructors::TimeDeltaNanosecondsParams` — `src/constructors.rs:335` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nanos`_
+- [ ] `constructors::TimeDeltaFromStdParams` — `src/constructors.rs:342` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `secs`_
+- [ ] `constructors::LocalOffsetFromLocalDateParams` — `src/constructors.rs:518` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`_
+- [ ] `constructors::LocalOffsetFromLocalDatetimeParams` — `src/constructors.rs:525` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `dt`_
+- [ ] `constructors::LocalOffsetFromUtcDateParams` — `src/constructors.rs:532` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`_
+- [ ] `constructors::LocalOffsetFromUtcDatetimeParams` — `src/constructors.rs:539` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `dt`_
+- [ ] `constructors::LocalResultFromSingleParams` — `src/constructors.rs:635` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `dt`_
+- [ ] `constructors::LocalResultFromWrapParams` — `src/constructors.rs:642` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wrap`_
+- [ ] `constructors::StrftimeItemsNewParams` — `src/constructors.rs:690` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fmt`_
+- [ ] `constructors::StrftimeItemsNewLenientParams` — `src/constructors.rs:710` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fmt`_
+- [ ] `constructors::StrftimeItemsParseParams` — `src/constructors.rs:730` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fmt`_
+- [ ] `constructors::StrftimeItemsParseToOwnedParams` — `src/constructors.rs:750` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fmt`_
+- [ ] `constructors::NaiveDateDaysIteratorNewParams` — `src/constructors.rs:772` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start`_
+- [ ] `constructors::NaiveDateWeeksIteratorNewParams` — `src/constructors.rs:794` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start`_
+- [ ] `date_iters::NaiveDateDaysIterator` — `src/date_iters.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `current`_
+- [ ] `date_iters::NaiveDateWeeksIterator` — `src/date_iters.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `current`_
+- [ ] `date_time::DateTime` — `src/date_time.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `date_time_fixed::DateTimeFixed` — `src/date_time_fixed.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `date_time_registry::UtcCreateParams` — `src/date_time_registry.rs:69` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `datetime`_
+- [ ] `date_time_registry::UtcGetParams` — `src/date_time_registry.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `utc_id`_
+- [ ] `date_time_registry::UtcAddAssignParams` — `src/date_time_registry.rs:83` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `utc_id`, `seconds`_
+- [ ] `date_time_registry::UtcSubAssignParams` — `src/date_time_registry.rs:92` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `utc_id`, `seconds`_
+- [ ] `date_time_registry::UtcDropParams` — `src/date_time_registry.rs:101` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `utc_id`_
+- [ ] `duration::Duration` — `src/duration.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `fixed_offset::FixedOffset` — `src/fixed_offset.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::Colons` — `src/format_types.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::Pad` — `src/format_types.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::Fixed` — `src/format_types.rs:18` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::Numeric` — `src/format_types.rs:22` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::OffsetPrecision` — `src/format_types.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::ParseErrorKind` — `src/format_types.rs:30` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::SecondsFormat` — `src/format_types.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::InternalFixed` — `src/format_types.rs:38` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::InternalNumeric` — `src/format_types.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::OffsetFormat` — `src/format_types.rs:46` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::OutOfRange` — `src/format_types.rs:52` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::ParseMonthError` — `src/format_types.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::ParseWeekdayError` — `src/format_types.rs:60` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::RoundingError` — `src/format_types.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::OutOfRangeError` — `src/format_types.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `format_types::ParseError` — `src/format_types.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `iso_week::IsoWeek` — `src/iso_week.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `week`_
+- [ ] `iso_week::NaiveWeek` — `src/iso_week.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `first_day`_
+- [ ] `naive_date_iter::IterDaysParams` — `src/naive_date_iter.rs:98` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start`_
+- [ ] `naive_date_iter::IterWeeksParams` — `src/naive_date_iter.rs:105` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start`_
+- [ ] `naive_date_iter::IterNextParams` — `src/naive_date_iter.rs:112` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `iter_id`_
+- [ ] `naive_date_iter::IterDropParams` — `src/naive_date_iter.rs:119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `iter_id`_
+- [ ] `naive_date_registry::DateCreateParams` — `src/naive_date_registry.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`_
+- [ ] `naive_date_registry::DateGetParams` — `src/naive_date_registry.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date_id`_
+- [ ] `naive_date_registry::DateAddAssignParams` — `src/naive_date_registry.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date_id`, `seconds`_
+- [ ] `naive_date_registry::DateSubAssignParams` — `src/naive_date_registry.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date_id`, `seconds`_
+- [ ] `naive_date_registry::DateDropParams` — `src/naive_date_registry.rs:99` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date_id`_
+- [ ] `naive_date_time_registry::CreateParams` — `src/naive_date_time_registry.rs:73` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `datetime`_
+- [ ] `naive_date_time_registry::GetParams` — `src/naive_date_time_registry.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `dt_id`_
+- [ ] `naive_date_time_registry::AddAssignParams` — `src/naive_date_time_registry.rs:87` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `dt_id`, `seconds`_
+- [ ] `naive_date_time_registry::SubAssignParams` — `src/naive_date_time_registry.rs:96` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `dt_id`, `seconds`_
+- [ ] `naive_date_time_registry::DropParams` — `src/naive_date_time_registry.rs:105` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `dt_id`_
+- [ ] `naive_time_registry::TimeCreateParams` — `src/naive_time_registry.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time`_
+- [ ] `naive_time_registry::TimeGetParams` — `src/naive_time_registry.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time_id`_
+- [ ] `naive_time_registry::TimeAddAssignParams` — `src/naive_time_registry.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time_id`, `seconds`_
+- [ ] `naive_time_registry::TimeSubAssignParams` — `src/naive_time_registry.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time_id`, `seconds`_
+- [ ] `naive_time_registry::TimeDropParams` — `src/naive_time_registry.rs:99` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time_id`_
+- [ ] `parsed::Parsed` — `src/parsed.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `strftime_items::Item` — `src/strftime_items.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `strftime_items::StrftimeItems` — `src/strftime_items.rs:41` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `items`_
+- [ ] `strftime_registry::StrftimeCreateParams` — `src/strftime_registry.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fmt`_
+- [ ] `strftime_registry::StrftimeNextParams` — `src/strftime_registry.rs:75` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `strftime_registry::StrftimeDropParams` — `src/strftime_registry.rs:82` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `workflow::ParsedDateTime` — `src/workflow.rs:71` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::FutureDateTimeState` — `src/workflow.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::RangedDateTimeState` — `src/workflow.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+
+## `elicit_csv`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `plugin::CsvCtx` — `src/plugin.rs:25` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_builders`, `writer_builders`, `mem_readers`, `file_readers`, `mem_writers`, `file_writers`_
+- [ ] `plugin::CsvPlugin` — `src/plugin.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `reader_builder_tools::ReaderBuilderDelimiterParams` — `src/reader_builder_tools.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `delimiter`_
+- [ ] `reader_builder_tools::ReaderBuilderHasHeadersParams` — `src/reader_builder_tools.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `has_headers`_
+- [ ] `reader_builder_tools::ReaderBuilderFlexibleParams` — `src/reader_builder_tools.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `flexible`_
+- [ ] `reader_builder_tools::ReaderBuilderTrimParams` — `src/reader_builder_tools.rs:116` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `trim`_
+- [ ] `reader_builder_tools::ReaderBuilderTerminatorParams` — `src/reader_builder_tools.rs:142` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `terminator`_
+- [ ] `reader_builder_tools::ReaderBuilderQuoteParams` — `src/reader_builder_tools.rs:168` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `quote`_
+- [ ] `reader_builder_tools::ReaderBuilderDoubleQuoteParams` — `src/reader_builder_tools.rs:194` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `double_quote`_
+- [ ] `reader_builder_tools::ReaderBuilderEscapeParams` — `src/reader_builder_tools.rs:220` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `escape`_
+- [ ] `reader_builder_tools::ReaderBuilderCommentParams` — `src/reader_builder_tools.rs:246` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `comment`_
+- [ ] `reader_builder_tools::ReaderBuilderQuotingParams` — `src/reader_builder_tools.rs:272` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `quoting`_
+- [ ] `reader_builder_tools::ReaderBuilderBufferCapacityParams` — `src/reader_builder_tools.rs:298` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `capacity`_
+- [ ] `reader_builder_tools::ReaderBuilderFromReaderParams` — `src/reader_builder_tools.rs:324` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `csv_data`_
+- [ ] `reader_builder_tools::ReaderBuilderFromPathParams` — `src/reader_builder_tools.rs:360` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `path`_
+- [ ] `reader_tools::ReaderHeadersParams` — `src/reader_tools.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `reader_tools::ReaderNextRecordParams` — `src/reader_tools.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `reader_tools::ReaderNextByteRecordParams` — `src/reader_tools.rs:87` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `reader_tools::ReaderAllRecordsParams` — `src/reader_tools.rs:121` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `reader_tools::ReaderAllByteRecordsParams` — `src/reader_tools.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `reader_tools::ReaderPositionParams` — `src/reader_tools.rs:197` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `reader_tools::ReaderIsDoneParams` — `src/reader_tools.rs:226` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `reader_tools::ReaderRecordCountParams` — `src/reader_tools.rs:259` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `reader_tools::ReaderSeekParams` — `src/reader_tools.rs:288` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`, `position`_
+- [ ] `reader_tools::ReaderCloseParams` — `src/reader_tools.rs:317` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`_
+- [ ] `record_tools::StringRecordLenParams` — `src/record_tools.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`_
+- [ ] `record_tools::StringRecordGetParams` — `src/record_tools.rs:31` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`, `index`_
+- [ ] `record_tools::StringRecordIsEmptyParams` — `src/record_tools.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`_
+- [ ] `record_tools::StringRecordTrimParams` — `src/record_tools.rs:72` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`_
+- [ ] `record_tools::StringRecordFromLineParams` — `src/record_tools.rs:96` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `line`, `delimiter`_
+- [ ] `record_tools::ByteRecordLenParams` — `src/record_tools.rs:127` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`_
+- [ ] `record_tools::ByteRecordGetParams` — `src/record_tools.rs:145` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`, `index`_
+- [ ] `record_tools::ByteRecordIsEmptyParams` — `src/record_tools.rs:167` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`_
+- [ ] `record_tools::ByteRecordTrimParams` — `src/record_tools.rs:185` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`_
+- [ ] `record_tools::ByteRecordToStringRecordParams` — `src/record_tools.rs:205` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `record`_
+- [ ] `utility_tools::PositionNewParams` — `src/utility_tools.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `byte`, `line`, `record`_
+- [ ] `writer_builder_tools::WriterBuilderDelimiterParams` — `src/writer_builder_tools.rs:35` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `delimiter`_
+- [ ] `writer_builder_tools::WriterBuilderHasHeadersParams` — `src/writer_builder_tools.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `has_headers`_
+- [ ] `writer_builder_tools::WriterBuilderQuoteParams` — `src/writer_builder_tools.rs:87` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `quote`_
+- [ ] `writer_builder_tools::WriterBuilderQuoteStyleParams` — `src/writer_builder_tools.rs:113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `quote_style`_
+- [ ] `writer_builder_tools::WriterBuilderDoubleQuoteParams` — `src/writer_builder_tools.rs:139` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `double_quote`_
+- [ ] `writer_builder_tools::WriterBuilderEscapeParams` — `src/writer_builder_tools.rs:165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `escape`_
+- [ ] `writer_builder_tools::WriterBuilderTerminatorParams` — `src/writer_builder_tools.rs:191` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `terminator`_
+- [ ] `writer_builder_tools::WriterBuilderBufferCapacityParams` — `src/writer_builder_tools.rs:217` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `capacity`_
+- [ ] `writer_builder_tools::WriterBuilderFlexibleParams` — `src/writer_builder_tools.rs:243` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `flexible`_
+- [ ] `writer_builder_tools::WriterBuilderFromWriterParams` — `src/writer_builder_tools.rs:269` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`_
+- [ ] `writer_builder_tools::WriterBuilderFromPathParams` — `src/writer_builder_tools.rs:303` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `path`_
+- [ ] `writer_tools::WriterWriteRecordParams` — `src/writer_tools.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`, `fields`_
+- [ ] `writer_tools::WriterWriteByteRecordParams` — `src/writer_tools.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`, `record`_
+- [ ] `writer_tools::WriterWriteFieldParams` — `src/writer_tools.rs:82` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`, `field`_
+- [ ] `writer_tools::WriterTerminateRecordParams` — `src/writer_tools.rs:116` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`_
+- [ ] `writer_tools::WriterFlushParams` — `src/writer_tools.rs:148` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`_
+- [ ] `writer_tools::WriterGetRefParams` — `src/writer_tools.rs:180` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`_
+- [ ] `writer_tools::WriterIntoInnerParams` — `src/writer_tools.rs:210` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`_
+- [ ] `writer_tools::WriterCloseParams` — `src/writer_tools.rs:244` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`_
+- [ ] `writer_tools::WriterRecordCountParams` — `src/writer_tools.rs:310` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `writer_id`_
+
+## `elicit_db`
+
+### DERIVE-NEW-001
+
+- [ ] `error::DbError::new` `new` — `src/error.rs:53` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `DbError` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `contracts::proof_composition::ReadUncommittedEvidence` — `src/contracts/proof_composition.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `isolation`_
+- [ ] `contracts::proof_composition::ReadCommittedEvidence` — `src/contracts/proof_composition.rs:134` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `isolation`_
+- [ ] `contracts::proof_composition::RepeatableReadEvidence` — `src/contracts/proof_composition.rs:149` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `isolation`_
+- [ ] `contracts::proof_composition::SnapshotIsolationEvidence` — `src/contracts/proof_composition.rs:171` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `isolation`_
+- [ ] `contracts::proof_composition::SerializableEvidence` — `src/contracts/proof_composition.rs:189` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `isolation`_
+- [ ] `contracts::proof_composition::SsiCompletenessEvidence` — `src/contracts/proof_composition.rs:212` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `predicate_locks`, `anti_deps`, `no_danger`_
+- [ ] `contracts::proof_composition::AcidEvidence` — `src/contracts/proof_composition.rs:232` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atomic`, `consistent`, `isolation`, `durable`, `committed`_
+- [ ] `contracts::proof_composition::SchemaIntegrityEvidence` — `src/contracts/proof_composition.rs:256` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `constraints`, `referential`_
+- [ ] `contracts::proof_composition::SecureAccessEvidence` — `src/contracts/proof_composition.rs:275` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `authorized`, `logged`, `least_privilege`_
+- [ ] `contracts::proof_composition::DataProtectionEvidence` — `src/contracts/proof_composition.rs:294` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `at_rest`, `in_transit`_
+- [ ] `contracts::proof_composition::AuthenticatedConnectionEvidence` — `src/contracts/proof_composition.rs:312` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `connection`, `authorized`, `logged`_
+- [ ] `contracts::proof_composition::RecoveryCapabilityEvidence` — `src/contracts/proof_composition.rs:333` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `backup`, `wal`, `pitr`_
+- [ ] `contracts::proof_composition::TwoPhaseCommitFinalityEvidence` — `src/contracts/proof_composition.rs:356` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `prepared`_
+- [ ] `contracts::proof_composition::StreamingReplicationEvidence` — `src/contracts/proof_composition.rs:372` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `walsender`, `walreceiver`, `applying`_
+- [ ] `contracts::proof_composition::LogicalReplicationEvidence` — `src/contracts/proof_composition.rs:393` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `publication`, `subscription`, `active`_
+- [ ] `contracts::proof_composition::PrimaryKeyEnforcementEvidence` — `src/contracts/proof_composition.rs:414` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `defined`_
+- [ ] `contracts::proof_composition::ForeignKeyEnforcementEvidence` — `src/contracts/proof_composition.rs:427` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `defined`, `referential`_
+- [ ] `error::DbError` — `src/error.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `line`, `file`_
+- [ ] `kv_types::KvEntry` — `src/kv_types.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`, `value`_
+- [ ] `kv_types::KvTableInfo` — `src/kv_types.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `entry_count`_
+- [ ] `kv_types::DbStorageStats` — `src/kv_types.rs:28` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stored_bytes`, `fragmented_bytes`, `metadata_bytes`, `table_count`, `cache_hit_ratio`_
+- [ ] `kv_types::SnapshotHandle` — `src/kv_types.rs:43` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `id`_
+- [ ] `types::DbRow` — `src/types.rs:189` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::DbRows` — `src/types.rs:207` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rows`, `affected`_
+- [ ] `types::DbColumn` — `src/types.rs:246` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `ty`, `nullable`, `default_value`, `primary_key`_
+- [ ] `types::DbTableInfo` — `src/types.rs:261` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `name`, `columns`, `row_count_estimate`, `size_bytes`_
+- [ ] `types::DbSchema` — `src/types.rs:276` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `owner`, `tables`_
+- [ ] `types::DbIndexInfo` — `src/types.rs:287` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `table`, `columns`, `unique`, `index_type`_
+- [ ] `types::DbRoleInfo` — `src/types.rs:302` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `superuser`, `can_login`, `can_create_db`, `can_create_role`_
+- [ ] `types::DbSessionInfo` — `src/types.rs:332` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pid`, `app_name`, `database`, `state`, `query`, `duration_ms`_
+- [ ] `types::DbStatActivity` — `src/types.rs:373` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sessions`, `idle_count`, `active_count`, `idle_in_tx_count`_
+- [ ] `types::DbExplain` — `src/types.rs:386` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `plan`, `startup_cost`, `total_cost`, `actual_rows`, `actual_time_ms`_
+- [ ] `types::TransactionHandle` — `src/types.rs:401` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::ConnectionId` — `src/types.rs:440` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::DbRoutineDescriptor` — `src/types.rs:498` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `name`, `kind`, `language`, `body`, `return_type`, `arg_types`, `volatility`, `security`, `parallel`_
+- [ ] `types::DbReplicationSlotDescriptor` — `src/types.rs:538` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `kind`, `plugin`, `active`, `lag_bytes`_
+- [ ] `types::DbPublicationDescriptor` — `src/types.rs:555` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `all_tables`, `tables`, `operations`_
+- [ ] `types::DbSubscriptionDescriptor` — `src/types.rs:570` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `connection`, `publications`, `enabled`_
+- [ ] `typestate::TxMarker` — `src/typestate.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `isolation`_
 
 ## `elicit_doc`
 
-### Documented exceptions
+### DERIVE-GETTER-001
 
-- [x] `error::wrapper::ElicitDocError::new` — ``fn new(…)` fills `ElicitDocError` via struct literal (≤4 params)` — _Custom initialization: #[track_caller] captures file/line at the error construction site; derive_new cannot preserve call-site location._
+- [ ] `logging::LogGuard::path` `path` — `src/logging.rs:27` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn path(&self)` returns private field `path`_
+- [ ] `pipeline::layout::CacheLayout::root` `root` — `src/pipeline/layout.rs:82` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn root(&self)` returns private field `root`_
+- [ ] `pipeline::snapshot::SnapshotLayout::root` `root` — `src/pipeline/snapshot.rs:51` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn root(&self)` returns private field `root`_
+- [ ] `quality::antipatterns::exceptions::DocumentedAntipatternFinding::finding` `finding` — `src/quality/antipatterns/exceptions.rs:50` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn finding(&self)` returns private field `finding`_
+- [ ] `quality::antipatterns::exceptions::DocumentedAntipatternFinding::reason` `reason` — `src/quality/antipatterns/exceptions.rs:56` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn reason(&self)` returns private field `reason`_
+- [ ] `quality::antipatterns::exceptions::AntipatternScanReportWithExceptions::crate_name` `crate_name` — `src/quality/antipatterns/exceptions.rs:72` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn crate_name(&self)` returns private field `crate_name`_
+- [ ] `quality::antipatterns::exceptions::AntipatternScanReportWithExceptions::open_findings` `open_findings` — `src/quality/antipatterns/exceptions.rs:78` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn open_findings(&self)` returns private field `open_findings`_
+- [ ] `quality::antipatterns::exceptions::AntipatternScanReportWithExceptions::documented_findings` `documented_findings` — `src/quality/antipatterns/exceptions.rs:84` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn documented_findings(&self)` returns private field `documented_findings`_
+
+### DERIVE-NEW-001
+
+- [ ] `error::wrapper::ElicitDocError::new` `new` — `src/error/wrapper.rs:24` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ElicitDocError` via struct literal (≤4 params)_
+- [ ] `pipeline::layout::CacheLayout::new` `new` — `src/pipeline/layout.rs:77` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `CacheLayout` via struct literal (≤4 params)_
+- [ ] `pipeline::manifest::RunManifest::new` `new` — `src/pipeline/manifest.rs:57` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RunManifest` via struct literal (≤4 params)_
+- [ ] `pipeline::snapshot::SnapshotLayout::new` `new` — `src/pipeline/snapshot.rs:46` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SnapshotLayout` via struct literal (≤4 params)_
+- [ ] `pipeline::ui::PipelineUi::new` `new` — `src/pipeline/ui.rs:23` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PipelineUi` via struct literal (≤4 params)_
+- [ ] `quality::antipatterns::exceptions::DocumentedAntipatternFinding::new` `new` — `src/quality/antipatterns/exceptions.rs:44` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `DocumentedAntipatternFinding` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `collect::elicit_complete::ElicitCompleteSet` — `src/collect/elicit_complete.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `concrete`, `factory`_
+- [ ] `collect::types::TraitPrereqs` — `src/collect/types.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `serialize`, `deserialize`, `json_schema`, `elicitation_trait`, `elicit_introspect`, `elicit_spec`, `elicit_prompt_tree`, `to_code_literal`_
+- [ ] `collect::types::DepBuildConfig` — `src/collect/types.rs:118` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `activated_features`, `uses_default_features`_
+- [ ] `collect::types::TypeFeatureProbe` — `src/collect/types.rs:127` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature_crate`, `candidate_unlock_features`, `probed_prereqs`_
+- [ ] `digest::shadow_compare::ShadowMirrorCompare` — `src/digest/shadow_compare.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `target_cache_key`, `shadow_cache_key`, `target_crate`, `shadow_crate`, `target`, `shadow`, `matched_mirror_slots`, `upstream_not_mirrored`, `shadow_only_total`, `shadow_only_infrastructure`, `shadow_only_possibly_stale`, `same_bare_name_diff_kind`_
+- [ ] `digest::shadow_core_support::TrackedTargetRosterDigest` — `src/digest/shadow_core_support.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `workspace_elicit_members`, `interface_crates`, `gaps`_
+- [ ] `digest::shadow_core_support::TrackedTargetRosterGapRecord` — `src/digest/shadow_core_support.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `members_without_tracked_target`_
+- [ ] `digest::shadow_core_support::ShadowCoreSupportSummary` — `src/digest/shadow_core_support.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `target_crate`, `shadow_crate`, `elicitation_impl`, `target_types`, `target_inventory_available`, `impl_report_available`, `our_traits_done`, `missing_our_traits`, `direct_elicit_complete`, `wrapper_covered_types`, `coverage_pct`, `status`_
+- [ ] `digest::shadow_core_support::ShadowCoreSupportDigest` — `src/digest/shadow_core_support.rs:78` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `roster`, `summaries`_
+- [ ] `digest::stats::KindCounts` — `src/digest/stats.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `structs`, `enums`, `type_aliases`, `traits`, `functions`, `macros`, `constants`, `modules`, `other`_
+- [ ] `digest::stats::FunctionBreakdown` — `src/digest/stats.rs:66` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `free_functions`, `inherent_methods`, `trait_methods`_
+- [ ] `digest::stats::InventorySurfaceStats` — `src/digest/stats.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cache_key`, `paradigm`, `crate_name`, `crate_version`, `kinds`, `functions`, `generic_types`, `lifetime_bound_types`, `unique_bare_names`, `bare_name_kind_collisions`, `doc_fingerprint`_
+- [ ] `digest::trenchcoat_overlay::TrenchcoatOverlayRow` — `src/digest/trenchcoat_overlay.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreign_type`, `orphan_blocked`, `wrapper_count`, `complete_wrapper_count`, `wrapper_paths`, `effective_path`_
+- [ ] `digest::trenchcoat_overlay::TrenchcoatOverlayDigest` — `src/digest/trenchcoat_overlay.rs:51` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `report_crate`, `foreign_types_in_inventory`, `orphan_blocked_types`, `direct_eligible_types`, `with_trenchcoat_wrapper`, `with_complete_trenchcoat`, `unwrapped_orphan_blocked`, `rows`_
+- [ ] `error::sources::IoSource` — `src/error/sources.rs:7` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::sources::FmtSource` — `src/error/sources.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::sources::CsvSource` — `src/error/sources.rs:35` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::sources::SerdeSource` — `src/error/sources.rs:49` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::sources::JsonSource` — `src/error/sources.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::sources::RustdocParseSource` — `src/error/sources.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::sources::ArtifactJsonSource` — `src/error/sources.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::sources::CargoMetadataSource` — `src/error/sources.rs:163` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::sources::SynSource` — `src/error/sources.rs:177` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`_
+- [ ] `error::wrapper::ElicitDocError` — `src/error/wrapper.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `line`, `file`_
+- [ ] `gaps::impl::ImplGapEntry` — `src/gaps/impl.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source_crate`, `type_path`, `type_kind`, `is_generic`, `gap_kind`, `missing_external_traits`, `missing_our_traits`, `our_traits_complete`, `coverage_provider`, `wrapper_paths`, `can_be_direct`, `elicit_complete_gap`, `feature_gated_external`, `blocked_by_orphan_rule`, `feature_owner_crate`, `candidate_unlock_features`, `action`_
+- [ ] `gaps::impl::ImplRowAssessment` — `src/gaps/impl.rs:104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `row_kind`, `primary_gap_kind`, `missing_external_traits`, `missing_our_traits`, `direct_missing_our_traits`, `our_traits_complete`, `direct_our_traits_complete`, `covered_indirectly`, `coverage_provider`, `wrapper_paths`, `can_be_direct`, `elicit_complete_gap`, `feature_gated_external`, `blocked_by_orphan_rule`, `blocked_reason`, `feature_owner_crate`, `candidate_unlock_features`, `action`_
+- [ ] `gaps::shadow::ShadowRowAssessment` — `src/gaps/shadow.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coverage_kind`, `primary_gap_kind`, `verification_gap`, `verification_ready`, `action`_
+- [ ] `gaps::shadow::ShadowGapEntry` — `src/gaps/shadow.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `target_crate`, `shadow_crate`, `item_path`, `item_kind`, `gap_kind`, `matched_shadow_item`, `drift_confidence`, `shadow_elicit_impl`, `shadow_can_be_direct`, `shadow_missing_external_traits`, `shadow_missing_our_traits`, `action`, `notes`_
+- [ ] `impl_coverage::ProofHarness` — `src/impl_coverage.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `non_empty_types`, `composition_pairs`_
+- [ ] `impl_coverage::ImplCoverageEntry` — `src/impl_coverage.rs:75` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `type_path`, `type_kind`, `is_generic`, `lifetime_params`, `type_params`, `elicit_impl`, `proof_test`, `composition_test`, `prereqs`, `notes`_
+- [ ] `impl_coverage::ImplCoverageReport` — `src/impl_coverage.rs:126` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source_crate`, `source_version`, `entries`, `complete_count`, `missing_impl_count`, `missing_test_count`, `flagged_concrete_count`_
+- [ ] `inventory::Inventory` — `src/inventory.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `crate_version`, `items`_
+- [ ] `inventory::Item` — `src/inventory.rs:31` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `kind`, `name`, `is_generic`, `lifetime_params`, `type_params`, `alias_target`_
+- [ ] `pipeline::artifacts::BuildArtifact` — `src/pipeline/artifacts.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cache_key`, `crate_name`, `build_kind`, `reference_member`, `features`, `uses_default_features`, `rustdoc_json`, `built_at`, `fingerprint`_
+- [ ] `pipeline::config::TrackedTarget` — `src/pipeline/config.rs:20` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `upstream`, `shadow`, `elicitation_impl`, `elicitation_feature`, `impl_dep_features`_
+- [ ] `pipeline::config::TrackedTargetRosterGap` — `src/pipeline/config.rs:332` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `members_without_tracked_target`_
+- [ ] `pipeline::fingerprint::BuildInputs` — `src/pipeline/fingerprint.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `workspace_identity`, `cache_key`, `crate_name`, `build_kind`, `reference_member`, `features`, `uses_default_features`, `resolved_version`, `package_checksum`, `manifest_sha256`, `src_tree_hash`_
+- [ ] `pipeline::fingerprint::DocFingerprint` — `src/pipeline/fingerprint.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `build_inputs_hash`, `rustdoc_sha256`, `crate_version`_
+- [ ] `pipeline::fingerprint::InventoryCache` — `src/pipeline/fingerprint.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fingerprint`, `inventory`_
+- [ ] `pipeline::manifest::BuildRecord` — `src/pipeline/manifest.rs:20` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cache_key`, `crate_name`, `build_kind`, `reference_member`, `features`, `uses_default_features`, `rustdoc_json`, `inventory_path`, `built_at`, `fingerprint`_
+- [ ] `pipeline::manifest::SkippedBuildRecord` — `src/pipeline/manifest.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `upstream_crate`, `shadow_crate`, `cache_key`, `error`_
+- [ ] `pipeline::manifest::RunManifest` — `src/pipeline/manifest.rs:46` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `version`, `generated_at`, `workspace`, `builds`, `skipped`_
+- [ ] `pipeline::snapshot::FingerprintBuildRecord` — `src/pipeline/snapshot.rs:17` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cache_key`, `crate_name`, `build_kind`, `reference_member`, `features`, `uses_default_features`, `fingerprint`_
+- [ ] `pipeline::snapshot::FingerprintSnapshot` — `src/pipeline/snapshot.rs:29` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `version`, `generated_at`, `workspace_identity`, `builds`, `skipped_shadows`_
+- [ ] `pipeline::stages::context::PipelineContext` — `src/pipeline/stages/context.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `workspace`, `cache`, `snapshots`, `output_dir`, `manifest`_
+- [ ] `pipeline::stages::context::StageOptions` — `src/pipeline/stages/context.rs:24` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `force`, `only_crate`, `kind`_
+- [ ] `pipeline::stages::summarize::SummarizeInputs` — `src/pipeline/stages/summarize.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `impl_reports`, `impl_gaps`, `wrapper_coverage`, `shadow_reports`, `shadow_gaps`, `skipped_shadow_pairs`_
+- [ ] `quality::antipatterns::inventory::AntipatternFinding` — `src/quality/antipatterns/inventory.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `rule_id`, `context`, `file`, `line`, `snippet`_
+- [ ] `quality::antipatterns::inventory::AntipatternScanReport` — `src/quality/antipatterns/inventory.rs:38` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::antipatterns::inventory::AntipatternRuleCounts` — `src/quality/antipatterns/inventory.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `box_dyn_error`, `unused_underscore_arg`_
+- [ ] `quality::antipatterns::inventory::WorkspaceAntipatternsSummary` — `src/quality/antipatterns/inventory.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `total`, `box_dyn_error`, `unused_underscore_arg`, `crates`_
+- [ ] `quality::antipatterns::inventory::AntipatternCrateSummary` — `src/quality/antipatterns/inventory.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `total`, `box_dyn_error`, `unused_underscore_arg`_
+- [ ] `quality::assess::GapReport` — `src/quality/assess.rs:7` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `gaps`, `total`, `instrumented`_
+- [ ] `quality::assess::CrateTracingSummary` — `src/quality/assess.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `total`, `instrumented`, `gaps`, `coverage_pct`_
+- [ ] `quality::assess::WorkspaceTracingSummary` — `src/quality/assess.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crates`, `total`, `instrumented`, `gaps`, `coverage_pct`_
+- [ ] `quality::derives::inventory::DeriveFinding` — `src/quality/derives/inventory.rs:36` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `rule_id`, `struct_name`, `method_name`, `qualified_name`, `recommendation`, `file`, `line`, `evidence`_
+- [ ] `quality::derives::inventory::DeriveScanReport` — `src/quality/derives/inventory.rs:50` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::derives::inventory::DeriveRuleCounts` — `src/quality/derives/inventory.rs:57` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder`, `getter`, `setter`, `new`, `pub_field`_
+- [ ] `quality::derives::inventory::WorkspaceDerivesSummary` — `src/quality/derives/inventory.rs:85` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `total`, `builder`, `getter`, `setter`, `new`, `pub_field`, `crates`_
+- [ ] `quality::derives::inventory::DeriveCrateSummary` — `src/quality/derives/inventory.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `total`, `builder`, `getter`, `setter`, `new`, `pub_field`_
+- [ ] `quality::error_attenuator::inventory::ForeignErrorAttenuationFinding` — `src/quality/error_attenuator/inventory.rs:65` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `foreign_error_type`, `inference_rule_id`, `confidence`, `handling_class`, `resolution_id`, `resolution`, `kind`, `context`, `file`, `line`, `source_snippet`, `site_snippet`, `good_pattern`, `bad_pattern`_
+- [ ] `quality::error_attenuator::inventory::ForeignErrorAttenuationReport` — `src/quality/error_attenuator/inventory.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::error_attenuator::inventory::ForeignErrorHandlingCounts` — `src/quality/error_attenuator/inventory.rs:95` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `chain_preserved`, `chain_break`, `pending_infrastructure`, `neutral`_
+- [ ] `quality::error_attenuator::inventory::ForeignErrorAttenuationTypeRow` — `src/quality/error_attenuator/inventory.rs:134` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreign_error_type`, `chain_preserved`, `chain_breaks`, `pending_infrastructure`, `total`, `preservation_rate`, `primary_resolution_id`_
+- [ ] `quality::error_attenuator::inventory::WorkspaceForeignErrorAttenuationSummary` — `src/quality/error_attenuator/inventory.rs:146` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `typed_sites`, `chain_preserved`, `chain_breaks`, `pending_infrastructure`, `neutral`, `preservation_rate`, `migration_backlog`, `types`, `resolutions`_
+- [ ] `quality::error_chain::inventory::ErrorChainFinding` — `src/quality/error_chain/inventory.rs:36` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `rule_id`, `context`, `file`, `line`, `snippet`, `foreign_error_type`_
+- [ ] `quality::error_chain::inventory::ErrorChainScanReport` — `src/quality/error_chain/inventory.rs:49` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::error_chain::inventory::ErrorChainProbeCounts` — `src/quality/error_chain/inventory.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wrapper_source`, `kind_wrapper_payload`, `from_bridge`, `preserved_question_mark`, `preserved_map_err`_
+- [ ] `quality::error_chain::inventory::WorkspaceErrorChainSummary` — `src/quality/error_chain/inventory.rs:92` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `total`, `preserved_propagation`, `infrastructure`, `crates`_
+- [ ] `quality::error_chain::inventory::ErrorChainCrateSummary` — `src/quality/error_chain/inventory.rs:101` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `total`, `preserved_propagation`, `infrastructure`_
+- [ ] `quality::error_sites::inventory::PartitionedErrorSiteFinding` — `src/quality/error_sites/inventory.rs:31` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `kind`, `context`, `file`, `line`, `source_snippet`, `site_snippet`, `origin_class`, `origin_detail`, `rationale`_
+- [ ] `quality::error_sites::inventory::ErrorSitePartitionReport` — `src/quality/error_sites/inventory.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::error_sites::inventory::ErrorOriginClassCounts` — `src/quality/error_sites/inventory.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `internal`, `other`, `edge`_
+- [ ] `quality::error_sites::inventory::WorkspaceErrorSitePartitionSummary` — `src/quality/error_sites/inventory.rs:79` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `total`, `internal`, `other`, `edge`, `foreign_pool`, `crates`_
+- [ ] `quality::error_sites::inventory::ErrorSitePartitionCrateSummary` — `src/quality/error_sites/inventory.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `total`, `internal`, `other`, `edge`, `foreign_pool`_
+- [ ] `quality::error_sites::inventory::ErrorSiteFinding` — `src/quality/error_sites/inventory.rs:172` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `kind`, `context`, `file`, `line`, `source_snippet`, `site_snippet`_
+- [ ] `quality::error_sites::inventory::ErrorSiteScanReport` — `src/quality/error_sites/inventory.rs:189` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::error_sites::inventory::ErrorSiteKindCounts` — `src/quality/error_sites/inventory.rs:196` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `question_mark`, `map_err`, `return_err`, `if_let_err`, `match_err`, `ok_or`_
+- [ ] `quality::error_sites::inventory::WorkspaceErrorSitesSummary` — `src/quality/error_sites/inventory.rs:226` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `total`, `question_mark`, `map_err`, `return_err`, `if_let_err`, `match_err`, `ok_or`, `crates`_
+- [ ] `quality::error_sites::inventory::ErrorSiteCrateSummary` — `src/quality/error_sites/inventory.rs:239` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `total`, `question_mark`, `map_err`, `return_err`, `if_let_err`, `match_err`, `ok_or`_
+- [ ] `quality::error_sites::inventory::ForeignErrorTypeFinding` — `src/quality/error_sites/inventory.rs:320` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `foreign_error_type`, `rule_id`, `confidence`, `chain_break`, `kind`, `context`, `file`, `line`, `source_snippet`, `site_snippet`_
+- [ ] `quality::error_sites::inventory::ForeignErrorTypeReport` — `src/quality/error_sites/inventory.rs:337` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::error_sites::inventory::ForeignErrorTypeSummaryRow` — `src/quality/error_sites/inventory.rs:344` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreign_error_type`, `chain_breaks`, `total`_
+- [ ] `quality::error_sites::inventory::WorkspaceForeignErrorTypeSummary` — `src/quality/error_sites/inventory.rs:352` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inferred_sites`, `chain_breaks`, `types`_
+- [ ] `quality::internal_error_chain::inventory::InternalErrorTypeNode` — `src/quality/internal_error_chain/inventory.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `type_path`, `node_class`, `probe_id`, `source_target`, `reaches_foreign`, `chain_depth`, `file`, `line`, `snippet`_
+- [ ] `quality::internal_error_chain::inventory::InternalErrorComplianceFinding` — `src/quality/internal_error_chain/inventory.rs:89` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `rule_id`, `context`, `file`, `line`, `snippet`, `foreign_error_type`, `internal_constructor`_
+- [ ] `quality::internal_error_chain::inventory::InternalErrorTypeGraphReport` — `src/quality/internal_error_chain/inventory.rs:102` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `nodes`_
+- [ ] `quality::internal_error_chain::inventory::InternalErrorComplianceReport` — `src/quality/internal_error_chain/inventory.rs:109` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::internal_error_chain::inventory::InternalErrorChainScanReport` — `src/quality/internal_error_chain/inventory.rs:116` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `type_graph`, `compliance`_
+- [ ] `quality::internal_error_chain::inventory::InternalErrorNodeClassCounts` — `src/quality/internal_error_chain/inventory.rs:124` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `internal_leaf`, `internal_link`, `foreign_bridge`, `umbrella_wrapper`_
+- [ ] `quality::internal_error_chain::inventory::WorkspaceInternalErrorChainSummary` — `src/quality/internal_error_chain/inventory.rs:170` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `type_nodes`, `internal_leaves`, `internal_links`, `foreign_bridges`, `compliance_findings`, `stringify_violations`, `discard_violations`, `crates`_
+- [ ] `quality::internal_error_chain::inventory::InternalErrorChainCrateSummary` — `src/quality/internal_error_chain/inventory.rs:183` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `type_nodes`, `internal_leaves`, `internal_links`, `foreign_bridges`, `compliance_findings`, `stringify_violations`, `discard_violations`_
+- [ ] `quality::inventory::FunctionRecord` — `src/quality/inventory.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `qualified_name`, `kind`, `visibility`, `file`, `line`, `instrumented`, `instrument_args`_
+- [ ] `quality::inventory::ScanOptions` — `src/quality/inventory.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exclude_main_in_binary_entry`_
+- [ ] `quality::inventory::ScanReport` — `src/quality/inventory.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `records`_
+- [ ] `quality::modularity::inventory::ModularityThresholds` — `src/quality/modularity/inventory.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `file_inventory_min_lines`, `function_inventory_min_lines`, `file_checklist_min_lines`, `function_checklist_min_lines`_
+- [ ] `quality::modularity::inventory::ModularityFinding` — `src/quality/modularity/inventory.rs:65` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `kind`, `context`, `file`, `line`, `lines`_
+- [ ] `quality::modularity::inventory::ModularityScanReport` — `src/quality/modularity/inventory.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `thresholds`, `findings`_
+- [ ] `quality::modularity::inventory::ModularityCrateSummary` — `src/quality/modularity/inventory.rs:130` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `inventory_total`, `checklist_total`, `large_files`, `large_functions`, `largest_file_lines`, `largest_function_lines`_
+- [ ] `quality::modularity::inventory::WorkspaceModularitySummary` — `src/quality/modularity/inventory.rs:142` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inventory_total`, `checklist_total`, `large_files`, `large_functions`, `crates`_
+- [ ] `quality::panics::inventory::PanicFinding` — `src/quality/panics/inventory.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `kind`, `context`, `file`, `line`, `snippet`_
+- [ ] `quality::panics::inventory::PanicScanReport` — `src/quality/panics/inventory.rs:44` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `findings`_
+- [ ] `quality::panics::inventory::PanicKindCounts` — `src/quality/panics/inventory.rs:51` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `panic`, `unreachable`, `expect`, `compile_error`_
+- [ ] `quality::panics::inventory::WorkspacePanicsSummary` — `src/quality/panics/inventory.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `total`, `panic`, `unreachable`, `expect`, `compile_error`, `crates`_
+- [ ] `quality::panics::inventory::PanicCrateSummary` — `src/quality/panics/inventory.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `total`, `panic`, `unreachable`, `expect`, `compile_error`_
+- [ ] `quality::targets::ScanTarget` — `src/quality/targets.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crate_name`, `crate_root`, `binary_entry_files`_
+- [ ] `shadow::types::ShadowRow` — `src/shadow/types.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item_path`, `item_kind`, `status`, `shadow_item`, `drift_confidence`, `shadow_elicit_impl`, `shadow_can_be_direct`, `shadow_missing_external_traits`, `shadow_missing_our_traits`, `notes`_
+- [ ] `shadow::types::DriftPair` — `src/shadow/types.rs:51` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `target_item`, `shadow_item`, `confidence`_
+- [ ] `shadow::types::TraitImplCoverage` — `src/shadow/types.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `trait_path`, `missing_on_shadow`, `covered_on_shadow`_
+- [ ] `shadow::types::TypeMethodCoverage` — `src/shadow/types.rs:73` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `upstream_type`, `shadow_type`, `covered`, `missing`, `extra`_
+- [ ] `shadow::types::ShadowReport` — `src/shadow/types.rs:96` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `target_crate`, `target_version`, `shadow_crate`, `shadow_version`, `rows`, `covered_count`, `missing_count`, `extra_count`, `drifted_count`, `coverage_pct`, `verification_gap_count`, `method_coverage`, `missing_type_methods`, `trait_coverage`_
+- [ ] `shadow::types::ShadowBuildMaps` — `src/shadow/types.rs:140` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `target_methods`, `shadow_methods`, `target_trait_impls`, `shadow_trait_impls`_
+- [ ] `skip_list::SkipEntry` — `src/skip_list.rs:17` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `reason`_
+- [ ] `skip_list::MethodPatchEntry` — `src/skip_list.rs:57` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `type_path`, `methods`, `reason`_
+- [ ] `skip_list::MethodSkipEntry` — `src/skip_list.rs:75` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `methods`, `reason`_
+- [ ] `summary::ShadowSkippedPair` — `src/summary.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `upstream_crate`, `shadow_crate`, `error`_
+- [ ] `summary::SummaryInputs` — `src/summary.rs:24` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `impl_reports`, `impl_gaps`, `wrapper_coverage`, `shadow_reports`, `shadow_gaps`, `skipped_shadow_pairs`, `shadow_core_support`_
+- [ ] `trenchcoat::WrapperCoverage` — `src/trenchcoat.rs:20` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wrapper_path`, `wrapper_elicit_complete`, `wrapper_prereqs`_
+- [ ] `trenchcoat::TrenchcoatEntry` — `src/trenchcoat.rs:111` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreign_crate`, `foreign_type`, `wrapper_path`, `wrapper_elicit_complete`, `wrapper_missing_our_traits`, `foreign_missing_our_traits`_
+
+## `elicit_egui`
+
+### DERIVE-NEW-001
+
+- [ ] `winit_plugin::EguiWinitCtx::new` `new` — `src/winit_plugin.rs:85` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `EguiWinitCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `container_tools::WindowParams` — `src/container_tools.rs:35` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`, `default_pos`, `default_size`, `resizable`, `collapsible`, `scroll`, `title_bar`_
+- [ ] `container_tools::LeftPanelParams` — `src/container_tools.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `default_width`, `resizable`, `min_width`, `max_width`_
+- [ ] `container_tools::RightPanelParams` — `src/container_tools.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `default_width`, `resizable`_
+- [ ] `container_tools::TopPanelParams` — `src/container_tools.rs:148` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `default_height`, `resizable`_
+- [ ] `container_tools::BottomPanelParams` — `src/container_tools.rs:176` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `default_height`, `resizable`_
+- [ ] `container_tools::ScrollAreaParams` — `src/container_tools.rs:220` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `vertical`, `horizontal`, `max_height`, `max_width`, `auto_shrink`, `always_show_scroll`_
+- [ ] `container_tools::CollapsingParams` — `src/container_tools.rs:264` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `default_open`_
+- [ ] `container_tools::FrameParams` — `src/container_tools.rs:302` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fill`, `stroke`, `corner_radius`, `inner_margin`, `outer_margin`_
+- [ ] `container_tools::MenuParams` — `src/container_tools.rs:352` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`_
+- [ ] `container_tools::TooltipParams` — `src/container_tools.rs:371` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `container_tools::PopupParams` — `src/container_tools.rs:390` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `fragment_tools::NativeAppParams` — `src/fragment_tools.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_name`, `window_title`, `window_width`, `window_height`, `dark_mode`_
+- [ ] `fragment_tools::WebAppParams` — `src/fragment_tools.rs:143` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_name`, `canvas_id`_
+- [ ] `fragment_tools::FormFieldDef` — `src/fragment_tools.rs:213` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `field_type`, `label`_
+- [ ] `fragment_tools::FormParams` — `src/fragment_tools.rs:224` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `struct_name`, `fields`_
+- [ ] `fragment_tools::TableColumnDef` — `src/fragment_tools.rs:337` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `header`_
+- [ ] `fragment_tools::TableParams` — `src/fragment_tools.rs:346` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `struct_name`, `columns`, `row_type_name`_
+- [ ] `fragment_tools::SettingsFieldDef` — `src/fragment_tools.rs:426` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `field_type`, `label`, `default_value`_
+- [ ] `fragment_tools::SettingsSectionDef` — `src/fragment_tools.rs:439` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `fields`_
+- [ ] `fragment_tools::SettingsPanelParams` — `src/fragment_tools.rs:448` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`, `sections`_
+- [ ] `fragment_tools::SidebarLayoutParams` — `src/fragment_tools.rs:567` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sidebar_width`, `sidebar_items`_
+- [ ] `fragment_tools::TabDef` — `src/fragment_tools.rs:641` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `label`_
+- [ ] `fragment_tools::TabPanelParams` — `src/fragment_tools.rs:650` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tabs`_
+- [ ] `fragment_tools::ToolbarButtonDef` — `src/fragment_tools.rs:740` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `label`, `tooltip`_
+- [ ] `fragment_tools::ToolbarParams` — `src/fragment_tools.rs:751` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `buttons`_
+- [ ] `fragment_tools::StateFieldDef` — `src/fragment_tools.rs:817` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `rust_type`, `default_value`_
+- [ ] `fragment_tools::AppStateParams` — `src/fragment_tools.rs:828` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `struct_name`, `fields`_
+- [ ] `fragment_tools::MessageVariantDef` — `src/fragment_tools.rs:896` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `payload_type`_
+- [ ] `fragment_tools::MessageEnumParams` — `src/fragment_tools.rs:905` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `enum_name`, `variants`_
+- [ ] `input_tools::ModifiersJson` — `src/input_tools.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ctrl`, `shift`, `alt`, `command`_
+- [ ] `input_tools::KeyParams` — `src/input_tools.rs:109` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`_
+- [ ] `input_tools::PointerButtonParams` — `src/input_tools.rs:188` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `button`_
+- [ ] `input_tools::ClipboardSetParams` — `src/input_tools.rs:268` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `input_tools::FocusParams` — `src/input_tools.rs:292` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget_id`_
+- [ ] `layout_tools::HorizontalParams` — `src/layout_tools.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `align`_
+- [ ] `layout_tools::VerticalParams` — `src/layout_tools.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `align`_
+- [ ] `layout_tools::ColumnsParams` — `src/layout_tools.rs:140` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `count`_
+- [ ] `layout_tools::GridParams` — `src/layout_tools.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `num_columns`, `striped`, `min_col_width`, `max_col_width`, `spacing`_
+- [ ] `layout_tools::IndentParams` — `src/layout_tools.rs:200` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `indent`_
+- [ ] `layout_tools::AddSpaceParams` — `src/layout_tools.rs:219` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `amount`_
+- [ ] `menu_tools::ContextMenuParams` — `src/menu_tools.rs:122` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `region_id`_
+- [ ] `menu_tools::ContextMenuItemParams` — `src/menu_tools.rs:144` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `shortcut`_
+- [ ] `menu_tools::MenuPopupParams` — `src/menu_tools.rs:190` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `position`, `content`_
+- [ ] `menu_tools::PopupBelowWidgetParams` — `src/menu_tools.rs:218` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `anchor_id`, `content`_
+- [ ] `menu_tools::MenuTooltipParams` — `src/menu_tools.rs:261` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget_id`, `text`_
+- [ ] `menu_tools::TooltipRichParams` — `src/menu_tools.rs:286` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget_id`, `content`_
+- [ ] `menu_tools::TooltipAtPointerParams` — `src/menu_tools.rs:311` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `menu_tools::ModalParams` — `src/menu_tools.rs:335` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`, `content`, `buttons`_
+- [ ] `menu_tools::ConfirmDialogParams` — `src/menu_tools.rs:363` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`, `message`_
+- [ ] `menu_tools::AlertDialogParams` — `src/menu_tools.rs:388` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`, `message`_
+- [ ] `menu_tools::NotificationParams` — `src/menu_tools.rs:417` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `duration_secs`, `position`_
+- [ ] `response_tools::ClickedNParams` — `src/response_tools.rs:161` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `count`_
+- [ ] `response_tools::ShowTooltipParams` — `src/response_tools.rs:352` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `response_tools::SetEnabledParams` — `src/response_tools.rs:371` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `enabled`_
+- [ ] `runtime::EguiRuntimePlugin` — `src/runtime.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `runtime::FrameOutputJson` — `src/runtime.rs:94` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `needs_repaint`, `open_urls`, `copied_text`, `widget_count`_
+- [ ] `runtime::SessionInfo` — `src/runtime.rs:113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `runtime::SessionIdParams` — `src/runtime.rs:161` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `session_id`_
+- [ ] `runtime::RunFrameParams` — `src/runtime.rs:234` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `session_id`, `ui_tree`_
+- [ ] `runtime::ApplyStyleParams` — `src/runtime.rs:316` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `session_id`, `style`_
+- [ ] `serde_types::ColorJson` — `src/serde_types.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `r`, `g`, `b`, `a`_
+- [ ] `serde_types::StrokeJson` — `src/serde_types.rs:62` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `color`_
+- [ ] `serde_types::RangeJson` — `src/serde_types.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min`, `max`_
+- [ ] `serde_types::Vec2Json` — `src/serde_types.rs:95` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `serde_types::RectJson` — `src/serde_types.rs:116` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_x`, `min_y`, `max_x`, `max_y`_
+- [ ] `serde_types::CornerRadiusJson` — `src/serde_types.rs:146` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nw`, `ne`, `sw`, `se`_
+- [ ] `serde_types::MarginJson` — `src/serde_types.rs:181` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left`, `right`, `top`, `bottom`_
+- [ ] `serde_types::ResponseJson` — `src/serde_types.rs:826` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `clicked`, `double_clicked`, `hovered`, `has_focus`, `changed`, `dragged`, `drag_delta`, `rect`_
+- [ ] `style_tools::SpacingParams` — `src/style_tools.rs:321` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item_spacing`, `window_margin`, `button_padding`, `indent`_
+- [ ] `style_tools::VisualParams` — `src/style_tools.rs:376` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `property`, `color`_
+- [ ] `style_tools::WindowRoundingParams` — `src/style_tools.rs:400` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `corner_radius`_
+- [ ] `style_tools::WindowShadowParams` — `src/style_tools.rs:421` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `offset_x`, `offset_y`, `blur`, `color`_
+- [ ] `style_tools::WidgetVisualsParams` — `src/style_tools.rs:451` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state`, `bg_fill`, `weak_bg_fill`, `bg_stroke`, `corner_radius`, `fg_stroke`_
+- [ ] `style_tools::SelectionParams` — `src/style_tools.rs:487` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bg_fill`, `stroke`_
+- [ ] `style_tools::TextCursorParams` — `src/style_tools.rs:511` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `width`_
+- [ ] `style_tools::SetFontsParams` — `src/style_tools.rs:539` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `family`, `font_names`_
+- [ ] `style_tools::OverrideTextStyleParams` — `src/style_tools.rs:563` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `style`, `family`, `size`_
+- [ ] `style_tools::SetTextValignParams` — `src/style_tools.rs:590` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `valign`_
+- [ ] `style_tools::InteractionParams` — `src/style_tools.rs:613` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sense_click_time`, `sense_drag_threshold`, `tooltip_delay`, `show_tooltips_only_when_still`_
+- [ ] `style_tools::AnimationTimeParams` — `src/style_tools.rs:643` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `duration`_
+- [ ] `style_tools::DebugOptionsParams` — `src/style_tools.rs:668` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `show_widget_hits`, `debug_on_hover`, `show_resize`, `show_interactive_widgets`, `show_blocking_widget`_
+- [ ] `style_tools::ColorOverrideParams` — `src/style_tools.rs:705` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`_
+- [ ] `style_tools::WidgetStrokeParams` — `src/style_tools.rs:811` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state`, `stroke`_
+- [ ] `style_tools::WindowStrokeParams` — `src/style_tools.rs:839` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stroke`_
+- [ ] `style_tools::MenuMarginParams` — `src/style_tools.rs:862` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `margin`_
+- [ ] `style_tools::ButtonPaddingParams` — `src/style_tools.rs:881` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `padding`_
+- [ ] `style_tools::StyleIndentParams` — `src/style_tools.rs:905` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `indent`_
+- [ ] `style_tools::ScrollBarWidthParams` — `src/style_tools.rs:933` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bar_width`, `handle_min_length`, `bar_inner_margin`, `bar_outer_margin`, `floating`_
+- [ ] `style_tools::ResizeGripSizeParams` — `src/style_tools.rs:966` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `size`_
+- [ ] `style_tools::TextCursorBlinkParams` — `src/style_tools.rs:985` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `blink_on`, `blink_off`, `preview`_
+- [ ] `widget_tools::LabelParams` — `src/widget_tools.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `wrap`, `color`_
+- [ ] `widget_tools::HeadingParams` — `src/widget_tools.rs:62` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `widget_tools::MonospaceParams` — `src/widget_tools.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `widget_tools::CodeParams` — `src/widget_tools.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `widget_tools::SimpleTextParams` — `src/widget_tools.rs:119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `widget_tools::ColoredLabelParams` — `src/widget_tools.rs:164` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `color`_
+- [ ] `widget_tools::ButtonParams` — `src/widget_tools.rs:192` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `wrap`, `fill`, `stroke`, `selected`, `frame`, `min_size`_
+- [ ] `widget_tools::SmallButtonParams` — `src/widget_tools.rs:234` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `widget_tools::CheckboxParams` — `src/widget_tools.rs:253` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `checked`_
+- [ ] `widget_tools::RadioValueParams` — `src/widget_tools.rs:278` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `selected`_
+- [ ] `widget_tools::SelectableLabelParams` — `src/widget_tools.rs:303` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `selected`_
+- [ ] `widget_tools::HyperlinkParams` — `src/widget_tools.rs:328` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `url`_
+- [ ] `widget_tools::TextEditSinglelineParams` — `src/widget_tools.rs:381` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `hint`, `interactive`_
+- [ ] `widget_tools::TextEditMultilineParams` — `src/widget_tools.rs:415` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `hint`, `interactive`_
+- [ ] `widget_tools::CodeEditorParams` — `src/widget_tools.rs:445` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `language`, `interactive`_
+- [ ] `widget_tools::SliderParams` — `src/widget_tools.rs:477` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `min`, `max`, `step`, `text`, `prefix`, `suffix`, `logarithmic`, `clamping`, `show_value`_
+- [ ] `widget_tools::DragValueParams` — `src/widget_tools.rs:530` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `range`, `speed`, `prefix`, `suffix`, `min_decimals`, `max_decimals`_
+- [ ] `widget_tools::ProgressBarParams` — `src/widget_tools.rs:569` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `progress`, `text`, `animate`, `fill`, `desired_width`, `corner_radius`_
+- [ ] `widget_tools::ImageParams` — `src/widget_tools.rs:606` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `uri`, `size`, `maintain_aspect_ratio`, `tint`, `corner_radius`_
+- [ ] `widget_tools::LinkParams` — `src/widget_tools.rs:644` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `widget_tools::ToggleValueParams` — `src/widget_tools.rs:667` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `selected`_
+- [ ] `widget_tools::RadioParams` — `src/widget_tools.rs:692` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `selected`_
+- [ ] `widget_tools::DragAngleParams` — `src/widget_tools.rs:721` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `radians`_
+- [ ] `widget_tools::DragAngleTauParams` — `src/widget_tools.rs:740` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `radians`_
+- [ ] `widget_tools::ColorEditButtonSrgbaParams` — `src/widget_tools.rs:763` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `alpha`_
+- [ ] `widget_tools::ColorEditButtonHsvaParams` — `src/widget_tools.rs:790` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `alpha`_
+- [ ] `widget_tools::SliderVerticalParams` — `src/widget_tools.rs:821` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `min`, `max`, `step`, `text`, `suffix`, `logarithmic`_
+- [ ] `winit_plugin::EguiWinitCtx` — `src/winit_plugin.rs:79` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `items`_
+- [ ] `winit_plugin::EguiWinitNewParams` — `src/winit_plugin.rs:96` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_struct`, `title`, `width`, `height`_
+- [ ] `winit_plugin::EguiWinitSetTitleParams` — `src/winit_plugin.rs:109` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `title`_
+- [ ] `winit_plugin::EguiWinitSetSizeParams` — `src/winit_plugin.rs:118` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `width`, `height`_
+- [ ] `winit_plugin::EguiWinitSetRendererParams` — `src/winit_plugin.rs:129` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `renderer`_
+- [ ] `winit_plugin::EguiWinitSetThemeParams` — `src/winit_plugin.rs:138` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `theme`_
+- [ ] `winit_plugin::EguiWinitSetVsyncParams` — `src/winit_plugin.rs:147` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `vsync`_
+- [ ] `winit_plugin::EguiWinitSetDecorationsParams` — `src/winit_plugin.rs:156` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `decorations`_
+- [ ] `winit_plugin::EguiWinitSetResizableParams` — `src/winit_plugin.rs:165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `resizable`_
+- [ ] `winit_plugin::EguiWinitDescribeParams` — `src/winit_plugin.rs:174` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `winit_plugin::EguiWinitEmitParams` — `src/winit_plugin.rs:181` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `winit_plugin::EguiWinitNewResult` — `src/winit_plugin.rs:188` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+
+## `elicit_geo`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `workflow::boolean_ops_plugin::PolygonUnionParams` — `src/workflow/boolean_ops_plugin.rs:25` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon1`, `polygon2`_
+- [ ] `workflow::boolean_ops_plugin::PolygonIntersectionParams` — `src/workflow/boolean_ops_plugin.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon1`, `polygon2`_
+- [ ] `workflow::boolean_ops_plugin::PolygonDifferenceParams` — `src/workflow/boolean_ops_plugin.rs:43` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon1`, `polygon2`_
+- [ ] `workflow::boolean_ops_plugin::PolygonXorParams` — `src/workflow/boolean_ops_plugin.rs:52` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon1`, `polygon2`_
+- [ ] `workflow::boolean_ops_plugin::MultipolygonUnionParams` — `src/workflow/boolean_ops_plugin.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mp1`, `mp2`_
+- [ ] `workflow::boolean_ops_plugin::MultipolygonIntersectionParams` — `src/workflow/boolean_ops_plugin.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mp1`, `mp2`_
+- [ ] `workflow::boolean_ops_plugin::MultipolygonDifferenceParams` — `src/workflow/boolean_ops_plugin.rs:79` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mp1`, `mp2`_
+- [ ] `workflow::boolean_ops_plugin::MultipolygonXorParams` — `src/workflow/boolean_ops_plugin.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mp1`, `mp2`_
+- [ ] `workflow::calculations_plugin::PolygonCentroidParams` — `src/workflow/calculations_plugin.rs:25` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::calculations_plugin::PolygonBoundingRectParams` — `src/workflow/calculations_plugin.rs:32` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::calculations_plugin::PolygonConvexHullParams` — `src/workflow/calculations_plugin.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::calculations_plugin::LinestringCentroidParams` — `src/workflow/calculations_plugin.rs:46` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::calculations_plugin::LinestringBoundingRectParams` — `src/workflow/calculations_plugin.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::calculations_plugin::LinestringConvexHullParams` — `src/workflow/calculations_plugin.rs:60` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::calculations_plugin::MultipointCentroidParams` — `src/workflow/calculations_plugin.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `multipoint`_
+- [ ] `workflow::calculations_plugin::MultipointBoundingRectParams` — `src/workflow/calculations_plugin.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `multipoint`_
+- [ ] `workflow::calculations_plugin::MultipointConvexHullParams` — `src/workflow/calculations_plugin.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `multipoint`_
+- [ ] `workflow::calculations_plugin::MultipolygonCentroidParams` — `src/workflow/calculations_plugin.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `multipolygon`_
+- [ ] `workflow::geodesic_plugin::HaversineDistanceParams` — `src/workflow/geodesic_plugin.rs:25` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `workflow::geodesic_plugin::GeodesicDistanceParams` — `src/workflow/geodesic_plugin.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `workflow::geodesic_plugin::HaversineBearingParams` — `src/workflow/geodesic_plugin.rs:43` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `workflow::geodesic_plugin::GeodesicBearingParams` — `src/workflow/geodesic_plugin.rs:52` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `workflow::geodesic_plugin::HaversineDestinationParams` — `src/workflow/geodesic_plugin.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `origin`, `bearing_degrees`, `distance_meters`_
+- [ ] `workflow::geodesic_plugin::GeodesicDestinationParams` — `src/workflow/geodesic_plugin.rs:72` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `origin`, `bearing_degrees`, `distance_meters`_
+- [ ] `workflow::measurements_plugin::PolygonUnsignedAreaParams` — `src/workflow/measurements_plugin.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::measurements_plugin::PolygonSignedAreaParams` — `src/workflow/measurements_plugin.rs:28` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::measurements_plugin::RectAreaParams` — `src/workflow/measurements_plugin.rs:35` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect`_
+- [ ] `workflow::measurements_plugin::MultiPolygonAreaParams` — `src/workflow/measurements_plugin.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `multipolygon`_
+- [ ] `workflow::measurements_plugin::LineEuclideanLengthParams` — `src/workflow/measurements_plugin.rs:49` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `line`_
+- [ ] `workflow::measurements_plugin::LinestringEuclideanLengthParams` — `src/workflow/measurements_plugin.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::measurements_plugin::EuclideanDistancePointPointParams` — `src/workflow/measurements_plugin.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `workflow::measurements_plugin::EuclideanDistancePointLinestringParams` — `src/workflow/measurements_plugin.rs:72` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`, `linestring`_
+- [ ] `workflow::measurements_plugin::EuclideanDistancePointPolygonParams` — `src/workflow/measurements_plugin.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`, `polygon`_
+- [ ] `workflow::measurements_plugin::HausdorffDistanceLinestringsParams` — `src/workflow/measurements_plugin.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring1`, `linestring2`_
+- [ ] `workflow::predicates_plugin::RectContainsPointParams` — `src/workflow/predicates_plugin.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect`, `point`_
+- [ ] `workflow::predicates_plugin::PolygonContainsPointParams` — `src/workflow/predicates_plugin.rs:30` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `point`_
+- [ ] `workflow::predicates_plugin::PolygonContainsLinestringParams` — `src/workflow/predicates_plugin.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `linestring`_
+- [ ] `workflow::predicates_plugin::PolygonContainsPolygonParams` — `src/workflow/predicates_plugin.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `container`, `geometry`_
+- [ ] `workflow::predicates_plugin::RectIntersectsRectParams` — `src/workflow/predicates_plugin.rs:57` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect1`, `rect2`_
+- [ ] `workflow::predicates_plugin::PolygonIntersectsLinestringParams` — `src/workflow/predicates_plugin.rs:66` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `linestring`_
+- [ ] `workflow::predicates_plugin::PolygonIntersectsPolygonParams` — `src/workflow/predicates_plugin.rs:75` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon1`, `polygon2`_
+- [ ] `workflow::predicates_plugin::LinestringIntersectsLinestringParams` — `src/workflow/predicates_plugin.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring1`, `linestring2`_
+- [ ] `workflow::predicates_plugin::PointWithinPolygonParams` — `src/workflow/predicates_plugin.rs:93` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`, `polygon`_
+- [ ] `workflow::predicates_plugin::PointWithinRectParams` — `src/workflow/predicates_plugin.rs:102` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`, `rect`_
+- [ ] `workflow::predicates_plugin::PolygonCoversPointParams` — `src/workflow/predicates_plugin.rs:111` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `point`_
+- [ ] `workflow::predicates_plugin::PolygonCoversLinestringParams` — `src/workflow/predicates_plugin.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `linestring`_
+- [ ] `workflow::transformations_plugin::TranslatePointParams` — `src/workflow/transformations_plugin.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`, `x_offset`, `y_offset`_
+- [ ] `workflow::transformations_plugin::TranslateLinestringParams` — `src/workflow/transformations_plugin.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `x_offset`, `y_offset`_
+- [ ] `workflow::transformations_plugin::TranslatePolygonParams` — `src/workflow/transformations_plugin.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `x_offset`, `y_offset`_
+- [ ] `workflow::transformations_plugin::RotatePolygonParams` — `src/workflow/transformations_plugin.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `degrees`_
+- [ ] `workflow::transformations_plugin::RotateLinestringParams` — `src/workflow/transformations_plugin.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `degrees`_
+- [ ] `workflow::transformations_plugin::ScalePolygonParams` — `src/workflow/transformations_plugin.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `scale_x`, `scale_y`_
+- [ ] `workflow::transformations_plugin::SimplifyLinestringRdpParams` — `src/workflow/transformations_plugin.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `epsilon`_
+- [ ] `workflow::transformations_plugin::SimplifyLinestringVwParams` — `src/workflow/transformations_plugin.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `epsilon`_
+- [ ] `workflow::transformations_plugin::SimplifyPolygonParams` — `src/workflow/transformations_plugin.rs:106` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `epsilon`_
+- [ ] `workflow::transformations_plugin::RemoveRepeatedPointsLinestringParams` — `src/workflow/transformations_plugin.rs:115` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::transformations_plugin::SkewLinestringParams` — `src/workflow/transformations_plugin.rs:323` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `x_degrees`, `y_degrees`_
+- [ ] `workflow::transformations_plugin::SkewPolygonParams` — `src/workflow/transformations_plugin.rs:334` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `x_degrees`, `y_degrees`_
+- [ ] `workflow::transformations_plugin::SmoothLinestringParams` — `src/workflow/transformations_plugin.rs:383` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `n_iterations`_
+- [ ] `workflow::transformations_plugin::SmoothPolygonParams` — `src/workflow/transformations_plugin.rs:392` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `n_iterations`_
+- [ ] `workflow::transformations_plugin::DensifyLinestringParams` — `src/workflow/transformations_plugin.rs:441` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `max_segment_length`_
+- [ ] `workflow::transformations_plugin::DensifyPolygonParams` — `src/workflow/transformations_plugin.rs:450` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`, `max_segment_length`_
+- [ ] `workflow::transformations_plugin::MapCoordsPointParams` — `src/workflow/transformations_plugin.rs:503` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point_var`, `transform_fn`_
+- [ ] `workflow::transformations_plugin::MapCoordsLinestringParams` — `src/workflow/transformations_plugin.rs:513` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring_var`, `transform_fn`_
+- [ ] `workflow::transformations_plugin::MapCoordsPolygonParams` — `src/workflow/transformations_plugin.rs:523` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon_var`, `transform_fn`_
+- [ ] `workflow::validation_plugin::LinestringIsClosedParams` — `src/workflow/validation_plugin.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::validation_plugin::LinestringIsConvexParams` — `src/workflow/validation_plugin.rs:28` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::validation_plugin::LinestringCoordsCountParams` — `src/workflow/validation_plugin.rs:35` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::validation_plugin::PolygonCoordsCountParams` — `src/workflow/validation_plugin.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::validation_plugin::GeometryTypeParams` — `src/workflow/validation_plugin.rs:49` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `workflow::validation_plugin::PolygonExteriorCoordsCountParams` — `src/workflow/validation_plugin.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::workflow_plugin::PointInPolygonParams` — `src/workflow/workflow_plugin.rs:25` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`, `polygon`_
+- [ ] `workflow::workflow_plugin::NearestPointOnLinestringParams` — `src/workflow/workflow_plugin.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`, `linestring`_
+- [ ] `workflow::workflow_plugin::LineInterpolatePointParams` — `src/workflow/workflow_plugin.rs:43` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `fraction`_
+- [ ] `workflow::workflow_plugin::LineLocatePointParams` — `src/workflow/workflow_plugin.rs:52` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`, `point`_
+- [ ] `workflow::workflow_plugin::PolygonExteriorLengthParams` — `src/workflow/workflow_plugin.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::workflow_plugin::GeodesicLengthLinestringParams` — `src/workflow/workflow_plugin.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::workflow_plugin::HaversineLengthLinestringParams` — `src/workflow/workflow_plugin.rs:75` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring`_
+- [ ] `workflow::workflow_plugin::FrechetDistanceParams` — `src/workflow/workflow_plugin.rs:82` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `linestring1`, `linestring2`_
+- [ ] `workflow::workflow_plugin::RemoveRepeatedPointsPolygonParams` — `src/workflow/workflow_plugin.rs:91` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+- [ ] `workflow::workflow_plugin::PolygonInteriorPointParams` — `src/workflow/workflow_plugin.rs:98` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+
+## `elicit_geo_types`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `workflow::collections_plugin::CreateLineStringParams` — `src/workflow/collections_plugin.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coords`_
+- [ ] `workflow::collections_plugin::LineStringCoordsCountParams` — `src/workflow/collections_plugin.rs:49` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `line_string`_
+- [ ] `workflow::collections_plugin::LineStringIsClosedParams` — `src/workflow/collections_plugin.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `line_string`_
+- [ ] `workflow::collections_plugin::CreateMultiPointParams` — `src/workflow/collections_plugin.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `points`_
+- [ ] `workflow::collections_plugin::MultiPointParams` — `src/workflow/collections_plugin.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `multi_point`_
+- [ ] `workflow::collections_plugin::CreateMultiLineStringParams` — `src/workflow/collections_plugin.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lines`_
+- [ ] `workflow::collections_plugin::MultiLineStringParams` — `src/workflow/collections_plugin.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `multi_line_string`_
+- [ ] `workflow::collections_plugin::CreateMultiPolygonParams` — `src/workflow/collections_plugin.rs:91` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygons`_
+- [ ] `workflow::collections_plugin::MultiPolygonParams` — `src/workflow/collections_plugin.rs:98` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `multi_polygon`_
+- [ ] `workflow::collections_plugin::GeometryCollectionParams` — `src/workflow/collections_plugin.rs:105` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry_collection`_
+- [ ] `workflow::geometry_plugin::CreatePointGeometryParams` — `src/workflow/geometry_plugin.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `workflow::geometry_plugin::CreateRectGeometryParams` — `src/workflow/geometry_plugin.rs:36` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_x`, `min_y`, `max_x`, `max_y`_
+- [ ] `workflow::geometry_plugin::GeometryTypeParams` — `src/workflow/geometry_plugin.rs:49` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `workflow::geometry_plugin::IsPointParams` — `src/workflow/geometry_plugin.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `workflow::geometry_plugin::IsCollectionParams` — `src/workflow/geometry_plugin.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `workflow::primitives_plugin::CreateCoordParams` — `src/workflow/primitives_plugin.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `workflow::primitives_plugin::CreatePointParams` — `src/workflow/primitives_plugin.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `workflow::primitives_plugin::CreateLineParams` — `src/workflow/primitives_plugin.rs:57` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x1`, `y1`, `x2`, `y2`_
+- [ ] `workflow::primitives_plugin::CreateTriangleParams` — `src/workflow/primitives_plugin.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x1`, `y1`, `x2`, `y2`, `x3`, `y3`_
+- [ ] `workflow::primitives_plugin::CoordXParams` — `src/workflow/primitives_plugin.rs:87` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coord`_
+- [ ] `workflow::primitives_plugin::CoordYParams` — `src/workflow/primitives_plugin.rs:94` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coord`_
+- [ ] `workflow::primitives_plugin::PointXParams` — `src/workflow/primitives_plugin.rs:101` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`_
+- [ ] `workflow::primitives_plugin::PointYParams` — `src/workflow/primitives_plugin.rs:108` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `point`_
+- [ ] `workflow::shapes_plugin::CreateRectParams` — `src/workflow/shapes_plugin.rs:29` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_x`, `min_y`, `max_x`, `max_y`_
+- [ ] `workflow::shapes_plugin::RectWidthParams` — `src/workflow/shapes_plugin.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect`_
+- [ ] `workflow::shapes_plugin::RectHeightParams` — `src/workflow/shapes_plugin.rs:49` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect`_
+- [ ] `workflow::shapes_plugin::RectCenterParams` — `src/workflow/shapes_plugin.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect`_
+- [ ] `workflow::shapes_plugin::RectMinParams` — `src/workflow/shapes_plugin.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect`_
+- [ ] `workflow::shapes_plugin::RectMaxParams` — `src/workflow/shapes_plugin.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rect`_
+- [ ] `workflow::shapes_plugin::CreatePolygonParams` — `src/workflow/shapes_plugin.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exterior`, `interiors`_
+- [ ] `workflow::shapes_plugin::PolygonParams` — `src/workflow/shapes_plugin.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygon`_
+
+## `elicit_geojson`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `workflow::conversion_plugin::GeometryFromGeoGeometryParams` — `src/workflow/conversion_plugin.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `workflow::conversion_plugin::ValueFromGeoGeometryParams` — `src/workflow/conversion_plugin.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `workflow::conversion_plugin::FeatureCollectionFromGeoGeometryCollectionParams` — `src/workflow/conversion_plugin.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `collection`_
+- [ ] `workflow::conversion_plugin::GeoGeometryFromGeoJsonParams` — `src/workflow/conversion_plugin.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geojson`_
+- [ ] `workflow::conversion_plugin::GeoGeometryFromGeometryParams` — `src/workflow/conversion_plugin.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `workflow::conversion_plugin::GeoGeometryFromValueParams` — `src/workflow/conversion_plugin.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::conversion_plugin::GeoGeometryFromFeatureParams` — `src/workflow/conversion_plugin.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature`_
+- [ ] `workflow::conversion_plugin::GeoGeometryFromFeatureCollectionParams` — `src/workflow/conversion_plugin.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `collection`_
+- [ ] `workflow::document_plugin::GeoJsonFromStrParams` — `src/workflow/document_plugin.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geojson`_
+- [ ] `workflow::document_plugin::GeoJsonFromJsonValueParams` — `src/workflow/document_plugin.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::document_plugin::GeoJsonToJsonValueParams` — `src/workflow/document_plugin.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geojson`_
+- [ ] `workflow::document_plugin::GeoJsonToStringPrettyParams` — `src/workflow/document_plugin.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geojson`_
+- [ ] `workflow::document_plugin::GeoJsonVariantParams` — `src/workflow/document_plugin.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geojson`_
+- [ ] `workflow::feature_plugin::FeatureFromGeometryParams` — `src/workflow/feature_plugin.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `workflow::feature_plugin::FeatureFromValueParams` — `src/workflow/feature_plugin.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::feature_plugin::FeatureFromJsonValueParams` — `src/workflow/feature_plugin.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::feature_plugin::FeatureCollectionFromJsonValueParams` — `src/workflow/feature_plugin.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::feature_plugin::FeatureCollectionFromFeaturesParams` — `src/workflow/feature_plugin.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `features`_
+- [ ] `workflow::feature_plugin::IdStringParams` — `src/workflow/feature_plugin.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::feature_plugin::IdNumberParams` — `src/workflow/feature_plugin.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::feature_plugin::FeaturePropertyParams` — `src/workflow/feature_plugin.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature`, `key`_
+- [ ] `workflow::feature_plugin::FeatureContainsPropertyParams` — `src/workflow/feature_plugin.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature`, `key`_
+- [ ] `workflow::feature_plugin::FeatureSetPropertyParams` — `src/workflow/feature_plugin.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature`, `key`, `value`_
+- [ ] `workflow::feature_plugin::FeatureRemovePropertyParams` — `src/workflow/feature_plugin.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature`, `key`_
+- [ ] `workflow::feature_plugin::FeatureLenPropertiesParams` — `src/workflow/feature_plugin.rs:106` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature`_
+- [ ] `workflow::geometry_plugin::GeometryNewParams` — `src/workflow/geometry_plugin.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::geometry_plugin::ValuePointParams` — `src/workflow/geometry_plugin.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coordinates`_
+- [ ] `workflow::geometry_plugin::ValueMultiPointParams` — `src/workflow/geometry_plugin.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coordinates`_
+- [ ] `workflow::geometry_plugin::ValueLineStringParams` — `src/workflow/geometry_plugin.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coordinates`_
+- [ ] `workflow::geometry_plugin::ValueMultiLineStringParams` — `src/workflow/geometry_plugin.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coordinates`_
+- [ ] `workflow::geometry_plugin::ValuePolygonParams` — `src/workflow/geometry_plugin.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coordinates`_
+- [ ] `workflow::geometry_plugin::ValueMultiPolygonParams` — `src/workflow/geometry_plugin.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coordinates`_
+- [ ] `workflow::geometry_plugin::ValueGeometryCollectionParams` — `src/workflow/geometry_plugin.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometries`_
+- [ ] `workflow::geometry_plugin::ValueTypeNameParams` — `src/workflow/geometry_plugin.rs:75` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::geometry_plugin::GeometryFromJsonValueParams` — `src/workflow/geometry_plugin.rs:82` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `workflow::geometry_plugin::ValueFromJsonValueParams` — `src/workflow/geometry_plugin.rs:89` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+
+## `elicit_georaster`
+
+### DERIVE-NEW-001
+
+- [ ] `coordinate::Coordinate::new` `new` — `src/coordinate.rs:28` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Coordinate` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `coordinate::Coordinate` — `src/coordinate.rs:5` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `image_info::ImageInfo` — `src/image_info.rs:6` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `dimensions`, `colortype`, `photometric_interpretation`, `planar_config`, `samples`_
+- [ ] `pixels::Pixels` — `src/pixels.rs:6` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `items`_
+- [ ] `workflow::reader_plugin::ReaderOpenBytesParams` — `src/workflow/reader_plugin.rs:25` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bytes`_
+- [ ] `workflow::reader_plugin::ReaderOpenPathParams` — `src/workflow/reader_plugin.rs:32` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `workflow::reader_plugin::ReaderImagesParams` — `src/workflow/reader_plugin.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`_
+- [ ] `workflow::reader_plugin::ReaderImageInfoParams` — `src/workflow/reader_plugin.rs:46` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`_
+- [ ] `workflow::reader_plugin::ReaderSeekToImageParams` — `src/workflow/reader_plugin.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`, `index`_
+- [ ] `workflow::reader_plugin::ReaderSelectRasterBandParams` — `src/workflow/reader_plugin.rs:62` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`, `band`_
+- [ ] `workflow::reader_plugin::ReaderOriginParams` — `src/workflow/reader_plugin.rs:71` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`_
+- [ ] `workflow::reader_plugin::ReaderPixelSizeParams` — `src/workflow/reader_plugin.rs:78` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`_
+- [ ] `workflow::sampling_plugin::ReaderReadPixelParams` — `src/workflow/sampling_plugin.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`, `x`, `y`_
+- [ ] `workflow::sampling_plugin::ReaderReadPixelAtLocationParams` — `src/workflow/sampling_plugin.rs:30` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`, `coord`_
+- [ ] `workflow::sampling_plugin::ReaderPixelsParams` — `src/workflow/sampling_plugin.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`, `x`, `y`, `width`, `height`_
+- [ ] `workflow::sampling_plugin::ReaderCoordToPixelParams` — `src/workflow/sampling_plugin.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`, `coord`_
+- [ ] `workflow::sampling_plugin::ReaderPixelToCoordParams` — `src/workflow/sampling_plugin.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader`, `x`, `y`_
+
+## `elicit_gis`
+
+### DERIVE-NEW-001
+
+- [ ] `error::GisError::new` `new` — `src/error.rs:71` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `GisError` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `contracts::fgdc::FgdcIdentificationEvidence` — `src/contracts/fgdc.rs:1491` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `citation`, `time_period`_
+- [ ] `contracts::fgdc::FgdcDistributionEvidence` — `src/contracts/fgdc.rs:1505` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contact`_
+- [ ] `contracts::fgdc::FgdcMetadataRefEvidence` — `src/contracts/fgdc.rs:1517` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contact`_
+- [ ] `contracts::fgdc::FgdcRecordEvidence` — `src/contracts/fgdc.rs:1529` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `identification`, `metadata_ref`, `data_quality`, `spatial_org`, `spatial_ref`, `entity_attr`, `distribution`_
+- [ ] `contracts::iso_19111::GeodeticFrameEvidence` — `src/contracts/iso_19111.rs:2483` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ellipsoid`, `prime_meridian`_
+- [ ] `contracts::iso_19111::GeodeticCrsEvidence` — `src/contracts/iso_19111.rs:2497` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `frame`, `cs`_
+- [ ] `contracts::iso_19111::ProjectedCrsEvidence` — `src/contracts/iso_19111.rs:2511` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base`, `cs`_
+- [ ] `contracts::iso_19111::CompoundCrsEvidence` — `src/contracts/iso_19111.rs:2525` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `components`_
+- [ ] `contracts::iso_19115::ExExtentEvidence` — `src/contracts/iso_19115.rs:3880` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geographic`_
+- [ ] `contracts::iso_19115::MdIdentificationEvidence` — `src/contracts/iso_19115.rs:3892` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `citation`, `extents`_
+- [ ] `contracts::iso_19115::MdMetadataEvidence` — `src/contracts/iso_19115.rs:3906` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contact`, `identification`_
+- [ ] `contracts::ogc_sfs::PolygonEvidence` — `src/contracts/ogc_sfs.rs:2114` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exterior`, `holes`_
+- [ ] `contracts::ogc_sfs::MultiPointEvidence` — `src/contracts/ogc_sfs.rs:2129` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `points`_
+- [ ] `contracts::ogc_sfs::MultiLineStringEvidence` — `src/contracts/ogc_sfs.rs:2141` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lines`_
+- [ ] `contracts::ogc_sfs::MultiPolygonEvidence` — `src/contracts/ogc_sfs.rs:2153` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygons`_
+- [ ] `contracts::ogc_sfs::GeometryCollectionEvidence` — `src/contracts/ogc_sfs.rs:2165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geoms`_
+- [ ] `contracts::render::RenderAssetReferenceEvidence` — `src/contracts/render.rs:2695` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset_uri_declared`, `asset_color_space_selection`, `asset_residency_policy_selection`, `asset_access_pattern_selection`, `asset_revision_selection`, `asset_integrity_selection`, `asset_logical_size_selection`_
+- [ ] `contracts::render::AssetColorSpaceSelectionEvidence` — `src/contracts/render.rs:2715` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset_color_space_selection_declared`_
+- [ ] `contracts::render::AssetResidencyPolicySelectionEvidence` — `src/contracts/render.rs:2723` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset_residency_policy_selection_declared`_
+- [ ] `contracts::render::AssetAccessPatternSelectionEvidence` — `src/contracts/render.rs:2732` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset_access_pattern_selection_declared`_
+- [ ] `contracts::render::AssetRevisionSelectionEvidence` — `src/contracts/render.rs:2740` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset_revision_selection_declared`_
+- [ ] `contracts::render::AssetIntegritySelectionEvidence` — `src/contracts/render.rs:2748` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset_integrity_selection_declared`_
+- [ ] `contracts::render::AssetLogicalSizeSelectionEvidence` — `src/contracts/render.rs:2756` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset_logical_size_selection_declared`_
+- [ ] `contracts::render::RenderMaterialTextureBindingEvidence` — `src/contracts/render.rs:2764` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_texture_semantic_declared`, `asset`_
+- [ ] `contracts::render::RenderPipelineIntentEvidence` — `src/contracts/render.rs:2774` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_pipeline_domain_declared`, `material_opaque_method_selection`, `material_prepasses_unique`, `material_pipeline_family_compatible`, `material_opaque_method_domain_compatible`, `material_prepasses_domain_compatible`_
+- [ ] `contracts::render::MaterialOpaqueMethodSelectionEvidence` — `src/contracts/render.rs:2792` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_opaque_method_selection_declared`_
+- [ ] `contracts::render::RenderOutputTargetEvidence` — `src/contracts/render.rs:2801` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_output_target_declared`, `render_output_target_id_selection`, `asset_selection`_
+- [ ] `contracts::render::RenderOutputTargetIdSelectionEvidence` — `src/contracts/render.rs:2813` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_output_target_id_selection_declared`_
+- [ ] `contracts::render::RenderOutputTargetAssetSelectionEvidence` — `src/contracts/render.rs:2822` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_output_target_asset_selection_declared`_
+- [ ] `contracts::render::RenderOutputTargetPolicyEvidence` — `src/contracts/render.rs:2834` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_output_target_policy_declared`_
+- [ ] `contracts::render::RenderClearPolicyEvidence` — `src/contracts/render.rs:2843` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_clear_policy_declared`, `clear_depth_selection`_
+- [ ] `contracts::render::ClearDepthSelectionEvidence` — `src/contracts/render.rs:2853` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `clear_depth_selection_declared`_
+- [ ] `contracts::render::RenderClearPolicySelectionEvidence` — `src/contracts/render.rs:2861` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_clear_policy_selection_declared`_
+- [ ] `contracts::render::RenderViewportEvidence` — `src/contracts/render.rs:2870` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_viewport_declared`, `render_viewport_size_positive`, `render_viewport_depth_range_selection`_
+- [ ] `contracts::render::RenderViewportDepthRangeSelectionEvidence` — `src/contracts/render.rs:2882` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_viewport_depth_range_selection_declared`_
+- [ ] `contracts::render::RenderViewportPolicyEvidence` — `src/contracts/render.rs:2894` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_viewport_policy_declared`_
+- [ ] `contracts::render::RenderResolutionOverrideEvidence` — `src/contracts/render.rs:2903` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_resolution_override_declared`, `render_resolution_override_positive`_
+- [ ] `contracts::render::RenderResolutionOverridePolicyEvidence` — `src/contracts/render.rs:2913` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_resolution_override_policy_declared`_
+- [ ] `contracts::render::RenderSubViewLayoutEvidence` — `src/contracts/render.rs:2923` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_subview_layout_declared`, `render_subview_layout_full_extent_positive`, `render_subview_layout_subview_extent_positive`, `render_subview_layout_offset_finite`, `render_subview_layout_within_full_extent`_
+- [ ] `contracts::render::RenderSubViewLayoutPolicyEvidence` — `src/contracts/render.rs:2941` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_subview_layout_policy_declared`_
+- [ ] `contracts::render::TonemappingPolicyEvidence` — `src/contracts/render.rs:2950` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tonemapping_policy_declared`_
+- [ ] `contracts::render::MsaaPolicyEvidence` — `src/contracts/render.rs:2959` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `msaa_policy_declared`_
+- [ ] `contracts::render::MipBiasPolicyEvidence` — `src/contracts/render.rs:2968` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mip_bias_policy_declared`_
+- [ ] `contracts::render::RenderExposureSelectionEvidence` — `src/contracts/render.rs:2977` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_exposure_selection_declared`_
+- [ ] `contracts::render::RenderColorGradingSelectionEvidence` — `src/contracts/render.rs:2986` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_color_grading_selection_declared`_
+- [ ] `contracts::render::RenderAutoExposureSelectionEvidence` — `src/contracts/render.rs:2995` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_auto_exposure_selection_declared`_
+- [ ] `contracts::render::RenderBloomSelectionEvidence` — `src/contracts/render.rs:3004` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_bloom_selection_declared`_
+- [ ] `contracts::render::RenderDepthOfFieldSelectionEvidence` — `src/contracts/render.rs:3013` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_depth_of_field_selection_declared`_
+- [ ] `contracts::render::RenderMotionBlurSelectionEvidence` — `src/contracts/render.rs:3022` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_motion_blur_selection_declared`_
+- [ ] `contracts::render::RenderChromaticAberrationSelectionEvidence` — `src/contracts/render.rs:3031` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_chromatic_aberration_selection_declared`_
+- [ ] `contracts::render::RenderScreenSpaceReflectionsSelectionEvidence` — `src/contracts/render.rs:3044` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_screen_space_reflections_selection_declared`_
+- [ ] `contracts::render::RenderScreenSpaceAmbientOcclusionSelectionEvidence` — `src/contracts/render.rs:3057` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_screen_space_ambient_occlusion_selection_declared`_
+- [ ] `contracts::render::ShadowFilteringMethodSelectionEvidence` — `src/contracts/render.rs:3070` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shadow_filtering_method_selection_declared`_
+- [ ] `contracts::render::ScreenSpaceTransmissionQualitySelectionEvidence` — `src/contracts/render.rs:3080` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_transmission_quality_selection_declared`_
+- [ ] `contracts::render::RenderViewParticipationEvidence` — `src/contracts/render.rs:3093` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `view_participation_mode_declared`, `view_participation_view_ids_non_empty`, `view_participation_view_ids_unique`, `view_participation_list_matches_mode`_
+- [ ] `contracts::render::RenderMaterialIntentEvidence` — `src/contracts/render.rs:3107` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_family_declared`, `material_alpha_mode_selection`, `material_cull_mode_selection`, `material_unlit_selection`, `material_depth_write_selection`, `material_depth_bias_selection`, `material_specialization_key_selection`, `pipeline_intent_selection`, `textures`_
+- [ ] `contracts::render::MaterialAlphaModeSelectionEvidence` — `src/contracts/render.rs:3131` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_alpha_mode_selection_declared`_
+- [ ] `contracts::render::MaterialCullModeSelectionEvidence` — `src/contracts/render.rs:3139` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_cull_mode_selection_declared`_
+- [ ] `contracts::render::MaterialUnlitSelectionEvidence` — `src/contracts/render.rs:3147` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_unlit_selection_declared`_
+- [ ] `contracts::render::MaterialDepthWriteSelectionEvidence` — `src/contracts/render.rs:3155` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_depth_write_selection_declared`_
+- [ ] `contracts::render::MaterialDepthBiasSelectionEvidence` — `src/contracts/render.rs:3163` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_depth_bias_selection_declared`_
+- [ ] `contracts::render::MaterialSpecializationKeySelectionEvidence` — `src/contracts/render.rs:3171` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `material_specialization_key_selection_declared`_
+- [ ] `contracts::render::RenderPipelineIntentSelectionEvidence` — `src/contracts/render.rs:3183` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_pipeline_intent_selection_declared`_
+- [ ] `contracts::render::RenderWorldSpaceEvidence` — `src/contracts/render.rs:3192` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `world_origin_finite`, `world_units_per_meter_positive`, `world_vertical_exaggeration_positive`_
+- [ ] `contracts::render::RenderStrokeEvidence` — `src/contracts/render.rs:3204` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stroke_width_finite`, `stroke_width_non_negative`, `stroke_parameters_finite`_
+- [ ] `contracts::render::RenderLabelStyleEvidence` — `src/contracts/render.rs:3216` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label_text_source_declared`, `label_priority_finite`, `label_transform_finite`, `numeric_expressions_declared`, `numeric_expression_parameters_finite`, `numeric_expression_operands_present`, `numeric_step_stops_ordered`, `numeric_interpolation_stops_ordered`, `numeric_interpolation_base_positive`_
+- [ ] `contracts::render::RenderShadowParticipationEvidence` — `src/contracts/render.rs:3241` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shadow_participation_policy_declared`_
+- [ ] `contracts::render::RenderFeatureSymbolizerEvidence` — `src/contracts/render.rs:3249` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `symbolizer_uses_renderable_paint`, `stroke_selection`, `fill_selection`, `point_symbol_selection`, `label_selection`, `placement_selection`, `shadow_participation_selection`, `material_intent_selection`, `numeric_expressions_declared`, `numeric_expression_parameters_finite`, `numeric_expression_operands_present`, `numeric_step_stops_ordered`, `numeric_interpolation_stops_ordered`, `numeric_interpolation_base_positive`, `extrusion_selection`_
+- [ ] `contracts::render::RenderStrokeSelectionEvidence` — `src/contracts/render.rs:3286` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_stroke_selection_declared`_
+- [ ] `contracts::render::RenderFillSelectionEvidence` — `src/contracts/render.rs:3294` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_fill_selection_declared`_
+- [ ] `contracts::render::RenderPointSymbolSelectionEvidence` — `src/contracts/render.rs:3302` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_point_symbol_selection_declared`_
+- [ ] `contracts::render::RenderLabelSelectionEvidence` — `src/contracts/render.rs:3310` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_label_selection_declared`_
+- [ ] `contracts::render::RenderFeaturePlacementSelectionEvidence` — `src/contracts/render.rs:3318` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_feature_placement_selection_declared`_
+- [ ] `contracts::render::RenderExtrusionSelectionEvidence` — `src/contracts/render.rs:3330` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_extrusion_selection_declared`_
+- [ ] `contracts::render::RenderFeatureShadowParticipationSelectionEvidence` — `src/contracts/render.rs:3338` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_feature_shadow_participation_selection_declared`_
+- [ ] `contracts::render::RenderFeatureMaterialIntentSelectionEvidence` — `src/contracts/render.rs:3350` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_feature_material_intent_selection_declared`_
+- [ ] `contracts::render::RenderFeatureStyleRuleEvidence` — `src/contracts/render.rs:3362` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature_predicate_declared`, `scale_range_selection`, `symbolizer`_
+- [ ] `contracts::render::RenderScaleRangeSelectionEvidence` — `src/contracts/render.rs:3374` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_scale_range_selection_declared`_
+- [ ] `contracts::render::RenderFeatureStyleEvidence` — `src/contracts/render.rs:3382` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `default_symbolizer`, `rules`_
+- [ ] `contracts::render::RenderFeatureBatchingEvidence` — `src/contracts/render.rs:3392` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature_batching_policy_declared`, `feature_batch_limit_selection`, `feature_batch_key_property_non_empty`_
+- [ ] `contracts::render::FeatureBatchLimitSelectionEvidence` — `src/contracts/render.rs:3404` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `feature_batch_limit_selection_declared`_
+- [ ] `contracts::render::RenderRasterSourceEvidence` — `src/contracts/render.rs:3412` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `raster_source_declared`, `asset`, `raster_extent_finite`, `raster_extent_ordered`_
+- [ ] `contracts::render::RenderTileStreamingEvidence` — `src/contracts/render.rs:3426` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tile_streaming_policy_declared`, `tile_refinement_priority_declared`, `tile_concurrent_requests_positive`, `tile_cache_budget_selection`, `tile_retry_backoff_selection`, `tile_transition_fade_selection`_
+- [ ] `contracts::render::TileCacheBudgetSelectionEvidence` — `src/contracts/render.rs:3444` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tile_cache_budget_selection_declared`_
+- [ ] `contracts::render::TileRetryBackoffSelectionEvidence` — `src/contracts/render.rs:3452` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tile_retry_backoff_selection_declared`_
+- [ ] `contracts::render::TileTransitionFadeSelectionEvidence` — `src/contracts/render.rs:3460` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tile_transition_fade_selection_declared`_
+- [ ] `contracts::render::RenderRasterStyleEvidence` — `src/contracts/render.rs:3468` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `raster_opacity_unit_interval`, `raster_band_selection_valid`, `raster_sampling_declared`, `raster_color_ramp_domain_selection`, `raster_value_transforms_finite`, `raster_normalize_domain_ordered`, `raster_gamma_positive`, `raster_derived_product_selection`, `raster_contour_interval_selection`, `raster_normal_strength_selection`, `material_intent_selection`_
+- [ ] `contracts::render::RasterColorRampDomainSelectionEvidence` — `src/contracts/render.rs:3496` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `raster_color_ramp_domain_selection_declared`_
+- [ ] `contracts::render::RasterDerivedProductSelectionEvidence` — `src/contracts/render.rs:3505` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `raster_derived_product_selection_declared`_
+- [ ] `contracts::render::RasterContourIntervalSelectionEvidence` — `src/contracts/render.rs:3514` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `raster_contour_interval_selection_declared`_
+- [ ] `contracts::render::RasterNormalStrengthSelectionEvidence` — `src/contracts/render.rs:3523` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `raster_normal_strength_selection_declared`_
+- [ ] `contracts::render::RenderRasterStyleMaterialIntentSelectionEvidence` — `src/contracts/render.rs:3532` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_raster_style_material_intent_selection_declared`_
+- [ ] `contracts::render::RenderTileSourceEvidence` — `src/contracts/render.rs:3544` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tile_uri_template_declared`, `tile_zoom_range_ordered`, `tile_dimensions_positive`, `streaming_selection`_
+- [ ] `contracts::render::TileSourceStreamingSelectionEvidence` — `src/contracts/render.rs:3558` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tile_source_streaming_selection_declared`_
+- [ ] `contracts::render::RenderTileStyleEvidence` — `src/contracts/render.rs:3566` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tile_opacity_unit_interval`, `raster_style_selection`, `vector_style_selection`, `material_intent_selection`, `tile_style_payload_compatible`_
+- [ ] `contracts::render::RenderTileStyleRasterSelectionEvidence` — `src/contracts/render.rs:3582` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_tile_style_raster_selection_declared`_
+- [ ] `contracts::render::RenderTileStyleVectorSelectionEvidence` — `src/contracts/render.rs:3591` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_tile_style_vector_selection_declared`_
+- [ ] `contracts::render::RenderTileStyleMaterialIntentSelectionEvidence` — `src/contracts/render.rs:3600` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_tile_style_material_intent_selection_declared`_
+- [ ] `contracts::render::RenderTerrainLodEvidence` — `src/contracts/render.rs:3612` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_lod_screen_space_error_positive`, `terrain_skirt_height_selection`_
+- [ ] `contracts::render::TerrainSkirtHeightSelectionEvidence` — `src/contracts/render.rs:3622` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_skirt_height_selection_declared`_
+- [ ] `contracts::render::RenderTerrainOverlayEvidence` — `src/contracts/render.rs:3630` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_overlay_opacity_unit_interval`, `terrain_overlay_drape_mode_declared`, `terrain_overlay_blend_mode_declared`, `terrain_overlay_height_bias_finite`, `texture_selection`, `raster_style_selection`_
+- [ ] `contracts::render::TerrainOverlayTextureSelectionEvidence` — `src/contracts/render.rs:3648` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_overlay_texture_selection_declared`_
+- [ ] `contracts::render::TerrainOverlayRasterStyleSelectionEvidence` — `src/contracts/render.rs:3657` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_overlay_raster_style_selection_declared`_
+- [ ] `contracts::render::RenderTerrainStyleEvidence` — `src/contracts/render.rs:3669` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_vertical_scale_positive`, `terrain_height_offset_finite`, `terrain_surface_drape_selection`, `terrain_mesh_mode_declared`, `terrain_shading_mode_declared`, `surface_texture_selection`, `surface_raster_style_selection`, `overlays`, `lod_selection`, `shadow_participation_selection`, `material_intent_selection`_
+- [ ] `contracts::render::TerrainSurfaceDrapeSelectionEvidence` — `src/contracts/render.rs:3697` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_surface_drape_selection_declared`_
+- [ ] `contracts::render::TerrainSurfaceTextureSelectionEvidence` — `src/contracts/render.rs:3705` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_surface_texture_selection_declared`_
+- [ ] `contracts::render::TerrainSurfaceRasterStyleSelectionEvidence` — `src/contracts/render.rs:3714` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_surface_raster_style_selection_declared`_
+- [ ] `contracts::render::TerrainLodSelectionEvidence` — `src/contracts/render.rs:3726` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_lod_selection_declared`_
+- [ ] `contracts::render::TerrainShadowParticipationSelectionEvidence` — `src/contracts/render.rs:3734` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_shadow_participation_selection_declared`_
+- [ ] `contracts::render::TerrainMaterialIntentSelectionEvidence` — `src/contracts/render.rs:3746` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terrain_material_intent_selection_declared`_
+- [ ] `contracts::render::RenderColorGradingEvidence` — `src/contracts/render.rs:3755` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_grading_parameters_finite`, `color_grading_midtones_range_ordered`_
+- [ ] `contracts::render::RenderExposureEvidence` — `src/contracts/render.rs:3765` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exposure_mode_declared`, `exposure_ev100_selection`_
+- [ ] `contracts::render::ExposureEv100SelectionEvidence` — `src/contracts/render.rs:3775` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exposure_ev100_selection_declared`_
+- [ ] `contracts::render::RenderAutoExposureEvidence` — `src/contracts/render.rs:3783` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `auto_exposure_range_ordered`, `auto_exposure_filter_ordered`, `auto_exposure_speed_non_negative`, `auto_exposure_transition_distance_non_negative`, `metering_mask_selection`, `compensation_curve_selection`_
+- [ ] `contracts::render::AutoExposureMeteringMaskSelectionEvidence` — `src/contracts/render.rs:3802` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `auto_exposure_metering_mask_selection_declared`_
+- [ ] `contracts::render::AutoExposureCompensationCurveSelectionEvidence` — `src/contracts/render.rs:3814` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `auto_exposure_compensation_curve_selection_declared`_
+- [ ] `contracts::render::RenderBloomEvidence` — `src/contracts/render.rs:3826` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bloom_parameters_finite`, `bloom_threshold_softness_unit_interval`, `bloom_scale_finite`, `bloom_composite_mode_declared`_
+- [ ] `contracts::render::RenderDepthOfFieldEvidence` — `src/contracts/render.rs:3840` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `depth_of_field_mode_declared`, `depth_of_field_parameters_finite`, `depth_of_field_focal_distance_non_negative`, `depth_of_field_sensor_height_positive`, `depth_of_field_aperture_f_stops_positive`, `depth_of_field_circle_of_confusion_non_negative`, `depth_of_field_max_depth_non_negative`_
+- [ ] `contracts::render::RenderMotionBlurEvidence` — `src/contracts/render.rs:3862` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `motion_blur_parameters_finite`, `motion_blur_samples_positive`_
+- [ ] `contracts::render::RenderChromaticAberrationEvidence` — `src/contracts/render.rs:3872` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `chromatic_aberration_parameters_finite`, `chromatic_aberration_samples_positive`, `color_lut_selection`_
+- [ ] `contracts::render::ChromaticAberrationColorLutSelectionEvidence` — `src/contracts/render.rs:3884` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `chromatic_aberration_color_lut_selection_declared`_
+- [ ] `contracts::render::RenderScreenSpaceReflectionsEvidence` — `src/contracts/render.rs:3896` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_reflections_parameters_finite`, `screen_space_reflections_roughness_threshold_selection`, `screen_space_reflections_thickness_selection`, `screen_space_reflections_linear_steps_selection`, `screen_space_reflections_linear_march_exponent_selection`, `screen_space_reflections_bisection_steps_selection`_
+- [ ] `contracts::render::ScreenSpaceReflectionsRoughnessThresholdSelectionEvidence` — `src/contracts/render.rs:3920` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_reflections_roughness_threshold_selection_declared`_
+- [ ] `contracts::render::ScreenSpaceReflectionsThicknessSelectionEvidence` — `src/contracts/render.rs:3932` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_reflections_thickness_selection_declared`_
+- [ ] `contracts::render::ScreenSpaceReflectionsLinearStepsSelectionEvidence` — `src/contracts/render.rs:3944` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_reflections_linear_steps_selection_declared`_
+- [ ] `contracts::render::ScreenSpaceReflectionsLinearMarchExponentSelectionEvidence` — `src/contracts/render.rs:3956` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_reflections_linear_march_exponent_selection_declared`_
+- [ ] `contracts::render::ScreenSpaceReflectionsBisectionStepsSelectionEvidence` — `src/contracts/render.rs:3968` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_reflections_bisection_steps_selection_declared`_
+- [ ] `contracts::render::RenderScreenSpaceAmbientOcclusionEvidence` — `src/contracts/render.rs:3980` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_ambient_occlusion_quality_declared`, `screen_space_ambient_occlusion_parameters_selection`, `screen_space_ambient_occlusion_thickness_selection`, `screen_space_ambient_occlusion_custom_slice_count_selection`, `screen_space_ambient_occlusion_custom_samples_per_slice_selection`_
+- [ ] `contracts::render::ScreenSpaceAmbientOcclusionParametersSelectionEvidence` — `src/contracts/render.rs:4004` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_ambient_occlusion_parameters_selection_declared`_
+- [ ] `contracts::render::ScreenSpaceAmbientOcclusionThicknessSelectionEvidence` — `src/contracts/render.rs:4016` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_ambient_occlusion_thickness_selection_declared`_
+- [ ] `contracts::render::ScreenSpaceAmbientOcclusionCustomSliceCountSelectionEvidence` — `src/contracts/render.rs:4028` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_ambient_occlusion_custom_slice_count_selection_declared`_
+- [ ] `contracts::render::ScreenSpaceAmbientOcclusionCustomSamplesPerSliceSelectionEvidence` — `src/contracts/render.rs:4040` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `screen_space_ambient_occlusion_custom_samples_per_slice_selection_declared`_
+- [ ] `contracts::render::RenderViewOutputEvidence` — `src/contracts/render.rs:4052` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_view_output_declared`, `hdr_output_declared`, `target_policy`, `clear_policy_selection`, `viewport_policy`, `resolution_override_policy`, `subview_layout_policy`, `tonemapping_policy`, `msaa_policy`, `mip_bias_policy`, `exposure_policy_exclusive`, `exposure_selection`, `color_grading_selection`, `auto_exposure_selection`, `bloom_selection`, `depth_of_field_selection`, `motion_blur_selection`, `chromatic_aberration_selection`, `screen_space_reflections_selection`, `screen_space_ambient_occlusion_selection`, `shadow_filtering_method_selection`, `screen_space_transmission_quality_selection`_
+- [ ] `contracts::render::PerspectiveProjectionPolicyEvidence` — `src/contracts/render.rs:4104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `perspective_projection_policy_declared`_
+- [ ] `contracts::render::RenderViewOutputSelectionEvidence` — `src/contracts/render.rs:4113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_view_output_selection_declared`_
+- [ ] `contracts::render::RenderWorldSpaceSelectionEvidence` — `src/contracts/render.rs:4121` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_world_space_selection_declared`_
+- [ ] `contracts::render::RenderSunDiskSelectionEvidence` — `src/contracts/render.rs:4130` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_sun_disk_selection_declared`_
+- [ ] `contracts::render::RenderSkyboxSelectionEvidence` — `src/contracts/render.rs:4138` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_skybox_selection_declared`_
+- [ ] `contracts::render::RenderAmbientLightSelectionEvidence` — `src/contracts/render.rs:4146` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_ambient_light_selection_declared`_
+- [ ] `contracts::render::RenderDirectionalLightSelectionEvidence` — `src/contracts/render.rs:4154` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_directional_light_selection_declared`_
+- [ ] `contracts::render::RenderImageBasedLightingSelectionEvidence` — `src/contracts/render.rs:4166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_image_based_lighting_selection_declared`_
+- [ ] `contracts::render::RenderAtmosphereSelectionEvidence` — `src/contracts/render.rs:4178` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_atmosphere_selection_declared`_
+- [ ] `contracts::render::RenderFogSelectionEvidence` — `src/contracts/render.rs:4186` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_fog_selection_declared`_
+- [ ] `contracts::render::RenderVolumetricFogSelectionEvidence` — `src/contracts/render.rs:4194` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_volumetric_fog_selection_declared`_
+- [ ] `contracts::render::RenderSceneEnvironmentPresentEvidence` — `src/contracts/render.rs:4228` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `environment_valid`_
+- [ ] `contracts::render::RenderAnnotationEvidence` — `src/contracts/render.rs:4236` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `annotation_id_non_empty`, `annotation_anchor_finite`, `annotation_scale_range_selection`, `symbolizer`_
+- [ ] `contracts::render::AnnotationScaleRangeSelectionEvidence` — `src/contracts/render.rs:4250` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `annotation_scale_range_selection_declared`_
+- [ ] `contracts::render::RenderViewEvidence` — `src/contracts/render.rs:4259` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_view_id_non_empty`, `render_view_center_finite`, `render_view_resolution_positive`, `render_view_viewport_positive`, `render_view_orientation_finite`, `render_view_crs_declared`, `render_view_projection_declared`, `camera_clip_range_finite`, `camera_clip_range_ordered`, `perspective_projection_policy`, `output_selection`, `world_space_selection`_
+- [ ] `contracts::render::RenderFogEvidence` — `src/contracts/render.rs:4289` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_falloff_declared`, `fog_range_selection`, `fog_directional_light_exponent_selection`, `fog_density_selection`, `atmospheric_fog_coefficients_selection`_
+- [ ] `contracts::render::FogRangeSelectionEvidence` — `src/contracts/render.rs:4307` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_range_selection_declared`_
+- [ ] `contracts::render::FogDirectionalLightExponentSelectionEvidence` — `src/contracts/render.rs:4315` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_directional_light_exponent_selection_declared`_
+- [ ] `contracts::render::FogDensitySelectionEvidence` — `src/contracts/render.rs:4327` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_density_selection_declared`_
+- [ ] `contracts::render::AtmosphericFogCoefficientsSelectionEvidence` — `src/contracts/render.rs:4335` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmospheric_fog_coefficients_selection_declared`_
+- [ ] `contracts::render::RenderVolumetricFogEvidence` — `src/contracts/render.rs:4347` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `volumetric_fog_parameters_selection`, `volumetric_fog_step_count_selection`_
+- [ ] `contracts::render::VolumetricFogParametersSelectionEvidence` — `src/contracts/render.rs:4357` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `volumetric_fog_parameters_selection_declared`_
+- [ ] `contracts::render::VolumetricFogStepCountSelectionEvidence` — `src/contracts/render.rs:4369` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `volumetric_fog_step_count_selection_declared`_
+- [ ] `contracts::render::RenderFogVolumeEvidence` — `src/contracts/render.rs:4381` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_parameters_selection`, `fog_volume_density_factor_selection`, `fog_volume_density_texture_offset_selection`, `fog_volume_absorption_selection`, `fog_volume_scattering_selection`, `fog_volume_scattering_asymmetry_selection`, `fog_volume_light_intensity_selection`, `fog_volume_density_texture_asset_selection`_
+- [ ] `contracts::render::FogVolumeParametersSelectionEvidence` — `src/contracts/render.rs:4406` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_parameters_selection_declared`_
+- [ ] `contracts::render::FogVolumeDensityFactorSelectionEvidence` — `src/contracts/render.rs:4414` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_density_factor_selection_declared`_
+- [ ] `contracts::render::FogVolumeDensityTextureOffsetSelectionEvidence` — `src/contracts/render.rs:4426` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_density_texture_offset_selection_declared`_
+- [ ] `contracts::render::FogVolumeAbsorptionSelectionEvidence` — `src/contracts/render.rs:4438` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_absorption_selection_declared`_
+- [ ] `contracts::render::FogVolumeScatteringSelectionEvidence` — `src/contracts/render.rs:4446` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_scattering_selection_declared`_
+- [ ] `contracts::render::FogVolumeScatteringAsymmetrySelectionEvidence` — `src/contracts/render.rs:4454` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_scattering_asymmetry_selection_declared`_
+- [ ] `contracts::render::FogVolumeLightIntensitySelectionEvidence` — `src/contracts/render.rs:4466` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_light_intensity_selection_declared`_
+- [ ] `contracts::render::FogVolumeDensityTextureAssetSelectionEvidence` — `src/contracts/render.rs:4478` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_volume_density_texture_asset_selection_declared`_
+- [ ] `contracts::render::RenderProbeRegionEvidence` — `src/contracts/render.rs:4490` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `probe_region_center_finite`, `probe_region_extents_positive`_
+- [ ] `contracts::render::RenderIrradianceVolumeEvidence` — `src/contracts/render.rs:4500` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `irradiance_volume_voxels_asset`, `irradiance_volume_intensity_selection`_
+- [ ] `contracts::render::IrradianceVolumeIntensitySelectionEvidence` — `src/contracts/render.rs:4510` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `irradiance_volume_intensity_selection_declared`_
+- [ ] `contracts::render::RenderLightProbeEvidence` — `src/contracts/render.rs:4522` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `region`, `irradiance_volume_selection`_
+- [ ] `contracts::render::LightProbeIrradianceVolumeSelectionEvidence` — `src/contracts/render.rs:4532` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `light_probe_irradiance_volume_selection_declared`_
+- [ ] `contracts::render::RenderImageBasedLightingEvidence` — `src/contracts/render.rs:4544` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_based_lighting_source_declared`, `image_based_lighting_intensity_selection`, `image_based_lighting_rotation_selection`, `image_based_lighting_diffuse_map_selection`, `image_based_lighting_specular_map_selection`, `image_based_lighting_environment_map_selection`, `image_based_lighting_atmosphere_cubemap_dimensions_selection`_
+- [ ] `contracts::render::ImageBasedLightingIntensitySelectionEvidence` — `src/contracts/render.rs:4570` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_based_lighting_intensity_selection_declared`_
+- [ ] `contracts::render::ImageBasedLightingRotationSelectionEvidence` — `src/contracts/render.rs:4582` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_based_lighting_rotation_selection_declared`_
+- [ ] `contracts::render::ImageBasedLightingDiffuseMapSelectionEvidence` — `src/contracts/render.rs:4594` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_based_lighting_diffuse_map_selection_declared`_
+- [ ] `contracts::render::ImageBasedLightingSpecularMapSelectionEvidence` — `src/contracts/render.rs:4606` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_based_lighting_specular_map_selection_declared`_
+- [ ] `contracts::render::ImageBasedLightingEnvironmentMapSelectionEvidence` — `src/contracts/render.rs:4618` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_based_lighting_environment_map_selection_declared`_
+- [ ] `contracts::render::ImageBasedLightingAtmosphereCubemapDimensionsSelectionEvidence` — `src/contracts/render.rs:4630` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `image_based_lighting_atmosphere_cubemap_dimensions_selection_declared`_
+- [ ] `contracts::render::RenderAtmosphereFalloffEvidence` — `src/contracts/render.rs:4642` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_falloff_declared`, `atmosphere_falloff_scale_selection`, `atmosphere_falloff_center_selection`, `atmosphere_falloff_width_selection`_
+- [ ] `contracts::render::AtmosphereFalloffScaleSelectionEvidence` — `src/contracts/render.rs:4656` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_falloff_scale_selection_declared`_
+- [ ] `contracts::render::AtmosphereFalloffCenterSelectionEvidence` — `src/contracts/render.rs:4668` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_falloff_center_selection_declared`_
+- [ ] `contracts::render::AtmosphereFalloffWidthSelectionEvidence` — `src/contracts/render.rs:4680` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_falloff_width_selection_declared`_
+- [ ] `contracts::render::RenderAtmospherePhaseFunctionEvidence` — `src/contracts/render.rs:4692` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_phase_function_declared`, `atmosphere_phase_function_asymmetry_selection`_
+- [ ] `contracts::render::AtmospherePhaseFunctionAsymmetrySelectionEvidence` — `src/contracts/render.rs:4703` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_phase_function_asymmetry_selection_declared`_
+- [ ] `contracts::render::RenderAtmosphereScatteringTermEvidence` — `src/contracts/render.rs:4715` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_scattering_coefficients_finite`, `atmosphere_scattering_coefficients_non_negative`, `falloff`, `phase`_
+- [ ] `contracts::render::RenderSunDiskEvidence` — `src/contracts/render.rs:4731` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sun_disk_angular_size_selection`, `sun_disk_intensity_selection`_
+- [ ] `contracts::render::SunDiskAngularSizeSelectionEvidence` — `src/contracts/render.rs:4741` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sun_disk_angular_size_selection_declared`_
+- [ ] `contracts::render::SunDiskIntensitySelectionEvidence` — `src/contracts/render.rs:4749` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sun_disk_intensity_selection_declared`_
+- [ ] `contracts::render::RenderSkyboxEvidence` — `src/contracts/render.rs:4757` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset`, `skybox_brightness_non_negative`, `skybox_rotation_selection`_
+- [ ] `contracts::render::SkyboxRotationSelectionEvidence` — `src/contracts/render.rs:4769` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `skybox_rotation_selection_declared`_
+- [ ] `contracts::render::RenderAmbientLightEvidence` — `src/contracts/render.rs:4777` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ambient_light_brightness_non_negative`_
+- [ ] `contracts::render::RenderCascadeShadowConfigEvidence` — `src/contracts/render.rs:4785` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cascade_shadow_bounds_selection`, `cascade_shadow_overlap_selection`, `cascade_shadow_minimum_distance_selection`, `cascade_shadow_maximum_distance_selection`, `cascade_shadow_first_cascade_far_bound_selection`, `cascade_shadow_cascade_count_selection`_
+- [ ] `contracts::render::CascadeShadowBoundsSelectionEvidence` — `src/contracts/render.rs:4807` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cascade_shadow_bounds_selection_declared`_
+- [ ] `contracts::render::CascadeShadowOverlapSelectionEvidence` — `src/contracts/render.rs:4815` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cascade_shadow_overlap_selection_declared`_
+- [ ] `contracts::render::CascadeShadowMinimumDistanceSelectionEvidence` — `src/contracts/render.rs:4824` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cascade_shadow_minimum_distance_selection_declared`_
+- [ ] `contracts::render::CascadeShadowMaximumDistanceSelectionEvidence` — `src/contracts/render.rs:4836` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cascade_shadow_maximum_distance_selection_declared`_
+- [ ] `contracts::render::CascadeShadowFirstCascadeFarBoundSelectionEvidence` — `src/contracts/render.rs:4848` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cascade_shadow_first_cascade_far_bound_selection_declared`_
+- [ ] `contracts::render::CascadeShadowCascadeCountSelectionEvidence` — `src/contracts/render.rs:4860` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cascade_shadow_cascade_count_selection_declared`_
+- [ ] `contracts::render::RenderDirectionalLightEvidence` — `src/contracts/render.rs:4872` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `directional_light_illuminance_non_negative`, `light_angles_finite`, `cascade_shadows_selection`_
+- [ ] `contracts::render::DirectionalLightCascadeShadowsSelectionEvidence` — `src/contracts/render.rs:4885` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `directional_light_cascade_shadows_selection_declared`_
+- [ ] `contracts::render::RenderAtmosphereEvidence` — `src/contracts/render.rs:4897` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_shell_radii_positive`, `atmosphere_shell_radii_ordered`, `atmosphere_ground_albedo_finite`, `atmosphere_ground_albedo_unit_interval`, `atmosphere_scattering_resolutions_positive`, `atmosphere_scattering_terms_present`, `atmosphere_density_multiplier_selection`, `sun_disk_selection`, `terms`_
+- [ ] `contracts::render::AtmosphereDensityMultiplierSelectionEvidence` — `src/contracts/render.rs:4923` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `atmosphere_density_multiplier_selection_declared`_
+- [ ] `contracts::render::RenderSceneEnvironmentEvidence` — `src/contracts/render.rs:4935` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `skybox_selection`, `ambient_light_selection`, `directional_light_selection`, `image_based_lighting_selection`, `atmosphere_selection`, `light_probes`, `fog_selection`, `volumetric_fog_selection`, `fog_volumes`_
+- [ ] `contracts::render::RenderableVectorLayerEvidence` — `src/contracts/render.rs:4959` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id_non_empty`, `layer_name_non_empty`, `layer_opacity_unit_interval`, `layer_draw_order_assigned`, `layer_visibility_declared`, `view_participation`, `vector_payload_declared`, `geometry_projected_for_view`, `vector_symbolization_resolved`, `vector_style_payload_compatible`, `batching_selection`, `style`, `view`_
+- [ ] `contracts::render::RenderFeatureBatchingSelectionEvidence` — `src/contracts/render.rs:4991` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `render_feature_batching_selection_declared`_
+- [ ] `contracts::render::RenderableRasterLayerEvidence` — `src/contracts/render.rs:5000` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id_non_empty`, `layer_name_non_empty`, `layer_opacity_unit_interval`, `layer_draw_order_assigned`, `layer_visibility_declared`, `view_participation`, `raster_source`, `raster_image_metadata_declared`, `raster_dimensions_positive`, `style`, `view`_
+- [ ] `contracts::render::RenderableTileLayerEvidence` — `src/contracts/render.rs:5028` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id_non_empty`, `layer_name_non_empty`, `layer_opacity_unit_interval`, `layer_draw_order_assigned`, `layer_visibility_declared`, `view_participation`, `source`, `style`, `view`_
+- [ ] `contracts::render::RenderableTerrainLayerEvidence` — `src/contracts/render.rs:5052` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id_non_empty`, `layer_name_non_empty`, `layer_opacity_unit_interval`, `layer_draw_order_assigned`, `layer_visibility_declared`, `view_participation`, `raster_source`, `raster_image_metadata_declared`, `raster_dimensions_positive`, `style`, `view`_
+- [ ] `contracts::render::RenderableAnnotationLayerEvidence` — `src/contracts/render.rs:5080` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id_non_empty`, `layer_name_non_empty`, `layer_opacity_unit_interval`, `layer_draw_order_assigned`, `layer_visibility_declared`, `view_participation`, `annotation_payload_declared`, `annotations`, `view`_
+- [ ] `contracts::render::RenderableModelLayerEvidence` — `src/contracts/render.rs:5104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id_non_empty`, `layer_name_non_empty`, `layer_opacity_unit_interval`, `layer_draw_order_assigned`, `layer_visibility_declared`, `view_participation`, `model_asset_declared`, `model_placement_valid`, `shadow_participation_valid`, `material_override_valid`_
+- [ ] `contracts::render::RenderableLayerGroupEvidence` — `src/contracts/render.rs:5130` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `group_id_non_empty`, `group_name_non_empty`, `group_opacity_unit_interval`_
+- [ ] `contracts::render::RenderableSceneEvidence` — `src/contracts/render.rs:5142` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id_non_empty`, `scene_layer_list_declared`, `scene_view_declared`, `scene_auxiliary_views_declared`, `scene_auxiliary_view_ids_unique`, `scene_auxiliary_views_distinct_from_primary`, `scene_layer_view_participation_resolved`, `layer_order_deterministic`, `view`, `auxiliary_views`, `environment_selection`, `layers`_
+- [ ] `contracts::render::SceneUpdateTargetLayerSelectionEvidence` — `src/contracts/render.rs:5173` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_update_target_layer_selection_declared`_
+- [ ] `contracts::render::SceneUpdateTargetViewSelectionEvidence` — `src/contracts/render.rs:5185` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_update_target_view_selection_declared`_
+- [ ] `contracts::render::SceneUpdateReferenceLayerSelectionEvidence` — `src/contracts/render.rs:5194` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_update_reference_layer_selection_declared`_
+- [ ] `contracts::render::SceneUpdateViewSelectionEvidence` — `src/contracts/render.rs:5206` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_update_view_selection_declared`_
+- [ ] `contracts::render::SceneUpdateEnvironmentSelectionEvidence` — `src/contracts/render.rs:5214` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_update_environment_selection_declared`_
+- [ ] `contracts::render::SceneUpdateLayerSelectionEvidence` — `src/contracts/render.rs:5226` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_update_layer_selection_declared`_
+- [ ] `contracts::render::SceneUpdateOpacitySelectionEvidence` — `src/contracts/render.rs:5234` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_update_opacity_selection_declared`_
+- [ ] `contracts::render::SceneUpdateDrawOrderSelectionEvidence` — `src/contracts/render.rs:5242` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_update_draw_order_selection_declared`_
+- [ ] `contracts::render::RenderableSceneUpdateEvidence` — `src/contracts/render.rs:5251` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id_non_empty`, `scene_update_operation_declared`, `target_layer_selection`, `target_view_selection`, `reference_layer_selection`, `view_selection`, `environment_selection`, `layer_selection`, `opacity_selection`, `draw_order_selection`_
+- [ ] `contracts::render::RenderableSceneLayerViewParticipationUpdateEvidence` — `src/contracts/render.rs:5277` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id_non_empty`, `scene_update_operation_declared`, `target_layer_id_non_empty`, `view_participation`_
+- [ ] `contracts::rfc7946::GeoJsonMultiPointEvidence` — `src/contracts/rfc7946.rs:1796` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `positions`_
+- [ ] `contracts::rfc7946::GeoJsonLineStringEvidence` — `src/contracts/rfc7946.rs:1808` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `positions`_
+- [ ] `contracts::rfc7946::GeoJsonMultiLineStringEvidence` — `src/contracts/rfc7946.rs:1820` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lines`_
+- [ ] `contracts::rfc7946::GeoJsonPolygonEvidence` — `src/contracts/rfc7946.rs:1832` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exterior`, `holes`_
+- [ ] `contracts::rfc7946::GeoJsonMultiPolygonEvidence` — `src/contracts/rfc7946.rs:1847` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygons`_
+- [ ] `contracts::rfc7946::GeoJsonGeometryCollectionEvidence` — `src/contracts/rfc7946.rs:1859` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometries`_
+- [ ] `contracts::rfc7946::GeoJsonFeatureEvidence` — `src/contracts/rfc7946.rs:1871` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometry`_
+- [ ] `contracts::rfc7946::GeoJsonFeatureCollectionEvidence` — `src/contracts/rfc7946.rs:1883` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `features`_
+- [ ] `error::GisError` — `src/error.rs:58` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `line`, `file`_
+- [ ] `traits::render::RenderSceneContent` — `src/traits/render.rs:601` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `view`, `view_proof`, `auxiliary_views`, `layers`, `layer_groups`_
+- [ ] `types::authority::AuthorityCode` — `src/types/authority.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `authority`, `code`_
+- [ ] `types::authority::CrsInfo` — `src/types/authority.rs:52` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `authority_code`, `name`, `crs_type`, `area_of_use`_
+- [ ] `types::authority::DatumEnsembleInfo` — `src/types/authority.rs:65` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `authority_code`, `members`, `ensemble_accuracy`_
+- [ ] `types::authority::EllipsoidParams` — `src/types/authority.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `semi_major_axis`, `inverse_flattening`, `semi_minor_axis`_
+- [ ] `types::authority::EpsgCode` — `src/types/authority.rs:115` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::crs::DecimalYear` — `src/types/crs.rs:52` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::crs::CoordinateMetadata` — `src/types/crs.rs:87` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crs`, `coordinate_epoch`_
+- [ ] `types::fgdc::FgdcKeywordGroup` — `src/types/fgdc.rs:119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `keywords`, `thesaurus`_
+- [ ] `types::fgdc::FgdcProcessStepInfo` — `src/types/fgdc.rs:138` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `description`, `date`_
+- [ ] `types::fgdc::FgdcSourceInfo` — `src/types/fgdc.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `citation_abbreviation`, `contribution`, `media_type`_
+- [ ] `types::fgdc::FgdcEnumeratedValue` — `src/types/fgdc.rs:185` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `definition`, `definition_source`_
+- [ ] `types::fgdc::FgdcRangeDomainInfo` — `src/types/fgdc.rs:206` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `minimum`, `maximum`, `units`_
+- [ ] `types::fgdc::FgdcAttributeDescriptor` — `src/types/fgdc.rs:225` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `definition`, `definition_source`, `domain`, `measurement_resolution`, `measurement_units`_
+- [ ] `types::fgdc::FgdcCitationDescriptor` — `src/types/fgdc.rs:267` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `originators`, `pub_date`, `title`, `pub_place`, `publisher`, `other_citation_details`_
+- [ ] `types::fgdc::FgdcTimePeriodDescriptor` — `src/types/fgdc.rs:302` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`_
+- [ ] `types::fgdc::FgdcContactDescriptor` — `src/types/fgdc.rs:317` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `person`, `organization`, `position`, `address_type`, `address`, `city`, `state`, `postal_code`, `country`, `phone`, `fax`, `email`_
+- [ ] `types::fgdc::FgdcIdentificationDescriptor` — `src/types/fgdc.rs:377` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `citation`, `abstract_text`, `purpose`, `time_of_content`, `status_progress`, `update_frequency`, `west`, `east`, `south`, `north`, `theme_keywords`, `place_keywords`, `stratum_keywords`, `temporal_keywords`, `access_constraints`, `use_constraints`, `cloud_cover`, `browse_file_name`, `browse_file_description`, `browse_file_type`, `security_classification`, `security_classification_system`, `security_handling_description`_
+- [ ] `types::fgdc::FgdcDataQualityDescriptor` — `src/types/fgdc.rs:493` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `logical_consistency`, `completeness`, `lineage_statement`, `process_steps`, `sources`_
+- [ ] `types::fgdc::FgdcSpatialOrgDescriptor` — `src/types/fgdc.rs:526` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `direct_ref_method`, `pvect_kind`, `sdts_type`, `sdts_object_count`, `vpf_type`, `vpf_topology_level`, `raster_type`, `raster_rows`, `raster_cols`, `raster_vertical`_
+- [ ] `types::fgdc::FgdcSpatialRefDescriptor` — `src/types/fgdc.rs:587` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `horiz_crs_kind`, `geographic_lat_res`, `geographic_lon_res`, `geographic_coord_units`, `map_proj_name`, `geodetic_ellipsoid_name`, `geodetic_semi_major_axis`, `geodetic_inv_flattening`, `altitude_datum_name`, `altitude_res`, `altitude_distance_units`, `altitude_encoding_method`_
+- [ ] `types::fgdc::FgdcEntityAttrDescriptor` — `src/types/fgdc.rs:658` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `entity_label`, `entity_definition`, `entity_definition_source`, `attributes`_
+- [ ] `types::fgdc::FgdcDistributionDescriptor` — `src/types/fgdc.rs:686` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `distributor_name`, `liability`, `format_name`, `transfer_size`, `fees`, `network_resource`, `offline_media`, `recording_density`, `recording_format`_
+- [ ] `types::fgdc::FgdcMetadataRefDescriptor` — `src/types/fgdc.rs:741` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `contact_name`, `standard_name`, `standard_version`, `review_date`, `future_review_date`, `security_classification`, `time_convention`_
+- [ ] `types::fgdc::FgdcRecordDescriptor` — `src/types/fgdc.rs:792` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `identification`, `data_quality`, `spatial_org`, `spatial_ref`, `entity_attr`, `distribution`, `metadata_ref`_
+- [ ] `types::iso_19111::PrimeMeridianParams` — `src/types/iso_19111.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `greenwich_longitude`, `uom`_
+- [ ] `types::iso_19111::CoordinateAxisInfo` — `src/types/iso_19111.rs:38` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `abbreviation`, `direction`, `uom`_
+- [ ] `types::iso_19111::CoordinateSystemParams` — `src/types/iso_19111.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cs_type`, `axes`_
+- [ ] `types::iso_19111::GeodeticFrameParams` — `src/types/iso_19111.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `anchor_definition`, `realization_epoch`, `authority_code`_
+- [ ] `types::iso_19111::GeographicBoundingBox` — `src/types/iso_19111.rs:93` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `west_longitude`, `east_longitude`, `south_latitude`, `north_latitude`_
+- [ ] `types::iso_19111::DomainExtent` — `src/types/iso_19111.rs:108` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `description`, `geographic_bbox`_
+- [ ] `types::iso_19115::Iso19115Date` — `src/types/iso_19115.rs:17` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `date_type`_
+- [ ] `types::iso_19115::LineageProcessStep` — `src/types/iso_19115.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `description`, `date_time`_
+- [ ] `types::iso_19115::GeographicBboxDescriptor` — `src/types/iso_19115.rs:57` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `west_bound`, `east_bound`, `south_bound`, `north_bound`, `extent_type_code`_
+- [ ] `types::iso_19115::VerticalExtentDescriptor` — `src/types/iso_19115.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `minimum`, `maximum`, `crs_name`_
+- [ ] `types::iso_19115::TemporalExtentDescriptor` — `src/types/iso_19115.rs:101` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `begin`, `end`_
+- [ ] `types::iso_19115::ExtentDescriptor` — `src/types/iso_19115.rs:113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `description`, `geographic_elements`, `vertical_elements`, `temporal_elements`_
+- [ ] `types::iso_19115::CitationDescriptor` — `src/types/iso_19115.rs:138` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`, `dates`, `responsible_party`, `edition`, `identifier`, `isbn`, `issn`_
+- [ ] `types::iso_19115::ResponsibilityDescriptor` — `src/types/iso_19115.rs:180` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `party_name`, `role`, `contact_phone`, `contact_email`, `contact_url`_
+- [ ] `types::iso_19115::IdentificationDescriptor` — `src/types/iso_19115.rs:208` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `citation_title`, `abstract_text`, `purpose`, `language`, `extents`_
+- [ ] `types::iso_19115::MetadataDescriptor` — `src/types/iso_19115.rs:236` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contact_party`, `contact_role`, `date_info`, `identification_title`, `identification_abstract`, `hierarchy_level`, `file_identifier`, `language`_
+- [ ] `types::iso_19115::LineageDescriptor` — `src/types/iso_19115.rs:273` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `statement`, `process_steps`, `source_descriptions`_
+- [ ] `types::iso_19115::DataQualityReport` — `src/types/iso_19115.rs:295` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `element_type`, `result_count`_
+- [ ] `types::iso_19115::DataQualityDescriptor` — `src/types/iso_19115.rs:307` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scope`, `reports`, `lineage_statement`_
+- [ ] `types::ogc_sfs::SfsCoordinate` — `src/types/ogc_sfs.rs:20` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `types::ogc_sfs::SfsCoordinate3D` — `src/types/ogc_sfs.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `types::ogc_sfs::PointDescriptor` — `src/types/ogc_sfs.rs:49` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`, `m`, `srid`_
+- [ ] `types::ogc_sfs::LineStringDescriptor` — `src/types/ogc_sfs.rs:66` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num_points`, `has_z`, `has_m`, `srid`_
+- [ ] `types::ogc_sfs::LinearRingDescriptor` — `src/types/ogc_sfs.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num_points`, `has_z`, `has_m`, `srid`_
+- [ ] `types::ogc_sfs::PolygonDescriptor` — `src/types/ogc_sfs.rs:99` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exterior_num_points`, `num_holes`, `has_z`, `srid`_
+- [ ] `types::ogc_sfs::MultiGeometryDescriptor` — `src/types/ogc_sfs.rs:114` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num_geometries`, `srid`_
+- [ ] `types::ogc_sfs::GeometryCollectionDescriptor` — `src/types/ogc_sfs.rs:129` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num_geometries`, `srid`_
+- [ ] `types::render::RenderBrush` — `src/types/render.rs:28` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::render::RenderFillRule` — `src/types/render.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::render::RenderGradient` — `src/types/render.rs:109` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::render::RenderWorldSpaceDescriptor` — `src/types/render.rs:174` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `origin`, `up_axis`, `units_per_meter`, `vertical_exaggeration`_
+- [ ] `types::render::RenderAssetIntegrityDescriptor` — `src/types/render.rs:233` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `algorithm`, `digest_hex`_
+- [ ] `types::render::RenderAssetReference` — `src/types/render.rs:242` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `uri`, `media_type`, `byte_length`, `color_space`, `residency`, `access_pattern`, `revision`, `integrity`, `logical_width`, `logical_height`_
+- [ ] `types::render::RenderPipelineIntentDescriptor` — `src/types/render.rs:437` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `domain`, `opaque_method`, `prepasses`_
+- [ ] `types::render::RenderMaterialTextureBindingDescriptor` — `src/types/render.rs:448` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantic`, `asset`_
+- [ ] `types::render::RenderMaterialIntentDescriptor` — `src/types/render.rs:457` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `family`, `alpha_mode`, `cull_mode`, `unlit`, `depth_write`, `depth_bias`, `specialization_key`, `pipeline_intent`, `textures`_
+- [ ] `types::render::RenderStrokeDescriptor` — `src/types/render.rs:480` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `brush`, `stroke`_
+- [ ] `types::render::RenderFillDescriptor` — `src/types/render.rs:510` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `brush`, `fill_rule`_
+- [ ] `types::render::RenderPointSymbolDescriptor` — `src/types/render.rs:555` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `content`, `size`, `rotation_degrees`, `offset_x`, `offset_y`, `stroke`, `fill`_
+- [ ] `types::render::RenderLabelDescriptor` — `src/types/render.rs:618` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `style`, `placement`, `anchor`, `text_align`, `priority`, `offset_x`, `offset_y`, `rotation_degrees`, `halo_stroke`, `wrap_width`, `max_lines`, `repeat_distance`, `allow_upside_down`, `collision_group`_
+- [ ] `types::render::RenderNumericStepStopDescriptor` — `src/types/render.rs:750` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `input`, `value`_
+- [ ] `types::render::RenderNumericInterpolationStopDescriptor` — `src/types/render.rs:759` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `input`, `value`_
+- [ ] `types::render::RenderScaleRangeDescriptor` — `src/types/render.rs:838` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_resolution`, `max_resolution`_
+- [ ] `types::render::RenderShadowParticipationDescriptor` — `src/types/render.rs:869` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `casts_shadows`, `receives_shadows`, `receives_transmitted_shadows`_
+- [ ] `types::render::RenderFeaturePlacementDescriptor` — `src/types/render.rs:880` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `altitude_mode`, `height_offset`, `billboard_mode`, `z_index`_
+- [ ] `types::render::RenderModelOriginDescriptor` — `src/types/render.rs:893` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `longitude`, `latitude`, `altitude_meters`, `altitude_mode`_
+- [ ] `types::render::RenderModelOrientationDescriptor` — `src/types/render.rs:906` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `heading_degrees`, `tilt_degrees`, `roll_degrees`_
+- [ ] `types::render::RenderModelPlacementDescriptor` — `src/types/render.rs:921` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `origin`, `orientation`, `scale`_
+- [ ] `types::render::RenderExtrusionDescriptor` — `src/types/render.rs:932` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `height`, `base_height`, `closed_volume`_
+- [ ] `types::render::RenderFeatureSymbolizerDescriptor` — `src/types/render.rs:943` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stroke`, `fill`, `point`, `label`, `label_collision_policy`, `placement`, `extrusion`, `shadow_participation`, `material_intent`_
+- [ ] `types::render::RenderFeatureStyleRuleDescriptor` — `src/types/render.rs:966` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `predicate`, `resolution_range`, `symbolizer`_
+- [ ] `types::render::RenderFeatureStyleDescriptor` — `src/types/render.rs:977` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `default_symbolizer`, `rules`_
+- [ ] `types::render::RenderRasterColorRampDescriptor` — `src/types/render.rs:1030` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `gradient`, `domain_min`, `domain_max`, `clamp`_
+- [ ] `types::render::RenderRasterStyleDescriptor` — `src/types/render.rs:1105` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `opacity`, `band_selection`, `sampling`, `value_transforms`, `derived_product`, `color_ramp`, `respect_source_colormap`, `nodata_transparent`, `material_intent`_
+- [ ] `types::render::RenderRasterImageMetadataDescriptor` — `src/types/render.rs:1128` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`, `sample_count`, `color_type`, `photometric_interpretation`, `planar_configuration`_
+- [ ] `types::render::RenderRasterGeoreferenceDescriptor` — `src/types/render.rs:1164` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `crs_authority`, `crs_code`, `min_x`, `min_y`, `max_x`, `max_y`_
+- [ ] `types::render::RenderRasterSourceDescriptor` — `src/types/render.rs:1181` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset`, `georeference`_
+- [ ] `types::render::RenderRasterSourceImageInfo` — `src/types/render.rs:1190` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`, `image_info`_
+- [ ] `types::render::RenderTileRetryPolicyDescriptor` — `src/types/render.rs:1241` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `max_retries`, `backoff_millis`_
+- [ ] `types::render::RenderTileStreamingDescriptor` — `src/types/render.rs:1250` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wrap_horizontally`, `prefetch_ring_count`, `max_concurrent_requests`, `retain_lower_resolution_tiles`, `refinement_priority`, `max_cached_tiles`, `retry`, `transition_fade_millis`, `missing_tile_policy`_
+- [ ] `types::render::RenderTileSourceDescriptor` — `src/types/render.rs:1273` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `uri_template`, `metadata_uri`, `scheme`, `payload_kind`, `crs_authority`, `crs_code`, `min_zoom`, `max_zoom`, `tile_width`, `tile_height`, `streaming`, `attribution`_
+- [ ] `types::render::RenderTileStyleDescriptor` — `src/types/render.rs:1354` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `opacity`, `raster_style`, `vector_style`, `material_intent`_
+- [ ] `types::render::RenderTerrainLodDescriptor` — `src/types/render.rs:1413` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `max_screen_space_error`, `skirt_height`, `morph_between_levels`_
+- [ ] `types::render::RenderTerrainOverlayDescriptor` — `src/types/render.rs:1433` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`, `opacity`, `drape_mode`, `blend_mode`, `height_bias`_
+- [ ] `types::render::RenderTerrainStyleDescriptor` — `src/types/render.rs:1448` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `vertical_scale`, `base_height_offset`, `mesh_mode`, `shading_mode`, `surface_texture`, `surface_raster_style`, `surface_drape_mode`, `overlays`, `lod`, `wireframe`, `double_sided`, `shadow_participation`, `material_intent`_
+- [ ] `types::render::RenderColorGradingSectionDescriptor` — `src/types/render.rs:1545` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `saturation`, `contrast`, `gamma`, `gain`, `lift`_
+- [ ] `types::render::RenderColorGradingGlobalDescriptor` — `src/types/render.rs:1560` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exposure`, `temperature`, `tint`, `hue`, `post_saturation`, `midtones_range_start`, `midtones_range_end`_
+- [ ] `types::render::RenderColorGradingDescriptor` — `src/types/render.rs:1579` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `global`, `shadows`, `midtones`, `highlights`_
+- [ ] `types::render::RenderAutoExposureDescriptor` — `src/types/render.rs:1614` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `range_start`, `range_end`, `filter_start`, `filter_end`, `speed_brighten`, `speed_darken`, `exponential_transition_distance`, `metering_mask`, `compensation_curve`_
+- [ ] `types::render::RenderBloomPrefilterDescriptor` — `src/types/render.rs:1646` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `threshold`, `threshold_softness`_
+- [ ] `types::render::RenderBloomDescriptor` — `src/types/render.rs:1655` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `intensity`, `low_frequency_boost`, `low_frequency_boost_curvature`, `high_pass_frequency`, `prefilter`, `composite_mode`, `max_mip_dimension`, `scale_x`, `scale_y`_
+- [ ] `types::render::RenderDepthOfFieldDescriptor` — `src/types/render.rs:1687` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mode`, `focal_distance`, `sensor_height`, `aperture_f_stops`, `max_circle_of_confusion_diameter`, `max_depth`_
+- [ ] `types::render::RenderMotionBlurDescriptor` — `src/types/render.rs:1704` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shutter_angle`, `samples`_
+- [ ] `types::render::RenderChromaticAberrationDescriptor` — `src/types/render.rs:1713` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `intensity`, `max_samples`, `color_lut`_
+- [ ] `types::render::RenderScreenSpaceReflectionsDescriptor` — `src/types/render.rs:1724` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `perceptual_roughness_threshold`, `thickness`, `linear_steps`, `linear_march_exponent`, `bisection_steps`, `use_secant`_
+- [ ] `types::render::RenderScreenSpaceAmbientOcclusionDescriptor` — `src/types/render.rs:1757` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `quality`, `slice_count`, `samples_per_slice_side`, `constant_object_thickness`_
+- [ ] `types::render::RenderClearPolicyDescriptor` — `src/types/render.rs:1816` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `depth`_
+- [ ] `types::render::RenderViewportDescriptor` — `src/types/render.rs:1825` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `physical_position`, `physical_size`, `depth`_
+- [ ] `types::render::RenderResolutionOverrideDescriptor` — `src/types/render.rs:1836` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+- [ ] `types::render::RenderSubViewLayoutDescriptor` — `src/types/render.rs:1845` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `full_width`, `full_height`, `offset_x`, `offset_y`, `width`, `height`_
+- [ ] `types::render::RenderViewOutputDescriptor` — `src/types/render.rs:1862` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hdr`, `target`, `clear_policy`, `viewport`, `resolution_override`, `subview_layout`, `tonemapping`, `msaa`, `mip_bias`, `exposure`, `color_grading`, `auto_exposure`, `bloom`, `depth_of_field`, `motion_blur`, `chromatic_aberration`, `screen_space_reflections`, `screen_space_ambient_occlusion`, `shadow_filtering_method`, `screen_space_transmission_quality`_
+- [ ] `types::render::RenderViewDescriptor` — `src/types/render.rs:1907` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `view_id`, `crs_authority`, `crs_code`, `center_x`, `center_y`, `resolution`, `viewport_width`, `viewport_height`, `rotation_degrees`, `pitch_degrees`, `projection`, `output`, `world_space`_
+- [ ] `types::render::RenderViewParticipationDescriptor` — `src/types/render.rs:1949` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mode`, `view_ids`_
+- [ ] `types::render::RenderLayerSpec` — `src/types/render.rs:1967` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `draw_order`, `visible`, `opacity`, `view_participation`, `resolution_range`, `time_filter`_
+- [ ] `types::render::RenderSceneSpec` — `src/types/render.rs:1994` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id`_
+- [ ] `types::render::RenderTimeContext` — `src/types/render.rs:2001` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start_ms`, `end_ms`_
+- [ ] `types::render::RenderLayerTimeFilter` — `src/types/render.rs:2015` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `valid_from_ms`, `valid_until_ms`_
+- [ ] `types::render::RenderAmbientLightDescriptor` — `src/types/render.rs:2027` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `brightness`_
+- [ ] `types::render::RenderDirectionalLightDescriptor` — `src/types/render.rs:2036` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `illuminance`, `azimuth_degrees`, `elevation_degrees`, `shadows_enabled`, `cascade_shadows`_
+- [ ] `types::render::RenderCascadeShadowConfigDescriptor` — `src/types/render.rs:2053` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bounds`, `overlap_proportion`, `minimum_distance`, `maximum_distance`, `first_cascade_far_bound`, `num_cascades`_
+- [ ] `types::render::RenderFogDescriptor` — `src/types/render.rs:2107` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `directional_light_color`, `directional_light_exponent`, `falloff`_
+- [ ] `types::render::RenderVolumetricFogDescriptor` — `src/types/render.rs:2120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ambient_color`, `ambient_intensity`, `jitter`, `step_count`_
+- [ ] `types::render::RenderProbeRegionDescriptor` — `src/types/render.rs:2133` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `center_x`, `center_y`, `center_z`, `size_x`, `size_y`, `size_z`_
+- [ ] `types::render::RenderIrradianceVolumeDescriptor` — `src/types/render.rs:2150` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `voxels`, `intensity`, `affects_lightmapped_meshes`_
+- [ ] `types::render::RenderLightProbeDescriptor` — `src/types/render.rs:2161` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `region`, `irradiance_volume`_
+- [ ] `types::render::RenderFogVolumeOffsetDescriptor` — `src/types/render.rs:2170` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `types::render::RenderFogVolumeDescriptor` — `src/types/render.rs:2181` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fog_color`, `density_factor`, `density_texture`, `density_texture_offset`, `absorption`, `scattering`, `scattering_asymmetry`, `light_tint`, `light_intensity`_
+- [ ] `types::render::RenderSceneEnvironmentDescriptor` — `src/types/render.rs:2204` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `background_color`, `skybox`, `image_based_lighting`, `atmosphere`, `light_probes`, `ambient_light`, `sun_light`, `fog`, `volumetric_fog`, `fog_volumes`_
+- [ ] `types::render::RenderIblCubemapsDescriptor` — `src/types/render.rs:2229` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `diffuse_map`, `specular_map`_
+- [ ] `types::render::RenderIblEnvironmentMapDescriptor` — `src/types/render.rs:2238` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `environment_map`_
+- [ ] `types::render::RenderImageBasedLightingDescriptor` — `src/types/render.rs:2259` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`, `intensity`, `rotation_degrees`, `affects_lightmapped_mesh_diffuse`_
+- [ ] `types::render::RenderAtmosphereScatteringTermDescriptor` — `src/types/render.rs:2305` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `absorption`, `scattering`, `falloff`, `phase`_
+- [ ] `types::render::RenderAtmosphereDescriptor` — `src/types/render.rs:2318` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bottom_radius`, `top_radius`, `ground_albedo`, `falloff_resolution`, `phase_resolution`, `terms`, `density_multiplier`, `sun_disk`_
+- [ ] `types::render::RenderSunDiskDescriptor` — `src/types/render.rs:2339` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `angular_size`, `intensity`_
+- [ ] `types::render::RenderSkyboxDescriptor` — `src/types/render.rs:2348` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `asset`, `brightness`, `rotation_degrees`_
+- [ ] `types::render::RenderAnnotationGeometryAnchor` — `src/types/render.rs:2359` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::render::RenderAnnotationDescriptor` — `src/types/render.rs:2402` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `visible`, `anchor`, `resolution_range`, `symbolizer`_
+- [ ] `types::render::RenderGeometryPayload` — `src/types/render.rs:2417` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::render::RenderFeatureGeometry` — `src/types/render.rs:2435` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::render::RenderFeatureRecord` — `src/types/render.rs:2453` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `geometry`, `properties`_
+- [ ] `types::render::RenderFeatureRecordPayload` — `src/types/render.rs:2464` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::render::RenderFeatureCollectionPayload` — `src/types/render.rs:2469` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::render::RenderFeatureBatchingDescriptor` — `src/types/render.rs:2512` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `strategy`, `allow_gpu_instancing`, `stable_instance_ids`, `max_features_per_batch`, `group_key_properties`_
+- [ ] `types::render::RenderVectorLayerDescriptor` — `src/types/render.rs:2527` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `draw_order`, `visible`, `opacity`, `view_participation`, `resolution_range`, `payload`, `batching`, `style`_
+- [ ] `types::render::RenderRasterLayerDescriptor` — `src/types/render.rs:2552` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `draw_order`, `visible`, `opacity`, `view_participation`, `resolution_range`, `source`, `image`, `style`_
+- [ ] `types::render::RenderTileLayerDescriptor` — `src/types/render.rs:2577` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `draw_order`, `visible`, `opacity`, `view_participation`, `resolution_range`, `source`, `style`_
+- [ ] `types::render::RenderTerrainLayerDescriptor` — `src/types/render.rs:2600` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `draw_order`, `visible`, `opacity`, `view_participation`, `resolution_range`, `source`, `image`, `style`_
+- [ ] `types::render::RenderAnnotationLayerDescriptor` — `src/types/render.rs:2625` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `draw_order`, `visible`, `opacity`, `view_participation`, `resolution_range`, `annotations`_
+- [ ] `types::render::RenderModelLayerDescriptor` — `src/types/render.rs:2646` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `draw_order`, `visible`, `opacity`, `view_participation`, `resolution_range`, `asset`, `placement`, `shadow_participation`, `material_override`_
+- [ ] `types::render::RenderSceneDescriptor` — `src/types/render.rs:2707` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scene_id`, `view`, `auxiliary_views`, `environment`, `layers`, `vector_layer_count`, `raster_layer_count`, `tile_layer_count`, `terrain_layer_count`, `annotation_layer_count`, `auxiliary_view_count`, `has_feature_labels`, `layer_groups`, `time_context`_
+- [ ] `types::render::RenderScreenPointDescriptor` — `src/types/render.rs:2893` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `types::render::RenderScreenRectDescriptor` — `src/types/render.rs:2902` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `width`, `height`_
+- [ ] `types::render::RenderPickHitDescriptor` — `src/types/render.rs:2915` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id`, `feature_id`, `screen_point`, `world_point`_
+- [ ] `types::render::RenderLayerGroupDescriptor` — `src/types/render.rs:2938` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `visible`, `opacity`, `children`_
+- [ ] `types::rfc7946::GeoJsonPosition` — `src/types/rfc7946.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `longitude`, `latitude`, `altitude`_
+- [ ] `types::rfc7946::GeoJsonGeometryDescriptor` — `src/types/rfc7946.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `total_positions`, `has_altitude`, `num_rings`, `num_components`_
+- [ ] `types::rfc7946::GeoJsonFeatureDescriptor` — `src/types/rfc7946.rs:107` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `geometry_is_null`, `properties_is_null`_
+- [ ] `types::rfc7946::GeoJsonFeatureCollectionDescriptor` — `src/types/rfc7946.rs:124` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num_features`, `has_bbox`_
+- [ ] `types::rfc7946::GeoJsonDocumentDescriptor` — `src/types/rfc7946.rs:139` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `root_type`, `has_top_level_bbox`_
+
+## `elicit_jiff`
+
+### DERIVE-NEW-001
+
+- [ ] `workflow::UnvalidatedTimestampStr::new` `new` — `src/workflow.rs:129` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UnvalidatedTimestampStr` via struct literal (≤4 params)_
+- [ ] `workflow::UnvalidatedZonedStr::new` `new` — `src/workflow.rs:169` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UnvalidatedZonedStr` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `workflow::ParsedTimestamp` — `src/workflow.rs:83` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::FutureTimestampState` — `src/workflow.rs:89` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::ParsedZoned` — `src/workflow.rs:107` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::ConvertedZonedState` — `src/workflow.rs:113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::ParseTimestampParams` — `src/workflow.rs:210` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`_
+- [ ] `workflow::ParseZonedParams` — `src/workflow.rs:217` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `zoned`_
+- [ ] `workflow::AssertFutureParams` — `src/workflow.rs:224` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`_
+- [ ] `workflow::ConvertTzParams` — `src/workflow.rs:231` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `zoned`, `timezone`_
+- [ ] `workflow::ComputeSpanParams` — `src/workflow.rs:240` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+
+## `elicit_leptos`
+
+### DERIVE-GETTER-001
+
+- [ ] `renderer::LeptosRenderer::mode` `mode` — `src/renderer.rs:110` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+
+### DERIVE-NEW-001
+
+- [ ] `axum_ssr::LeptosAxumCtx::new` `new` — `src/axum_ssr.rs:92` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LeptosAxumCtx` via struct literal (≤4 params)_
+- [ ] `code::LeptosCodeContext::new` `new` — `src/code.rs:115` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LeptosCodeContext` via struct literal (≤4 params)_
+- [ ] `error::LeptosError::new` `new` — `src/error.rs:50` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LeptosError` via struct literal (≤4 params)_
+- [ ] `reactive::LeptosReactiveContext::new` `new` — `src/reactive.rs:108` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LeptosReactiveContext` via struct literal (≤4 params)_
+- [ ] `renderer::LeptosRenderer::new` `new` — `src/renderer.rs:91` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LeptosRenderer` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `axum_ssr::LeptosAxumCtx` — `src/axum_ssr.rs:85` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `items`_
+- [ ] `axum_ssr::LeptosAxumNewParams` — `src/axum_ssr.rs:108` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_component`, `mode`, `site_addr`_
+- [ ] `axum_ssr::LeptosAxumAddRouteParams` — `src/axum_ssr.rs:119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `method`, `path`, `handler`_
+- [ ] `axum_ssr::LeptosAxumAddHeaderParams` — `src/axum_ssr.rs:132` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `name`, `value`_
+- [ ] `axum_ssr::LeptosAxumSetServerFnRouteParams` — `src/axum_ssr.rs:143` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `prefix`_
+- [ ] `axum_ssr::LeptosAxumSetStaticHandlerParams` — `src/axum_ssr.rs:152` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `enabled`_
+- [ ] `axum_ssr::LeptosAxumSetPkgDirParams` — `src/axum_ssr.rs:161` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `dir`_
+- [ ] `axum_ssr::LeptosAxumDescribeParams` — `src/axum_ssr.rs:170` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `axum_ssr::LeptosAxumEmitParams` — `src/axum_ssr.rs:177` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `axum_ssr::LeptosAxumSetPkgNameParams` — `src/axum_ssr.rs:184` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `pkg_name`_
+- [ ] `axum_ssr::LeptosAxumSetAppTitleParams` — `src/axum_ssr.rs:193` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `title`_
+- [ ] `axum_ssr::LeptosAxumSetClientModeParams` — `src/axum_ssr.rs:202` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `mode`_
+- [ ] `axum_ssr::LeptosAxumEmitClientParams` — `src/axum_ssr.rs:211` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `axum_ssr::LeptosAxumEmitIndexHtmlParams` — `src/axum_ssr.rs:218` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `axum_ssr::LeptosAxumEmitClientCargoTomlParams` — `src/axum_ssr.rs:225` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `axum_ssr::LeptosAxumNewResult` — `src/axum_ssr.rs:232` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`_
+- [ ] `bridge::BridgeFromConfigParams` — `src/bridge.rs:206` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `config_id`, `display_mode`, `db_pool_type`, `db_var_name`, `provide_leptos_context`_
+- [ ] `code::ServerFnEntry` — `src/code.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `args`, `return_type`, `body`_
+- [ ] `code::RouteEntry` — `src/code.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `view`, `nested`_
+- [ ] `code::AppEntry` — `src/code.rs:101` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `package_name`, `mode`, `component_ids`, `route_ids`_
+- [ ] `code::ComponentNewParams` — `src/code.rs:129` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `code::ComponentAddPropParams` — `src/code.rs:136` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `ty`, `optional`, `default_value`, `into`_
+- [ ] `code::ComponentSetBodyParams` — `src/code.rs:156` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `body`_
+- [ ] `code::ComponentSetIslandParams` — `src/code.rs:165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `island`_
+- [ ] `code::IdParams` — `src/code.rs:174` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `code::ViewEmitParams` — `src/code.rs:181` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `content`_
+- [ ] `code::ElementEmitParams` — `src/code.rs:188` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tag`, `attrs`, `on_events`, `children`, `self_closing`_
+- [ ] `code::ShowEmitParams` — `src/code.rs:207` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `when_expr`, `children`, `fallback`_
+- [ ] `code::ForEmitParams` — `src/code.rs:219` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `each_expr`, `key_expr`, `let_var`, `children`_
+- [ ] `code::SuspenseEmitParams` — `src/code.rs:232` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fallback`, `children`_
+- [ ] `code::TransitionEmitParams` — `src/code.rs:241` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fallback`, `children`_
+- [ ] `code::ErrorBoundaryEmitParams` — `src/code.rs:251` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fallback`, `children`_
+- [ ] `code::ReactiveBindingEmitParams` — `src/code.rs:260` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `signal`, `kind`_
+- [ ] `code::EventHandlerEmitParams` — `src/code.rs:269` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `event`, `handler`_
+- [ ] `code::ClassBindingEmitParams` — `src/code.rs:278` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `class`, `condition`_
+- [ ] `code::AttrBindingEmitParams` — `src/code.rs:287` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `attr`, `value_expr`_
+- [ ] `code::RouterLinkEmitParams` — `src/code.rs:296` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `href`, `children`_
+- [ ] `code::ServerFnNewParams` — `src/code.rs:305` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `return_type`, `body`_
+- [ ] `code::ServerFnAddArgParams` — `src/code.rs:318` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `ty`_
+- [ ] `code::ServerFnEmitParams` — `src/code.rs:329` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `code::ResourceEmitParams` — `src/code.rs:336` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source`, `fetcher`, `var_name`_
+- [ ] `code::ActionEmitParams` — `src/code.rs:348` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `input_type`, `handler`, `var_name`_
+- [ ] `code::ServerActionEmitParams` — `src/code.rs:360` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `server_fn_name`, `var_name`_
+- [ ] `code::ActionFormEmitParams` — `src/code.rs:370` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `action`, `children`_
+- [ ] `code::RouteNewParams` — `src/code.rs:379` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `view`_
+- [ ] `code::RouteAddNestedParams` — `src/code.rs:388` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `parent_id`, `child_id`_
+- [ ] `code::RouterEmitParams` — `src/code.rs:397` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `route_ids`_
+- [ ] `code::RouteEmitParams` — `src/code.rs:404` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `code::UseParamsEmitParams` — `src/code.rs:411` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `param`, `var_name`_
+- [ ] `code::UseNavigateEmitParams` — `src/code.rs:421` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `var_name`_
+- [ ] `code::RedirectEmitParams` — `src/code.rs:431` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `code::MetaTitleEmitParams` — `src/code.rs:438` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`_
+- [ ] `code::MetaTagEmitParams` — `src/code.rs:445` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `content`_
+- [ ] `code::MetaLinkEmitParams` — `src/code.rs:454` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rel`, `href`_
+- [ ] `code::MetaStylesheetEmitParams` — `src/code.rs:463` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `href`_
+- [ ] `code::AppNewParams` — `src/code.rs:470` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `package_name`, `mode`_
+- [ ] `code::AppAddComponentParams` — `src/code.rs:484` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_id`, `component_id`_
+- [ ] `code::AppAddRouteParams` — `src/code.rs:493` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_id`, `route_id`_
+- [ ] `code::AppEmitComponentParams` — `src/code.rs:502` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_id`, `component_id`_
+- [ ] `code::AppEmitMainRsParams` — `src/code.rs:511` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_id`_
+- [ ] `code::AppEmitLibRsParams` — `src/code.rs:518` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_id`_
+- [ ] `code::AppEmitCargoTomlParams` — `src/code.rs:525` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mode`, `package_name`_
+- [ ] `code::AppEmitAllParams` — `src/code.rs:534` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_id`_
+- [ ] `code::CatalogTemplateParams` — `src/code.rs:541` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `code::ComponentCallEmitParams` — `src/code.rs:548` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `props`, `children`_
+- [ ] `code::ComponentFileEmitParams` — `src/code.rs:561` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `module`_
+- [ ] `code::LeptosCodePlugin` — `src/code.rs:2053` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `error::LeptosError` — `src/error.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `line`, `file`_
+- [ ] `reactive::SignalEntry` — `src/reactive.rs:62` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `value`, `change_count`_
+- [ ] `reactive::MemoEntry` — `src/reactive.rs:73` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source_id`, `op`, `name`_
+- [ ] `reactive::ActionEntry` — `src/reactive.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `pending`, `last_input`, `last_output`_
+- [ ] `reactive::SignalNewParams` — `src/reactive.rs:122` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `value`_
+- [ ] `reactive::IdParams` — `src/reactive.rs:131` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `reactive::SignalSetParams` — `src/reactive.rs:138` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `value`_
+- [ ] `reactive::SignalUpdateParams` — `src/reactive.rs:147` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `op`, `operand`_
+- [ ] `reactive::MemoNewParams` — `src/reactive.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source_id`, `op`, `name`_
+- [ ] `reactive::CtxProvideParams` — `src/reactive.rs:171` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`, `value`_
+- [ ] `reactive::CtxKeyParams` — `src/reactive.rs:180` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`_
+- [ ] `reactive::ActionNewParams` — `src/reactive.rs:187` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `reactive::ActionDispatchParams` — `src/reactive.rs:194` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `input`_
+- [ ] `reactive::ActionResolveParams` — `src/reactive.rs:203` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `output`_
+- [ ] `reactive::LeptosReactivePlugin` — `src/reactive.rs:815` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `render_context::LeptosRenderArea` — `src/render_context.rs:23` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+
+## `elicit_polars`
+
+### DERIVE-NEW-001
+
+- [ ] `backend::PolarsDbBackend::new` `new` — `src/backend.rs:55` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PolarsDbBackend` via struct literal (≤4 params)_
+- [ ] `dataframe::PolarsDfCtx::new` `new` — `src/dataframe.rs:89` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PolarsDfCtx` via struct literal (≤4 params)_
+- [ ] `expr::PolarsExprCtx::new` `new` — `src/expr.rs:84` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PolarsExprCtx` via struct literal (≤4 params)_
+- [ ] `pipeline::PolarsPipelineCtx::new` `new` — `src/pipeline.rs:78` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PolarsPipelineCtx` via struct literal (≤4 params)_
+- [ ] `sql::PolarsSqlCtx::new` `new` — `src/sql.rs:80` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PolarsSqlCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `dataframe::ReadCsvParams` — `src/dataframe.rs:150` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `has_header`_
+- [ ] `dataframe::ReadParquetParams` — `src/dataframe.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `dataframe::ReadJsonParams` — `src/dataframe.rs:166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `dataframe::FromJsonStringParams` — `src/dataframe.rs:173` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `json`_
+- [ ] `dataframe::DfLookupParams` — `src/dataframe.rs:180` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`_
+- [ ] `dataframe::HeadParams` — `src/dataframe.rs:187` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `n`_
+- [ ] `dataframe::ToJsonStringParams` — `src/dataframe.rs:196` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `n`_
+- [ ] `dataframe::SelectParams` — `src/dataframe.rs:205` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `columns`_
+- [ ] `dataframe::FilterParams` — `src/dataframe.rs:214` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `expr_id`_
+- [ ] `dataframe::WithColumnsParams` — `src/dataframe.rs:223` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `expr_ids`_
+- [ ] `dataframe::SortParams` — `src/dataframe.rs:232` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `by`, `descending`_
+- [ ] `dataframe::GroupByAggParams` — `src/dataframe.rs:243` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `by`, `agg_expr_ids`_
+- [ ] `dataframe::JoinParams` — `src/dataframe.rs:254` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`, `left_on`, `right_on`, `how`_
+- [ ] `dataframe::UniqueParams` — `src/dataframe.rs:269` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `subset`_
+- [ ] `dataframe::DropNullsParams` — `src/dataframe.rs:278` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `subset`_
+- [ ] `dataframe::RenameColumnParams` — `src/dataframe.rs:287` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `old_name`, `new_name`_
+- [ ] `dataframe::DropColumnParams` — `src/dataframe.rs:298` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `column`_
+- [ ] `dataframe::ShapeParams` — `src/dataframe.rs:307` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`_
+- [ ] `dataframe::WriteCsvParams` — `src/dataframe.rs:314` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `path`_
+- [ ] `dataframe::WriteParquetParams` — `src/dataframe.rs:323` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `path`_
+- [ ] `dataframe::WriteJsonParams` — `src/dataframe.rs:332` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `path`_
+- [ ] `dataframe::WriteIpcParams` — `src/dataframe.rs:341` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `df_id`, `path`_
+- [ ] `expr::ColParams` — `src/expr.rs:165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `expr::LitIntParams` — `src/expr.rs:172` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `expr::LitFloatParams` — `src/expr.rs:179` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `expr::LitStrParams` — `src/expr.rs:186` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `expr::LitBoolParams` — `src/expr.rs:193` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `expr::EqParams` — `src/expr.rs:216` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`_
+- [ ] `expr::NeqParams` — `src/expr.rs:225` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`_
+- [ ] `expr::GtParams` — `src/expr.rs:234` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`_
+- [ ] `expr::LtParams` — `src/expr.rs:243` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`_
+- [ ] `expr::GteParams` — `src/expr.rs:252` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`_
+- [ ] `expr::LteParams` — `src/expr.rs:261` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`_
+- [ ] `expr::AndParams` — `src/expr.rs:270` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`_
+- [ ] `expr::OrParams` — `src/expr.rs:279` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left_id`, `right_id`_
+- [ ] `expr::NotParams` — `src/expr.rs:288` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::SumParams` — `src/expr.rs:295` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::MeanParams` — `src/expr.rs:302` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::MinParams` — `src/expr.rs:309` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::MaxParams` — `src/expr.rs:316` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::CountParams` — `src/expr.rs:323` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::NUniqueParams` — `src/expr.rs:330` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::MedianParams` — `src/expr.rs:337` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::StdParams` — `src/expr.rs:344` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `ddof`_
+- [ ] `expr::VarParams` — `src/expr.rs:353` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `ddof`_
+- [ ] `expr::FirstValParams` — `src/expr.rs:362` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::LastValParams` — `src/expr.rs:369` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::StrContainsParams` — `src/expr.rs:376` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `pattern`_
+- [ ] `expr::StrStartsWithParams` — `src/expr.rs:385` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `pattern`_
+- [ ] `expr::StrEndsWithParams` — `src/expr.rs:394` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `pattern`_
+- [ ] `expr::StrToLowercaseParams` — `src/expr.rs:403` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::StrToUppercaseParams` — `src/expr.rs:410` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::StrReplaceParams` — `src/expr.rs:417` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `pattern`, `replacement`_
+- [ ] `expr::DtYearParams` — `src/expr.rs:428` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::DtMonthParams` — `src/expr.rs:435` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::DtDayParams` — `src/expr.rs:442` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::DtHourParams` — `src/expr.rs:449` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::AliasParams` — `src/expr.rs:456` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `name`_
+- [ ] `expr::CastParams` — `src/expr.rs:465` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `dtype`_
+- [ ] `expr::FillNullWithZeroParams` — `src/expr.rs:474` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::SortExprParams` — `src/expr.rs:481` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`, `descending`_
+- [ ] `expr::IsNullParams` — `src/expr.rs:490` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::IsNotNullParams` — `src/expr.rs:497` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::ExprDescribeParams` — `src/expr.rs:504` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `expr::ExprEmitParams` — `src/expr.rs:511` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expr_id`_
+- [ ] `pipeline::PipelineNewParams` — `src/pipeline.rs:261` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `pipeline::PipelineAddStepParams` — `src/pipeline.rs:268` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pipeline_id`, `op`_
+- [ ] `pipeline::PipelineDescribeParams` — `src/pipeline.rs:277` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pipeline_id`_
+- [ ] `pipeline::PipelineEmitMainParams` — `src/pipeline.rs:284` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pipeline_id`_
+- [ ] `pipeline::PipelineRemoveStepParams` — `src/pipeline.rs:295` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pipeline_id`, `step_id`_
+- [ ] `pipeline::PipelineClearParams` — `src/pipeline.rs:304` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pipeline_id`_
+- [ ] `sql::SqlRegisterParams` — `src/sql.rs:114` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ctx_id`, `table_name`, `df_id`_
+- [ ] `sql::SqlExecuteParams` — `src/sql.rs:125` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ctx_id`, `query`_
+- [ ] `sql::SqlCtxLookupParams` — `src/sql.rs:134` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ctx_id`_
+
+## `elicit_proj`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `error::ProjTransformError` — `src/error.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `file`, `line`_
+- [ ] `transform::ProjTransform` — `src/transform.rs:36` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `spec`_
+- [ ] `workflow::transform_plugin::CreateFromProjStringParams` — `src/workflow/transform_plugin.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `definition`_
+- [ ] `workflow::transform_plugin::CreateFromKnownCrsParams` — `src/workflow/transform_plugin.rs:28` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`, `area`_
+- [ ] `workflow::transform_plugin::ConvertCoordParams` — `src/workflow/transform_plugin.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `transform`, `coord`_
+- [ ] `workflow::transform_plugin::ProjectCoordParams` — `src/workflow/transform_plugin.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `transform`, `coord`, `inverse`_
+- [ ] `workflow::transform_plugin::ConvertGeometryParams` — `src/workflow/transform_plugin.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `transform`, `geometry`_
+- [ ] `workflow::transform_plugin::TransformBoundsParams` — `src/workflow/transform_plugin.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `transform`, `west`, `south`, `east`, `north`, `densify_pts`_
+- [ ] `workflow::transform_plugin::DefinitionParams` — `src/workflow/transform_plugin.rs:85` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `transform`_
+- [ ] `workflow::transform_plugin::TransformBoundsResult` — `src/workflow/transform_plugin.rs:92` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `west`, `south`, `east`, `north`_
+
+## `elicit_ratatui`
+
+### DERIVE-NEW-001
+
+- [ ] `plugin::RatatuiCtx::new` `new` — `src/plugin.rs:36` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RatatuiCtx` via struct literal (≤4 params)_
+- [ ] `render_context::RatatuiRenderContext::new` `new` — `src/render_context.rs:27` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RatatuiRenderContext` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `events::KeyModifiers` — `src/events.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shift`, `control`, `alt`, `super_key`, `hyper`, `meta`_
+- [ ] `events::KeyEvent` — `src/events.rs:79` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `code`, `modifiers`_
+- [ ] `events::MouseEvent` — `src/events.rs:138` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `column`, `row`, `modifiers`_
+- [ ] `plugin::RatatuiCtx` — `src/plugin.rs:24` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `list_states`, `table_states`, `scrollbar_states`, `terminals`_
+- [ ] `plugin::RatatuiPlugin` — `src/plugin.rs:105` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `state::list_state::ListStateIdParams` — `src/state/list_state.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `state::list_state::ListStateSelectParams` — `src/state/list_state.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `index`_
+- [ ] `state::scrollbar_state::ScrollbarStateNewParams` — `src/state/scrollbar_state.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `content_length`_
+- [ ] `state::scrollbar_state::ScrollbarStateIdParams` — `src/state/scrollbar_state.rs:20` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `state::scrollbar_state::ScrollbarStateSetPositionParams` — `src/state/scrollbar_state.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `position`_
+- [ ] `state::table_state::TableStateIdParams` — `src/state/table_state.rs:17` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `state::table_state::TableStateSelectParams` — `src/state/table_state.rs:24` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `index`_
+- [ ] `terminal_tools::TerminalCreateParams` — `src/terminal_tools.rs:62` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`_
+- [ ] `terminal_tools::TerminalDestroyParams` — `src/terminal_tools.rs:115` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terminal_id`_
+- [ ] `terminal_tools::TerminalClearParams` — `src/terminal_tools.rs:162` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terminal_id`_
+- [ ] `terminal_tools::TerminalSizeParams` — `src/terminal_tools.rs:204` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terminal_id`_
+- [ ] `terminal_tools::TerminalHideCursorParams` — `src/terminal_tools.rs:247` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terminal_id`_
+- [ ] `terminal_tools::TerminalShowCursorParams` — `src/terminal_tools.rs:289` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terminal_id`_
+- [ ] `terminal_tools::TerminalSetCursorParams` — `src/terminal_tools.rs:331` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terminal_id`, `x`, `y`_
+- [ ] `terminal_tools::TerminalDrawParams` — `src/terminal_tools.rs:377` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `terminal_id`, `root`_
+- [ ] `tui_node::StyleJson` — `src/tui_node.rs:172` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fg`, `bg`, `modifiers`_
+- [ ] `tui_node::PaddingJson` — `src/tui_node.rs:266` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left`, `right`, `top`, `bottom`_
+- [ ] `tui_node::MarginJson` — `src/tui_node.rs:293` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `horizontal`, `vertical`_
+- [ ] `tui_node::BlockJson` — `src/tui_node.rs:381` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `borders`, `border_type`, `title`, `style`, `border_style`, `padding`_
+- [ ] `tui_node::RowJson` — `src/tui_node.rs:412` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `cells`, `height`, `style`_
+- [ ] `tui_node::CellJson` — `src/tui_node.rs:425` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `content`, `style`_
+- [ ] `tui_node::ListStateJson` — `src/tui_node.rs:439` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `selected`, `offset`_
+- [ ] `tui_node::TableStateJson` — `src/tui_node.rs:452` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `selected`, `offset`_
+- [ ] `tui_node::SpanJson` — `src/tui_node.rs:500` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `content`, `style`_
+- [ ] `tui_node::LineJson` — `src/tui_node.rs:510` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `spans`, `style`, `alignment`_
+- [ ] `tui_node::TextJson` — `src/tui_node.rs:523` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lines`, `style`, `alignment`_
+- [ ] `tui_node::BarJson` — `src/tui_node.rs:876` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `value`, `style`, `value_style`, `text_value`_
+- [ ] `tui_node::BarGroupJson` — `src/tui_node.rs:895` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `bars`_
+- [ ] `tui_node::DatasetJson` — `src/tui_node.rs:933` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `data`, `style`, `marker`, `graph_type`_
+- [ ] `tui_node::AxisJson` — `src/tui_node.rs:952` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`, `bounds`, `labels`, `style`_
+- [ ] `tui_node::ScrollbarStateJson` — `src/tui_node.rs:999` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `content_length`, `position`, `viewport_content_length`_
+
+## `elicit_redb`
+
+### DERIVE-NEW-001
+
+- [ ] `plugin::RedbCtx::new` `new` — `src/plugin.rs:29` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RedbCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `database::Database` — `src/database.rs:24` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `database::DatabaseCreateParams` — `src/database.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `database::DatabaseOpenParams` — `src/database.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `database::DatabaseBuilderCreateParams` — `src/database.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `cache_size`_
+- [ ] `database::DatabaseBuilderOpenParams` — `src/database.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `cache_size`_
+- [ ] `database::DatabaseSelfParams` — `src/database.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `db`_
+- [ ] `plugin::RedbCtx` — `src/plugin.rs:20` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `databases`, `write_txns`, `read_txns`, `savepoints`_
+- [ ] `plugin::RedbPlugin` — `src/plugin.rs:102` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `savepoint::Savepoint` — `src/savepoint.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `stats::DatabaseStats` — `src/stats.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tree_height`, `allocated_pages`, `leaf_pages`, `branch_pages`, `stored_bytes`, `metadata_bytes`, `fragmented_bytes`, `page_size`_
+- [ ] `stats::TableStats` — `src/stats.rs:50` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tree_height`, `leaf_pages`, `branch_pages`, `stored_bytes`, `metadata_bytes`, `fragmented_bytes`_
+- [ ] `stats::CacheStats` — `src/stats.rs:82` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `evictions`, `read_hits`, `read_misses`, `write_hits`, `write_misses`, `used_bytes`_
+- [ ] `table_def::OpenWriteTableParams` — `src/table_def.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `txn`, `name`_
+- [ ] `table_def::OpenReadTableParams` — `src/table_def.rs:85` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `txn`, `name`_
+- [ ] `table_def::TableU64U64InsertParams` — `src/table_def.rs:164` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `key`, `value`_
+- [ ] `table_def::TableU64U64GetParams` — `src/table_def.rs:170` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `key`_
+- [ ] `table_def::TableU64U64RemoveParams` — `src/table_def.rs:175` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `key`_
+- [ ] `table_def::TableStrStrInsertParams` — `src/table_def.rs:292` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `key`, `value`_
+- [ ] `table_def::TableStrStrGetParams` — `src/table_def.rs:298` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `key`_
+- [ ] `table_def::TableStrStrRemoveParams` — `src/table_def.rs:303` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `key`_
+- [ ] `table_def::ReadTableU64U64GetParams` — `src/table_def.rs:420` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `key`_
+- [ ] `table_def::ReadTableStrStrGetParams` — `src/table_def.rs:477` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table`, `key`_
+- [ ] `transactions::WriteTxnParams` — `src/transactions.rs:58` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `txn`_
+- [ ] `transactions::WriteTxnDurabilityParams` — `src/transactions.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `txn`, `durability`_
+- [ ] `transactions::WriteTxnSavepointRestoreParams` — `src/transactions.rs:72` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `txn`, `savepoint`_
+- [ ] `transactions::WriteTxnRenameParams` — `src/transactions.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `txn`, `old_name`, `new_name`_
+- [ ] `transactions::WriteTxnDeleteTableParams` — `src/transactions.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `txn`, `name`_
+- [ ] `transactions::ReadTxnParams` — `src/transactions.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `txn`_
+
+## `elicit_regex`
+
+### DERIVE-NEW-001
+
+- [ ] `workflow::UnvalidatedPattern::new` `new` — `src/workflow.rs:80` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UnvalidatedPattern` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `regex_type::Regex` — `src/regex_type.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `workflow::CompiledPattern` — `src/workflow.rs:71` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::CompileParams` — `src/workflow.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pattern`_
+- [ ] `workflow::IsMatchParams` — `src/workflow.rs:127` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pattern`, `text`_
+- [ ] `workflow::FindAllParams` — `src/workflow.rs:136` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pattern`, `text`_
+- [ ] `workflow::ReplaceAllParams` — `src/workflow.rs:145` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pattern`, `text`, `replacement`_
+- [ ] `workflow::CaptureGroupsParams` — `src/workflow.rs:156` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pattern`, `text`_
+
+## `elicit_reqwest`
+
+### DERIVE-BUILDER-001
+
+- [ ] `client_builder::ClientBuilder` — `src/client_builder.rs:169` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `ClientBuilder` ends with `Builder`_
+- [ ] `client_builder::ClientBuilder` — `src/client_builder.rs:569` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `ClientBuilder` ends with `Builder`_
+- [ ] `proxy::Proxy::with_step` `with_step` — `src/proxy.rs:219` — Use #[derive(derive_builder::Builder)] on the built type
+  - _`Proxy` has 2 fluent setter methods (e.g. `with_step`)_
+- [ ] `request_builder::RequestBuilder` — `src/request_builder.rs:216` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `RequestBuilder` ends with `Builder`_
+- [ ] `request_builder::RequestBuilder` — `src/request_builder.rs:425` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `RequestBuilder` ends with `Builder`_
+
+### DERIVE-GETTER-001
+
+- [ ] `client_builder::ClientBuilder::proxies` `proxies` — `src/client_builder.rs:571` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn proxies(&self)` returns private field `proxies`_
+- [ ] `client_builder::ClientBuilder::root_certificates` `root_certificates` — `src/client_builder.rs:576` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn root_certificates(&self)` returns private field `root_certificates`_
+- [ ] `request::Request::method` `method` — `src/request.rs:96` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn method(&self)` returns private field `method`_
+- [ ] `request::Request::url` `url` — `src/request.rs:101` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn url(&self)` returns private field `url`_
+- [ ] `request::Request::headers` `headers` — `src/request.rs:106` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn headers(&self)` returns private field `headers`_
+- [ ] `request::Request::version` `version` — `src/request.rs:116` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn version(&self)` returns private field `version`_
+- [ ] `request::Request::timeout` `timeout` — `src/request.rs:121` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn timeout(&self)` returns private field `timeout`_
+
+### DERIVE-NEW-001
+
+- [ ] `client::Client::new` `new` — `src/client.rs:145` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Client` via struct literal (≤4 params)_
+- [ ] `plugin::Plugin::new` `new` — `src/plugin.rs:47` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Plugin` via struct literal (≤4 params)_
+- [ ] `plugins::request_builder::RequestBuilderPlugin::new` `new` — `src/plugins/request_builder.rs:162` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RequestBuilderPlugin` via struct literal (≤4 params)_
+- [ ] `request::Request::new` `new` — `src/request.rs:32` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Request` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `context::HttpContext` — `src/context.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `http`_
+- [ ] `plugins::http::Plugin` — `src/plugins/http.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `plugins::request_builder::RequestSpec` — `src/plugins/request_builder.rs:41` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `method`, `url`, `headers`, `body`, `timeout_secs`_
+- [ ] `plugins::workflow::BuildRequestParams` — `src/plugins/workflow.rs:203` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `method`, `url`, `auth_type`, `token`, `body`, `content_type`, `timeout_secs`_
+- [ ] `plugins::workflow::FetchResult` — `src/plugins/workflow.rs:241` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `status`, `url`, `body`, `contract`_
+- [ ] `plugins::workflow::WorkflowPlugin` — `src/plugins/workflow.rs:257` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `types::HeaderValue` — `src/types.rs:232` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+
+## `elicit_rstar`
+
+### DERIVE-GETTER-001
+
+- [ ] `tree::RstarTree::items` `items` — `src/tree.rs:61` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn items(&self)` returns private field `items`_
+
+## `elicit_serde_json`
+
+### DERIVE-GETTER-001
+
+- [ ] `workflow::FocusedJson::root` `root` — `src/workflow.rs:340` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn root(&self)` returns private field `root`_
+
+### DERIVE-NEW-001
+
+- [ ] `workflow::RawJson::new` `new` — `src/workflow.rs:154` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RawJson` via struct literal (≤4 params)_
+
+## `elicit_server`
+
+### DERIVE-NEW-001
+
+- [ ] `archive::egui_frontend::ArchiveEguiApp::new` `new` — `src/archive/egui_frontend.rs:78` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ArchiveEguiApp` via struct literal (≤4 params)_
+- [ ] `archive::errors::ArchiveError::new` `new` — `src/archive/errors.rs:66` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ArchiveError` via struct literal (≤4 params)_
+- [ ] `archive::ratatui_frontend::TuiApp::new` `new` — `src/archive/ratatui_frontend.rs:75` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TuiApp` via struct literal (≤4 params)_
+- [ ] `archive::types::RowEditState::new` `new` — `src/archive/types.rs:1057` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RowEditState` via struct literal (≤4 params)_
+- [ ] `gaap::errors::GaapError::new` `new` — `src/gaap/errors.rs:142` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `GaapError` via struct literal (≤4 params)_
+- [ ] `ledger::typestate::Transfer::new` `new` — `src/ledger/typestate.rs:103` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Transfer` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `archive::actions::KeyCombo` — `src/archive/actions.rs:57` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`, `ctrl`, `shift`, `alt`_
+- [ ] `archive::actions::KeyMapEntry` — `src/archive/actions.rs:251` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `combo`, `mode`, `action`, `show_in_status_bar`, `label`, `description`_
+- [ ] `archive::errors::ArchiveError` — `src/archive/errors.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `line`, `file`_
+- [ ] `archive::nav_model::SchemaWithExpand` — `src/archive/nav_model.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `entry`, `expanded`, `functions_expanded`, `sequences_expanded`, `types_expanded`, `triggers_expanded`_
+- [ ] `archive::nav_model::ArchiveNavModel` — `src/archive/nav_model.rs:307` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `db_name`, `version`, `backend_label`, `schemas`, `flat`, `cursor`, `flash`, `filter`, `filter_active`, `table_inspections`, `column_stats`, `last_export`, `history_cache`, `history_idx`, `saved_cache`, `extensions`, `extensions_expanded`, `panel_state`, `panel_proof`, `overlay_state`, `overlay_proof`, `conn_state`, `conn_proof`, `nav_proof`_
+- [ ] `archive::nav_tree::SchemaEntry` — `src/archive/nav_tree.rs:30` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `owner`, `tables`, `functions`, `sequences`, `enums`, `domains`, `composites`, `triggers`_
+- [ ] `archive::nav_tree::NavTree` — `src/archive/nav_tree.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `db_name`, `version`, `backend`, `schemas`_
+- [ ] `archive::plugins::admin::AdminListRolesParams` — `src/archive/plugins/admin.rs:105` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::admin::AdminCreateRoleParams` — `src/archive/plugins/admin.rs:112` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `name`, `can_login`, `superuser`_
+- [ ] `archive::plugins::admin::AdminDropRoleParams` — `src/archive/plugins/admin.rs:125` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `name`_
+- [ ] `archive::plugins::admin::AdminGrantPrivilegeParams` — `src/archive/plugins/admin.rs:134` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `privilege`, `on`, `to`_
+- [ ] `archive::plugins::admin::AdminRevokePrivilegeParams` — `src/archive/plugins/admin.rs:147` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `privilege`, `on`, `from`_
+- [ ] `archive::plugins::admin::AdminInitiateBackupParams` — `src/archive/plugins/admin.rs:160` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `label`_
+- [ ] `archive::plugins::admin::AdminListBackupsParams` — `src/archive/plugins/admin.rs:169` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::admin::AdminVerifyBackupParams` — `src/archive/plugins/admin.rs:176` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `label`_
+- [ ] `archive::plugins::admin::AdminWalStatusParams` — `src/archive/plugins/admin.rs:185` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::admin::AdminServerVersionParams` — `src/archive/plugins/admin.rs:192` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::admin::AdminListExtensionsParams` — `src/archive/plugins/admin.rs:199` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::admin::AdminInstallExtensionParams` — `src/archive/plugins/admin.rs:206` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `name`_
+- [ ] `archive::plugins::admin::AdminListSettingsParams` — `src/archive/plugins/admin.rs:215` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `filter`_
+- [ ] `archive::plugins::admin::AdminReloadConfigParams` — `src/archive/plugins/admin.rs:224` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::browse::DescribeDatabaseParams` — `src/archive/plugins/browse.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::browse::ListSchemasParams` — `src/archive/plugins/browse.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::browse::DescribeTableParams` — `src/archive/plugins/browse.rs:75` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `table`_
+- [ ] `archive::plugins::browse::ListIndexesParams` — `src/archive/plugins/browse.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `table`_
+- [ ] `archive::plugins::browse::ListFunctionsParams` — `src/archive/plugins/browse.rs:351` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`_
+- [ ] `archive::plugins::browse::DescribeFunctionParams` — `src/archive/plugins/browse.rs:360` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `name`, `arguments`_
+- [ ] `archive::plugins::browse::ListTriggersParams` — `src/archive/plugins/browse.rs:373` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `table`_
+- [ ] `archive::plugins::browse::ListSequencesParams` — `src/archive/plugins/browse.rs:384` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`_
+- [ ] `archive::plugins::browse::ListTypesParams` — `src/archive/plugins/browse.rs:393` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`_
+- [ ] `archive::plugins::constraint::ListConstraintsParams` — `src/archive/plugins/constraint.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `table`_
+- [ ] `archive::plugins::constraint::VerifyConstraintsParams` — `src/archive/plugins/constraint.rs:38` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `table`_
+- [ ] `archive::plugins::kv::KvStorageStatsParams` — `src/archive/plugins/kv.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `archive::plugins::kv::KvCompactParams` — `src/archive/plugins/kv.rs:93` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `archive::plugins::kv::KvCheckIntegrityParams` — `src/archive/plugins/kv.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `archive::plugins::kv::KvScanParams` — `src/archive/plugins/kv.rs:107` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `table`_
+- [ ] `archive::plugins::kv::KvRangeParams` — `src/archive/plugins/kv.rs:116` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `table`, `from`, `to`_
+- [ ] `archive::plugins::kv::KvGetParams` — `src/archive/plugins/kv.rs:129` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `table`, `key`_
+- [ ] `archive::plugins::kv::KvInsertParams` — `src/archive/plugins/kv.rs:140` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `table`, `key`, `value`_
+- [ ] `archive::plugins::kv::KvRemoveParams` — `src/archive/plugins/kv.rs:153` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `table`, `key`_
+- [ ] `archive::plugins::kv::KvCreateSnapshotParams` — `src/archive/plugins/kv.rs:164` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `name`_
+- [ ] `archive::plugins::kv::KvListSnapshotsParams` — `src/archive/plugins/kv.rs:173` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `archive::plugins::kv::KvDropSnapshotParams` — `src/archive/plugins/kv.rs:180` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `name`, `id`_
+- [ ] `archive::plugins::kv::KvRestoreSnapshotParams` — `src/archive/plugins/kv.rs:191` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `name`, `id`_
+- [ ] `archive::plugins::monitor::ActiveSessionsParams` — `src/archive/plugins/monitor.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::monitor::SlowQueriesParams` — `src/archive/plugins/monitor.rs:95` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `threshold_ms`_
+- [ ] `archive::plugins::monitor::LockWaitsParams` — `src/archive/plugins/monitor.rs:104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::monitor::CacheHitRatioParams` — `src/archive/plugins/monitor.rs:111` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::monitor::TableBloatParams` — `src/archive/plugins/monitor.rs:118` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`_
+- [ ] `archive::plugins::monitor::IndexUsageParams` — `src/archive/plugins/monitor.rs:127` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`_
+- [ ] `archive::plugins::monitor::ListRolesParams` — `src/archive/plugins/monitor.rs:136` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::monitor::InitiateBackupParams` — `src/archive/plugins/monitor.rs:143` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `label`_
+- [ ] `archive::plugins::monitor::ListBackupsParams` — `src/archive/plugins/monitor.rs:152` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::monitor::ListSettingsParams` — `src/archive/plugins/monitor.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `filter`_
+- [ ] `archive::plugins::monitor::LockWaitPair` — `src/archive/plugins/monitor.rs:170` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `blocking_pid`, `blocked_pid`_
+- [ ] `archive::plugins::monitor::TableBloatEntry` — `src/archive/plugins/monitor.rs:179` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_name`, `bloat_ratio`_
+- [ ] `archive::plugins::monitor::IndexUsageEntry` — `src/archive/plugins/monitor.rs:188` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `index_name`, `scan_count`_
+- [ ] `archive::plugins::monitor::ServerSetting` — `src/archive/plugins/monitor.rs:197` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `value`, `description`_
+- [ ] `archive::plugins::query::ExecuteQueryParams` — `src/archive/plugins/query.rs:143` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `sql`_
+- [ ] `archive::plugins::query::PreviewTableParams` — `src/archive/plugins/query.rs:152` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `table`, `limit`_
+- [ ] `archive::plugins::query::EditRowParams` — `src/archive/plugins/query.rs:228` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `edits`, `pk_columns`_
+- [ ] `archive::plugins::query::EditRowResult` — `src/archive/plugins/query.rs:320` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `statements_applied`, `rows_affected`_
+- [ ] `archive::plugins::render::AkNodeEntry` — `src/archive/plugins/render.rs:43` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `node`_
+- [ ] `archive::plugins::render::DisplayDatabaseParams` — `src/archive/plugins/render.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplaySchemaParams` — `src/archive/plugins/render.rs:72` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayTableParams` — `src/archive/plugins/render.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayQueryResultParams` — `src/archive/plugins/render.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `result`, `mode`_
+- [ ] `archive::plugins::render::DisplayColumnParams` — `src/archive/plugins/render.rs:177` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayForeignKeyParams` — `src/archive/plugins/render.rs:186` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayConstraintParams` — `src/archive/plugins/render.rs:195` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayIndexParams` — `src/archive/plugins/render.rs:204` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayDdlParams` — `src/archive/plugins/render.rs:213` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayTableInspectionParams` — `src/archive/plugins/render.rs:222` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inspection`, `mode`_
+- [ ] `archive::plugins::render::DisplayColumnStatsParams` — `src/archive/plugins/render.rs:231` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stats`, `mode`_
+- [ ] `archive::plugins::render::DisplayExplainNodeParams` — `src/archive/plugins/render.rs:240` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `node`, `mode`_
+- [ ] `archive::plugins::render::DisplayQueryHistoryEntryParams` — `src/archive/plugins/render.rs:249` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `entry`, `mode`_
+- [ ] `archive::plugins::render::DisplaySavedQueryParams` — `src/archive/plugins/render.rs:258` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `query`, `mode`_
+- [ ] `archive::plugins::render::DisplayStagedEditParams` — `src/archive/plugins/render.rs:267` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `edit`, `mode`_
+- [ ] `archive::plugins::render::DisplayConnectionProfileParams` — `src/archive/plugins/render.rs:276` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `profile`, `mode`_
+- [ ] `archive::plugins::render::DisplayFunctionParams` — `src/archive/plugins/render.rs:285` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayTriggerParams` — `src/archive/plugins/render.rs:294` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplaySequenceParams` — `src/archive/plugins/render.rs:303` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayEnumTypeParams` — `src/archive/plugins/render.rs:312` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayDomainParams` — `src/archive/plugins/render.rs:321` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayCompositeTypeParams` — `src/archive/plugins/render.rs:330` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `descriptor`, `mode`_
+- [ ] `archive::plugins::render::DisplayMonitorSnapshotParams` — `src/archive/plugins/render.rs:339` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `snapshot`, `mode`_
+- [ ] `archive::plugins::render::DisplayAdminSnapshotParams` — `src/archive/plugins/render.rs:348` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `snapshot`, `mode`_
+- [ ] `archive::plugins::render::DisplayErdColumnParams` — `src/archive/plugins/render.rs:357` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `column`, `mode`_
+- [ ] `archive::plugins::render::DisplayErdNodeParams` — `src/archive/plugins/render.rs:366` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `node`, `mode`_
+- [ ] `archive::plugins::render::DisplayErdEdgeParams` — `src/archive/plugins/render.rs:375` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `edge`, `mode`_
+- [ ] `archive::plugins::render::DisplayErdDiagramParams` — `src/archive/plugins/render.rs:384` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `diagram`, `mode`_
+- [ ] `archive::plugins::replication::SlotLagParams` — `src/archive/plugins/replication.rs:30` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::replication::ListPublicationsParams` — `src/archive/plugins/replication.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::replication::ListSubscriptionsParams` — `src/archive/plugins/replication.rs:44` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::replication::StreamingStatusParams` — `src/archive/plugins/replication.rs:51` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::routine::ListFunctionsParams` — `src/archive/plugins/routine.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`_
+- [ ] `archive::plugins::routine::ListProceduresParams` — `src/archive/plugins/routine.rs:36` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`_
+- [ ] `archive::plugins::routine::RoutineInfoParams` — `src/archive/plugins/routine.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `name`_
+- [ ] `archive::plugins::security::TlsStatusParams` — `src/archive/plugins/security.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::security::SecuritySettingsParams` — `src/archive/plugins/security.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `archive::plugins::security::EnableRlsParams` — `src/archive/plugins/security.rs:41` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `schema`, `table`_
+- [ ] `archive::plugins::spatial::SpatialColumnsParams` — `src/archive/plugins/spatial.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `result`_
+- [ ] `archive::plugins::spatial::ExtractGeometryParams` — `src/archive/plugins/spatial.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `result`, `column`_
+- [ ] `archive::types::ColumnDescriptor` — `src/archive/types.rs:119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `sql_type`, `nullable`, `is_primary_key`, `is_foreign_key`, `default_value`, `is_spatial`_
+- [ ] `archive::types::TableDescriptor` — `src/archive/types.rs:197` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `table_name`, `columns`, `estimated_rows`, `table_type`_
+- [ ] `archive::types::SchemaDescriptor` — `src/archive/types.rs:254` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema_name`, `owner`, `table_names`_
+- [ ] `archive::types::DatabaseDescriptor` — `src/archive/types.rs:289` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `connection_id`, `db_name`, `version`, `backend`_
+- [ ] `archive::types::ForeignKeyDescriptor` — `src/archive/types.rs:385` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `constraint_name`, `from_column`, `to_schema`, `to_table`, `to_column`, `on_delete`, `on_update`_
+- [ ] `archive::types::ConstraintDescriptor` — `src/archive/types.rs:470` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `kind`, `columns`, `definition`_
+- [ ] `archive::types::DdlDescriptor` — `src/archive/types.rs:503` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `object_name`, `ddl`_
+- [ ] `archive::types::TableInspection` — `src/archive/types.rs:529` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreign_keys`, `constraints`, `indexes`_
+- [ ] `archive::types::IndexDescriptor` — `src/archive/types.rs:561` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `index_name`, `schema`, `table_name`, `column_names`, `is_unique`, `index_method`_
+- [ ] `archive::types::ColumnStats` — `src/archive/types.rs:610` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `column_name`, `null_fraction`, `avg_width_bytes`, `n_distinct`, `correlation`_
+- [ ] `archive::types::ExplainNode` — `src/archive/types.rs:648` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `node_type`, `relation_name`, `alias`, `startup_cost`, `total_cost`, `plan_rows`, `plan_width`, `actual_startup_time`, `actual_total_time`, `actual_rows`, `actual_loops`, `children`_
+- [ ] `archive::types::ExplainPlan` — `src/archive/types.rs:682` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nodes`, `root`_
+- [ ] `archive::types::ExplainComparison` — `src/archive/types.rs:752` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left`, `right`, `label_left`, `label_right`_
+- [ ] `archive::types::QueryResult` — `src/archive/types.rs:769` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `columns`, `rows`, `row_count`, `spatial_column_names`_
+- [ ] `archive::types::QueryResult` — `src/archive/types.rs:783` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `row_count`_
+- [ ] `archive::types::ExportResult` — `src/archive/types.rs:871` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `format`, `row_count`, `content`_
+- [ ] `archive::types::QueryHistoryEntry` — `src/archive/types.rs:895` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `executed_at`, `sql`, `duration_ms`, `row_count`, `error`_
+- [ ] `archive::types::SavedQuery` — `src/archive/types.rs:930` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `sql`, `created_at`, `updated_at`_
+- [ ] `archive::types::StagedEdit` — `src/archive/types.rs:997` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `table`, `kind`_
+- [ ] `archive::types::RowEditState` — `src/archive/types.rs:1022` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pending_edits`, `editing_cell`, `input_buffer`, `rows_marked_deleted`, `inserting_row`, `insert_col_cursor`_
+- [ ] `archive::types::ConnectionProfile` — `src/archive/types.rs:1131` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `url_env_key`, `backend`, `color`, `ssh_host`, `ssh_port`, `ssh_user`, `ssh_key_env`, `ssl_mode`, `ssl_cert_env`, `ssl_key_env`, `ssl_ca_env`_
+- [ ] `archive::types::FunctionDescriptor` — `src/archive/types.rs:1248` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `oid`, `schema`, `name`, `arguments`, `return_type`, `language`, `volatility`, `is_procedure`, `body_preview`_
+- [ ] `archive::types::TriggerEvents` — `src/archive/types.rs:1288` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `on_insert`, `on_update`, `on_delete`, `on_truncate`_
+- [ ] `archive::types::TriggerDescriptor` — `src/archive/types.rs:1302` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `table`, `name`, `timing`, `events`, `row_level`, `function`, `enabled`_
+- [ ] `archive::types::SequenceDescriptor` — `src/archive/types.rs:1339` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `name`, `current_value`, `start_value`, `increment_by`, `min_value`, `max_value`, `cycle`, `owned_by`_
+- [ ] `archive::types::EnumDescriptor` — `src/archive/types.rs:1383` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `name`, `labels`_
+- [ ] `archive::types::DomainDescriptor` — `src/archive/types.rs:1405` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `name`, `base_type`, `not_null`, `default_expr`, `check_constraints`_
+- [ ] `archive::types::CompositeTypeAttribute` — `src/archive/types.rs:1440` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `type_name`_
+- [ ] `archive::types::CompositeTypeDescriptor` — `src/archive/types.rs:1459` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `name`, `attributes`_
+- [ ] `archive::types::MonitorSnapshot` — `src/archive/types.rs:1539` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sessions`, `roles`, `cache_hit`, `backups`, `slow_queries`, `lock_waits`, `table_bloat`, `index_usage`, `active_tab`_
+- [ ] `archive::types::AdminSnapshot` — `src/archive/types.rs:1630` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `roles`, `backups`, `wal_ready`, `server_version`, `extensions`, `settings`, `active_tab`_
+- [ ] `archive::types::ErdColumn` — `src/archive/types.rs:1671` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `sql_type`, `is_pk`, `is_fk`_
+- [ ] `archive::types::ErdNode` — `src/archive/types.rs:1698` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `table`, `columns`_
+- [ ] `archive::types::ErdEdge` — `src/archive/types.rs:1722` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `constraint_name`, `from_schema`, `from_table`, `from_column`, `to_schema`, `to_table`, `to_column`_
+- [ ] `archive::types::ErdDiagram` — `src/archive/types.rs:1758` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `schema`, `nodes`, `edges`_
+- [ ] `archive::types::ErdLayout` — `src/archive/types.rs:1785` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `canvas_w`, `canvas_h`, `boxes`_
+- [ ] `archive::types::KvTableDescriptor` — `src/archive/types.rs:1881` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `entry_count`_
+- [ ] `archive::types::KvEntryDescriptor` — `src/archive/types.rs:1904` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`, `value`_
+- [ ] `archive::types::KvScanResult` — `src/archive/types.rs:1918` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_name`, `entries`, `total_count`, `offset`_
+- [ ] `archive::types::KvSnapshotDescriptor` — `src/archive/types.rs:1935` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `id`_
+- [ ] `archive::types::KvStatsDescriptor` — `src/archive/types.rs:1948` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `stored_bytes`, `fragmented_bytes`, `metadata_bytes`, `table_count`, `cache_hit_ratio`_
+- [ ] `emit_plugin::WorkflowStep` — `src/emit_plugin.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tool`, `params`_
+- [ ] `emit_plugin::EmitBinaryParams` — `src/emit_plugin.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `steps`, `with_tracing`, `output_dir`, `package_name`, `compile`, `workspace_root`_
+- [ ] `fetch_and_parse::FetchAndExtractParams` — `src/fetch_and_parse.rs:29` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `pointer`, `timeout_secs`_
+- [ ] `fetch_and_parse::FetchAndValidateParams` — `src/fetch_and_parse.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `required_keys`, `timeout_secs`_
+- [ ] `gaap::errors::GaapError` — `src/gaap/errors.rs:129` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `line`, `file`_
+- [ ] `gaap::proof_composition::ContractIdentificationEvidence` — `src/gaap/proof_composition.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `criteria`, `collectibility`_
+- [ ] `gaap::proof_composition::PerformanceObligationsEvidence` — `src/gaap/proof_composition.rs:71` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract`_
+- [ ] `gaap::proof_composition::TransactionPriceEvidence` — `src/gaap/proof_composition.rs:85` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract`_
+- [ ] `gaap::proof_composition::Asc606Steps1To3Evidence` — `src/gaap/proof_composition.rs:99` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract`, `obligations`, `price`, `ssp`_
+- [ ] `gaap::proof_composition::Asc606PointInTimeEvidence` — `src/gaap/proof_composition.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract`, `obligations`, `price`, `allocation`_
+- [ ] `gaap::proof_composition::Asc606OverTimeEvidence` — `src/gaap/proof_composition.rs:139` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract`, `obligations`, `price`, `allocation`, `over_time_criteria`, `progress_method`_
+- [ ] `gaap::proof_composition::TrialBalanceEvidence` — `src/gaap/proof_composition.rs:164` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `all_entries_balance`_
+- [ ] `gaap::proof_composition::AccountingEquationEvidence` — `src/gaap/proof_composition.rs:177` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `double_entry`, `trial_balance`, `net_income`_
+- [ ] `gaap::proof_composition::RetainedEarningsEvidence` — `src/gaap/proof_composition.rs:194` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `accounting_equation`, `net_income`_
+- [ ] `gaap::traits::presentation::BalanceSheetEvidence` — `src/gaap/traits/presentation.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `accounting_equation`, `trial_balance`, `current_assets_classified`, `current_liabilities_classified`, `comparative_period`_
+- [ ] `gaap::traits::presentation::IncomeStatementEvidence` — `src/gaap/traits/presentation.rs:46` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `net_income`, `oci_separate`, `continuing_ops_disclosed`_
+- [ ] `gaap::traits::presentation::CashFlowEvidence` — `src/gaap/traits/presentation.rs:58` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `operating_classified`, `investing_classified`, `financing_classified`, `method_disclosed`, `noncash_disclosed`, `reconciles`_
+- [ ] `gaap::traits::presentation::FullFinancialStatementsEvidence` — `src/gaap/traits/presentation.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `balance_sheet`, `income_statement`, `cash_flows`_
+- [ ] `gaap::types::assets::ReceivableDescriptor` — `src/gaap/types/assets.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `face_amount`, `allowance_for_credit_loss`, `carrying_amount`, `maturity_date`_
+- [ ] `gaap::types::assets::SecurityDescriptor` — `src/gaap/types/assets.rs:50` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `classification`, `cost`, `fair_value`, `unrealized_gain_loss`_
+- [ ] `gaap::types::assets::InventoryDescriptor` — `src/gaap/types/assets.rs:87` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `cost`, `net_realizable_value`, `carrying_amount`, `cost_flow_method`, `lifo_reserve`_
+- [ ] `gaap::types::assets::PpeDescriptor` — `src/gaap/types/assets.rs:126` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `cost`, `accumulated_depreciation`, `carrying_amount`, `useful_life_years`, `salvage_value`, `depreciation_method`, `placed_in_service_date`_
+- [ ] `gaap::types::common::CurrencyCode` — `src/gaap/types/common.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `gaap::types::common::MonetaryAmount` — `src/gaap/types/common.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `units`_
+- [ ] `gaap::types::common::AccountId` — `src/gaap/types/common.rs:52` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `gaap::types::common::EntityId` — `src/gaap/types/common.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `gaap::types::common::PeriodDate` — `src/gaap/types/common.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `gaap::types::common::AccountDescriptor` — `src/gaap/types/common.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`, `account_type`, `normal_balance`, `balance`_
+- [ ] `gaap::types::complex::FairValueDescriptor` — `src/gaap/types/complex.rs:23` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `fair_value`, `hierarchy_level`, `valuation_technique`, `significant_inputs`, `is_recurring`_
+- [ ] `gaap::types::complex::LeaseDescriptor` — `src/gaap/types/complex.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lease_id`, `rou_asset_account`, `lease_liability_account`, `classification`, `commencement_date`, `lease_term_months`, `annual_payment`, `discount_rate`, `lease_liability_pv`, `rou_asset`_
+- [ ] `gaap::types::complex::DerivativeDescriptor` — `src/gaap/types/complex.rs:109` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `instrument_id`, `account`, `notional`, `fair_value`, `hedge_designation`, `designation_date`_
+- [ ] `gaap::types::disclosure::FootnoteDescriptor` — `src/gaap/types/disclosure.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `note_id`, `title`, `content_summary`, `asc_references`, `is_material`_
+- [ ] `gaap::types::disclosure::DisclosureRequirement` — `src/gaap/types/disclosure.rs:31` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `requirement_id`, `asc_reference`, `description`, `is_material`, `is_satisfied`_
+- [ ] `gaap::types::equity::EquityDescriptor` — `src/gaap/types/equity.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `par_value`, `shares_authorized`, `shares_issued`, `amount`, `description`_
+- [ ] `gaap::types::equity::OciItem` — `src/gaap/types/equity.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `description`, `amount`, `is_reclassification`_
+- [ ] `gaap::types::equity::OciDescriptor` — `src/gaap/types/equity.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `period_items`, `accumulated_oci`_
+- [ ] `gaap::types::equity::TreasuryStockDescriptor` — `src/gaap/types/equity.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `shares_repurchased`, `cost`, `method`_
+- [ ] `gaap::types::icfr::IcfrDescriptor` — `src/gaap/types/icfr.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `entity`, `period`, `frameworks`, `design_assessed`, `operating_tested`, `material_weakness_found`_
+- [ ] `gaap::types::icfr::ControlTestDescriptor` — `src/gaap/types/icfr.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `control_id`, `description`, `test_date`, `sample_size`, `exceptions`, `within_tolerance`_
+- [ ] `gaap::types::icfr::ManagementAssertionDescriptor` — `src/gaap/types/icfr.rs:58` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `entity`, `period`, `assertion_date`, `sox_section`, `ceo_signed`, `cfo_signed`_
+- [ ] `gaap::types::journal::DebitEntry` — `src/gaap/types/journal.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `amount`_
+- [ ] `gaap::types::journal::CreditEntry` — `src/gaap/types/journal.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `amount`_
+- [ ] `gaap::types::journal::JournalEntryDescriptor` — `src/gaap/types/journal.rs:32` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `description`, `date`, `debits`, `credits`, `source_document`_
+- [ ] `gaap::types::journal::TrialBalanceDescriptor` — `src/gaap/types/journal.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `period`, `total_debits`, `total_credits`, `account_count`_
+- [ ] `gaap::types::journal::BalanceSheetTotals` — `src/gaap/types/journal.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `total_assets`, `total_liabilities`, `total_equity`_
+- [ ] `gaap::types::liabilities::LiabilityDescriptor` — `src/gaap/types/liabilities.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `amount`, `due_date`, `description`, `is_current`_
+- [ ] `gaap::types::liabilities::ContingencyDescriptor` — `src/gaap/types/liabilities.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `estimated_minimum`, `estimated_maximum`, `probability`, `description`_
+- [ ] `gaap::types::liabilities::DebtDescriptor` — `src/gaap/types/liabilities.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `face_amount`, `unamortized_issuance_costs`, `unamortized_discount_premium`, `carrying_amount`, `stated_rate`, `effective_rate`, `maturity_date`, `is_current`_
+- [ ] `gaap::types::period::FinancialPeriod` — `src/gaap/types/period.rs:25` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `period_type`, `start_date`, `end_date`, `fiscal_year`_
+- [ ] `gaap::types::period::AccrualDescriptor` — `src/gaap/types/period.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `contra_account`, `amount`, `period`, `description`_
+- [ ] `gaap::types::period::DeferralDescriptor` — `src/gaap/types/period.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `deferred_account`, `recognition_account`, `amount`, `earned_date`, `description`_
+- [ ] `gaap::types::revenue::RevenueContractDescriptor` — `src/gaap/types/revenue.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract_id`, `customer_id`, `contract_date`, `stated_consideration`, `description`, `collectibility_probable`, `commercial_substance`_
+- [ ] `gaap::types::revenue::PerformanceObligationDescriptor` — `src/gaap/types/revenue.rs:36` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `obligation_id`, `contract_id`, `description`, `is_distinct`, `standalone_selling_price`_
+- [ ] `gaap::types::revenue::TransactionPriceDescriptor` — `src/gaap/types/revenue.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract_id`, `fixed_consideration`, `variable_consideration`, `financing_component`, `non_cash_consideration`, `consideration_payable_to_customer`, `total_transaction_price`_
+- [ ] `gaap::types::revenue::AllocationDescriptor` — `src/gaap/types/revenue.rs:85` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract_id`, `obligation_ids`, `allocated_prices`, `total_allocated`_
+- [ ] `gaap::types::revenue::RevenueRecognitionDescriptor` — `src/gaap/types/revenue.rs:106` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contract_id`, `obligation_id`, `amount`, `recognition_date`, `is_point_in_time`, `completion_percentage`_
+- [ ] `gaap::types::statements::BalanceSheetDescriptor` — `src/gaap/types/statements.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `period`, `current_assets`, `noncurrent_assets`, `total_assets`, `current_liabilities`, `noncurrent_liabilities`, `total_liabilities`, `total_equity`, `is_comparative`, `is_classified`_
+- [ ] `gaap::types::statements::IncomeStatementDescriptor` — `src/gaap/types/statements.rs:43` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `period`, `revenue`, `cost_of_revenue`, `gross_profit`, `operating_expenses`, `operating_income`, `net_income_continuing`, `discontinued_operations`, `net_income`, `oci`, `comprehensive_income`, `is_comparative`_
+- [ ] `gaap::types::statements::CashFlowDescriptor` — `src/gaap/types/statements.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `period`, `operating_activities`, `investing_activities`, `financing_activities`, `net_change_in_cash`, `beginning_cash`, `ending_cash`, `method`, `noncash_activities_disclosed`_
+- [ ] `gaap::types::statements::EpsDescriptor` — `src/gaap/types/statements.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `period`, `net_income_to_common`, `weighted_average_basic_shares`, `basic_eps`, `weighted_average_diluted_shares`, `diluted_eps`_
+- [ ] `gaap::types::tax::DeferredTaxDescriptor` — `src/gaap/types/tax.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `account`, `temporary_difference`, `enacted_rate`, `deferred_tax_asset`, `deferred_tax_liability`, `valuation_allowance`, `description`_
+- [ ] `gaap::types::tax::TaxReconciliationItem` — `src/gaap/types/tax.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `description`, `amount`, `rate_impact`_
+- [ ] `gaap::types::tax::TaxRateDescriptor` — `src/gaap/types/tax.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `statutory_rate`, `effective_rate`, `reconciling_items`, `pre_tax_income`, `income_tax_expense`_
+- [ ] `ledger::types::AccountId` — `src/ledger/types.rs:6` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `ledger::types::Amount` — `src/ledger/types.rs:17` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `ledger::types::InvalidAmount` — `src/ledger/types.rs:23` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `ledger::types::TransferId` — `src/ledger/types.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `ledger::typestate::Transfer` — `src/ledger/typestate.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from_account`, `to_account`, `amount`, `transfer_id`, `state_data`_
+- [ ] `ledger::typestate::ValidatedData` — `src/ledger/typestate.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from_balance`_
+- [ ] `ledger::typestate::CommittedData` — `src/ledger/typestate.rs:82` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from_balance_before`, `from_balance_after`, `to_balance_after`_
+- [ ] `ledger::typestate::RejectedData` — `src/ledger/typestate.rs:92` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reason`_
+- [ ] `secure_fetch::SecureFetchContext` — `src/secure_fetch.rs:31` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `http`_
+- [ ] `secure_fetch::SecureFetchParams` — `src/secure_fetch.rs:51` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `timeout_secs`_
+- [ ] `secure_fetch::ValidatedApiCallParams` — `src/secure_fetch.rs:65` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `token`, `method`, `body`, `timeout_secs`_
+- [ ] `secure_fetch::SecureFetchPlugin` — `src/secure_fetch.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+
+## `elicit_sqlx`
+
+### DERIVE-NEW-001
+
+- [ ] `backend::TxSlot::new` `new` — `src/backend.rs:53` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TxSlot` via struct literal (≤4 params)_
+- [ ] `backend::SqlxDbBackend::new` `new` — `src/backend.rs:283` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SqlxDbBackend` via struct literal (≤4 params)_
+- [ ] `context::SqlxContext::new` `new` — `src/context.rs:13` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SqlxContext` via struct literal (≤4 params)_
+- [ ] `workflow::SqlxCtx::new` `new` — `src/workflow.rs:338` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SqlxCtx` via struct literal (≤4 params)_
+- [ ] `workflow::SqlxTxCtx::new` `new` — `src/workflow.rs:362` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SqlxTxCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `drivers::ConnectParams` — `src/drivers/mod.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `database_url`_
+- [ ] `drivers::PoolIdParams` — `src/drivers/mod.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`_
+- [ ] `drivers::PoolSqlParams` — `src/drivers/mod.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`, `sql`, `args`_
+- [ ] `drivers::TxIdParams` — `src/drivers/mod.rs:83` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`_
+- [ ] `drivers::TxSqlParams` — `src/drivers/mod.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`, `sql`, `args`_
+- [ ] `drivers::ConnectResult` — `src/drivers/mod.rs:107` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`_
+- [ ] `drivers::BeginResult` — `src/drivers/mod.rs:114` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`_
+- [ ] `drivers::PoolStatsResult` — `src/drivers/mod.rs:121` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `size`, `num_idle`, `is_closed`_
+- [ ] `fragments::migrate::MigrateParams` — `src/fragments/migrate.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `migrations_path`, `pool_var`_
+- [ ] `fragments::query::QueryParams` — `src/fragments/query.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sql`, `params`_
+- [ ] `fragments::query_as::QueryAsParams` — `src/fragments/query_as.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `target_type`, `sql`, `params`_
+- [ ] `fragments::query_scalar::QueryScalarParams` — `src/fragments/query_scalar.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sql`, `params`_
+- [ ] `query_result::QueryResultData` — `src/query_result.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rows_affected`, `last_insert_id`_
+- [ ] `row::AnyRow` — `src/row.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `workflow::SqlxPoolCtx` — `src/workflow.rs:348` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool`_
+- [ ] `workflow::WfConnectParams` — `src/workflow.rs:373` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `database_url`, `max_connections`_
+- [ ] `workflow::WfPoolIdParams` — `src/workflow.rs:386` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`_
+- [ ] `workflow::WfPoolSqlParams` — `src/workflow.rs:393` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`, `sql`, `args`_
+- [ ] `workflow::WfTxSqlParams` — `src/workflow.rs:406` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`, `sql`, `args`_
+- [ ] `workflow::WfBeginParams` — `src/workflow.rs:418` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`_
+- [ ] `workflow::WfTxIdParams` — `src/workflow.rs:425` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`_
+- [ ] `workflow::WfFetchAllParams` — `src/workflow.rs:434` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`, `sql`, `args`_
+- [ ] `workflow::WfFetchOneParams` — `src/workflow.rs:446` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`, `sql`, `args`_
+- [ ] `workflow::WfFetchOptionalParams` — `src/workflow.rs:458` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`, `sql`, `args`_
+- [ ] `workflow::WfRollbackParams` — `src/workflow.rs:470` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`_
+- [ ] `workflow::WfTxFetchAllParams` — `src/workflow.rs:477` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`, `sql`, `args`_
+- [ ] `workflow::WfTxFetchOneParams` — `src/workflow.rs:489` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`, `sql`, `args`_
+- [ ] `workflow::WfTxFetchOptionalParams` — `src/workflow.rs:501` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`, `sql`, `args`_
+- [ ] `workflow::WfConnectResult` — `src/workflow.rs:515` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_id`, `contract`_
+- [ ] `workflow::WfBeginResult` — `src/workflow.rs:524` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tx_id`, `contract`_
+
+## `elicit_std`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `assemble::AssembleParams` — `src/assemble.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `steps`, `with_tracing`, `package_name`_
+- [ ] `assemble::AssembleOutput` — `src/assemble.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `main_rs`, `cargo_toml`_
+- [ ] `concat_macro::ConcatParams` — `src/concat_macro.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `parts`_
+- [ ] `env_macro::EnvParams` — `src/env_macro.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `var`, `error_message`_
+- [ ] `format_macro::FormatParams` — `src/format_macro.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `template`, `args`_
+- [ ] `include_str_macro::IncludeStrParams` — `src/include_str_macro.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+
+## `elicit_temporal`
+
+### DERIVE-NEW-001
+
+- [ ] `error::TemporalError::new` `new` — `src/error.rs:43` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TemporalError` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `contracts::proof_composition::CalendarDateEvidence` — `src/contracts/proof_composition.rs:712` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `calendar`, `shape`, `month`, `day`, `leap_day`_
+- [ ] `contracts::proof_composition::ReducedCalendarDateEvidence` — `src/contracts/proof_composition.rs:751` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `calendar`, `precision`_
+- [ ] `contracts::proof_composition::DecadeEvidence` — `src/contracts/proof_composition.rs:762` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ordinal`, `before_year_one`_
+- [ ] `contracts::proof_composition::CenturyEvidence` — `src/contracts/proof_composition.rs:773` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ordinal`, `before_year_one`_
+- [ ] `contracts::proof_composition::ExtendedYearSignificantDigitsEvidence` — `src/contracts/proof_composition.rs:784` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `suffix`, `count`_
+- [ ] `contracts::proof_composition::ExtendedYearEvidence` — `src/contracts/proof_composition.rs:828` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base`, `significant_digits`_
+- [ ] `contracts::proof_composition::OrdinalDateEvidence` — `src/contracts/proof_composition.rs:841` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shape`, `day`_
+- [ ] `contracts::proof_composition::WeekDateEvidence` — `src/contracts/proof_composition.rs:851` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shape`, `week`, `weekday`_
+- [ ] `contracts::proof_composition::LocalTimeEvidence` — `src/contracts/proof_composition.rs:890` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shape`, `hour`, `minute`, `second`, `end_of_day`, `terminal_end_of_day`, `leap_second`, `fraction_sign`, `fraction_target`_
+- [ ] `contracts::proof_composition::ReducedLocalTimeEvidence` — `src/contracts/proof_composition.rs:934` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hour`, `precision`, `end_of_day`, `terminal_end_of_day`, `fraction_sign`, `fraction_target`_
+- [ ] `contracts::proof_composition::UtcOffsetEvidence` — `src/contracts/proof_composition.rs:971` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shape`, `hour`, `precision`_
+- [ ] `contracts::proof_composition::UtcTimeScaleEvidence` — `src/contracts/proof_composition.rs:984` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reference`_
+- [ ] `contracts::proof_composition::UtcOfDayEvidence` — `src/contracts/proof_composition.rs:992` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time`, `scale`, `position`, `designator`, `uppercase_z`_
+- [ ] `contracts::proof_composition::KnownUtcOffsetEvidence` — `src/contracts/proof_composition.rs:1008` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `offset`, `known_convention`_
+- [ ] `contracts::proof_composition::StandardTimeEvidence` — `src/contracts/proof_composition.rs:1018` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reference`, `shift`, `derivation`, `constant_shift`_
+- [ ] `contracts::proof_composition::StandardTimeOfDayEvidence` — `src/contracts/proof_composition.rs:1032` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time`, `scale`, `semantics`_
+- [ ] `contracts::proof_composition::LocalTimeSemanticsEvidence` — `src/contracts/proof_composition.rs:1062` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time`, `scale`, `semantics`_
+- [ ] `contracts::proof_composition::LocalDateTimeEvidence` — `src/contracts/proof_composition.rs:1137` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `time`, `separator`, `date_precision`, `component_format`_
+- [ ] `contracts::proof_composition::OffsetDateTimeEvidence` — `src/contracts/proof_composition.rs:1153` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `local`, `offset`, `utc_designator`_
+- [ ] `contracts::proof_composition::ExplicitTimeOfDayEvidence` — `src/contracts/proof_composition.rs:1177` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `designator`, `units`, `hour`, `minute`, `second`, `fraction_sign`, `fraction_target`, `zero_omission`, `precision`, `no_end_of_day`_
+- [ ] `contracts::proof_composition::ExplicitTimeShiftEvidence` — `src/contracts/proof_composition.rs:1203` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `designator`, `sign`, `payload_shape`, `bare_utc`, `time`_
+- [ ] `contracts::proof_composition::ExplicitDateTimeEvidence` — `src/contracts/proof_composition.rs:1219` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `time`, `concatenation`, `reduced_precision`_
+- [ ] `contracts::proof_composition::DateWithShiftEvidence` — `src/contracts/proof_composition.rs:1233` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `concatenation`, `shift`_
+- [ ] `contracts::proof_composition::TimeOfDayWithShiftEvidence` — `src/contracts/proof_composition.rs:1245` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time`, `concatenation`, `shift`_
+- [ ] `contracts::proof_composition::ExplicitDateTimeWithShiftEvidence` — `src/contracts/proof_composition.rs:1257` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `local`, `concatenation`, `shift`_
+- [ ] `contracts::proof_composition::FixedInstantEvidence` — `src/contracts/proof_composition.rs:1269` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `offset_date_time`, `explicit_offset`, `single_instant`_
+- [ ] `contracts::proof_composition::LocalTimestampSemanticsEvidence` — `src/contracts/proof_composition.rs:1282` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `local_date_time`, `requires_authority`_
+- [ ] `contracts::proof_composition::MutualAgreementAuthorityEvidence` — `src/contracts/proof_composition.rs:1314` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `scope`_
+- [ ] `contracts::proof_composition::ZoneTransitionResolutionAuthorityEvidence` — `src/contracts/proof_composition.rs:1323` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `zone_identifier`, `zone_segments`, `disambiguation`, `gap_handling`_
+- [ ] `contracts::proof_composition::NamedTimeZoneIdentityEvidence` — `src/contracts/proof_composition.rs:1337` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `zone_identifier`, `zone_segments`, `case_sensitivity`, `named_zone`, `civil_rules`_
+- [ ] `contracts::proof_composition::ZoneTransitionAmbiguityEvidence` — `src/contracts/proof_composition.rs:1354` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `local_semantics`, `ambiguity_possibility`, `ambiguity_declared`, `resolution_authority`_
+- [ ] `contracts::proof_composition::NamedZoneAttachmentEvidence` — `src/contracts/proof_composition.rs:1368` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fixed_instant`, `zone_identity`_
+- [ ] `contracts::proof_composition::ZoneTransitionGapEvidence` — `src/contracts/proof_composition.rs:1378` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `local_semantics`, `gap_possibility`, `gap_declared`, `resolution_authority`_
+- [ ] `contracts::proof_composition::Rfc3339TimestampEvidence` — `src/contracts/proof_composition.rs:1392` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `offset_date_time`, `year`, `full_date`, `full_time`, `no_redundant_weekday`, `utc_relationship`, `no_unqualified_local`, `secfrac_separator`, `offset_encoding`, `unknown_offset`, `preferred_utc_reference`_
+- [ ] `contracts::proof_composition::Rfc3339LexicalOrderingEvidence` — `src/contracts/proof_composition.rs:1421` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `uniform_utc_relationship`, `uniform_fractional_digits`, `mandatory_shape`_
+- [ ] `contracts::proof_composition::Rfc3339GenerationGuidanceEvidence` — `src/contracts/proof_composition.rs:1437` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `secfrac_rarity`, `uppercase_tz`, `space_separator_option`, `leap_second_announcement`_
+- [ ] `contracts::proof_composition::Rfc3339DisplayGuidanceEvidence` — `src/contracts/proof_composition.rs:1451` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `locality_display_transform`, `utc_to_local_translation`_
+- [ ] `contracts::proof_composition::IxdtfTimestampEvidence` — `src/contracts/proof_composition.rs:1462` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base`, `suffix`, `time_zone`, `critical`, `key_case`_
+- [ ] `contracts::proof_composition::IxdtfSuffixKeyRegistryEntryEvidence` — `src/contracts/proof_composition.rs:1478` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key_identifier`, `registration_status`, `status_domain`, `description`, `change_controller`, `reference`_
+- [ ] `contracts::proof_composition::IxdtfPermanentSuffixKeyRegistrationEvidence` — `src/contracts/proof_composition.rs:1496` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `entry`, `status_domain`, `full_specification`_
+- [ ] `contracts::proof_composition::IxdtfProvisionalSuffixKeyRegistrationEvidence` — `src/contracts/proof_composition.rs:1509` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `entry`, `status_domain`, `reference_information`, `improvement_expectation`_
+- [ ] `contracts::proof_composition::IxdtfSuffixKeyRegistryPolicyEvidence` — `src/contracts/proof_composition.rs:1525` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `permanent_policy`, `provisional_policy`, `basic_specification_review`, `frugal_key_allocation`, `collision_avoidance`_
+- [ ] `contracts::proof_composition::IxdtfCalendarAwareTimestampEvidence` — `src/contracts/proof_composition.rs:1543` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `calendar_annotation`, `calendar_key`, `calendar_identifier`, `preferred_presentation`_
+- [ ] `contracts::proof_composition::IxdtfCalendarKeyRegistryEvidence` — `src/contracts/proof_composition.rs:1560` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `entry`, `registry_entry`, `permanent`, `description`, `change_controller`, `reference`_
+- [ ] `contracts::proof_composition::IxdtfAdditionalInformationEvidence` — `src/contracts/proof_composition.rs:1579` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `tag_form`, `value_items`, `key_case`, `value_case`, `optional_generation`, `elective_consumption`, `critical_flag`, `critical_consumption`, `experimental_key`, `experimental_interchange`, `experimental_rejection`_
+- [ ] `contracts::proof_composition::ZonedTimestampEvidence` — `src/contracts/proof_composition.rs:1610` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `zone_annotation`, `zone_identifier`, `zone_segments`, `named_zone`, `civil_rules`_
+- [ ] `contracts::proof_composition::CriticalTimeZoneInconsistencyEvidence` — `src/contracts/proof_composition.rs:1628` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `time_zone`, `critical_flag`, `critical_consumption`, `must_act`_
+- [ ] `contracts::proof_composition::ElectiveTimeZoneInconsistencyEvidence` — `src/contracts/proof_composition.rs:1644` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `time_zone`, `elective_consumption`, `may_act`_
+- [ ] `contracts::proof_composition::OffsetTimeZoneAnnotationEvidence` — `src/contracts/proof_composition.rs:1658` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `offset_zone`, `repeated_offset`, `discouraged_use`, `not_synthesized`_
+- [ ] `contracts::proof_composition::NamedTimeZoneRevisionEvidence` — `src/contracts/proof_composition.rs:1674` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `zoned`, `current_rules`, `unknown_name`_
+- [ ] `contracts::proof_composition::OffsetConsistencyEvidence` — `src/contracts/proof_composition.rs:1686` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fixed_instant`, `zoned`, `resolved_offset`_
+- [ ] `contracts::proof_composition::ZuluTimeZoneInconsistencyAvoidanceEvidence` — `src/contracts/proof_composition.rs:1698` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `unknown_local_offset`, `time_zone`, `no_inconsistency`, `resolved_offset`_
+- [ ] `contracts::proof_composition::OffsetOnlySemanticsEvidence` — `src/contracts/proof_composition.rs:1714` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `offset`, `not_a_zone`_
+- [ ] `contracts::proof_composition::PrecisionPreservationEvidence` — `src/contracts/proof_composition.rs:1724` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `precision`, `contiguous_digits`, `preserved_digits`_
+- [ ] `contracts::proof_composition::TemporalOrderingEvidence` — `src/contracts/proof_composition.rs:1737` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fixed_instant`, `utc_timeline`, `preserved_ordering`_
+- [ ] `contracts::proof_composition::BackendConversionEvidence` — `src/contracts/proof_composition.rs:1749` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `source_kind`, `target_kind`, `instant`, `ordering`_
+- [ ] `contracts::proof_composition::LossyConversionAuthorityEvidence` — `src/contracts/proof_composition.rs:1764` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `explicit_lossy_authority`, `precision_reduction`, `rounding`, `dropped_digits`_
+- [ ] `contracts::proof_composition::LosslessConversionEvidence` — `src/contracts/proof_composition.rs:1780` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `conversion`, `precision`_
+- [ ] `contracts::proof_composition::SubsecondTruncationEvidence` — `src/contracts/proof_composition.rs:1791` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `conversion`, `lossy_authority`_
+- [ ] `contracts::proof_composition::DurationWeekFormEvidence` — `src/contracts/proof_composition.rs:1801` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `form`, `exclusive`_
+- [ ] `contracts::proof_composition::DurationDesignatorRepresentationEvidence` — `src/contracts/proof_composition.rs:1813` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time_components`, `week_form`_
+- [ ] `contracts::proof_composition::DurationAlternativeFormEvidence` — `src/contracts/proof_composition.rs:1826` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `agreement`, `slots`, `complete`_
+- [ ] `contracts::proof_composition::DurationFormEvidence` — `src/contracts/proof_composition.rs:1852` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `period`, `representation`_
+- [ ] `contracts::proof_composition::TimeIntervalEvidence` — `src/contracts/proof_composition.rs:1864` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `separator`, `components`, `form`_
+- [ ] `contracts::proof_composition::CompleteTimePointRepresentationEvidence` — `src/contracts/proof_composition.rs:1916` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `time`_
+- [ ] `contracts::proof_composition::CompleteStartEndIntervalSubstitutionEvidence` — `src/contracts/proof_composition.rs:1948` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `start`, `end`_
+- [ ] `contracts::proof_composition::CompleteStartDurationIntervalSubstitutionEvidence` — `src/contracts/proof_composition.rs:1961` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `start`, `duration`_
+- [ ] `contracts::proof_composition::CompleteDurationEndIntervalSubstitutionEvidence` — `src/contracts/proof_composition.rs:1974` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `duration`, `end`_
+- [ ] `contracts::proof_composition::IntervalEndpointOrderingEvidence` — `src/contracts/proof_composition.rs:1987` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `ordering`, `duration`_
+- [ ] `contracts::proof_composition::InheritedIntervalEndComponentsEvidence` — `src/contracts/proof_composition.rs:2001` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `inheritance`_
+- [ ] `contracts::proof_composition::InheritedIntervalZoneEvidence` — `src/contracts/proof_composition.rs:2012` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `inheritance`_
+- [ ] `contracts::proof_composition::RecurringIntervalEvidence` — `src/contracts/proof_composition.rs:2024` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `repeat_designator`, `repeat_count`, `omitted_count`, `interval_component`_
+- [ ] `contracts::proof_composition::CompleteRecurringIntervalRepresentationEvidence` — `src/contracts/proof_composition.rs:2040` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `recurring_interval`, `interval_representation`_
+- [ ] `contracts::proof_composition::OtherThanCompleteRecurringIntervalRepresentationEvidence` — `src/contracts/proof_composition.rs:2052` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `recurring_interval`, `interval_representation`_
+- [ ] `contracts::proof_composition::QualifiedTemporalExpressionEvidence` — `src/contracts/proof_composition.rs:2087` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `uncertainty`, `approximation`, `scope`, `placement`, `combined`_
+- [ ] `contracts::proof_composition::QualifiedTemporalValueEvidence` — `src/contracts/proof_composition.rs:2106` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `qualification`_
+- [ ] `contracts::proof_composition::ExplicitTemporalFormEvidence` — `src/contracts/proof_composition.rs:2117` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `designators`, `zero_omission`, `precision`, `utc_relationship`_
+- [ ] `contracts::proof_composition::ExplicitDurationEvidence` — `src/contracts/proof_composition.rs:2179` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `units`, `representation`, `sign`, `fractional`, `semantics`_
+- [ ] `contracts::proof_composition::ExplicitTimeIntervalEvidence` — `src/contracts/proof_composition.rs:2195` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `endpoints`_
+- [ ] `contracts::proof_composition::ExplicitIntervalDurationSubstitutionEvidence` — `src/contracts/proof_composition.rs:2205` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `substitution`_
+- [ ] `contracts::proof_composition::ExplicitIntervalEndComponentInheritanceEvidence` — `src/contracts/proof_composition.rs:2215` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `inheritance`_
+- [ ] `contracts::proof_composition::ExplicitIntervalShiftPropagationEvidence` — `src/contracts/proof_composition.rs:2225` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `propagation`_
+- [ ] `contracts::proof_composition::ExtendedIntervalBoundaryEvidence` — `src/contracts/proof_composition.rs:2236` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval`, `open_boundary`, `unknown_boundary`_
+- [ ] `contracts::proof_composition::EnhancedIntervalLevelOneEvidence` — `src/contracts/proof_composition.rs:2249` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `boundaries`, `qualification`, `terminal_boundary_qualification`_
+- [ ] `contracts::proof_composition::EnhancedIntervalLevelTwoEvidence` — `src/contracts/proof_composition.rs:2263` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `level_one`, `internal_boundary_qualification`, `unspecified_components`, `internal_boundary_unspecified_digits`, `before_or_after_level`, `before_or_after_boundary_qualification`, `before_or_on_start`, `on_or_after_end`_
+- [ ] `contracts::proof_composition::GroupedTimeScaleUnitEvidence` — `src/contracts/proof_composition.rs:2289` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `designators`, `units`, `continuity`, `coefficient`, `bounds`, `explicit_time_shift`, `truncation`, `interval_semantics`_
+- [ ] `contracts::proof_composition::DateTimeFormulaEvidence` — `src/contracts/proof_composition.rs:2311` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `combination`, `carry_over`, `truncation`_
+- [ ] `contracts::proof_composition::DateTimeFormulaEvaluationSemanticsEvidence` — `src/contracts/proof_composition.rs:2323` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `formula`, `evaluation_mode`_
+- [ ] `contracts::proof_composition::DateTimeFormulaEvaluationResultEvidence` — `src/contracts/proof_composition.rs:2333` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `formula`, `semantics`, `result`_
+- [ ] `contracts::proof_composition::SeasonalTemporalExpressionEvidence` — `src/contracts/proof_composition.rs:2345` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `form`, `month_slot`, `named_season`, `season_scope`_
+- [ ] `contracts::proof_composition::SubYearGroupingExpressionEvidence` — `src/contracts/proof_composition.rs:2389` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `form`, `month_slot`, `grouping`_
+- [ ] `contracts::proof_composition::UnspecifiedComponentExpressionEvidence` — `src/contracts/proof_composition.rs:2402` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `placeholder`, `unspecified_value`, `level_one_tail_masking`, `level_two_component_masking`_
+- [ ] `contracts::proof_composition::TemporalSetExpressionEvidence` — `src/contracts/proof_composition.rs:2418` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `separator`, `members`_
+- [ ] `contracts::proof_composition::TemporalSetRangeSemanticsEvidence` — `src/contracts/proof_composition.rs:2429` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `set`, `no_whitespace`, `inclusive_range`, `open_range`, `precision`_
+- [ ] `contracts::proof_composition::SelectionExpressionEvidence` — `src/contracts/proof_composition.rs:2446` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `delimiters`, `vocabulary`, `month_rule`, `week_rule`, `day_of_month_rule`, `weekday_rule`, `ordinal_day_of_year_rule`, `hour_rule`, `minute_rule`, `second_rule`, `nesting`, `single_instance`, `position_syntax`, `position`, `duration_window`_
+- [ ] `contracts::proof_composition::RepeatRuleEvidence` — `src/contracts/proof_composition.rs:2483` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `frequency`, `eligible_intervals`, `selection`, `inheritance`_
+- [ ] `contracts::proof_composition::RecurringIntervalWithRepeatRuleEvidence` — `src/contracts/proof_composition.rs:2497` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `recurring_interval`, `repeat_rule`, `complete_representation`_
+- [ ] `error::TemporalError` — `src/error.rs:30` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `file`, `line`_
+- [ ] `types::QualifiedTemporalExpressionDescriptor` — `src/types.rs:173` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `uncertainty`, `approximation`, `placement`, `scope`_
+- [ ] `types::FractionalSecondDescriptor` — `src/types.rs:187` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `digits`_
+- [ ] `types::CalendarDateDescriptor` — `src/types.rs:195` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `month`, `day`_
+- [ ] `types::DecadeDescriptor` — `src/types.rs:224` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ordinal`, `before_year_one`_
+- [ ] `types::CenturyDescriptor` — `src/types.rs:235` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ordinal`, `before_year_one`_
+- [ ] `types::ExtendedYearDescriptor` — `src/types.rs:269` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base`, `significant_digits`_
+- [ ] `types::OrdinalDateDescriptor` — `src/types.rs:280` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `day_of_year`_
+- [ ] `types::WeekDateDescriptor` — `src/types.rs:290` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `week_year`, `week`, `weekday`_
+- [ ] `types::LocalTimeDescriptor` — `src/types.rs:324` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hour`, `minute`, `second`, `fractional_second`_
+- [ ] `types::ExplicitTimeOfDayDescriptor` — `src/types.rs:362` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hour`, `minute`, `second`, `fractional_second`, `precision`, `omitted_zero_components`_
+- [ ] `types::UtcOffsetDescriptor` — `src/types.rs:412` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sign`, `hours`, `minutes`, `relationship`_
+- [ ] `types::UtcOfDayDescriptor` — `src/types.rs:438` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time`, `scale`_
+- [ ] `types::StandardTimeDescriptor` — `src/types.rs:448` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reference`, `shift`_
+- [ ] `types::StandardTimeOfDayDescriptor` — `src/types.rs:458` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time`, `scale`_
+- [ ] `types::ExplicitTimeShiftDescriptor` — `src/types.rs:490` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sign`, `time`_
+- [ ] `types::LocalDateTimeDescriptor` — `src/types.rs:504` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `time`_
+- [ ] `types::OffsetDateTimeDescriptor` — `src/types.rs:514` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `local`, `offset`_
+- [ ] `types::ExplicitDateTimeDescriptor` — `src/types.rs:524` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `time`_
+- [ ] `types::ExplicitDateTimeWithShiftDescriptor` — `src/types.rs:534` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `local`, `shift`_
+- [ ] `types::DateWithShiftDescriptor` — `src/types.rs:544` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `shift`_
+- [ ] `types::TimeOfDayWithShiftDescriptor` — `src/types.rs:554` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `time`, `shift`_
+- [ ] `types::ExplicitTimeIntervalDescriptor` — `src/types.rs:603` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `representation`_
+- [ ] `types::NamedTimeZoneDescriptor` — `src/types.rs:611` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `identifier`, `tzdb_revision`_
+- [ ] `types::LocalTimeZoneResolutionAuthorityDescriptor` — `src/types.rs:644` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ambiguity`, `gap`_
+- [ ] `types::ZonedDateTimeDescriptor` — `src/types.rs:654` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `zone`_
+- [ ] `types::IxdtfAnnotationDescriptor` — `src/types.rs:664` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`, `values`, `critical`_
+- [ ] `types::IxdtfCalendarAnnotationDescriptor` — `src/types.rs:678` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `identifier`, `critical`_
+- [ ] `types::DurationFractionDescriptor` — `src/types.rs:689` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `component`, `digits`_
+- [ ] `types::TimeScaleUnitFractionDescriptor` — `src/types.rs:699` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `unit`, `digits`_
+- [ ] `types::DurationDescriptor` — `src/types.rs:709` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `years`, `months`, `weeks`, `days`, `hours`, `minutes`, `seconds`, `fractional_component`_
+- [ ] `types::ExplicitDurationDescriptor` — `src/types.rs:780` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sign`, `representation_kind`, `components`, `fractional_component`, `semantic_kind`_
+- [ ] `types::SeasonalTemporalExpressionDescriptor` — `src/types.rs:832` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `season`, `scope`, `qualification`_
+- [ ] `types::SubYearGroupingExpressionDescriptor` — `src/types.rs:907` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `grouping`, `qualification`_
+- [ ] `types::MaskedNumericComponentDescriptor` — `src/types.rs:931` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `digits`_
+- [ ] `types::UnspecifiedComponentExpressionDescriptor` — `src/types.rs:981` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `shape`, `profile`, `qualification`_
+- [ ] `types::QualifiedTemporalValueDescriptor` — `src/types.rs:1029` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `qualification`_
+- [ ] `types::ExplicitTemporalFormDescriptor` — `src/types.rs:1077` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `precision`, `omitted_zero_components`_
+- [ ] `types::TimeScaleUnitValueDescriptor` — `src/types.rs:1090` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `unit`, `value`_
+- [ ] `types::GroupedTimeScaleUnitDescriptor` — `src/types.rs:1100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coefficient`, `grouped_units`, `lower_order_units`_
+- [ ] `types::DateTimeFormulaDescriptor` — `src/types.rs:1128` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `duration`, `evaluation_kind`_
+- [ ] `types::SelectionExpressionDescriptor` — `src/types.rs:1170` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rules`, `selects_single_instance`_
+- [ ] `types::EligibleTimeIntervalsDescriptor` — `src/types.rs:1182` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `units`_
+- [ ] `types::RepeatRuleDescriptor` — `src/types.rs:1191` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `eligible_intervals`, `selection`_
+- [ ] `types::RecurringIntervalWithRepeatRuleDescriptor` — `src/types.rs:1210` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `repetitions`, `interval`, `repeat_rule`_
+- [ ] `types::TemporalSetDescriptor` — `src/types.rs:1248` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `members`, `qualification`_
+- [ ] `types::TimeIntervalDescriptor` — `src/types.rs:1308` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `representation`_
+- [ ] `types::RecurringIntervalDescriptor` — `src/types.rs:1316` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `repetitions`, `interval`_
+- [ ] `types::PrecisionDescriptor` — `src/types.rs:1350` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `smallest_component`, `fractional_digits`, `rounding_mode`_
+- [ ] `types::TemporalSerializationDescriptor` — `src/types.rs:1381` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `profile`, `uses_basic_form`, `uppercase_time_designator`, `uppercase_utc_designator`, `fractional_second_digits`, `time_zone_annotation`, `calendar_annotation`, `additional_annotations`_
+- [ ] `types::IxdtfTimestampDescriptor` — `src/types.rs:1410` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timestamp`, `time_zone_annotation`, `additional_annotations`_
+- [ ] `types::BackendConversionSemanticBundle` — `src/types.rs:1651` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `evidence`_
+- [ ] `types::LocalDateTimeSemanticBundle` — `src/types.rs:1661` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `local_semantics`, `local_semantics_evidence`, `backend_conversion`_
+- [ ] `types::OffsetDateTimeSemanticBundle` — `src/types.rs:1677` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `fixed_instant`, `fixed_instant_evidence`, `backend_conversion`_
+- [ ] `types::NamedTimeZoneSemanticBundle` — `src/types.rs:1693` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `identity`, `identity_evidence`, `backend_conversion`_
+- [ ] `types::ZonedDateTimeSemanticBundle` — `src/types.rs:1705` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fixed_instant`, `fixed_instant_evidence`, `zone_identity`, `zone_identity_evidence`, `zone_attachment`, `zone_attachment_evidence`, `offset_consistency`, `offset_consistency_evidence`, `backend_conversion`_
+- [ ] `types::DurationSemanticBundle` — `src/types.rs:1729` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `representation`, `backend_conversion`_
+- [ ] `types::TimeIntervalSemanticBundle` — `src/types.rs:1743` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `extended_boundaries`, `end_component_inheritance`, `zone_inheritance`, `substitution`, `backend_conversion`_
+- [ ] `types::RecurringIntervalSemanticBundle` — `src/types.rs:1763` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `representation`, `backend_conversion`_
+- [ ] `types::QualifiedTemporalValueSemanticBundle` — `src/types.rs:1777` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `qualification`, `qualification_evidence`, `placement`, `backend_conversion`_
+- [ ] `types::ExplicitTemporalFormSemanticBundle` — `src/types.rs:1795` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `designators`, `zero_omission`, `precision`, `utc_relationship`, `backend_conversion`_
+- [ ] `types::ExplicitDurationSemanticBundle` — `src/types.rs:1815` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `units`, `representation`, `sign`, `fractional`, `semantics`, `backend_conversion`_
+- [ ] `types::ExplicitTimeIntervalSemanticBundle` — `src/types.rs:1837` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `duration_substitution`, `end_component_inheritance`, `shift_propagation`, `backend_conversion`_
+- [ ] `types::GroupedTimeScaleUnitSemanticBundle` — `src/types.rs:1855` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `designators`, `units`, `continuity`, `coefficient`, `bounds`, `explicit_time_shift`, `truncation`, `interval_semantics`, `backend_conversion`_
+- [ ] `types::TemporalSetSemanticBundle` — `src/types.rs:1883` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `expression`, `expression_evidence`, `range_semantics`, `range_semantics_evidence`, `backend_conversion`_
+- [ ] `types::DateTimeFormulaSemanticBundle` — `src/types.rs:1899` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validity`, `validity_evidence`, `evaluation_semantics`, `evaluation_semantics_evidence`, `backend_conversion`_
+- [ ] `types::DateTimeFormulaEvaluationResultBundle` — `src/types.rs:1915` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `evidence`_
+- [ ] `types::ZoneTransitionResolutionAuthorityBundle` — `src/types.rs:1925` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `evidence`_
+- [ ] `types::LossyConversionAuthorityBundle` — `src/types.rs:1935` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `evidence`_
+- [ ] `types::LosslessConversionBundle` — `src/types.rs:1945` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `evidence`_
+- [ ] `types::SubsecondTruncationBundle` — `src/types.rs:1955` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `evidence`_
+- [ ] `types::NamedTimeZoneRevisionBundle` — `src/types.rs:1965` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `evidence`_
+- [ ] `types::IntervalEndpointOrderingBundle` — `src/types.rs:1975` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semantics`, `evidence`_
+- [ ] `types::ProvenTemporalCarrier` — `src/types.rs:1985` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `carrier`, `semantics`_
+
+## `elicit_time`
+
+### DERIVE-NEW-001
+
+- [ ] `workflow::UnvalidatedOffsetStr::new` `new` — `src/workflow.rs:110` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UnvalidatedOffsetStr` via struct literal (≤4 params)_
+- [ ] `workflow::UnvalidatedPrimitiveStr::new` `new` — `src/workflow.rs:153` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UnvalidatedPrimitiveStr` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `offset_date_time::OffsetDateTime` — `src/offset_date_time.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitive_date_time::PrimitiveDateTime` — `src/primitive_date_time.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `workflow::ParsedOffsetDateTime` — `src/workflow.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::FutureOffsetDateTimeState` — `src/workflow.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::ParsedPrimitiveDateTime` — `src/workflow.rs:94` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::ParseOffsetParams` — `src/workflow.rs:178` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `datetime`_
+- [ ] `workflow::ParsePrimitiveParams` — `src/workflow.rs:185` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `datetime`_
+- [ ] `workflow::AssertFutureParams` — `src/workflow.rs:192` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `datetime`_
+- [ ] `workflow::ComputeDurationParams` — `src/workflow.rs:199` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `workflow::AddSecondsParams` — `src/workflow.rs:208` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `datetime`, `seconds`_
+
+## `elicit_tokio`
+
+### DERIVE-BUILDER-001
+
+- [ ] `io_copy::IoCopyPluginBuilder` — `src/io_copy.rs:235` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `IoCopyPluginBuilder` ends with `Builder`_
+- [ ] `spawn::SpawnPluginBuilder` — `src/spawn.rs:516` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `SpawnPluginBuilder` ends with `Builder`_
+
+### DERIVE-NEW-001
+
+- [ ] `channels::ChannelCtx::new` `new` — `src/channels.rs:232` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ChannelCtx` via struct literal (≤4 params)_
+- [ ] `io::IoCtx::new` `new` — `src/io.rs:94` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `IoCtx` via struct literal (≤4 params)_
+- [ ] `io_copy::IoCopyPluginBuilder::new` `new` — `src/io_copy.rs:236` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `IoCopyPluginBuilder` via struct literal (≤4 params)_
+- [ ] `net::NetCtx::new` `new` — `src/net.rs:214` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NetCtx` via struct literal (≤4 params)_
+- [ ] `process::ProcessCtx::new` `new` — `src/process.rs:174` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ProcessCtx` via struct literal (≤4 params)_
+- [ ] `signal::SignalCtx::new` `new` — `src/signal.rs:173` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SignalCtx` via struct literal (≤4 params)_
+- [ ] `spawn::SpawnCtx::new` `new` — `src/spawn.rs:252` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SpawnCtx` via struct literal (≤4 params)_
+- [ ] `spawn::SpawnPluginBuilder::new` `new` — `src/spawn.rs:517` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SpawnPluginBuilder` via struct literal (≤4 params)_
+- [ ] `sync::SyncCtx::new` `new` — `src/sync.rs:168` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SyncCtx` via struct literal (≤4 params)_
+- [ ] `time::TokioTimeCtx::new` `new` — `src/time.rs:139` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TokioTimeCtx` via struct literal (≤4 params)_
+- [ ] `unix::UnixCtx::new` `new` — `src/unix.rs:235` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UnixCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `channels::MpscCreateParams` — `src/channels.rs:269` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `capacity`_
+- [ ] `channels::MpscSendParams` — `src/channels.rs:282` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`, `value`_
+- [ ] `channels::MpscTrySendParams` — `src/channels.rs:291` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`, `value`_
+- [ ] `channels::MpscRecvParams` — `src/channels.rs:307` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::MpscTryRecvParams` — `src/channels.rs:321` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::MpscSenderCloseParams` — `src/channels.rs:335` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`_
+- [ ] `channels::MpscReceiverCloseParams` — `src/channels.rs:342` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::OneshotSendParams` — `src/channels.rs:361` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`, `value`_
+- [ ] `channels::OneshotRecvParams` — `src/channels.rs:375` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::OneshotTryRecvParams` — `src/channels.rs:389` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::WatchCreateParams` — `src/channels.rs:405` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `initial_value`_
+- [ ] `channels::WatchSendParams` — `src/channels.rs:418` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`, `value`_
+- [ ] `channels::WatchBorrowParams` — `src/channels.rs:427` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::WatchChangedParams` — `src/channels.rs:439` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::WatchSubscribeParams` — `src/channels.rs:446` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`_
+- [ ] `channels::WatchSenderCloseParams` — `src/channels.rs:458` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`_
+- [ ] `channels::WatchReceiverCloseParams` — `src/channels.rs:465` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::BroadcastCreateParams` — `src/channels.rs:474` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `capacity`_
+- [ ] `channels::BroadcastSendParams` — `src/channels.rs:487` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`, `value`_
+- [ ] `channels::BroadcastRecvParams` — `src/channels.rs:502` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::BroadcastTryRecvParams` — `src/channels.rs:515` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::BroadcastSubscribeParams` — `src/channels.rs:531` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`_
+- [ ] `channels::BroadcastSenderCloseParams` — `src/channels.rs:543` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender_id`_
+- [ ] `channels::BroadcastReceiverCloseParams` — `src/channels.rs:550` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `receiver_id`_
+- [ ] `channels::MutexCreateParams` — `src/channels.rs:559` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `channels::MutexLockParams` — `src/channels.rs:571` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mutex_id`_
+- [ ] `channels::MutexUpdateParams` — `src/channels.rs:583` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mutex_id`, `value`_
+- [ ] `channels::MutexTryLockParams` — `src/channels.rs:597` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mutex_id`_
+- [ ] `channels::MutexCloseParams` — `src/channels.rs:610` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mutex_id`_
+- [ ] `channels::RwLockCreateParams` — `src/channels.rs:619` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `channels::RwLockReadParams` — `src/channels.rs:631` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rwlock_id`_
+- [ ] `channels::RwLockWriteParams` — `src/channels.rs:638` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rwlock_id`, `value`_
+- [ ] `channels::RwLockTryReadParams` — `src/channels.rs:652` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rwlock_id`_
+- [ ] `channels::RwLockTryWriteParams` — `src/channels.rs:665` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rwlock_id`, `value`_
+- [ ] `channels::RwLockCloseParams` — `src/channels.rs:680` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `rwlock_id`_
+- [ ] `fs::ReadToStringParams` — `src/fs.rs:152` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::ReadBytesParams` — `src/fs.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::WriteTextParams` — `src/fs.rs:166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `content`_
+- [ ] `fs::WriteBytesParams` — `src/fs.rs:175` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `bytes`_
+- [ ] `fs::CreateDirParams` — `src/fs.rs:184` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::CreateDirAllParams` — `src/fs.rs:191` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::RemoveDirParams` — `src/fs.rs:198` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::RemoveDirAllParams` — `src/fs.rs:205` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::RemoveFileParams` — `src/fs.rs:212` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::MetadataParams` — `src/fs.rs:219` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::ReadDirParams` — `src/fs.rs:226` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::CanonicalizeParams` — `src/fs.rs:233` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `fs::RenameParams` — `src/fs.rs:240` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `fs::CopyFileParams` — `src/fs.rs:249` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `io::DuplexCreateParams` — `src/io.rs:118` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `max_buf_size`_
+- [ ] `io::DuplexReadParams` — `src/io.rs:134` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `max_bytes`_
+- [ ] `io::DuplexWriteParams` — `src/io.rs:151` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `data`_
+- [ ] `io::DuplexCloseParams` — `src/io.rs:165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `io_copy::IoCopyParams` — `src/io_copy.rs:103` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `reader_id`, `writer_id`_
+- [ ] `net::TcpListenerBindParams` — `src/net.rs:245` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `addr`_
+- [ ] `net::TcpListenerAcceptParams` — `src/net.rs:258` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `listener_id`_
+- [ ] `net::TcpListenerLocalAddrParams` — `src/net.rs:271` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `listener_id`_
+- [ ] `net::TcpListenerCloseParams` — `src/net.rs:278` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `listener_id`_
+- [ ] `net::TcpStreamConnectParams` — `src/net.rs:285` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `addr`_
+- [ ] `net::TcpStreamReadParams` — `src/net.rs:299` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`, `max_bytes`_
+- [ ] `net::TcpStreamWriteParams` — `src/net.rs:317` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`, `data`_
+- [ ] `net::TcpStreamLocalAddrParams` — `src/net.rs:331` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`_
+- [ ] `net::TcpStreamPeerAddrParams` — `src/net.rs:338` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`_
+- [ ] `net::TcpStreamCloseParams` — `src/net.rs:345` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`_
+- [ ] `net::UdpSocketBindParams` — `src/net.rs:352` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `addr`_
+- [ ] `net::UdpSocketSendToParams` — `src/net.rs:365` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `socket_id`, `data`, `addr`_
+- [ ] `net::UdpSocketRecvFromParams` — `src/net.rs:381` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `socket_id`, `max_bytes`_
+- [ ] `net::UdpSocketLocalAddrParams` — `src/net.rs:397` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `socket_id`_
+- [ ] `net::UdpSocketCloseParams` — `src/net.rs:404` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `socket_id`_
+- [ ] `process::ProcessRunParams` — `src/process.rs:202` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `program`, `args`, `stdin_bytes`, `env`, `cwd`_
+- [ ] `process::ProcessSpawnParams` — `src/process.rs:230` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `program`, `args`, `env`, `cwd`, `pipe_stdin`, `pipe_stdout`, `pipe_stderr`_
+- [ ] `process::ProcessStdinWriteParams` — `src/process.rs:265` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `child_id`, `data`_
+- [ ] `process::ProcessStdoutReadParams` — `src/process.rs:279` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `child_id`, `max_bytes`_
+- [ ] `process::ProcessStderrReadParams` — `src/process.rs:295` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `child_id`, `max_bytes`_
+- [ ] `process::ProcessWaitParams` — `src/process.rs:304` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `child_id`_
+- [ ] `process::ProcessTryWaitParams` — `src/process.rs:317` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `child_id`_
+- [ ] `process::ProcessKillParams` — `src/process.rs:331` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `child_id`_
+- [ ] `process::ProcessIdParams` — `src/process.rs:338` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `child_id`_
+- [ ] `runtime::BuildCurrentThreadParams` — `src/runtime.rs:111` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `enable_all`, `max_blocking_threads`, `runtime_var`_
+- [ ] `runtime::BuildMultiThreadParams` — `src/runtime.rs:129` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `worker_threads`, `enable_all`, `max_blocking_threads`, `runtime_var`_
+- [ ] `runtime::BlockOnParams` — `src/runtime.rs:148` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `body`, `runtime_var`_
+- [ ] `signal::UnixSignalCreateParams` — `src/signal.rs:233` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`_
+- [ ] `signal::UnixSignalRecvParams` — `src/signal.rs:247` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `signal_id`_
+- [ ] `signal::UnixSignalCloseParams` — `src/signal.rs:255` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `signal_id`_
+- [ ] `spawn::JoinParams` — `src/spawn.rs:269` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `handle_id`_
+- [ ] `spawn::TryJoinParams` — `src/spawn.rs:276` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `handle_id`_
+- [ ] `spawn::AbortParams` — `src/spawn.rs:283` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `handle_id`_
+- [ ] `sync::SemaphoreNewParams` — `src/sync.rs:182` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `permits`_
+- [ ] `sync::SemaphoreAcquireParams` — `src/sync.rs:189` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semaphore_id`_
+- [ ] `sync::SemaphoreTryAcquireParams` — `src/sync.rs:196` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semaphore_id`_
+- [ ] `sync::SemaphoreReleaseParams` — `src/sync.rs:203` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `permit_id`_
+- [ ] `sync::SemaphoreAvailableParams` — `src/sync.rs:210` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semaphore_id`_
+- [ ] `sync::SemaphoreCloseParams` — `src/sync.rs:217` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `semaphore_id`_
+- [ ] `sync::NotifyOneParams` — `src/sync.rs:230` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `notify_id`_
+- [ ] `sync::NotifyWaitersParams` — `src/sync.rs:237` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `notify_id`_
+- [ ] `sync::NotifiedParams` — `src/sync.rs:244` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `notify_id`_
+- [ ] `sync::BarrierNewParams` — `src/sync.rs:251` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `count`_
+- [ ] `sync::BarrierWaitParams` — `src/sync.rs:258` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `barrier_id`_
+- [ ] `task::SpawnParams` — `src/task.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `body`_
+- [ ] `task::SpawnBlockingParams` — `src/task.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `body`_
+- [ ] `task::BlockInPlaceParams` — `src/task.rs:91` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `body`_
+- [ ] `time::SleepParams` — `src/time.rs:151` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `duration_ms`_
+- [ ] `time::SleepUntilParams` — `src/time.rs:158` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `deadline_unix_ms`_
+- [ ] `time::TimeoutCreateParams` — `src/time.rs:166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `duration_ms`_
+- [ ] `time::TimeoutCheckParams` — `src/time.rs:173` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timeout_id`_
+- [ ] `time::TimeoutAwaitParams` — `src/time.rs:180` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timeout_id`_
+- [ ] `time::IntervalCreateParams` — `src/time.rs:187` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `period_ms`_
+- [ ] `time::IntervalTickParams` — `src/time.rs:194` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `interval_id`_
+- [ ] `unix::UnixListenerBindParams` — `src/unix.rs:276` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `unix::UnixListenerAcceptParams` — `src/unix.rs:289` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `listener_id`_
+- [ ] `unix::UnixListenerLocalAddrParams` — `src/unix.rs:302` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `listener_id`_
+- [ ] `unix::UnixListenerCloseParams` — `src/unix.rs:309` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `listener_id`_
+- [ ] `unix::UnixStreamConnectParams` — `src/unix.rs:316` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `unix::UnixStreamReadParams` — `src/unix.rs:330` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`, `max_bytes`_
+- [ ] `unix::UnixStreamWriteParams` — `src/unix.rs:346` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`, `data`_
+- [ ] `unix::UnixStreamLocalAddrParams` — `src/unix.rs:360` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`_
+- [ ] `unix::UnixStreamPeerAddrParams` — `src/unix.rs:367` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`_
+- [ ] `unix::UnixStreamCloseParams` — `src/unix.rs:374` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `stream_id`_
+- [ ] `unix::UnixDatagramBindParams` — `src/unix.rs:381` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `unix::UnixDatagramSendToParams` — `src/unix.rs:394` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `socket_id`, `data`, `path`_
+- [ ] `unix::UnixDatagramRecvFromParams` — `src/unix.rs:410` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `socket_id`, `max_bytes`_
+- [ ] `unix::UnixDatagramLocalAddrParams` — `src/unix.rs:426` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `socket_id`_
+- [ ] `unix::UnixDatagramCloseParams` — `src/unix.rs:433` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `socket_id`_
+
+## `elicit_toml`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `array_tools::ArrayPushParams` — `src/array_tools.rs:35` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `array_id`, `value_toml`_
+- [ ] `array_tools::ArrayGetParams` — `src/array_tools.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `array_id`, `index`_
+- [ ] `array_tools::ArrayRemoveParams` — `src/array_tools.rs:104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `array_id`, `index`_
+- [ ] `array_tools::ArrayLenParams` — `src/array_tools.rs:143` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `array_id`_
+- [ ] `array_tools::ArrayIsEmptyParams` — `src/array_tools.rs:166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `array_id`_
+- [ ] `array_tools::ArrayClearParams` — `src/array_tools.rs:192` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `array_id`_
+- [ ] `array_tools::ArrayToStringParams` — `src/array_tools.rs:218` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `array_id`_
+- [ ] `array_tools::ArrayDropParams` — `src/array_tools.rs:253` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `array_id`_
+- [ ] `array_tools::ArrayOfTablesSnippetParams` — `src/array_tools.rs:277` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`, `entries`, `fields`_
+- [ ] `datetime_tools::DateNewParams` — `src/datetime_tools.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `month`, `day`_
+- [ ] `datetime_tools::TimeNewParams` — `src/datetime_tools.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hour`, `minute`, `second`, `nanosecond`_
+- [ ] `datetime_tools::OffsetCustomParams` — `src/datetime_tools.rs:86` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hours`, `minutes`_
+- [ ] `datetime_tools::DatetimeOffsetParams` — `src/datetime_tools.rs:109` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `month`, `day`, `hour`, `minute`, `second`, `nanosecond`, `offset`_
+- [ ] `datetime_tools::DatetimeLocalParams` — `src/datetime_tools.rs:162` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `month`, `day`, `hour`, `minute`, `second`, `nanosecond`_
+- [ ] `datetime_tools::DatetimeDateOnlyParams` — `src/datetime_tools.rs:207` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `month`, `day`_
+- [ ] `datetime_tools::DatetimeTimeOnlyParams` — `src/datetime_tools.rs:238` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hour`, `minute`, `second`, `nanosecond`_
+- [ ] `datetime_tools::DatetimeParseParams` — `src/datetime_tools.rs:273` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `datetime_str`_
+- [ ] `datetime_tools::DatetimeToStringParams` — `src/datetime_tools.rs:308` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `datetime_json`_
+- [ ] `document_tools::DocumentGetParams` — `src/document_tools.rs:38` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`, `key`_
+- [ ] `document_tools::DocumentInsertParams` — `src/document_tools.rs:69` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`, `key`, `value_toml`_
+- [ ] `document_tools::DocumentRemoveParams` — `src/document_tools.rs:117` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`, `key`_
+- [ ] `document_tools::DocumentContainsKeyParams` — `src/document_tools.rs:148` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`, `key`_
+- [ ] `document_tools::DocumentKeysParams` — `src/document_tools.rs:176` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`_
+- [ ] `document_tools::DocumentLenParams` — `src/document_tools.rs:205` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`_
+- [ ] `document_tools::DocumentIsEmptyParams` — `src/document_tools.rs:231` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`_
+- [ ] `document_tools::DocumentAsTableParams` — `src/document_tools.rs:257` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`_
+- [ ] `document_tools::DocumentTrailingParams` — `src/document_tools.rs:291` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`_
+- [ ] `item_tools::ItemFromFragmentParams` — `src/item_tools.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemIsIntegerParams` — `src/item_tools.rs:66` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemIsFloatParams` — `src/item_tools.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemIsBooleanParams` — `src/item_tools.rs:102` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemIsStringParams` — `src/item_tools.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemIsDatetimeParams` — `src/item_tools.rs:141` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemIsArrayParams` — `src/item_tools.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemIsInlineTableParams` — `src/item_tools.rs:180` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemAsIntegerParams` — `src/item_tools.rs:197` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemAsFloatParams` — `src/item_tools.rs:220` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemAsBooleanParams` — `src/item_tools.rs:243` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::ItemAsStrParams` — `src/item_tools.rs:266` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `item_tools::DocumentItemTypeParams` — `src/item_tools.rs:291` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `toml_text`, `key`_
+- [ ] `item_tools::DocumentItemAsJsonParams` — `src/item_tools.rs:324` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `toml_text`, `key`_
+- [ ] `key_tools::KeyNewSnippetParams` — `src/key_tools.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`_
+- [ ] `key_tools::KeyParseParams` — `src/key_tools.rs:30` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`_
+- [ ] `key_tools::KeyDisplayReprParams` — `src/key_tools.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `key`, `force_quoted`_
+- [ ] `key_tools::KeyPathSnippetParams` — `src/key_tools.rs:126` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`_
+- [ ] `parse_tools::ParseFromStrParams` — `src/parse_tools.rs:17` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `toml_text`_
+- [ ] `parse_tools::SerializeValueParams` — `src/parse_tools.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_json`, `pretty`_
+- [ ] `parse_tools::ParseDocumentParams` — `src/parse_tools.rs:71` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `toml_text`_
+- [ ] `parse_tools::SerializeDocumentParams` — `src/parse_tools.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`_
+- [ ] `parse_tools::DropDocumentParams` — `src/parse_tools.rs:126` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `document_id`_
+- [ ] `plugin::TomlCtx` — `src/plugin.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `documents`, `tables`, `arrays`, `inline_tables`_
+- [ ] `plugin::TomlPlugin` — `src/plugin.rs:58` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `table_tools::TableGetParams` — `src/table_tools.rs:35` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`, `key`_
+- [ ] `table_tools::TableInsertParams` — `src/table_tools.rs:63` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`, `key`, `value_toml`_
+- [ ] `table_tools::TableRemoveParams` — `src/table_tools.rs:104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`, `key`_
+- [ ] `table_tools::TableContainsKeyParams` — `src/table_tools.rs:135` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`, `key`_
+- [ ] `table_tools::TableKeysParams` — `src/table_tools.rs:163` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`_
+- [ ] `table_tools::TableLenParams` — `src/table_tools.rs:189` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`_
+- [ ] `table_tools::TableIsEmptyParams` — `src/table_tools.rs:212` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`_
+- [ ] `table_tools::TableClearParams` — `src/table_tools.rs:238` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`_
+- [ ] `table_tools::TableSortValuesParams` — `src/table_tools.rs:264` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`_
+- [ ] `table_tools::TableSetDottedParams` — `src/table_tools.rs:293` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`, `dotted`_
+- [ ] `table_tools::TableIsDottedParams` — `src/table_tools.rs:324` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`_
+- [ ] `table_tools::TableDropParams` — `src/table_tools.rs:350` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `table_id`_
+- [ ] `table_tools::InlineTableInsertParams` — `src/table_tools.rs:397` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inline_table_id`, `key`, `value_toml`_
+- [ ] `table_tools::InlineTableGetParams` — `src/table_tools.rs:446` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inline_table_id`, `key`_
+- [ ] `table_tools::InlineTableToStringParams` — `src/table_tools.rs:477` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inline_table_id`_
+- [ ] `table_tools::InlineTableLenParams` — `src/table_tools.rs:514` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inline_table_id`_
+- [ ] `table_tools::InlineTableDropParams` — `src/table_tools.rs:540` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inline_table_id`_
+- [ ] `value_tools::ValueFromTomlParams` — `src/value_tools.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `value_tools::TomlValueFromJsonParams` — `src/value_tools.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `json_value`_
+- [ ] `value_tools::ValueTypeNameParams` — `src/value_tools.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value_toml`_
+- [ ] `value_tools::ConstructIntegerParams` — `src/value_tools.rs:171` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `repr`_
+- [ ] `value_tools::ConstructStringParams` — `src/value_tools.rs:203` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `literal`_
+- [ ] `value_tools::RoundTripDiagnosticParams` — `src/value_tools.rs:236` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `toml_text`_
+
+## `elicit_tower`
+
+### DERIVE-NEW-001
+
+- [ ] `balance::TowerBalanceCtx::new` `new` — `src/balance.rs:112` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TowerBalanceCtx` via struct literal (≤4 params)_
+- [ ] `builder::TowerBuilderCtx::new` `new` — `src/builder.rs:144` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TowerBuilderCtx` via struct literal (≤4 params)_
+- [ ] `http::TowerHttpCtx::new` `new` — `src/http.rs:109` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TowerHttpCtx` via struct literal (≤4 params)_
+- [ ] `limit::TowerLimitCtx::new` `new` — `src/limit.rs:119` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TowerLimitCtx` via struct literal (≤4 params)_
+- [ ] `retry::TowerRetryCtx::new` `new` — `src/retry.rs:148` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TowerRetryCtx` via struct literal (≤4 params)_
+- [ ] `steer::TowerSteerCtx::new` `new` — `src/steer.rs:73` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TowerSteerCtx` via struct literal (≤4 params)_
+- [ ] `util::TowerUtilCtx::new` `new` — `src/util.rs:122` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TowerUtilCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `balance::P2cNewParams` — `src/balance.rs:125` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `discovery_name`, `req_type`_
+- [ ] `balance::PeakEwmaNewParams` — `src/balance.rs:134` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_name`, `default_rtt_micros`, `decay_nanos`_
+- [ ] `balance::PendingRequestsNewParams` — `src/balance.rs:145` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_name`_
+- [ ] `balance::BalanceDescribeParams` — `src/balance.rs:152` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `balance::BalanceIdResult` — `src/balance.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `balance_id`_
+- [ ] `balance::LoadIdResult` — `src/balance.rs:166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `load_id`_
+- [ ] `builder::BuilderNewParams` — `src/builder.rs:155` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_name`_
+- [ ] `builder::BuilderAddLayerParams` — `src/builder.rs:162` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`, `layer`_
+- [ ] `builder::BuilderBuildParams` — `src/builder.rs:171` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`_
+- [ ] `builder::BuilderDescribeParams` — `src/builder.rs:178` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`_
+- [ ] `builder::BuilderIdResult` — `src/builder.rs:185` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `builder_id`_
+- [ ] `http::NormalizePathLayerNewParams` — `src/http.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `trim`_
+- [ ] `http::PropagateHeaderLayerNewParams` — `src/http.rs:127` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `header`_
+- [ ] `http::SetStatusLayerNewParams` — `src/http.rs:134` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `status_code`_
+- [ ] `http::CompressionLayerNewParams` — `src/http.rs:141` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `gzip`, `deflate`, `br`, `zstd`_
+- [ ] `http::DecompressionLayerNewParams` — `src/http.rs:154` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `gzip`, `deflate`, `br`, `zstd`_
+- [ ] `http::HttpTimeoutLayerNewParams` — `src/http.rs:167` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timeout_millis`_
+- [ ] `http::CorsLayerNewParams` — `src/http.rs:182` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `allow_origins`, `allow_methods`, `allow_headers`, `allow_credentials`, `max_age_secs`_
+- [ ] `http::ValidateRequestHeaderLayerNewParams` — `src/http.rs:197` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `header`, `expected_value`_
+- [ ] `http::SetRequestHeaderLayerNewParams` — `src/http.rs:206` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `header`, `value`_
+- [ ] `http::SetResponseHeaderLayerNewParams` — `src/http.rs:215` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `header`, `value`_
+- [ ] `http::SensitiveRequestHeadersLayerNewParams` — `src/http.rs:224` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `headers`_
+- [ ] `http::SensitiveResponseHeadersLayerNewParams` — `src/http.rs:231` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `headers`_
+- [ ] `http::HttpLayerDescribeParams` — `src/http.rs:238` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id`_
+- [ ] `limit::ConcurrencyLimitLayerNewParams` — `src/limit.rs:136` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `max`_
+- [ ] `limit::RateLimitLayerNewParams` — `src/limit.rs:143` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num`, `per_millis`_
+- [ ] `limit::RateNewParams` — `src/limit.rs:152` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num`, `per_millis`_
+- [ ] `limit::TimeoutLayerNewParams` — `src/limit.rs:161` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timeout_millis`_
+- [ ] `limit::BufferLayerNewParams` — `src/limit.rs:168` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bound`_
+- [ ] `limit::LayerDescribeParams` — `src/limit.rs:183` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id`_
+- [ ] `limit::LayerIdResult` — `src/limit.rs:190` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id`_
+- [ ] `retry::BackoffNewParams` — `src/retry.rs:162` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_millis`, `max_millis`, `jitter`_
+- [ ] `retry::BudgetNewParams` — `src/retry.rs:173` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ttl_millis`, `min_per_sec`, `retry_percent`_
+- [ ] `retry::RetryLayerNewParams` — `src/retry.rs:184` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `policy_name`_
+- [ ] `retry::FilterLayerNewParams` — `src/retry.rs:191` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `predicate_name`_
+- [ ] `retry::BackoffDescribeParams` — `src/retry.rs:198` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `backoff_id`_
+- [ ] `retry::BudgetDescribeParams` — `src/retry.rs:205` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `budget_id`_
+- [ ] `steer::SteerNewParams` — `src/steer.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_names`, `picker_name`_
+- [ ] `steer::SteerDescribeParams` — `src/steer.rs:93` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `steer_id`_
+- [ ] `steer::SteerIdResult` — `src/steer.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `steer_id`_
+- [ ] `util::MapErrLayerNewParams` — `src/util.rs:140` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mapper_fn`_
+- [ ] `util::MapRequestLayerNewParams` — `src/util.rs:147` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mapper_fn`_
+- [ ] `util::MapResponseLayerNewParams` — `src/util.rs:154` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mapper_fn`_
+- [ ] `util::MapResultLayerNewParams` — `src/util.rs:161` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mapper_fn`_
+- [ ] `util::AndThenLayerNewParams` — `src/util.rs:168` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `f`_
+- [ ] `util::ThenLayerNewParams` — `src/util.rs:175` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `f`_
+- [ ] `util::BoxServiceNewParams` — `src/util.rs:182` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `req_type`, `resp_type`, `err_type`_
+- [ ] `util::BoxCloneServiceNewParams` — `src/util.rs:193` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `req_type`, `resp_type`, `err_type`_
+- [ ] `util::UtilLayerDescribeParams` — `src/util.rs:204` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id`_
+- [ ] `util::BoxServiceDescribeParams` — `src/util.rs:211` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_id`_
+- [ ] `util::UtilLayerIdResult` — `src/util.rs:218` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layer_id`_
+- [ ] `util::ServiceIdResult` — `src/util.rs:225` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_id`_
+
+## `elicit_ui`
+
+### DERIVE-BUILDER-001
+
+- [ ] `builder::LayoutBuilder` — `src/builder.rs:40` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `LayoutBuilder` ends with `Builder`_
+- [ ] `constraints::ConstraintSetBuilder` — `src/constraints/mod.rs:358` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `ConstraintSetBuilder` ends with `Builder`_
+- [ ] `palette::PaletteBuilder` — `src/palette.rs:335` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `PaletteBuilder` ends with `Builder`_
+
+### DERIVE-GETTER-001
+
+- [ ] `constraints::terminal::TerminalBreakpointSet::breakpoints` `breakpoints` — `src/constraints/terminal.rs:302` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn breakpoints(&self)` returns private field `breakpoints`_
+- [ ] `css_units::BreakpointSet::breakpoints` `breakpoints` — `src/css_units.rs:170` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn breakpoints(&self)` returns private field `breakpoints`_
+- [ ] `typestate::Layout::root` `root` — `src/typestate.rs:251` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn root(&self)` returns private field `root`_
+- [ ] `typestate::Layout::nodes` `nodes` — `src/typestate.rs:268` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn nodes(&self)` returns private field `nodes`_
+
+### DERIVE-NEW-001
+
+- [ ] `accesskit_backend::AccessKitUiBackend::new` `new` — `src/accesskit_backend.rs:117` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `AccessKitUiBackend` via struct literal (≤4 params)_
+- [ ] `color_contrast::SrgbColor::new` `new` — `src/color_contrast.rs:26` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SrgbColor` via struct literal (≤4 params)_
+- [ ] `constraints::terminal::TerminalBreakpoint::new` `new` — `src/constraints/terminal.rs:242` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TerminalBreakpoint` via struct literal (≤4 params)_
+- [ ] `css_units::CssParseError::new` `new` — `src/css_units.rs:113` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `CssParseError` via struct literal (≤4 params)_
+- [ ] `css_units::Breakpoint::new` `new` — `src/css_units.rs:137` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Breakpoint` via struct literal (≤4 params)_
+- [ ] `errors::VerificationError::new` `new` — `src/errors.rs:69` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VerificationError` via struct literal (≤4 params)_
+- [ ] `errors::UiError::new` `new` — `src/errors.rs:214` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UiError` via struct literal (≤4 params)_
+- [ ] `layout_engine::LayoutEngineError::new` `new` — `src/layout_engine.rs:32` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LayoutEngineError` via struct literal (≤4 params)_
+- [ ] `layout_engine::TaffyBridge::new` `new` — `src/layout_engine.rs:96` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TaffyBridge` via struct literal (≤4 params)_
+- [ ] `palette::PaletteBuilder::new` `new` — `src/palette.rs:336` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PaletteBuilder` via struct literal (≤4 params)_
+- [ ] `spatial::BoundingBox::new` `new` — `src/spatial.rs:28` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BoundingBox` via struct literal (≤4 params)_
+- [ ] `spatial::LayoutContext::new` `new` — `src/spatial.rs:110` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LayoutContext` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `color_contrast::SrgbColor` — `src/color_contrast.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `r`, `g`, `b`_
+- [ ] `color_contrast::ContrastMinimum` — `src/color_contrast.rs:173` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreground`, `background`, `text_size`_
+- [ ] `color_contrast::ContrastEnhanced` — `src/color_contrast.rs:217` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreground`, `background`, `text_size`_
+- [ ] `color_contrast::NonTextContrast` — `src/color_contrast.rs:261` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreground`, `background`_
+- [ ] `constraints::ConstraintContext` — `src/constraints/mod.rs:206` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nodes`, `viewport`_
+- [ ] `constraints::ConstraintVerification` — `src/constraints/mod.rs:322` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hard_violations`, `structural_violations`, `warnings`_
+- [ ] `constraints::spatial::MinSpacing` — `src/constraints/spatial.rs:157` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_gap`_
+- [ ] `constraints::spatial::GridAlignment` — `src/constraints/spatial.rs:213` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `step`_
+- [ ] `constraints::terminal::MinReadableSize` — `src/constraints/terminal.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_cols`, `min_rows`_
+- [ ] `constraints::terminal::TerminalAccessible` — `src/constraints/terminal.rs:166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_readable`_
+- [ ] `constraints::terminal::TerminalBreakpoint` — `src/constraints/terminal.rs:228` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `cols`, `rows`, `tier`_
+- [ ] `constraints::terminal::BreakpointResult` — `src/constraints/terminal.rs:398` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `breakpoint`, `outcome`, `verification`_
+- [ ] `constraints::terminal::BreakpointReport` — `src/constraints/terminal.rs:409` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `results`_
+- [ ] `contracts::ui::emit_impls::NodeRenderedEvidence` — `src/contracts/ui.rs:66` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `role`, `wcag`_
+- [ ] `css_units::CssParseError` — `src/css_units.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `message`, `file`, `line`_
+- [ ] `css_units::Breakpoint` — `src/css_units.rs:125` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `min_width`, `max_width`_
+- [ ] `errors::VerificationError` — `src/errors.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `file`, `line`_
+- [ ] `errors::VerificationReport` — `src/errors.rs:147` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `errors`_
+- [ ] `errors::UiError` — `src/errors.rs:201` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `file`, `line`_
+- [ ] `layout_engine::LayoutEngineError` — `src/layout_engine.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `message`, `file`, `line`_
+- [ ] `layout_engine::OrdTaffyId` — `src/layout_engine.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `palette::NormalTextPair` — `src/palette.rs:113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pair`, `proof`_
+- [ ] `palette::NonTextPair` — `src/palette.rs:122` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pair`, `proof`_
+- [ ] `palette::PaletteColors` — `src/palette.rs:133` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `background`, `surface`, `text`, `dim_text`, `accent`, `error`, `keyword`, `string_lit`, `comment`, `number`_
+- [ ] `palette::Palette` — `src/palette.rs:181` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `colors`, `text_on_bg`, `text_on_surface`, `dim_text_on_bg`, `keyword_on_bg`, `string_on_bg`, `number_on_bg`, `comment_on_bg`, `accent_on_bg`, `error_on_bg`_
+- [ ] `palette::ContrastSuggestion` — `src/palette.rs:263` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `achieved_ratio`_
+- [ ] `palette::ContrastReport` — `src/palette.rs:279` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreground_role`, `background_role`, `ratio`, `required`, `suggestion`_
+- [ ] `spatial::BoundingBox` — `src/spatial.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `width`, `height`_
+- [ ] `spatial::LayoutContext` — `src/spatial.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `viewport`, `bounds`_
+- [ ] `text::FontWeight` — `src/text/mod.rs:202` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `text::TextStyle` — `src/text/mod.rs:372` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fg`, `bg`, `modifiers`, `font_weight`, `font_style`, `decorations`, `font_size`, `font_family`, `letter_spacing`, `word_spacing`, `line_height`, `vertical_align`_
+- [ ] `text::TextSpan` — `src/text/mod.rs:446` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `content`, `style`_
+- [ ] `text::TextLine` — `src/text/mod.rs:456` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `spans`, `style`, `alignment`_
+- [ ] `text::RichText` — `src/text/mod.rs:469` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lines`, `style`, `alignment`_
+- [ ] `traits::render_verify::RenderColors` — `src/traits/render_verify.rs:41` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreground`, `background`_
+- [ ] `types::Size` — `src/types.rs:29` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+- [ ] `types::Viewport` — `src/types.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+- [ ] `types::RenderStats` — `src/types.rs:90` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nodes_visited`, `widgets_rendered`, `containers_rendered`, `nodes_skipped`_
+- [ ] `ui_types::WidgetId` — `src/ui_types.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `ui_types::ContainerId` — `src/ui_types.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `ui_types::WidgetInfo` — `src/ui_types.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `role`, `label`, `is_focusable`, `children`_
+- [ ] `ui_types::WidgetA11y` — `src/ui_types.rs:57` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `violations`, `level`_
+- [ ] `ui_types::ContrastViolation` — `src/ui_types.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget_id`, `actual_ratio`, `required_ratio`, `context`_
+- [ ] `ui_types::VerifiedTree` — `src/ui_types.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nodes`, `root`, `viewport`, `node_proofs`_
+- [ ] `wcag_types::ContrastDescriptor` — `src/wcag_types.rs:37` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreground`, `background`, `widget`_
+- [ ] `wcag_types::LabelDescriptor` — `src/wcag_types.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `role`, `labelled_by`_
+- [ ] `wcag_types::FocusDescriptor` — `src/wcag_types.rs:69` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget`, `indicator_area_px`, `indicator_contrast`_
+- [ ] `wcag_types::KeyboardDescriptor` — `src/wcag_types.rs:84` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget`, `tab_index`, `shortcut`_
+- [ ] `wcag_types::TimingDescriptor` — `src/wcag_types.rs:95` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `element`, `max_seconds`, `can_pause`, `can_extend`, `can_turn_off`_
+- [ ] `wcag_types::TargetDescriptor` — `src/wcag_types.rs:110` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget`, `width_px`, `height_px`, `adjacent_spacing_px`_
+- [ ] `wcag_types::StructureDescriptor` — `src/wcag_types.rs:126` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `role`, `heading_level`_
+- [ ] `wcag_types::MediaDescriptor` — `src/wcag_types.rs:139` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `has_captions`, `has_audio_description`, `has_transcript`_
+- [ ] `wcag_types::LanguageDescriptor` — `src/wcag_types.rs:154` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `page_lang`, `element_lang`, `widget`_
+- [ ] `wcag_types::ErrorDescriptor` — `src/wcag_types.rs:169` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget`, `error_text`, `suggestion`_
+- [ ] `wcag_types::TextSizeDescriptor` — `src/wcag_types.rs:180` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `font_size_pt`, `bold`, `widget`_
+- [ ] `wcag_types::TextSpacingDescriptor` — `src/wcag_types.rs:198` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `font_size_pt`, `line_height_pt`, `letter_spacing_pt`, `word_spacing_pt`, `paragraph_spacing_pt`_
+- [ ] `wcag_types::ContrastPair` — `src/wcag_types.rs:223` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `foreground`, `background`, `ratio`_
+- [ ] `wcag_types::LabeledElement` — `src/wcag_types.rs:237` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `name`_
+- [ ] `wcag_types::FocusIndicator` — `src/wcag_types.rs:248` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget`, `area_px`, `contrast`_
+- [ ] `wcag_types::KeyboardPath` — `src/wcag_types.rs:261` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget`, `tab_index`_
+- [ ] `wcag_types::TimedElement` — `src/wcag_types.rs:272` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `widget`, `max_seconds`_
+- [ ] `wcag_types::PointerTarget` — `src/wcag_types.rs:283` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `width_px`, `height_px`_
+- [ ] `wcag_types::StructuredElement` — `src/wcag_types.rs:296` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `role`_
+- [ ] `wcag_types::SpacedText` — `src/wcag_types.rs:307` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `wcag_types::CaptionedMedia` — `src/wcag_types.rs:319` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `wcag_types::LanguagePage` — `src/wcag_types.rs:328` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lang`_
+- [ ] `wcag_types::ErrorField` — `src/wcag_types.rs:337` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `description`_
+- [ ] `wcag_types::PerceivedSection` — `src/wcag_types.rs:348` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validated_count`_
+- [ ] `wcag_types::OperableInterface` — `src/wcag_types.rs:357` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validated_count`_
+- [ ] `wcag_types::UnderstandableInterface` — `src/wcag_types.rs:366` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validated_count`_
+- [ ] `wcag_types::RobustWidget` — `src/wcag_types.rs:375` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `validated_count`_
+- [ ] `wcag_types::WcagNodeProofs` — `src/wcag_types.rs:386` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contrast_normal`, `contrast_large`, `contrast_enhanced`, `contrast_enhanced_large`, `non_text_contrast`, `large_text`, `text_spacing`, `text_resizable`, `name_present`, `form_label`, `label_in_name`, `captions`, `audio_description`, `structure`, `heading_structure`, `list_structure`, `table_headers`, `language_page`, `language_element`, `focus_visible`, `focus_appearance`, `focus_appearance_enhanced`, `keyboard_operable`, `keyboard_not_trapped`, `shortcut_remappable`, `timing_adjustable`, `target_minimum`, `target_enhanced`, `pointer_gesture_alt`, `pointer_cancellation`, `error_identified`, `error_labeled`, `error_suggestion`, `error_prevention`_
+- [ ] `wcag_types::PerceivedEvidence` — `src/wcag_types.rs:484` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `contrast_normal`, `non_text_contrast`, `focus_contrast`, `color_not_sole`, `text_resizable`, `structure`, `name_present`, `text_spacing`_
+- [ ] `wcag_types::OperableEvidence` — `src/wcag_types.rs:510` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `keyboard_operable`, `no_keyboard_trap`, `focus_order`, `focus_visible`, `focus_appearance`, `bypass_blocks`, `page_titled`, `link_purpose`, `pointer_cancel`, `target_minimum`_
+- [ ] `wcag_types::UnderstandableEvidence` — `src/wcag_types.rs:538` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `page_language`, `navigation_consistent`, `identification_consistent`, `error_identified`, `labels_present`, `help_located`, `redundant_entry`, `accessible_auth`_
+- [ ] `wcag_types::RobustEvidence` — `src/wcag_types.rs:562` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name_role_value`, `status_messages`_
+- [ ] `wcag_types::LevelAaEvidence` — `src/wcag_types.rs:574` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `perceived`, `operable`, `understandable`, `robust`_
+
+## `elicit_uom`
+
+### DERIVE-NEW-001
+
+- [ ] `code::UomCodeCtx::new` `new` — `src/code.rs:43` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UomCodeCtx` via struct literal (≤4 params)_
+- [ ] `error::UomError::new` `new` — `src/error.rs:67` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UomError` via struct literal (≤4 params)_
+- [ ] `quantity::UomQuantityCtx::new` `new` — `src/quantity.rs:1031` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UomQuantityCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `bus::QuantityBusEntry` — `src/bus.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `registration`, `si_value`, `code_snippet`_
+- [ ] `code::UomCodeCtx` — `src/code.rs:36` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bus`_
+- [ ] `code::EmitConversionParams` — `src/code.rs:52` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `registration`, `value`, `from_unit`, `to_unit`, `var_name`_
+- [ ] `code::EmitCalculationParams` — `src/code.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lhs_id`, `op`, `rhs_id`, `result_var`_
+- [ ] `code::EmitPhysicsFormulaParams` — `src/code.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `formula`_
+- [ ] `code::EmitMainParams` — `src/code.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ids`, `display_style`_
+- [ ] `code::EmitSnippetParams` — `src/code.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ids`, `units`_
+- [ ] `code::CatalogQuantitiesParams` — `src/code.rs:106` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `filter`_
+- [ ] `code::CatalogUnitsParams` — `src/code.rs:113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `registration`_
+- [ ] `code::CatalogUnitInfoParams` — `src/code.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `unit`_
+- [ ] `code::CatalogSuggestUnitParams` — `src/code.rs:127` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `registration`, `system`_
+- [ ] `code::CatalogConversionTableParams` — `src/code.rs:136` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `registration`, `si_value`_
+- [ ] `code::CatalogDimensionParams` — `src/code.rs:145` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `registration`_
+- [ ] `code::CatalogCompatibleUnitsParams` — `src/code.rs:152` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `registration`, `unit`_
+- [ ] `error::UomError` — `src/error.rs:54` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `line`, `file`_
+- [ ] `quantity::UomQuantityCtx` — `src/quantity.rs:1024` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bus`_
+- [ ] `quantity::QtyNewParams` — `src/quantity.rs:1040` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`, `unit`_
+- [ ] `quantity::QtyEmitParams` — `src/quantity.rs:1049` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ids`_
+- [ ] `quantity::QtyValueParams` — `src/quantity.rs:1056` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `unit`_
+- [ ] `quantity::QtyDescribeParams` — `src/quantity.rs:1065` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `quantity::QtyDeleteParams` — `src/quantity.rs:1072` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `quantity::QtyRegistrationParams` — `src/quantity.rs:1079` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `quantity::QtyBinaryParams` — `src/quantity.rs:1086` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lhs_id`, `rhs_id`_
+- [ ] `quantity::QtyScaleParams` — `src/quantity.rs:1095` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `factor`_
+- [ ] `quantity::QtyPowiParams` — `src/quantity.rs:1104` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `n`_
+- [ ] `quantity::QtyCompareParams` — `src/quantity.rs:1113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lhs_id`, `rhs_id`_
+- [ ] `quantity::QtyApproxEqParams` — `src/quantity.rs:1122` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lhs_id`, `rhs_id`, `tolerance`_
+- [ ] `quantity::QtyConvertParams` — `src/quantity.rs:1133` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `to_unit`_
+- [ ] `quantity::QtyNegParams` — `src/quantity.rs:1142` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `quantity::QtyAbsParams` — `src/quantity.rs:1149` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `quantity::QtyRecipParams` — `src/quantity.rs:1156` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `quantity::QtySqrtParams` — `src/quantity.rs:1163` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `quantity::QtyIdResult` — `src/quantity.rs:1170` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `registration`, `si_value`_
+- [ ] `quantity::QtyValueResult` — `src/quantity.rs:1181` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `value`, `unit`_
+- [ ] `quantity::QtyDescribeResult` — `src/quantity.rs:1192` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`, `registration`, `si_value`, `si_unit`, `code_snippet`_
+- [ ] `quantity::QtyCompareResult` — `src/quantity.rs:1207` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ordering`, `lhs_si`, `rhs_si`_
+- [ ] `quantity::QtyApproxEqResult` — `src/quantity.rs:1218` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `approximately_equal`, `abs_difference`, `tolerance`_
+
+## `elicit_url`
+
+### DERIVE-NEW-001
+
+- [ ] `workflow::UnvalidatedUrl::new` `new` — `src/workflow.rs:94` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UnvalidatedUrl` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `workflow::ParsedUrl` — `src/workflow.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::SecureUrlState` — `src/workflow.rs:83` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `workflow::ParseUrlParams` — `src/workflow.rs:165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `workflow::AssertHttpsParams` — `src/workflow.rs:172` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`_
+- [ ] `workflow::ValidateSchemeParams` — `src/workflow.rs:179` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `url`, `allowed_schemes`_
+- [ ] `workflow::BuildUrlParams` — `src/workflow.rs:188` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base`, `path`, `params`_
+- [ ] `workflow::JoinUrlParams` — `src/workflow.rs:199` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base`, `relative`_
+
+## `elicit_wgpu`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `workflow::compute_plugin::ComputePipelineDescParams` — `src/workflow/compute_plugin.rs:28` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `module_var`, `entry_point`_
+- [ ] `workflow::compute_plugin::DispatchParams` — `src/workflow/compute_plugin.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `workflow::compute_plugin::BindGroupLayoutEntryParams` — `src/workflow/compute_plugin.rs:50` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `binding`, `visibility`, `is_storage`, `read_only`_
+- [ ] `workflow::init_plugin::InstanceParams` — `src/workflow/init_plugin.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `backend`_
+- [ ] `workflow::init_plugin::AdapterRequestParams` — `src/workflow/init_plugin.rs:41` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `power_preference`_
+- [ ] `workflow::init_plugin::DeviceRequestParams` — `src/workflow/init_plugin.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`_
+- [ ] `workflow::init_plugin::SurfaceConfigParams` — `src/workflow/init_plugin.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `format`, `present_mode`, `alpha_mode`, `width`, `height`_
+- [ ] `workflow::pipeline_plugin::PrimitiveStateParams` — `src/workflow/pipeline_plugin.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `topology`, `strip_index_format`, `front_face`, `cull_mode`, `polygon_mode`_
+- [ ] `workflow::pipeline_plugin::BlendStateParams` — `src/workflow/pipeline_plugin.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `src_factor`, `dst_factor`, `operation`_
+- [ ] `workflow::pipeline_plugin::ColorTargetStateParams` — `src/workflow/pipeline_plugin.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `format`, `write_mask`_
+- [ ] `workflow::pipeline_plugin::DepthStencilStateParams` — `src/workflow/pipeline_plugin.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `format`, `depth_write_enabled`, `depth_compare`_
+- [ ] `workflow::resource_plugin::BufferDescParams` — `src/workflow/resource_plugin.rs:32` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `size`, `usage`, `mapped_at_creation`_
+- [ ] `workflow::resource_plugin::TextureDescParams` — `src/workflow/resource_plugin.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `size`, `dimension`, `format`, `usage`, `mip_level_count`, `sample_count`_
+- [ ] `workflow::resource_plugin::SamplerDescParams` — `src/workflow/resource_plugin.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `address_mode`, `mag_filter`, `min_filter`, `border_color`_
+- [ ] `workflow::shader_plugin::ShaderModuleInlineParams` — `src/workflow/shader_plugin.rs:28` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `var_name`, `label`, `wgsl_source`_
+- [ ] `workflow::shader_plugin::VertexStateParams` — `src/workflow/shader_plugin.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `module_var`, `entry_point`_
+- [ ] `workflow::shader_plugin::FragmentStateParams` — `src/workflow/shader_plugin.rs:48` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `module_var`, `entry_point`, `targets`_
+
+## `elicit_winit`
+
+### DERIVE-NEW-001
+
+- [ ] `context::WinitCtx::new` `new` — `src/context.rs:175` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `WinitCtx` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `plugin::WinitPlugin` — `src/plugin.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `window::Window` — `src/window.rs:24` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `window::WindowCreateParams` — `src/window.rs:57` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `attrs`_
+- [ ] `window::WindowSelfParams` — `src/window.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`_
+- [ ] `window::WindowSetTitleParams` — `src/window.rs:71` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`, `title`_
+- [ ] `window::WindowSetVisibleParams` — `src/window.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`, `visible`_
+- [ ] `window::WindowSetResizableParams` — `src/window.rs:89` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`, `resizable`_
+- [ ] `window::WindowSetDecorationsParams` — `src/window.rs:98` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`, `decorations`_
+- [ ] `window::WindowSetFullscreenParams` — `src/window.rs:107` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`, `fullscreen`_
+- [ ] `window::WindowSetWindowLevelParams` — `src/window.rs:116` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`, `level`_
+- [ ] `window::WindowSetCursorIconParams` — `src/window.rs:125` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`, `icon`_
+- [ ] `window::WindowSetCursorVisibleParams` — `src/window.rs:134` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `window`, `visible`_
+
+## `elicit_wkb`
+
+### DERIVE-GETTER-001
+
+- [ ] `reader::Wkb::endianness` `endianness` — `src/reader.rs:126` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn endianness(&self)` returns private field `endianness`_
+- [ ] `reader::Wkb::dimension` `dimension` — `src/reader.rs:132` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn dimension(&self)` returns private field `dimension`_
+- [ ] `reader::Wkb::geometry_type` `geometry_type` — `src/reader.rs:138` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn geometry_type(&self)` returns private field `geometry_type`_
+- [ ] `reader::Wkb::bytes` `bytes` — `src/reader.rs:144` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn bytes(&self)` returns private field `bytes`_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `workflow::reader_plugin::ReadWkbParams` — `src/workflow/reader_plugin.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bytes`_
+- [ ] `workflow::reader_plugin::WkbTryNewParams` — `src/workflow/reader_plugin.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bytes`_
+- [ ] `workflow::reader_plugin::WkbEndiannessParams` — `src/workflow/reader_plugin.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wkb`_
+- [ ] `workflow::reader_plugin::WkbDimensionParams` — `src/workflow/reader_plugin.rs:40` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wkb`_
+- [ ] `workflow::reader_plugin::WkbGeometryTypeParams` — `src/workflow/reader_plugin.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wkb`_
+- [ ] `writer::WriteOptions` — `src/writer.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `endianness`_
+
+## `elicit_wkt`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `workflow::parse_plugin::ParseWktParams` — `src/workflow/parse_plugin.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wkt`_
+- [ ] `workflow::parse_plugin::WktItemStringParams` — `src/workflow/parse_plugin.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `workflow::parse_plugin::WktItemGeometryTypeParams` — `src/workflow/parse_plugin.rs:33` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `workflow::types_plugin::CoordNewParams` — `src/workflow/types_plugin.rs:22` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `workflow::types_plugin::CoordNew3dParams` — `src/workflow/types_plugin.rs:31` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `workflow::types_plugin::CoordNewWithMParams` — `src/workflow/types_plugin.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `m`_
+- [ ] `workflow::types_plugin::PointNewParams` — `src/workflow/types_plugin.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coord`_
+- [ ] `workflow::types_plugin::LineStringNewParams` — `src/workflow/types_plugin.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coords`_
+- [ ] `workflow::types_plugin::PolygonNewParams` — `src/workflow/types_plugin.rs:71` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exterior`, `interiors`_
+- [ ] `workflow::types_plugin::MultiPointNewParams` — `src/workflow/types_plugin.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `points`_
+- [ ] `workflow::types_plugin::MultiLineStringNewParams` — `src/workflow/types_plugin.rs:87` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lines`_
+- [ ] `workflow::types_plugin::MultiPolygonNewParams` — `src/workflow/types_plugin.rs:94` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygons`_
+- [ ] `workflow::types_plugin::GeometryCollectionNewParams` — `src/workflow/types_plugin.rs:101` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometries`_
+
+## `elicitation`
+
+### DERIVE-BUILDER-001
+
+- [ ] `plugin_registry::PluginRegistry::register` `register` — `src/plugin_registry.rs:54` — Use #[derive(derive_builder::Builder)] on the built type
+  - _`PluginRegistry` has 2 fluent setter methods (e.g. `register`)_
+- [ ] `primitives::http::retry::ReqwestRetryBuilder` — `src/primitives/http/retry.rs:236` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `ReqwestRetryBuilder` ends with `Builder`_
+- [ ] `traits::ElicitBuilder` — `src/traits.rs:19` — Use #[derive(derive_builder::Builder)] on the built type
+  - _type `ElicitBuilder` ends with `Builder`_
+
+### DERIVE-GETTER-001
+
+- [ ] `amenable::MetadataEntry::key` `key` — `src/amenable.rs:235` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn key(&self)` returns private field `key`_
+- [ ] `amenable::MetadataEntry::value` `value` — `src/amenable.rs:240` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn value(&self)` returns private field `value`_
+- [ ] `client::ElicitClient::peer` `peer` — `src/client.rs:61` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn peer(&self)` returns private field `peer`_
+- [ ] `collections::choice_set::ChoiceSet::items` `items` — `src/collections/choice_set.rs:64` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn items(&self)` returns private field `items`_
+- [ ] `datetime_chrono::DateTimeUtcGenerator::mode` `mode` — `src/datetime_chrono.rs:201` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `datetime_chrono::DateTimeUtcGenerator::reference` `reference` — `src/datetime_chrono.rs:206` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn reference(&self)` returns private field `reference`_
+- [ ] `datetime_chrono::NaiveDateTimeGenerator::mode` `mode` — `src/datetime_chrono.rs:386` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `datetime_chrono::NaiveDateTimeGenerator::reference` `reference` — `src/datetime_chrono.rs:391` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn reference(&self)` returns private field `reference`_
+- [ ] `datetime_jiff::TimestampGenerator::mode` `mode` — `src/datetime_jiff.rs:180` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `datetime_jiff::TimestampGenerator::reference` `reference` — `src/datetime_jiff.rs:185` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn reference(&self)` returns private field `reference`_
+- [ ] `datetime_time::OffsetDateTimeGenerator::mode` `mode` — `src/datetime_time.rs:504` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `datetime_time::OffsetDateTimeGenerator::reference` `reference` — `src/datetime_time.rs:509` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn reference(&self)` returns private field `reference`_
+- [ ] `primitives::duration::DurationGenerator::mode` `mode` — `src/primitives/duration.rs:182` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `primitives::errors::IoErrorGenerator::mode` `mode` — `src/primitives/errors.rs:237` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `primitives::errors::json_error::JsonErrorGenerator::mode` `mode` — `src/primitives/errors.rs:415` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `primitives::http::cookie::ReqwestCookieEntry::cookie_str` `cookie_str` — `src/primitives/http/cookie.rs:37` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn cookie_str(&self)` returns private field `cookie_str`_
+- [ ] `primitives::http::cookie::ReqwestCookieEntry::url` `url` — `src/primitives/http/cookie.rs:42` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn url(&self)` returns private field `url`_
+- [ ] `primitives::http::cookie::ReqwestCookieJar::entries` `entries` — `src/primitives/http/cookie.rs:85` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn entries(&self)` returns private field `entries`_
+- [ ] `primitives::http::cookie::ReqwestCookieFlags::http_only` `http_only` — `src/primitives/http/cookie.rs:140` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn http_only(&self)` returns private field `http_only`_
+- [ ] `primitives::http::cookie::ReqwestCookieFlags::secure` `secure` — `src/primitives/http/cookie.rs:145` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn secure(&self)` returns private field `secure`_
+- [ ] `primitives::http::cookie::ReqwestCookieFlags::same_site_lax` `same_site_lax` — `src/primitives/http/cookie.rs:150` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn same_site_lax(&self)` returns private field `same_site_lax`_
+- [ ] `primitives::http::cookie::ReqwestCookieFlags::same_site_strict` `same_site_strict` — `src/primitives/http/cookie.rs:155` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn same_site_strict(&self)` returns private field `same_site_strict`_
+- [ ] `primitives::http::cookie::ReqwestCookieAttributes::max_age` `max_age` — `src/primitives/http/cookie.rs:220` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn max_age(&self)` returns private field `max_age`_
+- [ ] `primitives::http::cookie::ReqwestCookie::name` `name` — `src/primitives/http/cookie.rs:281` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn name(&self)` returns private field `name`_
+- [ ] `primitives::http::cookie::ReqwestCookie::value` `value` — `src/primitives/http/cookie.rs:286` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn value(&self)` returns private field `value`_
+- [ ] `primitives::http::cookie::ReqwestCookie::flags` `flags` — `src/primitives/http/cookie.rs:291` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn flags(&self)` returns private field `flags`_
+- [ ] `primitives::http::cookie::ReqwestCookie::attributes` `attributes` — `src/primitives/http/cookie.rs:296` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn attributes(&self)` returns private field `attributes`_
+- [ ] `primitives::http::redirect::ReqwestRedirectAttempt::url` `url` — `src/primitives/http/redirect.rs:422` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn url(&self)` returns private field `url`_
+- [ ] `primitives::http::redirect::ReqwestRedirectAttempt::previous` `previous` — `src/primitives/http/redirect.rs:427` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn previous(&self)` returns private field `previous`_
+- [ ] `primitives::http::redirect::ReqwestRedirectAttempt::status` `status` — `src/primitives/http/redirect.rs:432` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn status(&self)` returns private field `status`_
+- [ ] `primitives::systemtime::SystemTimeGenerator::mode` `mode` — `src/primitives/systemtime.rs:187` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `primitives::systemtime::SystemTimeGenerator::reference` `reference` — `src/primitives/systemtime.rs:192` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn reference(&self)` returns private field `reference`_
+- [ ] `primitives::uuid::UuidGenerator::mode` `mode` — `src/primitives/uuid.rs:172` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn mode(&self)` returns private field `mode`_
+- [ ] `server::ElicitServer::peer` `peer` — `src/server.rs:52` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn peer(&self)` returns private field `peer`_
+- [ ] `type_graph::registry::TypeGraphKey::type_name` `type_name` — `src/type_graph/registry.rs:42` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn type_name(&self)` returns private field `type_name`_
+- [ ] `type_spec::registry::TypeSpecInventoryKey::type_name` `type_name` — `src/type_spec/registry.rs:52` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn type_name(&self)` returns private field `type_name`_
+- [ ] `verification::types::ipaddr_bytes::Ipv4Bytes::octets` `octets` — `src/verification/types/ipaddr_bytes.rs:57` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn octets(&self)` returns private field `octets`_
+- [ ] `verification::types::ipaddr_bytes::Ipv6Bytes::octets` `octets` — `src/verification/types/ipaddr_bytes.rs:205` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn octets(&self)` returns private field `octets`_
+- [ ] `verification::types::macaddr::MacAddr::octets` `octets` — `src/verification/types/macaddr.rs:46` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn octets(&self)` returns private field `octets`_
+- [ ] `verification::types::socketaddr::SocketAddrV4Bytes::ip` `ip` — `src/verification/types/socketaddr.rs:80` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn ip(&self)` returns private field `ip`_
+- [ ] `verification::types::socketaddr::SocketAddrV4Bytes::port` `port` — `src/verification/types/socketaddr.rs:85` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn port(&self)` returns private field `port`_
+- [ ] `verification::types::socketaddr::SocketAddrV6Bytes::ip` `ip` — `src/verification/types/socketaddr.rs:120` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn ip(&self)` returns private field `ip`_
+- [ ] `verification::types::socketaddr::SocketAddrV6Bytes::port` `port` — `src/verification/types/socketaddr.rs:125` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn port(&self)` returns private field `port`_
+- [ ] `verification::types::urlbytes::UrlWithAuthorityBytes::url` `url` — `src/verification/types/urlbytes.rs:305` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn url(&self)` returns private field `url`_
+- [ ] `verification::types::urlbytes::UrlAbsoluteBytes::url` `url` — `src/verification/types/urlbytes.rs:340` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn url(&self)` returns private field `url`_
+- [ ] `verification::types::urlbytes::UrlHttpBytes::url` `url` — `src/verification/types/urlbytes.rs:375` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn url(&self)` returns private field `url`_
+- [ ] `verification::types::utf8::Utf8Bytes::len` `len` — `src/verification/types/utf8.rs:86` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn len(&self)` returns private field `len`_
+- [ ] `verification::types::uuid_bytes::UuidBytes::bytes` `bytes` — `src/verification/types/uuid_bytes.rs:68` — Use #[derive(derive_getters::Getters)] and delete manual getter
+  - _`fn bytes(&self)` returns private field `bytes`_
+
+### DERIVE-NEW-001
+
+- [ ] `amenable::AsStandard::new` `new` — `src/amenable.rs:183` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `AsStandard` via struct literal (≤4 params)_
+- [ ] `amenable::AsObjective::new` `new` — `src/amenable.rs:206` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `AsObjective` via struct literal (≤4 params)_
+- [ ] `amenable::MetadataEntry::new` `new` — `src/amenable.rs:230` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `MetadataEntry` via struct literal (≤4 params)_
+- [ ] `client::ElicitClient::new` `new` — `src/client.rs:50` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ElicitClient` via struct literal (≤4 params)_
+- [ ] `collections::choice_set::ChoiceSet::new` `new` — `src/collections/choice_set.rs:50` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ChoiceSet` via struct literal (≤4 params)_
+- [ ] `datetime_chrono::DateTimeUtcGenerator::new` `new` — `src/datetime_chrono.rs:188` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `DateTimeUtcGenerator` via struct literal (≤4 params)_
+- [ ] `datetime_chrono::NaiveDateTimeGenerator::new` `new` — `src/datetime_chrono.rs:373` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NaiveDateTimeGenerator` via struct literal (≤4 params)_
+- [ ] `datetime_jiff::TimestampGenerator::new` `new` — `src/datetime_jiff.rs:167` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TimestampGenerator` via struct literal (≤4 params)_
+- [ ] `datetime_time::InstantGenerator::new` `new` — `src/datetime_time.rs:248` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `InstantGenerator` via struct literal (≤4 params)_
+- [ ] `datetime_time::OffsetDateTimeGenerator::new` `new` — `src/datetime_time.rs:491` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `OffsetDateTimeGenerator` via struct literal (≤4 params)_
+- [ ] `dynamic::slot::TypedSlot::new` `new` — `src/dynamic/slot.rs:54` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TypedSlot` via struct literal (≤4 params)_
+- [ ] `emit_code::CrateDep::new` `new` — `src/emit_code.rs:318` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `CrateDep` via struct literal (≤4 params)_
+- [ ] `emit_code::BinaryScaffold::new` `new` — `src/emit_code.rs:416` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BinaryScaffold` via struct literal (≤4 params)_
+- [ ] `error::RmcpError::new` `new` — `src/error.rs:21` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RmcpError` via struct literal (≤4 params)_
+- [ ] `error::JsonError::new` `new` — `src/error.rs:56` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `JsonError` via struct literal (≤4 params)_
+- [ ] `error::UrlError::new` `new` — `src/error.rs:95` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UrlError` via struct literal (≤4 params)_
+- [ ] `error::ServiceError::new` `new` — `src/error.rs:266` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ServiceError` via struct literal (≤4 params)_
+- [ ] `error::HttpError::new` `new` — `src/error.rs:305` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `HttpError` via struct literal (≤4 params)_
+- [ ] `error::InvalidHeaderValueError::new` `new` — `src/error.rs:347` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `InvalidHeaderValueError` via struct literal (≤4 params)_
+- [ ] `error::InvalidHeaderNameError::new` `new` — `src/error.rs:389` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `InvalidHeaderNameError` via struct literal (≤4 params)_
+- [ ] `error::ReqwestError::new` `new` — `src/error.rs:431` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ReqwestError` via struct literal (≤4 params)_
+- [ ] `mcp_wrapper::ElicitToolOutput::new` `new` — `src/mcp_wrapper.rs:70` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ElicitToolOutput` via struct literal (≤4 params)_
+- [ ] `middleware::contextual::ContextualCommunicator::new` `new` — `src/middleware/contextual.rs:99` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ContextualCommunicator` via struct literal (≤4 params)_
+- [ ] `middleware::observable::ChatMessage::new` `new` — `src/middleware/observable.rs:113` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ChatMessage` via struct literal (≤4 params)_
+- [ ] `middleware::observable::ObservableCommunicator::new` `new` — `src/middleware/observable.rs:182` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ObservableCommunicator` via struct literal (≤4 params)_
+- [ ] `plugin_registry::Toolchain::new` `new` — `src/plugin_registry.rs:206` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Toolchain` via struct literal (≤4 params)_
+- [ ] `primitives::duration::DurationGenerator::new` `new` — `src/primitives/duration.rs:177` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `DurationGenerator` via struct literal (≤4 params)_
+- [ ] `primitives::egui_winit_types::descriptor::EguiWinitDescriptor::new` `new` — `src/primitives/egui_winit_types/descriptor.rs:118` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `EguiWinitDescriptor` via struct literal (≤4 params)_
+- [ ] `primitives::errors::IoErrorGenerator::new` `new` — `src/primitives/errors.rs:232` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `IoErrorGenerator` via struct literal (≤4 params)_
+- [ ] `primitives::errors::json_error::JsonErrorGenerator::new` `new` — `src/primitives/errors.rs:410` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `JsonErrorGenerator` via struct literal (≤4 params)_
+- [ ] `primitives::http::cookie::ReqwestCookieEntry::new` `new` — `src/primitives/http/cookie.rs:28` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ReqwestCookieEntry` via struct literal (≤4 params)_
+- [ ] `primitives::http::cookie::ReqwestCookieFlags::new` `new` — `src/primitives/http/cookie.rs:129` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ReqwestCookieFlags` via struct literal (≤4 params)_
+- [ ] `primitives::http::cookie::ReqwestCookieAttributes::new` `new` — `src/primitives/http/cookie.rs:194` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ReqwestCookieAttributes` via struct literal (≤4 params)_
+- [ ] `primitives::http::cookie::ReqwestCookie::new` `new` — `src/primitives/http/cookie.rs:265` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ReqwestCookie` via struct literal (≤4 params)_
+- [ ] `primitives::http::redirect::ReqwestRedirectAttempt::new` `new` — `src/primitives/http/redirect.rs:412` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ReqwestRedirectAttempt` via struct literal (≤4 params)_
+- [ ] `primitives::leptos_types::axum_ssr::LeptosAxumDescriptor::new` `new` — `src/primitives/leptos_types/axum_ssr.rs:153` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LeptosAxumDescriptor` via struct literal (≤4 params)_
+- [ ] `primitives::leptos_types::descriptors::LeptosComponentDescriptor::new` `new` — `src/primitives/leptos_types/descriptors.rs:43` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LeptosComponentDescriptor` via struct literal (≤4 params)_
+- [ ] `primitives::leptos_types::descriptors::LeptosAppDescriptor::new` `new` — `src/primitives/leptos_types/descriptors.rs:131` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `LeptosAppDescriptor` via struct literal (≤4 params)_
+- [ ] `primitives::proj_types::area::ProjArea::new` `new` — `src/primitives/proj_types/area.rs:28` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ProjArea` via struct literal (≤4 params)_
+- [ ] `primitives::redb_types::type_name::TypeName::new` `new` — `src/primitives/redb_types/type_name.rs:18` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TypeName` via struct literal (≤4 params)_
+- [ ] `primitives::sqlx_types::column_descriptor::ColumnDescriptor::new` `new` — `src/primitives/sqlx_types/column_descriptor.rs:30` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ColumnDescriptor` via struct literal (≤4 params)_
+- [ ] `primitives::sqlx_types::row_data::ColumnEntry::new` `new` — `src/primitives/sqlx_types/row_data.rs:25` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ColumnEntry` via struct literal (≤4 params)_
+- [ ] `primitives::sqlx_types::row_data::RowData::new` `new` — `src/primitives/sqlx_types/row_data.rs:45` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RowData` via struct literal (≤4 params)_
+- [ ] `primitives::systemtime::SystemTimeGenerator::new` `new` — `src/primitives/systemtime.rs:170` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SystemTimeGenerator` via struct literal (≤4 params)_
+- [ ] `primitives::uuid::UuidGenerator::new` `new` — `src/primitives/uuid.rs:167` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UuidGenerator` via struct literal (≤4 params)_
+- [ ] `server::ElicitServer::new` `new` — `src/server.rs:41` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ElicitServer` via struct literal (≤4 params)_
+- [ ] `style::PromptContext::new` `new` — `src/style.rs:59` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PromptContext` via struct literal (≤4 params)_
+- [ ] `tool_registry::ElicitToolDescriptor::new` `new` — `src/tool_registry.rs:42` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ElicitToolDescriptor` via struct literal (≤4 params)_
+- [ ] `traits::ElicitBuilder::new` `new` — `src/traits.rs:21` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ElicitBuilder` via struct literal (≤4 params)_
+- [ ] `type_graph::registry::TypeGraphKey::new` `new` — `src/type_graph/registry.rs:32` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TypeGraphKey` via struct literal (≤4 params)_
+- [ ] `type_spec::registry::TypeSpecInventoryKey::new` `new` — `src/type_spec/registry.rs:33` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TypeSpecInventoryKey` via struct literal (≤4 params)_
+- [ ] `verification::contracts::OptionIsSome::new` `new` — `src/verification/contracts/mod.rs:436` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `OptionIsSome` via struct literal (≤4 params)_
+- [ ] `verification::contracts::OptionWithInner::new` `new` — `src/verification/contracts/mod.rs:487` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `OptionWithInner` via struct literal (≤4 params)_
+- [ ] `verification::contracts::ResultIsOk::new` `new` — `src/verification/contracts/mod.rs:536` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ResultIsOk` via struct literal (≤4 params)_
+- [ ] `verification::contracts::ResultWithOk::new` `new` — `src/verification/contracts/mod.rs:577` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ResultWithOk` via struct literal (≤4 params)_
+- [ ] `verification::contracts::VecNonEmpty::new` `new` — `src/verification/contracts/mod.rs:627` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VecNonEmpty` via struct literal (≤4 params)_
+- [ ] `verification::contracts::VecMaxLength::new` `new` — `src/verification/contracts/mod.rs:666` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VecMaxLength` via struct literal (≤4 params)_
+- [ ] `verification::contracts::VecAllElements::new` `new` — `src/verification/contracts/mod.rs:706` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VecAllElements` via struct literal (≤4 params)_
+- [ ] `verification::contracts::prusti::PrustiOptionIsSome::new` `new` — `src/verification/contracts/prusti.rs:282` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PrustiOptionIsSome` via struct literal (≤4 params)_
+- [ ] `verification::contracts::prusti::PrustiResultIsOk::new` `new` — `src/verification/contracts/prusti.rs:322` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PrustiResultIsOk` via struct literal (≤4 params)_
+- [ ] `verification::contracts::prusti::PrustiVecNonEmpty::new` `new` — `src/verification/contracts/prusti.rs:363` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `PrustiVecNonEmpty` via struct literal (≤4 params)_
+- [ ] `verification::contracts::verus::VerusOptionIsSome::new` `new` — `src/verification/contracts/verus.rs:287` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VerusOptionIsSome` via struct literal (≤4 params)_
+- [ ] `verification::contracts::verus::VerusResultIsOk::new` `new` — `src/verification/contracts/verus.rs:327` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VerusResultIsOk` via struct literal (≤4 params)_
+- [ ] `verification::contracts::verus::VerusVecNonEmpty::new` `new` — `src/verification/contracts/verus.rs:368` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VerusVecNonEmpty` via struct literal (≤4 params)_
+- [ ] `verification::creusot_runner::CreusotModule::new` `new` — `src/verification/creusot_runner.rs:34` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `CreusotModule` via struct literal (≤4 params)_
+- [ ] `verification::creusot_runner::CreusotModuleResult::new` `new` — `src/verification/creusot_runner.rs:168` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `CreusotModuleResult` via struct literal (≤4 params)_
+- [ ] `verification::mechanisms::SurveyReturnsValidVariant::new` `new` — `src/verification/mechanisms.rs:50` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SurveyReturnsValidVariant` via struct literal (≤4 params)_
+- [ ] `verification::mechanisms::NumericReturnsValid::new` `new` — `src/verification/mechanisms.rs:222` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NumericReturnsValid` via struct literal (≤4 params)_
+- [ ] `verification::mechanisms::MechanismWithType::new` `new` — `src/verification/mechanisms.rs:301` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `MechanismWithType` via struct literal (≤4 params)_
+- [ ] `verification::AndContract::new` `new` — `src/verification/mod.rs:354` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `AndContract` via struct literal (≤4 params)_
+- [ ] `verification::OrContract::new` `new` — `src/verification/mod.rs:406` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `OrContract` via struct literal (≤4 params)_
+- [ ] `verification::NotContract::new` `new` — `src/verification/mod.rs:455` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `NotContract` via struct literal (≤4 params)_
+- [ ] `verification::ContractedElicitation::new` `new` — `src/verification/mod.rs:678` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ContractedElicitation` via struct literal (≤4 params)_
+- [ ] `verification::runner::ProofHarness::new` `new` — `src/verification/runner.rs:34` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ProofHarness` via struct literal (≤4 params)_
+- [ ] `verification::types::ipaddr_bytes::Ipv4Bytes::new` `new` — `src/verification/types/ipaddr_bytes.rs:50` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Ipv4Bytes` via struct literal (≤4 params)_
+- [ ] `verification::types::ipaddr_bytes::Ipv6Bytes::new` `new` — `src/verification/types/ipaddr_bytes.rs:198` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `Ipv6Bytes` via struct literal (≤4 params)_
+- [ ] `verification::types::macaddr::MacAddr::new` `new` — `src/verification/types/macaddr.rs:39` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `MacAddr` via struct literal (≤4 params)_
+- [ ] `verification::types::socketaddr::SocketAddrV4Bytes::new` `new` — `src/verification/types/socketaddr.rs:68` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SocketAddrV4Bytes` via struct literal (≤4 params)_
+- [ ] `verification::types::socketaddr::SocketAddrV6Bytes::new` `new` — `src/verification/types/socketaddr.rs:108` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `SocketAddrV6Bytes` via struct literal (≤4 params)_
+- [ ] `verification::verus_runner::VerusProof::new` `new` — `src/verification/verus_runner.rs:29` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VerusProof` via struct literal (≤4 params)_
+- [ ] `verification::verus_runner::VerusProofResult::new` `new` — `src/verification/verus_runner.rs:561` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VerusProofResult` via struct literal (≤4 params)_
+- [ ] `verification::verus_runner::VerusSummary::new` `new` — `src/verification/verus_runner.rs:824` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `VerusSummary` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `cli::generate::foundation_gen::ElicitType` — `src/cli/generate/foundation_gen.rs:44` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `shape`_
+- [ ] `cli::generate::scanner::PropDescriptor` — `src/cli/generate/scanner.rs:31` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `kani_fn`, `verus_fn`, `creusot_fn`, `verus_inv_body`, `creusot_inv_body`, `verus_state_body`_
+- [ ] `cli::generate::scanner::ArgDescriptor` — `src/cli/generate/scanner.rs:162` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `ty`, `kind`_
+- [ ] `cli::generate::scanner::TransitionFn` — `src/cli/generate/scanner.rs:173` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `args`, `body`, `has_instrument`, `creusot_body`, `creusot_requires`, `verus_class`_
+- [ ] `cli::generate::scanner::VsmDescriptor` — `src/cli/generate/scanner.rs:228` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `machine`, `transitions`, `transition_fns`, `invariant`, `source_file`_
+- [ ] `cli::ProveOpts` — `src/cli/mod.rs:67` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kani`, `verus`, `creusot`, `package`, `kani_harness`, `verus_path`, `verus_file`, `csv`, `resume`, `timeout`, `dry_run`, `log_dir`_
+- [ ] `cli::prove::ProveConfig` — `src/cli/prove.rs:44` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `run_kani`, `run_verus`, `run_creusot`, `kani_package`, `kani_flags`, `kani_harness`, `kani_csv`, `kani_resume`, `verus_path`, `verus_file`, `verus_flags`, `verus_csv`, `creusot_package`, `creusot_flags`, `creusot_bin_dir`, `why3_config`, `dune_dir_locations`, `creusot_csv`, `creusot_timeout`, `timeout`, `dry_run`, `log_dir`_
+- [ ] `contracts::KaniVariantConstruction` — `src/contracts.rs:1273` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `variant_name`, `depth0`, `depth1`, `depth2`_
+- [ ] `datetime_chrono::NaiveWeekWrap` — `src/datetime_chrono.rs:2851` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `date`, `start`_
+- [ ] `datetime_chrono::OffsetFormatWrap` — `src/datetime_chrono.rs:3295` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `precision`, `colons`, `allow_zulu`, `padding`_
+- [ ] `datetime_chrono::NaiveDateDaysIteratorWrap` — `src/datetime_chrono.rs:5757` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start`_
+- [ ] `datetime_chrono::NaiveDateWeeksIteratorWrap` — `src/datetime_chrono.rs:5996` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start`_
+- [ ] `datetime_chrono::OwnedStrftimeItems` — `src/datetime_chrono.rs:6881` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `datetime_common::DateTimeComponents` — `src/datetime_common.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `month`, `day`, `hour`, `minute`, `second`_
+- [ ] `dynamic::contextual::ContextualEntry` — `src/dynamic/contextual.rs:121` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `prefix`, `descriptors`_
+- [ ] `dynamic::factory::ToolFactoryRegistration` — `src/dynamic/factory.rs:56` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `trait_name`, `factory`_
+- [ ] `dynamic::DynamicToolDescriptor` — `src/dynamic/mod.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `description`, `schema`, `handler`_
+- [ ] `emit_code::EmitEntry` — `src/emit_code.rs:58` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tool`, `crate_name`, `constructor`_
+- [ ] `emit_code::RawFragment` — `src/emit_code.rs:253` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `emit_code::CrateDep` — `src/emit_code.rs:300` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `version`, `features`_
+- [ ] `mcp_wrapper::ElicitToolOutput` — `src/mcp_wrapper.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `value`_
+- [ ] `middleware::observable::ChatMessage` — `src/middleware/observable.rs:101` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `sender`, `content`, `timestamp`_
+- [ ] `paradigm::FieldInfo` — `src/paradigm.rs:147` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `prompt`, `type_name`_
+- [ ] `plugin::descriptor::ToolDescriptor` — `src/plugin/descriptor.rs:71` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `description`, `tool`, `handler`_
+- [ ] `plugin::descriptor::PluginToolRegistration` — `src/plugin/descriptor.rs:247` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `plugin`, `name`, `constructor`_
+- [ ] `primitives::axum_types::descriptors::AxumRouteEntry` — `src/primitives/axum_types/descriptors.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `method`, `path`, `handler`_
+- [ ] `primitives::axum_types::descriptors::AxumDbSlot` — `src/primitives/axum_types/descriptors.rs:26` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pool_type`, `var_name`, `provide_leptos_context`_
+- [ ] `primitives::axum_types::descriptors::AxumRouterDescriptor` — `src/primitives/axum_types/descriptors.rs:47` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state_type`, `routes`, `raw_method_calls`, `layers`, `fallback`, `db_slot`, `custom_state_expr`_
+- [ ] `primitives::axum_types::descriptors::AxumExtractorEntry` — `src/primitives/axum_types/descriptors.rs:76` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `var_name`, `kind`, `type_name`_
+- [ ] `primitives::axum_types::descriptors::AxumHandlerDescriptor` — `src/primitives/axum_types/descriptors.rs:87` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `extractors`, `return_type`, `body`_
+- [ ] `primitives::axum_types::descriptors::AxumResponseDescriptor` — `src/primitives/axum_types/descriptors.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `kind`, `status_code`, `body_expr`_
+- [ ] `primitives::axum_types::descriptors::AxumServeDescriptor` — `src/primitives/axum_types/descriptors.rs:111` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `addr`, `router_id`, `graceful_shutdown`_
+- [ ] `primitives::bevy_types::affine::BevyAffine2` — `src/primitives/bevy_types/affine.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `matrix2`, `translation`_
+- [ ] `primitives::bevy_types::affine::BevyAffine3A` — `src/primitives/bevy_types/affine.rs:132` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `matrix3`, `translation`_
+- [ ] `primitives::bevy_types::affine::BevyDAffine2` — `src/primitives/bevy_types/affine.rs:270` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `matrix2`, `translation`_
+- [ ] `primitives::bevy_types::affine::BevyDAffine3` — `src/primitives/bevy_types/affine.rs:388` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `matrix3`, `translation`_
+- [ ] `primitives::bevy_types::atmosphere::BevyScatteringTerm` — `src/primitives/bevy_types/atmosphere.rs:391` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `absorption`, `scattering`, `falloff`, `phase`_
+- [ ] `primitives::bevy_types::atmosphere::BevyAtmosphere` — `src/primitives/bevy_types/atmosphere.rs:514` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bottom_radius`, `top_radius`, `ground_albedo`_
+- [ ] `primitives::bevy_types::audio::BevyPlaybackSettings` — `src/primitives/bevy_types/audio.rs:304` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mode`, `volume`, `speed`, `paused`, `muted`, `spatial`_
+- [ ] `primitives::bevy_types::camera::BevyPerspectiveProjection` — `src/primitives/bevy_types/camera.rs:421` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fov`, `aspect_ratio`, `near`, `far`_
+- [ ] `primitives::bevy_types::camera::BevyOrthographicProjection` — `src/primitives/bevy_types/camera.rs:580` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `near`, `far`, `scale`, `scaling_mode`_
+- [ ] `primitives::bevy_types::mat::BevyMat3A` — `src/primitives/bevy_types/mat.rs:464` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x_axis`, `y_axis`, `z_axis`_
+- [ ] `primitives::bevy_types::pbr::BevyStandardMaterial` — `src/primitives/bevy_types/pbr.rs:20` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `base_color_r`, `base_color_g`, `base_color_b`, `base_color_a`, `emissive_r`, `emissive_g`, `emissive_b`, `emissive_exposure_weight`, `perceptual_roughness`, `metallic`, `reflectance`, `ior`, `double_sided`, `unlit`, `fog_enabled`, `depth_bias`_
+- [ ] `primitives::bevy_types::picking::BevyPickable` — `src/primitives/bevy_types/picking.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `should_block_lower`, `is_hoverable`_
+- [ ] `primitives::bevy_types::quat::BevyQuat` — `src/primitives/bevy_types/quat.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`, `w`_
+- [ ] `primitives::bevy_types::quat::BevyDQuat` — `src/primitives/bevy_types/quat.rs:149` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`, `w`_
+- [ ] `primitives::bevy_types::ray::BevyDir2` — `src/primitives/bevy_types/ray.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `primitives::bevy_types::ray::BevyDir3` — `src/primitives/bevy_types/ray.rs:130` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `primitives::bevy_types::ray::BevyDir3A` — `src/primitives/bevy_types/ray.rs:258` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `primitives::bevy_types::ray::BevyRay2d` — `src/primitives/bevy_types/ray.rs:387` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `origin`, `direction`_
+- [ ] `primitives::bevy_types::ray::BevyRay3d` — `src/primitives/bevy_types/ray.rs:502` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `origin`, `direction`_
+- [ ] `primitives::bevy_types::ray::BevyLine2d` — `src/primitives/bevy_types/ray.rs:617` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `direction`_
+- [ ] `primitives::bevy_types::ray::BevyLine3d` — `src/primitives/bevy_types/ray.rs:721` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `direction`_
+- [ ] `primitives::bevy_types::shapes::BevyArc2d` — `src/primitives/bevy_types/shapes.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `radius`, `half_angle`_
+- [ ] `primitives::bevy_types::shapes::BevyEllipse` — `src/primitives/bevy_types/shapes.rs:337` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `half_size`_
+- [ ] `primitives::bevy_types::shapes::BevyRectangle` — `src/primitives/bevy_types/shapes.rs:428` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `half_size`_
+- [ ] `primitives::bevy_types::shapes::BevyRhombus` — `src/primitives/bevy_types/shapes.rs:519` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `half_diagonals`_
+- [ ] `primitives::bevy_types::shapes::BevyAnnulus` — `src/primitives/bevy_types/shapes.rs:613` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner_radius`, `outer_radius`_
+- [ ] `primitives::bevy_types::shapes::BevyRegularPolygon` — `src/primitives/bevy_types/shapes.rs:717` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `circumradius`, `sides`_
+- [ ] `primitives::bevy_types::shapes::BevySegment2d` — `src/primitives/bevy_types/shapes.rs:823` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `vertices`_
+- [ ] `primitives::bevy_types::shapes::BevyPlane2d` — `src/primitives/bevy_types/shapes.rs:928` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `normal`_
+- [ ] `primitives::bevy_types::shapes::BevyTriangle2d` — `src/primitives/bevy_types/shapes.rs:1019` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `vertices`_
+- [ ] `primitives::bevy_types::shapes::BevyCircularSector` — `src/primitives/bevy_types/shapes.rs:1133` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `arc`_
+- [ ] `primitives::bevy_types::shapes::BevyCircularSegment` — `src/primitives/bevy_types/shapes.rs:1220` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `arc`_
+- [ ] `primitives::bevy_types::shapes::BevyCuboid` — `src/primitives/bevy_types/shapes.rs:1325` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `half_size`_
+- [ ] `primitives::bevy_types::shapes::BevyCylinder` — `src/primitives/bevy_types/shapes.rs:1416` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `radius`, `half_height`_
+- [ ] `primitives::bevy_types::shapes::BevyCone` — `src/primitives/bevy_types/shapes.rs:1523` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `radius`, `height`_
+- [ ] `primitives::bevy_types::shapes::BevyConicalFrustum` — `src/primitives/bevy_types/shapes.rs:1627` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `radius_top`, `radius_bottom`, `height`_
+- [ ] `primitives::bevy_types::shapes::BevyTorus` — `src/primitives/bevy_types/shapes.rs:1750` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `minor_radius`, `major_radius`_
+- [ ] `primitives::bevy_types::shapes::BevyPlane3d` — `src/primitives/bevy_types/shapes.rs:1859` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `normal`, `half_size`_
+- [ ] `primitives::bevy_types::shapes::BevyTetrahedron` — `src/primitives/bevy_types/shapes.rs:1966` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `vertices`_
+- [ ] `primitives::bevy_types::sprite::BevyAnchor` — `src/primitives/bevy_types/sprite.rs:127` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `primitives::bevy_types::sprite::BevySpriteConfig` — `src/primitives/bevy_types/sprite.rs:227` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color_r`, `color_g`, `color_b`, `color_a`, `flip_x`, `flip_y`, `custom_width`, `custom_height`_
+- [ ] `primitives::bevy_types::text::BevyTextLayout` — `src/primitives/bevy_types/text.rs:152` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `justify`, `linebreak`_
+- [ ] `primitives::bevy_types::text::BevyTextFont` — `src/primitives/bevy_types/text.rs:284` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `font_size`, `font_smoothing`_
+- [ ] `primitives::bevy_types::text::BevyFontWeight` — `src/primitives/bevy_types/text.rs:746` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::bevy_types::text::BevyFontWidth` — `src/primitives/bevy_types/text.rs:828` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::bevy_types::text::BevyUiText` — `src/primitives/bevy_types/text.rs:910` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::bevy_types::time::BevyTimer` — `src/primitives/bevy_types/time.rs:99` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `duration_secs`, `mode`, `paused`_
+- [ ] `primitives::bevy_types::transform::BevyTransform` — `src/primitives/bevy_types/transform.rs:19` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `translation_x`, `translation_y`, `translation_z`, `rotation_x`, `rotation_y`, `rotation_z`, `rotation_w`, `scale_x`, `scale_y`, `scale_z`_
+- [ ] `primitives::bevy_types::transform::BevyGlobalTransform` — `src/primitives/bevy_types/transform.rs:239` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `translation_x`, `translation_y`, `translation_z`, `rotation_x`, `rotation_y`, `rotation_z`, `rotation_w`, `scale_x`, `scale_y`, `scale_z`_
+- [ ] `primitives::bevy_types::ui::BevyOverflowClipMargin` — `src/primitives/bevy_types/ui.rs:296` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `visual_box`, `margin`_
+- [ ] `primitives::bevy_types::ui::BevyUiRect` — `src/primitives/bevy_types/ui.rs:720` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left`, `right`, `top`, `bottom`_
+- [ ] `primitives::bevy_types::ui::BevyBorderRadius` — `src/primitives/bevy_types/ui.rs:865` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `top_left`, `top_right`, `bottom_right`, `bottom_left`_
+- [ ] `primitives::bevy_types::ui::BevyOverflow` — `src/primitives/bevy_types/ui.rs:1015` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `primitives::bevy_types::ui::BevyGridTrack` — `src/primitives/bevy_types/ui.rs:1873` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min`, `max`_
+- [ ] `primitives::bevy_types::ui::BevyRepeatedGridTrack` — `src/primitives/bevy_types/ui.rs:1979` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `repetition`, `track`_
+- [ ] `primitives::bevy_types::ui::BevyGridPlacement` — `src/primitives/bevy_types/ui.rs:2084` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start`, `span`, `end`_
+- [ ] `primitives::bevy_types::ui::BevyNode` — `src/primitives/bevy_types/ui.rs:2228` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `display`, `box_sizing`, `position_type`, `overflow`, `scrollbar_width`, `overflow_clip_margin`, `left`, `right`, `top`, `bottom`, `width`, `height`, `min_width`, `min_height`, `max_width`, `max_height`, `aspect_ratio`, `align_items`, `justify_items`, `align_self`, `justify_self`, `align_content`, `justify_content`, `direction`, `margin`, `padding`, `border`, `border_radius`, `flex_direction`, `flex_wrap`, `flex_grow`, `flex_shrink`, `flex_basis`, `row_gap`, `column_gap`, `grid_auto_flow`, `grid_template_rows`, `grid_template_columns`, `grid_auto_rows`, `grid_auto_columns`, `grid_row`, `grid_column`_
+- [ ] `primitives::bevy_types::ui::BevyShadowStyle` — `src/primitives/bevy_types/ui.rs:2884` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `color`, `x_offset`, `y_offset`, `spread_radius`, `blur_radius`_
+- [ ] `primitives::bevy_types::ui::BevyBoxShadow` — `src/primitives/bevy_types/ui.rs:3036` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::bevy_types::ui::BevyZIndex` — `src/primitives/bevy_types/ui.rs:3123` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::bevy_types::ui::BevyGlobalZIndex` — `src/primitives/bevy_types/ui.rs:3203` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::bevy_types::ui::BevyScrollPosition` — `src/primitives/bevy_types/ui.rs:3283` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `primitives::bevy_types::ui::BevyOutline` — `src/primitives/bevy_types/ui.rs:3382` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `offset`, `color`_
+- [ ] `primitives::bevy_types::ui::BevyBackgroundColor` — `src/primitives/bevy_types/ui.rs:3503` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::bevy_types::ui::BevyBorderColor` — `src/primitives/bevy_types/ui.rs:3583` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `top`, `right`, `bottom`, `left`_
+- [ ] `primitives::bevy_types::vec::BevyVec3A` — `src/primitives/bevy_types/vec.rs:552` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `primitives::bevy_types::window::BevyWindowResolution` — `src/primitives/bevy_types/window.rs:456` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+- [ ] `primitives::csv_types::byte_record::CsvByteRecord` — `src/primitives/csv_types/byte_record.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::csv_types::position::CsvPosition` — `src/primitives/csv_types/position.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `byte`, `line`, `record`_
+- [ ] `primitives::csv_types::string_record::CsvStringRecord` — `src/primitives/csv_types/string_record.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::egui_types::color32::EguiColor32` — `src/primitives/egui_types/color32.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `r`, `g`, `b`, `a`_
+- [ ] `primitives::egui_types::corner_radius::EguiCornerRadius` — `src/primitives/egui_types/corner_radius.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nw`, `ne`, `sw`, `se`_
+- [ ] `primitives::egui_types::font_id::EguiFontId` — `src/primitives/egui_types/font_id.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `size`, `family`_
+- [ ] `primitives::egui_types::margin::EguiMargin` — `src/primitives/egui_types/margin.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left`, `right`, `top`, `bottom`_
+- [ ] `primitives::egui_types::pos2::EguiPos2` — `src/primitives/egui_types/pos2.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `primitives::egui_types::rect::EguiRect` — `src/primitives/egui_types/rect.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_x`, `min_y`, `max_x`, `max_y`_
+- [ ] `primitives::egui_types::shadow::EguiShadow` — `src/primitives/egui_types/shadow.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `offset_x`, `offset_y`, `blur`, `spread`, `color`_
+- [ ] `primitives::egui_types::stroke::EguiStroke` — `src/primitives/egui_types/stroke.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `color`_
+- [ ] `primitives::egui_types::vec2::EguiVec2` — `src/primitives/egui_types/vec2.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `primitives::egui_winit_types::descriptor::EguiWinitDescriptor` — `src/primitives/egui_winit_types/descriptor.rs:69` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_struct`, `title`, `width`, `height`, `renderer`, `theme`, `vsync`, `decorations`, `resizable`, `maximized`, `transparent`_
+- [ ] `primitives::geo_types::coord::GeoCoord` — `src/primitives/geo_types/coord.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `primitives::geo_types::geometry_collection::GeoGeometryCollection` — `src/primitives/geo_types/geometry_collection.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::geo_types::line::GeoLine` — `src/primitives/geo_types/line.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `start`, `end`_
+- [ ] `primitives::geo_types::line_string::GeoLineString` — `src/primitives/geo_types/line_string.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::geo_types::multi_line_string::GeoMultiLineString` — `src/primitives/geo_types/multi_line_string.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::geo_types::multi_point::GeoMultiPoint` — `src/primitives/geo_types/multi_point.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::geo_types::multi_polygon::GeoMultiPolygon` — `src/primitives/geo_types/multi_polygon.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `primitives::geo_types::point::GeoPoint` — `src/primitives/geo_types/point.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coord`_
+- [ ] `primitives::geo_types::polygon::GeoPolygon` — `src/primitives/geo_types/polygon.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exterior`, `interiors`_
+- [ ] `primitives::geo_types::rect::GeoRect` — `src/primitives/geo_types/rect.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min`, `max`_
+- [ ] `primitives::geo_types::triangle::GeoTriangle` — `src/primitives/geo_types/triangle.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `v1`, `v2`, `v3`_
+- [ ] `primitives::leptos_types::axum_ssr::LeptosCustomRouteDescriptor` — `src/primitives/leptos_types/axum_ssr.rs:80` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `method`, `path`, `handler`_
+- [ ] `primitives::leptos_types::axum_ssr::LeptosResponseHeaderDescriptor` — `src/primitives/leptos_types/axum_ssr.rs:91` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `value`_
+- [ ] `primitives::leptos_types::axum_ssr::LeptosAxumDescriptor` — `src/primitives/leptos_types/axum_ssr.rs:100` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `app_component`, `mode`, `site_addr`, `pkg_dir`, `custom_routes`, `response_headers`, `server_fn_route`, `static_file_handler`, `client_mode`, `pkg_name`, `app_title`_
+- [ ] `primitives::leptos_types::descriptors::LeptosPropDescriptor` — `src/primitives/leptos_types/descriptors.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `ty`, `optional`, `default_value`, `into`_
+- [ ] `primitives::leptos_types::descriptors::LeptosComponentDescriptor` — `src/primitives/leptos_types/descriptors.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `props`, `has_children`, `island`, `body`_
+- [ ] `primitives::leptos_types::descriptors::LeptosViewNode` — `src/primitives/leptos_types/descriptors.rs:55` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tag`, `attrs`, `on_events`, `children`, `text`, `reactive_expr`_
+- [ ] `primitives::leptos_types::descriptors::LeptosRouteDescriptor` — `src/primitives/leptos_types/descriptors.rs:103` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `path`, `view`, `nested`_
+- [ ] `primitives::leptos_types::descriptors::LeptosAppDescriptor` — `src/primitives/leptos_types/descriptors.rs:115` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `package_name`, `mode`, `components`, `routes`_
+- [ ] `primitives::palette_types::srgb::PaletteSrgb` — `src/primitives/palette_types/srgb.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `r`, `g`, `b`_
+- [ ] `primitives::polars_types::descriptors::PolarsPipelineStep` — `src/primitives/polars_types/descriptors.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `step_id`, `op`_
+- [ ] `primitives::polars_types::descriptors::PolarsPipelineDescriptor` — `src/primitives/polars_types/descriptors.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `pipeline_id`, `name`, `steps`_
+- [ ] `primitives::proj_types::area::ProjArea` — `src/primitives/proj_types/area.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `west`, `south`, `east`, `north`_
+- [ ] `primitives::ratatui_types::margin::RatatuiMargin` — `src/primitives/ratatui_types/margin.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `horizontal`, `vertical`_
+- [ ] `primitives::ratatui_types::padding::RatatuiPadding` — `src/primitives/ratatui_types/padding.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `left`, `right`, `top`, `bottom`_
+- [ ] `primitives::ratatui_types::style::RatatuiStyle` — `src/primitives/ratatui_types/style.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `fg`, `bg`, `bold`, `italic`, `underlined`_
+- [ ] `primitives::redb_types::cache_stats::CacheStats` — `src/primitives/redb_types/cache_stats.rs:6` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `evictions`, `read_hits`, `read_misses`, `write_hits`, `write_misses`, `cached_bytes`_
+- [ ] `primitives::redb_types::database_stats::DatabaseStats` — `src/primitives/redb_types/database_stats.rs:6` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tree_height`, `allocated_pages`, `leaf_pages`, `branch_pages`, `stored_bytes`, `metadata_bytes`, `fragmented_bytes`, `page_size`_
+- [ ] `primitives::redb_types::table_stats::TableStats` — `src/primitives/redb_types/table_stats.rs:6` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tree_height`, `leaf_pages`, `branch_pages`, `stored_bytes`, `metadata_bytes`, `fragmented_bytes`_
+- [ ] `primitives::redb_types::type_name::TypeName` — `src/primitives/redb_types/type_name.rs:6` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `primitives::rstar_types::aabb::RstarAabb` — `src/primitives/rstar_types/aabb.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lower`, `upper`_
+- [ ] `primitives::rstar_types::line::RstarLine` — `src/primitives/rstar_types/line.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `to`_
+- [ ] `primitives::rstar_types::rectangle::RstarRectangle` — `src/primitives/rstar_types/rectangle.rs:11` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lower`, `upper`_
+- [ ] `primitives::sqlx_types::column_descriptor::ColumnDescriptor` — `src/primitives/sqlx_types/column_descriptor.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ordinal`, `name`, `type_kind`_
+- [ ] `primitives::sqlx_types::row_data::ColumnEntry` — `src/primitives/sqlx_types/row_data.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `value`_
+- [ ] `primitives::sqlx_types::row_data::RowData` — `src/primitives/sqlx_types/row_data.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `columns`_
+- [ ] `primitives::toml_types::date::TomlDate` — `src/primitives/toml_types/date.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `year`, `month`, `day`_
+- [ ] `primitives::toml_types::de_error::TomlDeError` — `src/primitives/toml_types/de_error.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `message`_
+- [ ] `primitives::toml_types::ser_error::TomlSerError` — `src/primitives/toml_types/ser_error.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `message`_
+- [ ] `primitives::toml_types::time::TomlTime` — `src/primitives/toml_types/time.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hour`, `minute`, `second`, `nanosecond`_
+- [ ] `primitives::tower_types::backoff::TowerExponentialBackoffMaker` — `src/primitives/tower_types/backoff.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `min_millis`, `max_millis`, `jitter`_
+- [ ] `primitives::tower_types::backoff::TowerTpsBudget` — `src/primitives/tower_types/backoff.rs:126` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `ttl_millis`, `min_per_sec`, `retry_percent`_
+- [ ] `primitives::tower_types::builder_types::TowerServiceBuilder` — `src/primitives/tower_types/builder_types.rs:195` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `layers`, `service_name`_
+- [ ] `primitives::tower_types::errors::TowerServiceError` — `src/primitives/tower_types/errors.rs:106` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `message`_
+- [ ] `primitives::tower_types::http_handles::TowerHttpServiceHandle` — `src/primitives/tower_types/http_handles.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `id`_
+- [ ] `primitives::tower_types::http_layers::TowerNormalizePathLayer` — `src/primitives/tower_types/http_layers.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `trim`_
+- [ ] `primitives::tower_types::http_layers::TowerPropagateHeaderLayer` — `src/primitives/tower_types/http_layers.rs:94` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `header`_
+- [ ] `primitives::tower_types::http_layers::TowerSetStatusLayer` — `src/primitives/tower_types/http_layers.rs:174` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `status_code`_
+- [ ] `primitives::tower_types::http_layers::TowerSetSensitiveRequestHeadersLayer` — `src/primitives/tower_types/http_layers.rs:252` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `headers`_
+- [ ] `primitives::tower_types::http_layers::TowerSetSensitiveResponseHeadersLayer` — `src/primitives/tower_types/http_layers.rs:333` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `headers`_
+- [ ] `primitives::tower_types::http_layers::TowerCompressionLayer` — `src/primitives/tower_types/http_layers.rs:484` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `gzip`, `deflate`, `br`, `zstd`_
+- [ ] `primitives::tower_types::http_layers::TowerDecompressionLayer` — `src/primitives/tower_types/http_layers.rs:613` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `gzip`, `deflate`, `br`, `zstd`_
+- [ ] `primitives::tower_types::http_layers::TowerHttpTimeoutLayer` — `src/primitives/tower_types/http_layers.rs:739` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timeout_millis`_
+- [ ] `primitives::tower_types::http_layers::TowerCorsLayer` — `src/primitives/tower_types/http_layers.rs:892` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `allow_origins`, `allow_methods`, `allow_headers`, `allow_credentials`, `max_age_secs`_
+- [ ] `primitives::tower_types::http_layers::TowerValidateRequestHeaderLayer` — `src/primitives/tower_types/http_layers.rs:1049` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `header`, `expected_value`_
+- [ ] `primitives::tower_types::http_layers::TowerSetRequestHeaderLayer` — `src/primitives/tower_types/http_layers.rs:1154` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `header`, `value`_
+- [ ] `primitives::tower_types::http_layers::TowerSetResponseHeaderLayer` — `src/primitives/tower_types/http_layers.rs:1253` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `header`, `value`_
+- [ ] `primitives::tower_types::layers::TowerTimeoutLayer` — `src/primitives/tower_types/layers.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `timeout_millis`_
+- [ ] `primitives::tower_types::layers::TowerConcurrencyLimitLayer` — `src/primitives/tower_types/layers.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `max`_
+- [ ] `primitives::tower_types::layers::TowerRateLimitLayer` — `src/primitives/tower_types/layers.rs:181` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num`, `per_millis`_
+- [ ] `primitives::tower_types::layers::TowerBufferLayer` — `src/primitives/tower_types/layers.rs:284` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bound`_
+- [ ] `primitives::tower_types::layers::TowerFilterLayer` — `src/primitives/tower_types/layers.rs:513` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `predicate_name`_
+- [ ] `primitives::tower_types::layers::TowerRetryLayer` — `src/primitives/tower_types/layers.rs:598` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `policy_name`_
+- [ ] `primitives::tower_types::load_types::TowerPeakEwma` — `src/primitives/tower_types/load_types.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_name`, `default_rtt_micros`, `decay_nanos`_
+- [ ] `primitives::tower_types::load_types::TowerPendingRequests` — `src/primitives/tower_types/load_types.rs:120` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_name`_
+- [ ] `primitives::tower_types::load_types::TowerSteer` — `src/primitives/tower_types/load_types.rs:198` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `service_names`, `picker_name`_
+- [ ] `primitives::tower_types::load_types::TowerBalance` — `src/primitives/tower_types/load_types.rs:295` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `discovery_name`, `req_type`_
+- [ ] `primitives::tower_types::rate::TowerRate` — `src/primitives/tower_types/rate.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `num`, `per_millis`_
+- [ ] `primitives::tower_types::util_layers::TowerBoxServiceConfig` — `src/primitives/tower_types/util_layers.rs:159` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `req_type`, `resp_type`, `err_type`_
+- [ ] `primitives::tower_types::util_layers::TowerBoxCloneServiceConfig` — `src/primitives/tower_types/util_layers.rs:264` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `req_type`, `resp_type`, `err_type`_
+- [ ] `primitives::uom_types::descriptors::UomStep` — `src/primitives/uom_types/descriptors.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `description`, `kind`, `code_snippet`_
+- [ ] `primitives::uom_types::descriptors::UomFormula` — `src/primitives/uom_types/descriptors.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `formula`, `description`, `params`, `result_kind`_
+- [ ] `primitives::wgpu_types::structs::WgpuExtent3d` — `src/primitives/wgpu_types/structs.rs:16` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`, `depth_or_array_layers`_
+- [ ] `primitives::wgpu_types::structs::WgpuColor` — `src/primitives/wgpu_types/structs.rs:165` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `r`, `g`, `b`, `a`_
+- [ ] `primitives::wgpu_types::structs::WgpuOrigin3d` — `src/primitives/wgpu_types/structs.rs:326` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`_
+- [ ] `primitives::winit_types::dpi::WinitPhysicalSize` — `src/primitives/winit_types/dpi.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+- [ ] `primitives::winit_types::dpi::WinitLogicalSize` — `src/primitives/winit_types/dpi.rs:38` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `width`, `height`_
+- [ ] `primitives::winit_types::dpi::WinitLogicalPosition` — `src/primitives/winit_types/dpi.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`_
+- [ ] `primitives::winit_types::dpi::WinitWindowAttributes` — `src/primitives/winit_types/dpi.rs:81` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `title`, `inner_size`, `min_inner_size`, `max_inner_size`, `position`, `resizable`, `maximized`, `visible`, `transparent`, `decorations`, `fullscreen`, `window_level`, `theme`, `active`_
+- [ ] `primitives::wkb_types::wkb_bytes::WkbBytes` — `src/primitives/wkb_types/wkb_bytes.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `bytes`_
+- [ ] `primitives::wkb_types::write_options::WkbWriteOptions` — `src/primitives/wkb_types/write_options.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `endianness`_
+- [ ] `primitives::wkt_types::coord::WktCoord` — `src/primitives/wkt_types/coord.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `x`, `y`, `z`, `m`_
+- [ ] `primitives::wkt_types::geometry_collection::WktGeometryCollection` — `src/primitives/wkt_types/geometry_collection.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `geometries`_
+- [ ] `primitives::wkt_types::linestring::WktLineString` — `src/primitives/wkt_types/linestring.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coords`_
+- [ ] `primitives::wkt_types::multilinestring::WktMultiLineString` — `src/primitives/wkt_types/multilinestring.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `lines`_
+- [ ] `primitives::wkt_types::multipoint::WktMultiPoint` — `src/primitives/wkt_types/multipoint.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `points`_
+- [ ] `primitives::wkt_types::multipolygon::WktMultiPolygon` — `src/primitives/wkt_types/multipolygon.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `polygons`_
+- [ ] `primitives::wkt_types::point::WktPoint` — `src/primitives/wkt_types/point.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `coord`_
+- [ ] `primitives::wkt_types::polygon::WktPolygon` — `src/primitives/wkt_types/polygon.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `exterior`, `interiors`_
+- [ ] `primitives::wkt_types::wkt_string::WktString` — `src/primitives/wkt_types/wkt_string.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `wkt`_
+- [ ] `prompt_tree::AssembledPrompt` — `src/prompt_tree.rs:454` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`, `path`, `kind`_
+- [ ] `style::PromptContext` — `src/style.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `field_index`, `total_fields`, `parent_type`, `depth`_
+- [ ] `tool_registry::ElicitToolDescriptor` — `src/tool_registry.rs:28` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `type_name`, `module_path`_
+- [ ] `traits::TypeMetadata` — `src/traits.rs:494` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `type_name`, `description`, `details`_
+- [ ] `traits::VariantMetadata` — `src/traits.rs:525` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `label`, `fields`_
+- [ ] `type_graph::builder::GraphNode` — `src/type_graph/builder.rs:21` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `kind`, `prompt`_
+- [ ] `type_graph::builder::GraphEdge` — `src/type_graph/builder.rs:50` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `from`, `label`, `to`, `prompt`_
+- [ ] `type_graph::builder::TypeGraph` — `src/type_graph/builder.rs:73` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `nodes`, `edges`, `roots`_
+- [ ] `type_graph::render::dot::DotRenderer` — `src/type_graph/render/dot.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `include_primitives`, `cluster_by_pattern`_
+- [ ] `type_graph::render::mermaid::MermaidRenderer` — `src/type_graph/render/mermaid.rs:29` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `direction`, `include_primitives`_
+- [ ] `verification::mechanisms::MechanismWithType` — `src/verification/mechanisms.rs:276` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `mechanism`, `type_contract`_
+- [ ] `verification::AndContract` — `src/verification/mod.rs:333` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `first`, `second`_
+- [ ] `verification::OrContract` — `src/verification/mod.rs:384` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `first`, `second`_
+- [ ] `verification::NotContract` — `src/verification/mod.rs:436` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `inner`_
+- [ ] `verification::types::datetimes::OffsetDateTimeWrap` — `src/verification/types/datetimes.rs:787` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::PrimitiveDateTimeWrap` — `src/verification/types/datetimes.rs:886` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::TimeWrap` — `src/verification/types/datetimes.rs:984` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::DateWrap` — `src/verification/types/datetimes.rs:1075` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::DurationWrap` — `src/verification/types/datetimes.rs:1166` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::MonthWrap` — `src/verification/types/datetimes.rs:1260` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::WeekdayWrap` — `src/verification/types/datetimes.rs:1380` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::UtcDateTimeWrap` — `src/verification/types/datetimes.rs:1502` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::ConversionRangeWrap` — `src/verification/types/datetimes.rs:1590` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::DifferentVariantWrap` — `src/verification/types/datetimes.rs:1705` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtPaddingWrap` — `src/verification/types/datetimes.rs:1815` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtDayWrap` — `src/verification/types/datetimes.rs:1962` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtEndWrap` — `src/verification/types/datetimes.rs:2119` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtTrailingInputWrap` — `src/verification/types/datetimes.rs:2227` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtSubsecondDigitsWrap` — `src/verification/types/datetimes.rs:3311` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtSubsecondWrap` — `src/verification/types/datetimes.rs:3483` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtPeriodWrap` — `src/verification/types/datetimes.rs:3654` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtOffsetHourWrap` — `src/verification/types/datetimes.rs:3806` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::Iso8601ConfigWrap` — `src/verification/types/datetimes.rs:4204` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `formatted_components`, `use_separators`, `year_is_six_digits`, `date_kind`, `time_precision`, `offset_precision`_
+- [ ] `verification::types::datetimes::DateKindWrap` — `src/verification/types/datetimes.rs:4714` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtIgnoreWrap` — `src/verification/types/datetimes.rs:4861` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::FmtMinuteWrap` — `src/verification/types/datetimes.rs:5001` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::ComponentRangeWrap` — `src/verification/types/datetimes.rs:5158` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::datetimes::UtcOffsetWrap` — `src/verification/types/datetimes.rs:5311` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+- [ ] `verification::types::tuples::Tuple2` — `src/verification/types/tuples.rs:9` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`, `_1`_
+- [ ] `verification::types::tuples::Tuple3` — `src/verification/types/tuples.rs:77` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`, `_1`, `_2`_
+- [ ] `verification::types::tuples::Tuple4` — `src/verification/types/tuples.rs:135` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`, `_1`, `_2`, `_3`_
+
+### DERIVE-SETTER-001
+
+- [ ] `collections::choice_set::ChoiceSet::with_prompt` `with_prompt` — `src/collections/choice_set.rs:58` — Use #[derive(derive_setters::Setters)] with #[setters(prefix = "with_")]
+  - _manual setter `with_prompt` on `ChoiceSet`_
+- [ ] `emit_code::BinaryScaffold::with_workspace_root` `with_workspace_root` — `src/emit_code.rs:430` — Use #[derive(derive_setters::Setters)] with #[setters(prefix = "with_")]
+  - _manual setter `with_workspace_root` on `BinaryScaffold`_
+- [ ] `middleware::observable::ObservableCommunicator::with_chat` `with_chat` — `src/middleware/observable.rs:195` — Use #[derive(derive_setters::Setters)] with #[setters(prefix = "with_")]
+  - _manual setter `with_chat` on `ObservableCommunicator`_
+
+## `elicitation_creusot`
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `gallery::level12::MiniComposite` — `src/gallery/level12.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `conn`, `panel`_
+- [ ] `gallery::level13::C13Machine` — `src/gallery/level13.rs:82` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state`, `transition_count`_
+- [ ] `gallery::level14::C14Machine` — `src/gallery/level14.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state`, `transition_count`, `error_count`_
+- [ ] `gallery::level16::C16Descriptor` — `src/gallery/level16.rs:83` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `port`_
+- [ ] `gallery::level18::C18Descriptor` — `src/gallery/level18.rs:89` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `port`_
+- [ ] `gallery::level19::C19Machine` — `src/gallery/level19.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state`, `count`_
+- [ ] `gallery::level20::C20EditState` — `src/gallery/level20.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tag`_
+- [ ] `gallery::level22::C22Profile` — `src/gallery/level22.rs:39` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `port`_
+- [ ] `gallery::level23::C23Profile` — `src/gallery/level23.rs:53` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `port`_
+- [ ] `gallery::level23::C23HistoryEntry` — `src/gallery/level23.rs:59` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `text`_
+- [ ] `gallery::level23::C23SavedQuery` — `src/gallery/level23.rs:64` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `gallery::level23::C23Constraint` — `src/gallery/level23.rs:69` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `gallery::level23::C23Index` — `src/gallery/level23.rs:74` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`_
+- [ ] `gallery::level23::C23EditState` — `src/gallery/level23.rs:79` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `tag`_
+- [ ] `gallery::level24::C24Node` — `src/gallery/level24.rs:123` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `remaining_depth`, `value`_
+- [ ] `gallery::level33::C33Combatant` — `src/gallery/level33.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hp`_
+- [ ] `gallery::level4::ErrorState` — `src/gallery/level4.rs:68` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `message`_
+- [ ] `gallery::level47::C47Params` — `src/gallery/level47.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `gallery::level48::C48Params` — `src/gallery/level48.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `gallery::level49::C49Params` — `src/gallery/level49.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `gallery::level50::C50Params` — `src/gallery/level50.rs:14` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `gallery::level51::C51Params` — `src/gallery/level51.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `gallery::level52::C52Params` — `src/gallery/level52.rs:12` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `item`_
+- [ ] `gallery::level54::C54Combatant` — `src/gallery/level54.rs:15` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `hp`, `basic_speed`_
+- [ ] `gallery::level56::C56AttackResolutionEvidence` — `src/gallery/level56.rs:61` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `roll_made`, `outcome`_
+- [ ] `gallery::level56::C56AttackSuccessEvidence` — `src/gallery/level56.rs:70` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `resolution`, `success`_
+- [ ] `gallery::level56::C56AttackFailureEvidence` — `src/gallery/level56.rs:79` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `resolution`, `failure`_
+- [ ] `gallery::level56::C56DefenseResolutionEvidence` — `src/gallery/level56.rs:88` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `roll_made`, `outcome`_
+- [ ] `gallery::level56::C56DefenseSuccessEvidence` — `src/gallery/level56.rs:97` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `resolution`, `success`_
+- [ ] `gallery::level56::C56SkillCheckEvidence` — `src/gallery/level56.rs:106` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `roll_made`, `outcome`_
+- [ ] `gallery::level56::C56DamageApplicationEvidence` — `src/gallery/level56.rs:115` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `attack`, `defense`, `damage`_
+- [ ] `gallery::level56::C56CompositeActionEvidence` — `src/gallery/level56.rs:126` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `damage`, `skill`_
+- [ ] `gallery::level8::C8Machine` — `src/gallery/level8.rs:45` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `state`_
+- [ ] `gallery::level9::C9Triple` — `src/gallery/level9.rs:113` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `a`, `b`, `c`_
+
+## `elicitation_derive`
+
+### DERIVE-NEW-001
+
+- [ ] `emit_rewriter::EmitRewriter::new` `new` — `src/emit_rewriter.rs:22` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `EmitRewriter` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `emit_rewriter::EmitRewriter` — `src/emit_rewriter.rs:13` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `param_fields`, `ctx_subs`_
+- [ ] `method_reflection::discovery::MethodInfo` — `src/method_reflection/discovery.rs:8` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `signature`, `params`, `return_type`, `generics`, `is_consuming`_
+- [ ] `trait_reflection::params::MethodInfo` — `src/trait_reflection/params.rs:23` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `params`, `return_type`, `has_self`, `consuming_self`, `default_body`_
+- [ ] `trait_reflection::params::ParamInfo` — `src/trait_reflection/params.rs:43` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `name`, `ty`_
+- [ ] `trait_reflection::type_map::TypeMapEntry` — `src/trait_reflection/type_map.rs:27` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `original`, `proxy`_
+- [ ] `trait_reflection::type_map::TypeMap` — `src/trait_reflection/type_map.rs:34` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `_0`_
+
+## `elicitation_rand`
+
+### DERIVE-NEW-001
+
+- [ ] `distributions::UniformGenerator::new` `new` — `src/distributions.rs:56` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `UniformGenerator` via struct literal (≤4 params)_
+- [ ] `distributions::BoundedEvenGenerator::new` `new` — `src/distributions.rs:203` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BoundedEvenGenerator` via struct literal (≤4 params)_
+- [ ] `distributions::BoundedOddGenerator::new` `new` — `src/distributions.rs:247` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `BoundedOddGenerator` via struct literal (≤4 params)_
+- [ ] `generators::RandomGenerator::new` `new` — `src/generators.rs:58` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `RandomGenerator` via struct literal (≤4 params)_
+- [ ] `generators::MapGenerator::new` `new` — `src/generators.rs:96` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `MapGenerator` via struct literal (≤4 params)_
+- [ ] `generators::TransformGenerator::new` `new` — `src/generators.rs:124` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `TransformGenerator` via struct literal (≤4 params)_
+- [ ] `generators::ChoiceGenerator::new` `new` — `src/generators.rs:156` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ChoiceGenerator` via struct literal (≤4 params)_
+- [ ] `generators::ConstantGenerator::new` `new` — `src/generators.rs:195` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ConstantGenerator` via struct literal (≤4 params)_
+- [ ] `verification::runner::ProofHarness::new` `new` — `src/verification/runner.rs:20` — Consider #[derive(derive_new::new)] if no validation logic is required
+  - _`fn new(…)` fills `ProofHarness` via struct literal (≤4 params)_
+
+### DERIVE-PUB-FIELD-001
+
+- [ ] `verification::runner::ProofHarness` — `src/verification/runner.rs:10` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `module`, `name`_
+- [ ] `verification::runner::ProofResult` — `src/verification/runner.rs:42` — Make fields private; use derive_getters, derive_setters, derive_new, or derive_builder instead of struct literals
+  - _non-private fields: `module`, `harness`, `status`, `duration_secs`, `timestamp`_
 
