@@ -16,6 +16,19 @@ pub struct ScanTarget {
     pub binary_entry_files: HashSet<PathBuf>,
 }
 
+/// Default elicitation workspace root relative to the elicitation workspace env or CLI flag.
+///
+/// Requires `ELICITATION_WORKSPACE` (for example from `.env`) or an explicit `--workspace` path.
+#[instrument]
+pub fn resolve_elicitation_workspace(workspace: Option<PathBuf>) -> ElicitDocResult<PathBuf> {
+    workspace.ok_or_else(|| {
+        ElicitDocError::invariant(
+            "elicitation workspace not configured: set ELICITATION_WORKSPACE in .env \
+             or pass --workspace /path/to/elicitation",
+        )
+    })
+}
+
 /// Default committed quality report directory inside the elicit_doc repo.
 #[instrument(skip(own_root))]
 pub fn resolve_quality_output_dir(own_root: &Path) -> PathBuf {
@@ -45,7 +58,7 @@ pub fn list_scan_targets(
         )?);
     }
 
-    if elicitation_workspace.is_dir() {
+    if is_cargo_workspace(elicitation_workspace) {
         let meta = workspace_metadata(elicitation_workspace)?;
         for package in &meta.workspace_members {
             let pkg = meta
@@ -73,7 +86,7 @@ pub fn list_scan_targets(
     } else if only_crate.is_some_and(|name| name != "elicit_doc") {
         let name = only_crate.expect("checked some");
         return Err(ElicitDocError::invariant(format!(
-            "elicitation workspace not found at {} (needed for crate {name})",
+            "workspace not found at {} (needed for crate {name})",
             elicitation_workspace.display()
         )));
     }
@@ -88,6 +101,11 @@ pub fn list_scan_targets(
 
     targets.sort_by(|a, b| a.crate_name.cmp(&b.crate_name));
     Ok(targets)
+}
+
+#[instrument(skip(workspace_root))]
+fn is_cargo_workspace(workspace_root: &Path) -> bool {
+    workspace_root.join("Cargo.toml").is_file()
 }
 
 #[instrument(skip(workspace_root))]

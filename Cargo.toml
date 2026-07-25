@@ -32,6 +32,7 @@ derive-new = "0.7"
 derive-getters = "0.5"
 derive_setters = "0.1"
 derive_builder = "0.20"
+dotenvy = "0.15"
 
 [dependencies.clap]
 version = "4"
