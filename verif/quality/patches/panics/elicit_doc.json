@@ -1,6 +1,0 @@
-[
-  {
-    "file": "tests/fixtures/quality/panics/panic_sources.rs",
-    "reason": "Scanner regression fixture: intentional panic!, unreachable!, expect, unwrap, and compile_error! samples exercised by tests/quality_panic_scan_test.rs"
-  }
-]

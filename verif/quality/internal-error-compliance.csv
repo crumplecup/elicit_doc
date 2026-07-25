@@ -1,7 +1,0 @@
-crate,rule_id,foreign_error_type,internal_constructor,context,file,line,snippet
-elicit_doc,ERROR-CHAIN-COMPLIANCE-DISCARD-TYPED-001,foreign-bound,ElicitDocError::invariant,cli::load_dotenv,src/cli.rs,534,match … {{ Err(…) => … }}
-elicit_rstar,ERROR-CHAIN-COMPLIANCE-STRINGIFY-001,serde_json::Error,,factory::serialize_success,src/factory.rs,417,serde_json::to_string(…).map_err(…)
-elicit_serde,ERROR-CHAIN-COMPLIANCE-STRINGIFY-001,serde_json::Error,,trait_factories::T::to_json,src/trait_factories.rs,49,serde_json::to_string(…).map_err(…)
-elicit_serde,ERROR-CHAIN-COMPLIANCE-STRINGIFY-001,serde_json::Error,,trait_factories::T::from_json,src/trait_factories.rs,66,serde_json::from_str(…).map_err(…)
-elicit_tokio,ERROR-CHAIN-COMPLIANCE-STRINGIFY-001,serde_json::Error,,runtime::runtime_inspect_flavor,src/runtime.rs,311,serde_json::to_string(…).map_err(…)
-elicitation,ERROR-CHAIN-COMPLIANCE-STRINGIFY-001,serde_json::Error,,primitives::tower_types::builder_types::TowerLayerKind::elicit,src/primitives/tower_types/builder_types.rs,140,serde_json::from_str(…).map_err(…)
