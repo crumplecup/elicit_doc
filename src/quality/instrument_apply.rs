@@ -7,7 +7,8 @@ use derive_getters::Getters;
 use tracing::instrument;
 
 use crate::error::{ElicitDocError, ElicitDocResult};
-use crate::quality::{list_scan_targets, resolve_quality_output_dir};
+use crate::project::ProjectContext;
+use crate::quality::list_scan_targets;
 
 /// One open checklist row targeting a function or method.
 #[derive(Debug, Clone, PartialEq, Eq, Getters)]
@@ -95,10 +96,9 @@ pub fn parse_tracing_instrument_checklist_text(body: &str) -> Vec<InstrumentGap>
 }
 
 /// Patch source files listed in the tracing instrument checklist.
-#[instrument(skip(own_root, elicitation_workspace, checklist_path, only_crate))]
+#[instrument(skip(project, checklist_path, only_crate))]
 pub fn run_quality_tracing_apply(
-    own_root: &Path,
-    elicitation_workspace: &Path,
+    project: &ProjectContext,
     checklist_path: &Path,
     only_crate: Option<&str>,
     dry_run: bool,
@@ -110,7 +110,7 @@ pub fn run_quality_tracing_apply(
         ));
     }
 
-    let targets = list_scan_targets(own_root, elicitation_workspace, only_crate)?;
+    let targets = list_scan_targets(project, only_crate)?;
     let crate_roots: HashMap<String, PathBuf> = targets
         .into_iter()
         .map(|target| (target.crate_name, target.crate_root))
@@ -198,12 +198,6 @@ pub fn run_quality_tracing_apply(
         "tracing instrument apply complete"
     );
     Ok(summary)
-}
-
-/// Default checklist path under the committed quality report directory.
-#[instrument(skip(own_root))]
-pub fn default_tracing_checklist_path(own_root: &Path) -> PathBuf {
-    resolve_quality_output_dir(own_root).join("tracing-instrument.checklist.md")
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

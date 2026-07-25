@@ -1,6 +1,6 @@
 //! Documented exceptions for quality scanners (patch-set style).
 //!
-//! JSON files live at `verif/quality/patches/{scanner}/{crate_name}.json`.
+//! JSON files live at `{store}/quality/patches/{scanner}/{crate_name}.json`.
 //! Each entry suppresses matching findings from open checklists while still
 //! appearing in a documented-exceptions section of generated reports.
 
@@ -68,12 +68,6 @@ pub struct QualityExceptionSet {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct DeriveExceptionSet {
     entries: Vec<DeriveExceptionEntry>,
-}
-
-/// Directory containing per-scanner exception patch sets.
-#[instrument(skip(own_root))]
-pub fn resolve_quality_patches_dir(own_root: &Path) -> PathBuf {
-    own_root.join("verif/quality/patches")
 }
 
 /// Load exceptions for one crate/scanner pair. Returns empty when the patch file is missing.

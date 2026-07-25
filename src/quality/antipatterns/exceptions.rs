@@ -1,13 +1,13 @@
 //! Documented exceptions for antipattern findings.
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 use tracing::instrument;
 
 use crate::quality::antipatterns::{AntipatternFinding, AntipatternRuleId, AntipatternScanReport};
 
-/// One documented exception row in `verif/quality/patches/antipatterns/{crate}.json`.
+/// One documented exception row in `{store}/quality/patches/antipatterns/{crate}.json`.
 #[derive(
     Debug, Clone, PartialEq, Eq, Serialize, Deserialize, derive_getters::Getters, derive_new::new,
 )]
@@ -86,12 +86,6 @@ impl AntipatternScanReportWithExceptions {
     pub fn documented_findings(&self) -> &[DocumentedAntipatternFinding] {
         &self.documented_findings
     }
-}
-
-/// Directory containing antipattern exception patch sets.
-#[instrument(skip(own_root))]
-pub fn resolve_antipattern_patches_dir(own_root: &Path) -> PathBuf {
-    own_root.join("verif/quality/patches/antipatterns")
 }
 
 /// Load exceptions for one crate. Returns empty when the patch file is missing.

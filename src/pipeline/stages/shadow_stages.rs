@@ -7,7 +7,7 @@ use crate::collect::{collect_trait_impl_map, collect_type_methods};
 use crate::error::ElicitDocResult;
 use crate::gaps::{ShadowGapEntry, build_shadow_gaps};
 use crate::pipeline::{
-    BuildArtifact, CacheKey, TRACKED_TARGETS, artifact_exists, load_cached_inventory, read_json,
+    BuildArtifact, CacheKey, artifact_exists, load_cached_inventory, read_json,
     resolve_rustdoc_json_path, write_json,
 };
 use crate::report::{write_shadow_checklist_md, write_shadow_csv, write_shadow_gaps_csv};
@@ -27,8 +27,10 @@ pub(crate) fn stage_build_shadow(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
-    let shadow_targets: Vec<_> = TRACKED_TARGETS
-        .iter()
+    let shadow_targets: Vec<_> = ctx
+        .workspace_config
+        .active_tracked_targets()
+        .into_iter()
         .filter(|target| shadow_pair_selected(options, target.upstream, target.shadow))
         .collect();
     let total = shadow_targets.len();
@@ -81,7 +83,7 @@ pub(crate) fn stage_inventory_shadow(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_tracked_targets() {
         if shadow_pair_selected(options, target.upstream, target.shadow) {
             let shadow_key = CacheKey::member(target.shadow);
             if ctx.manifest.find_build(&shadow_key).is_some() {
@@ -102,7 +104,7 @@ pub(crate) fn stage_extract_shadow(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_tracked_targets() {
         if !shadow_pair_selected(options, target.upstream, target.shadow) {
             continue;
         }
@@ -124,7 +126,7 @@ pub(crate) fn stage_assess_shadow(
     let mut all_shadow: Vec<(String, String, ShadowReport)> = Vec::new();
     let mut skipped: Vec<ShadowSkippedPair> = Vec::new();
 
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_tracked_targets() {
         if !shadow_pair_selected(options, target.upstream, target.shadow) {
             continue;
         }
@@ -208,7 +210,7 @@ pub(crate) fn stage_report_shadow(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_tracked_targets() {
         if !shadow_pair_selected(options, target.upstream, target.shadow) {
             continue;
         }

@@ -64,7 +64,7 @@ impl Diagnostic for CliError {
     #[instrument]
     fn help<'a>(&'a self) -> Option<Box<dyn std::fmt::Display + 'a>> {
         Some(Box::new(
-            "See `verif/cache/elicit_doc.log` (or `--log-file`) for tracing detail.",
+            "See the log file in the project store cache (or pass `--log-file`) for tracing detail.",
         ))
     }
 }

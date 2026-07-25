@@ -6,21 +6,28 @@ use elicit_doc::{
     collect_type_methods, load_cached_inventory,
 };
 
-const CHRONO_TARGET_RUSTDOC: &str = "verif/cache/rustdocs/shadow-dep-elicit_chrono-chrono.json";
-const CHRONO_SHADOW_RUSTDOC: &str = "verif/cache/rustdocs/member-elicit_chrono.json";
+const CHRONO_TARGET_RUSTDOC: &str =
+    "cache/rustdocs/shadow-dep-elicit_chrono-chrono.json";
+const CHRONO_SHADOW_RUSTDOC: &str = "cache/rustdocs/member-elicit_chrono.json";
 const CHRONO_TARGET_INV: &str =
-    "verif/cache/inventories/shadow-dep-elicit_chrono-chrono.inventory.json";
-const CHRONO_SHADOW_INV: &str = "verif/cache/inventories/member-elicit_chrono.inventory.json";
-const CHRONO_COMPLETE: &str = "verif/cache/extracts/member-elicit_chrono.complete.json";
-const CHRONO_PREREQS: &str = "verif/cache/extracts/member-elicit_chrono.prereqs.json";
+    "cache/inventories/shadow-dep-elicit_chrono-chrono.inventory.json";
+const CHRONO_SHADOW_INV: &str = "cache/inventories/member-elicit_chrono.inventory.json";
+const CHRONO_COMPLETE: &str = "cache/extracts/member-elicit_chrono.complete.json";
+const CHRONO_PREREQS: &str = "cache/extracts/member-elicit_chrono.prereqs.json";
 
 fn cache_file(rel: &str) -> std::path::PathBuf {
-    // Tests run from the repo root (where Cargo.toml lives).
-    std::path::PathBuf::from(rel)
+    let home = std::env::var("ELICIT_DOC_HOME")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|_| {
+            std::env::var("HOME")
+                .map(|home| std::path::PathBuf::from(home).join(".elicit_doc"))
+                .expect("HOME")
+        });
+    home.join("elicit_doc").join(rel)
 }
 
 #[test]
-#[ignore = "requires verif/cache artifacts from just stage-build"]
+#[ignore = "requires pipeline cache artifacts from just stage-build (see ~/.elicit_doc/)"]
 fn chrono_trait_impl_map_uses_public_paths() {
     let path = cache_file(CHRONO_TARGET_RUSTDOC);
     let map = collect_trait_impl_map(&path).expect("collect_trait_impl_map");
@@ -48,7 +55,7 @@ fn chrono_trait_impl_map_uses_public_paths() {
 }
 
 #[test]
-#[ignore = "requires verif/cache artifacts from just stage-build"]
+#[ignore = "requires pipeline cache artifacts from just stage-build (see ~/.elicit_doc/)"]
 fn chrono_shadow_report_has_trait_coverage() {
     let target_rustdoc = cache_file(CHRONO_TARGET_RUSTDOC);
     let shadow_rustdoc = cache_file(CHRONO_SHADOW_RUSTDOC);

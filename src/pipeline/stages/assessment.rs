@@ -6,7 +6,7 @@ use tracing::instrument;
 use crate::error::ElicitDocResult;
 use crate::gaps::{ImplGapEntry, ShadowGapEntry};
 use crate::impl_coverage::ImplCoverageReport;
-use crate::pipeline::{TRACKED_TARGETS, artifact_exists, read_json};
+use crate::pipeline::{artifact_exists, read_json};
 use crate::shadow::ShadowReport;
 use crate::summary::ShadowSkippedPair;
 use crate::trenchcoat::WrapperCoverageMap;
@@ -36,13 +36,15 @@ pub(crate) fn load_impl_assessment(
     };
 
     let mut reports = Vec::new();
-    if crate_selected(options, "elicitation") {
-        let path = ctx.cache.impl_report_artifact("elicitation");
-        if artifact_exists(&path) {
-            reports.push(("elicitation".to_string(), read_json(&path)?));
+    if let Some(hub) = ctx.workspace_config.hub_crate() {
+        if crate_selected(options, hub) {
+            let path = ctx.cache.impl_report_artifact(hub);
+            if artifact_exists(&path) {
+                reports.push((hub.to_string(), read_json(&path)?));
+            }
         }
     }
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_impl_targets() {
         if !crate_selected(options, target.upstream) {
             continue;
         }
@@ -74,7 +76,7 @@ pub(crate) fn load_shadow_assessment(
         };
 
     let mut reports = Vec::new();
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_tracked_targets() {
         if shadow_pair_selected(options, target.upstream, target.shadow) {
             let path = ctx.cache.shadow_report_artifact(target.upstream);
             if artifact_exists(&path) {

@@ -36,7 +36,7 @@ pub struct FingerprintSnapshot {
     pub skipped_shadows: Vec<SkippedBuildRecord>,
 }
 
-/// Paths for VCS-tracked snapshot artifacts under `verif/snapshots/`.
+/// Paths for snapshot artifacts under the project store.
 #[derive(Debug, Clone)]
 pub struct SnapshotLayout {
     root: PathBuf,

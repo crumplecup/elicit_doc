@@ -12,7 +12,7 @@ use crate::error::ElicitDocResult;
 use crate::gaps::{ImplGapEntry, build_impl_gaps};
 use crate::impl_coverage::{ImplCoverageReport, ProofHarness, build_impl_coverage_report};
 use crate::pipeline::{
-    BuildArtifact, CacheKey, TRACKED_TARGETS, artifact_exists, load_cached_inventory, read_json,
+    BuildArtifact, CacheKey, artifact_exists, load_cached_inventory, read_json,
     resolve_rustdoc_json_path, write_json,
 };
 use crate::report::{
@@ -38,40 +38,47 @@ pub(crate) fn stage_build_impl(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
-    let impl_targets: Vec<_> = TRACKED_TARGETS
-        .iter()
-        .filter(|target| crate_selected(options, target.upstream) && target.elicitation_impl)
+    let impl_targets: Vec<_> = ctx
+        .workspace_config
+        .active_impl_targets()
+        .into_iter()
+        .filter(|target| crate_selected(options, target.upstream))
         .collect();
-    let include_elicitation = crate_selected(options, "elicitation");
-    let total = impl_targets.len() + usize::from(include_elicitation);
+    let hub_name = ctx.workspace_config.hub_crate().map(str::to_string);
+    let include_hub = hub_name
+        .as_deref()
+        .is_some_and(|name| crate_selected(options, name));
+    let total = impl_targets.len() + usize::from(include_hub);
     let mut index = 0;
 
-    if include_elicitation {
+    if let Some(hub) = hub_name.as_deref().filter(|_| include_hub) {
         index += 1;
-        ui.begin_target("build", index, total, "elicitation");
-        let elicitation_key = CacheKey::member("elicitation");
-        build_member(ctx, &elicitation_key, "elicitation", &["full"], options, ui)?;
+        ui.begin_target("build", index, total, hub);
+        let hub_key = CacheKey::member(hub);
+        build_member(
+            ctx,
+            &hub_key,
+            hub,
+            ctx.workspace_config.hub_build_features(),
+            options,
+            ui,
+        )?;
     }
 
     for target in impl_targets {
+        let Some(hub) = hub_name.as_deref() else {
+            continue;
+        };
         index += 1;
         ui.begin_target("build", index, total, target.upstream);
         let key = CacheKey::impl_dep(target.upstream);
         let dep_config = resolve_dep_build_config(
             &ctx.workspace,
-            "elicitation",
+            hub,
             target.upstream,
             target.impl_dep_features,
         );
-        build_member_dep(
-            ctx,
-            &key,
-            "elicitation",
-            target.upstream,
-            &dep_config,
-            options,
-            ui,
-        )?;
+        build_member_dep(ctx, &key, hub, target.upstream, &dep_config, options, ui)?;
     }
     Ok(())
 }
@@ -82,9 +89,13 @@ pub(crate) fn stage_inventory_impl(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
-    inventory_from_build(ctx, &CacheKey::member("elicitation"), options, ui)?;
+    if let Some(hub) = ctx.workspace_config.hub_crate() {
+        if crate_selected(options, hub) {
+            inventory_from_build(ctx, &CacheKey::member(hub), options, ui)?;
+        }
+    }
 
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_impl_targets() {
         if !crate_selected(options, target.upstream) {
             continue;
         }
@@ -102,16 +113,17 @@ pub(crate) fn stage_extract_impl(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
-    let elicitation_key = CacheKey::member("elicitation");
-    let elicitation_build: BuildArtifact = read_json(&ctx.cache.build_artifact(&elicitation_key))?;
-    let elicitation_rustdoc = resolve_rustdoc_json_path(
-        &ctx.cache,
-        &elicitation_key,
-        &elicitation_build.rustdoc_json,
-    );
+    let Some(hub) = ctx.workspace_config.hub_crate() else {
+        tracing::info!("no hub crate in workspace — skipping impl extract stage");
+        return Ok(());
+    };
+
+    let hub_key = CacheKey::member(hub);
+    let hub_build: BuildArtifact = read_json(&ctx.cache.build_artifact(&hub_key))?;
+    let hub_rustdoc = resolve_rustdoc_json_path(&ctx.cache, &hub_key, &hub_build.rustdoc_json);
 
     if !artifact_exists(&ctx.cache.proof_harness_artifact()) || options.force {
-        let harness = load_proof_harness(&ctx.workspace)?;
+        let harness = load_proof_harness(&ctx.workspace, &ctx.workspace_config)?;
         write_json(&ctx.cache.proof_harness_artifact(), &harness)?;
         ui.cached(format!(
             "proof harness {}",
@@ -119,27 +131,26 @@ pub(crate) fn stage_extract_impl(
         ));
     }
 
-    // Invalidate elicitation extract artifacts (prereqs, complete, trenchcoats,
-    // wrapper-coverage) when the elicitation rustdoc JSON has been rebuilt.
-    let current_rustdoc_sha = elicitation_build
+    let current_rustdoc_sha = hub_build
         .fingerprint
         .as_ref()
         .map(|f| f.rustdoc_sha256.as_str())
         .unwrap_or("");
-    let fp_path = ctx.cache.extract_fingerprint_artifact();
+    let fp_path = ctx.cache.extract_fingerprint_artifact(hub);
     let stored_sha = std::fs::read_to_string(&fp_path).unwrap_or_default();
     let extracts_stale = stored_sha.trim() != current_rustdoc_sha;
     if extracts_stale && !current_rustdoc_sha.is_empty() {
         tracing::info!(
             stored_sha = %stored_sha.trim(),
             current_sha = %current_rustdoc_sha,
-            "elicitation rustdoc changed — invalidating extract artifacts"
+            hub_crate = hub,
+            "hub rustdoc changed — invalidating extract artifacts"
         );
         for path in [
             ctx.cache.trenchcoats_artifact(),
             ctx.cache.wrapper_coverage_artifact(),
-            ctx.cache.complete_artifact(&elicitation_key),
-            ctx.cache.prereqs_artifact(&elicitation_key),
+            ctx.cache.complete_artifact(&hub_key),
+            ctx.cache.prereqs_artifact(&hub_key),
         ] {
             if path.exists() {
                 std::fs::remove_file(&path)?;
@@ -148,42 +159,36 @@ pub(crate) fn stage_extract_impl(
         }
     }
 
-    extract_member_traits(
-        ctx,
-        &elicitation_key,
-        &elicitation_build,
-        false,
-        options,
-        ui,
-    )?;
+    extract_member_traits(ctx, &hub_key, &hub_build, false, options, ui)?;
 
-    if !artifact_exists(&ctx.cache.trenchcoats_artifact()) || options.force {
-        let pairs = collect_trenchcoat_pairs(&elicitation_rustdoc)?;
-        write_json(&ctx.cache.trenchcoats_artifact(), &pairs)?;
-        ui.cached(format!(
-            "trenchcoats {}",
-            ctx.cache.trenchcoats_artifact().display()
-        ));
-    }
-
-    if !artifact_exists(&ctx.cache.wrapper_coverage_artifact()) || options.force {
-        let complete = read_json(&ctx.cache.complete_artifact(&elicitation_key))?;
-        let wrapper_prereqs: HashMap<String, crate::collect::TraitPrereqs> =
-            read_json(&ctx.cache.prereqs_artifact(&elicitation_key))?;
-        let pairs: Vec<(String, String)> = read_json(&ctx.cache.trenchcoats_artifact())?;
-        let wrapper_coverage = build_wrapper_coverage_map(&pairs, &complete, &wrapper_prereqs);
-        write_json(&ctx.cache.wrapper_coverage_artifact(), &wrapper_coverage)?;
-        ui.cached(format!(
-            "wrapper coverage {}",
-            ctx.cache.wrapper_coverage_artifact().display()
-        ));
-    }
-
-    for target in TRACKED_TARGETS {
-        if !crate_selected(options, target.upstream) {
-            continue;
+    if ctx.workspace_config.supports_trenchcoats() {
+        if !artifact_exists(&ctx.cache.trenchcoats_artifact()) || options.force {
+            let pairs = collect_trenchcoat_pairs(&hub_rustdoc)?;
+            write_json(&ctx.cache.trenchcoats_artifact(), &pairs)?;
+            ui.cached(format!(
+                "trenchcoats {}",
+                ctx.cache.trenchcoats_artifact().display()
+            ));
         }
-        if !target.elicitation_impl {
+
+        if !artifact_exists(&ctx.cache.wrapper_coverage_artifact()) || options.force {
+            let complete = read_json(&ctx.cache.complete_artifact(&hub_key))?;
+            let wrapper_prereqs: HashMap<String, crate::collect::TraitPrereqs> =
+                read_json(&ctx.cache.prereqs_artifact(&hub_key))?;
+            let pairs: Vec<(String, String)> = read_json(&ctx.cache.trenchcoats_artifact())?;
+            let wrapper_coverage = build_wrapper_coverage_map(&pairs, &complete, &wrapper_prereqs);
+            write_json(&ctx.cache.wrapper_coverage_artifact(), &wrapper_coverage)?;
+            ui.cached(format!(
+                "wrapper coverage {}",
+                ctx.cache.wrapper_coverage_artifact().display()
+            ));
+        }
+    } else if !artifact_exists(&ctx.cache.wrapper_coverage_artifact()) || options.force {
+        write_json(&ctx.cache.wrapper_coverage_artifact(), &WrapperCoverageMap::default())?;
+    }
+
+    for target in ctx.workspace_config.active_impl_targets() {
+        if !crate_selected(options, target.upstream) {
             continue;
         }
         let key = CacheKey::impl_dep(target.upstream);
@@ -195,7 +200,7 @@ pub(crate) fn stage_extract_impl(
         let dep_rustdoc = resolve_rustdoc_json_path(&ctx.cache, &key, &dep_build.rustdoc_json);
         let dep_config = resolve_dep_build_config(
             &ctx.workspace,
-            "elicitation",
+            hub,
             target.upstream,
             target.impl_dep_features,
         );
@@ -206,8 +211,8 @@ pub(crate) fn stage_extract_impl(
 
         let source = load_cached_inventory(&ctx.cache.inventory_artifact(&key))?;
         let mut prereqs = collect_trait_prereqs_for_inventory(&dep_rustdoc, &source)?;
-        let elicit_prereqs = collect_trait_prereqs_for_inventory(&elicitation_rustdoc, &source)?;
-        for (path, p) in elicit_prereqs {
+        let hub_prereqs = collect_trait_prereqs_for_inventory(&hub_rustdoc, &source)?;
+        for (path, p) in hub_prereqs {
             prereqs.entry(path).or_default().merge(&p);
         }
         write_json(&ctx.cache.prereqs_artifact(&key), &prereqs)?;
@@ -233,6 +238,7 @@ pub(crate) fn stage_extract_impl(
                         .collect();
                     build_type_feature_probes(
                         &ctx.workspace,
+                        hub,
                         target.upstream,
                         &source,
                         &activated_owned,
@@ -258,7 +264,6 @@ pub(crate) fn stage_extract_impl(
         ));
     }
 
-    // Persist the fingerprint so subsequent runs know the extracts are current.
     if !current_rustdoc_sha.is_empty() && (extracts_stale || !fp_path.exists()) {
         std::fs::write(&fp_path, current_rustdoc_sha)?;
         tracing::debug!(sha = %current_rustdoc_sha, "wrote extract fingerprint");
@@ -273,9 +278,13 @@ pub(crate) fn stage_assess_impl(
     options: &StageOptions,
     ui: &PipelineUi,
 ) -> ElicitDocResult<()> {
-    let elicitation_key = CacheKey::member("elicitation");
+    let Some(hub) = ctx.workspace_config.hub_crate() else {
+        return Ok(());
+    };
+
+    let hub_key = CacheKey::member(hub);
     let complete: crate::collect::ElicitCompleteSet =
-        read_json(&ctx.cache.complete_artifact(&elicitation_key))?;
+        read_json(&ctx.cache.complete_artifact(&hub_key))?;
     let harness: ProofHarness = read_json(&ctx.cache.proof_harness_artifact())?;
     let wrapper_coverage: WrapperCoverageMap = read_json(&ctx.cache.wrapper_coverage_artifact())?;
 
@@ -285,11 +294,8 @@ pub(crate) fn stage_assess_impl(
     let mut type_feature_probes: HashMap<String, HashMap<String, TypeFeatureProbe>> =
         HashMap::new();
 
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_impl_targets() {
         if !crate_selected(options, target.upstream) {
-            continue;
-        }
-        if !target.elicitation_impl {
             continue;
         }
         let key = CacheKey::impl_dep(target.upstream);
@@ -318,14 +324,14 @@ pub(crate) fn stage_assess_impl(
         ui.cached(format!("impl coverage for {}", target.upstream));
     }
 
-    if crate_selected(options, "elicitation") {
-        let source = load_cached_inventory(&ctx.cache.inventory_artifact(&elicitation_key))?;
+    if crate_selected(options, hub) {
+        let source = load_cached_inventory(&ctx.cache.inventory_artifact(&hub_key))?;
         let prereqs: HashMap<String, crate::collect::TraitPrereqs> =
-            read_json(&ctx.cache.prereqs_artifact(&elicitation_key))?;
+            read_json(&ctx.cache.prereqs_artifact(&hub_key))?;
         let report = build_impl_coverage_report(&source, &complete, &harness, &prereqs);
-        write_json(&ctx.cache.impl_report_artifact("elicitation"), &report)?;
-        all_reports.push(("elicitation".to_string(), report));
-        ui.cached("impl coverage for elicitation");
+        write_json(&ctx.cache.impl_report_artifact(hub), &report)?;
+        all_reports.push((hub.to_string(), report));
+        ui.cached(format!("impl coverage for {hub}"));
     }
 
     if should_write_impl_gaps(options) {
@@ -334,10 +340,10 @@ pub(crate) fn stage_assess_impl(
         let gaps = build_impl_gaps(&pairs, &type_feature_probes, &wrapper_coverage);
         write_json(&ctx.cache.impl_gaps_artifact(), &gaps)?;
 
-        if full_run(options) {
+        if full_run(options) && ctx.workspace_config.supports_trenchcoats() {
             let pairs: Vec<(String, String)> = read_json(&ctx.cache.trenchcoats_artifact())?;
             let wrapper_prereqs: HashMap<String, crate::collect::TraitPrereqs> =
-                read_json(&ctx.cache.prereqs_artifact(&elicitation_key))?;
+                read_json(&ctx.cache.prereqs_artifact(&hub_key))?;
             let trenchcoats = build_trenchcoat_report(
                 &pairs,
                 &complete,
@@ -360,7 +366,7 @@ pub(crate) fn stage_report_impl(
     let wrapper_coverage: WrapperCoverageMap =
         read_json(&ctx.cache.wrapper_coverage_artifact()).unwrap_or_default();
 
-    for target in TRACKED_TARGETS {
+    for target in ctx.workspace_config.active_impl_targets() {
         if !crate_selected(options, target.upstream) {
             continue;
         }
@@ -395,14 +401,16 @@ pub(crate) fn stage_report_impl(
         ui.wrote(&path, Some(&report.summary(Some(covered))));
     }
 
-    if crate_selected(options, "elicitation") {
-        let report_path = ctx.cache.impl_report_artifact("elicitation");
-        if artifact_exists(&report_path) {
-            let report: ImplCoverageReport = read_json(&report_path)?;
-            let path = ctx.output_dir.join("internal.csv");
-            write_impl_coverage_csv(&report, None, Some(&wrapper_coverage), &path)?;
-            let covered = wrapper_aware_covered_count(&report, Some(&wrapper_coverage));
-            ui.wrote(&path, Some(&report.summary(Some(covered))));
+    if let Some(hub) = ctx.workspace_config.hub_crate() {
+        if crate_selected(options, hub) {
+            let report_path = ctx.cache.impl_report_artifact(hub);
+            if artifact_exists(&report_path) {
+                let report: ImplCoverageReport = read_json(&report_path)?;
+                let path = ctx.output_dir.join("internal.csv");
+                write_impl_coverage_csv(&report, None, Some(&wrapper_coverage), &path)?;
+                let covered = wrapper_aware_covered_count(&report, Some(&wrapper_coverage));
+                ui.wrote(&path, Some(&report.summary(Some(covered))));
+            }
         }
     }
 
@@ -412,7 +420,10 @@ pub(crate) fn stage_report_impl(
         write_impl_gaps_csv(&gaps, &gaps_path)?;
         ui.wrote(&gaps_path, None);
 
-        if full_run(options) && artifact_exists(&ctx.cache.trenchcoat_report_artifact()) {
+        if full_run(options)
+            && ctx.workspace_config.supports_trenchcoats()
+            && artifact_exists(&ctx.cache.trenchcoat_report_artifact())
+        {
             let trenchcoats: Vec<TrenchcoatEntry> =
                 read_json(&ctx.cache.trenchcoat_report_artifact())?;
             let tc_path = ctx.output_dir.join("trenchcoats.csv");

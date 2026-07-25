@@ -1,16 +1,15 @@
 //! Orchestrate error-site quality scans and intermediate report output.
 
-use std::path::Path;
-
 use tracing::instrument;
 
 use crate::error::ElicitDocResult;
+use crate::project::ProjectContext;
 use crate::quality::{
     ErrorHandlingScanSummaries, build_error_site_partition_report, build_foreign_error_attenuation_report,
     build_foreign_error_type_report, build_workspace_error_chain_summary,
     build_workspace_error_site_partition_summary, build_workspace_error_sites_summary,
     build_workspace_foreign_error_attenuation_summary, build_workspace_foreign_error_type_summary,
-    build_workspace_internal_error_chain_summary, list_scan_targets, resolve_quality_cache_dir,
+    build_workspace_internal_error_chain_summary, list_scan_targets,
     scan_crate_error_chain, scan_crate_error_sites, scan_crate_internal_error_chain,
     write_error_chain_checklist, write_error_chain_csv, write_error_chain_scan_cache,
     write_error_chain_summary, write_error_sites_checklist, write_error_sites_csv,
@@ -25,17 +24,16 @@ use crate::quality::{
     write_internal_error_type_graph_csv,
 };
 
-/// Scan selected crates and write committed + cache artifacts.
-#[instrument(skip(own_root, elicitation_workspace, output_dir, cache_dir, only_crate))]
+/// Scan selected crates and write report + cache artifacts.
+#[instrument(skip(project, only_crate))]
 pub fn run_quality_error_sites(
-    own_root: &Path,
-    elicitation_workspace: &Path,
-    output_dir: &Path,
-    cache_dir: &Path,
+    project: &ProjectContext,
     only_crate: Option<&str>,
 ) -> ElicitDocResult<ErrorHandlingScanSummaries> {
-    let targets = list_scan_targets(own_root, elicitation_workspace, only_crate)?;
-    let quality_cache = resolve_quality_cache_dir(cache_dir);
+    project.ensure_dirs()?;
+    let targets = list_scan_targets(project, only_crate)?;
+    let quality_cache = project.quality_cache_dir();
+    let output_dir = project.quality_dir();
     let mut reports = Vec::with_capacity(targets.len());
     let mut partition_reports = Vec::with_capacity(targets.len());
     let mut foreign_type_reports = Vec::with_capacity(targets.len());

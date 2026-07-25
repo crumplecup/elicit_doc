@@ -52,23 +52,52 @@ elicitation framework.
 
 ## What `elicit_doc` produces
 
-`elicit_doc` maintains two committed report trees under `verif/`:
+Run `elicit_doc` **from the target workspace** (or pass `--project`). All artifacts
+land in a local store:
+
+```text
+~/.elicit_doc/{project}/
+  coverage/     # rustdoc pipeline CSVs and checklists
+  quality/      # syn-based style and error-handling reports
+  cache/        # rustdoc JSON, scan JSON, build metadata
+  snapshots/    # lightweight digests for drift review
+  patches/      # coverage skip lists (optional; seeded from bundled `seeds/` on first run)
+```
+
+Nothing is committed to git — reports are cheap to regenerate. Agents can pipe output:
+
+```sh
+cd ~/repos/amenable
+elicit_doc quality all
+elicit_doc reports
+elicit_doc view quality/summary.md | rg PANIC
+elicit_doc ls cache/          # full store inventory including JSON intermediates
+elicit_doc clean              # wipe this project's store
+elicit_doc clean --all        # wipe ~/.elicit_doc entirely
+```
+
+Override the store location with `ELICIT_DOC_HOME` or `--store-home`.
+
+Hand-curated **patch sets** (coverage skip lists and quality scanner exceptions) ship
+under `seeds/{project}/` in this repo. On first run, missing patch files are copied into
+your project store and never overwritten — customize them in `~/.elicit_doc/{project}/`.
+After `just install`, seeds also live at `~/.elicit_doc/_seeds/`.
 
 | Tree | Source | Purpose |
 | --- | --- | --- |
-| `verif/coverage/` | rustdoc JSON + pipeline stages | Elicitation trait readiness, shadow drift, trenchcoats |
-| `verif/quality/` | syn scans of crate `src/` trees | Coding standards, error-chain hygiene, observability gaps |
+| `coverage/` | rustdoc JSON + pipeline stages | Elicitation trait readiness, shadow drift, trenchcoats |
+| `quality/` | syn scans of crate `src/` trees | Coding standards, error-chain hygiene, observability gaps |
 
-Bulk scan JSON is cached under `verif/cache/` (gitignored). Regenerate coverage with
-`elicit_doc run`; regenerate quality with `just quality-*` (see below).
+Regenerate coverage with `elicit_doc run`; regenerate quality with `just quality-*`
+(from the target repo, or from this repo when developing the tool).
 
 ---
 
-## Coverage reports (`verif/coverage/`)
+## Coverage reports (`coverage/`)
 
 Running `elicit_doc run` builds rustdoc JSON for every tracked crate and writes CSV
-reports here. Coverage answers: *which types can participate in elicitation and formal
-verification, and where are the gaps?*
+reports under `{store}/coverage/`. Coverage answers: *which types can participate in
+elicitation and formal verification, and where are the gaps?*
 
 ### Per-crate impl coverage (`<crate>.csv`, `internal.csv`)
 
@@ -156,17 +185,16 @@ surfaces matched shadow types that still fail verification readiness.
 
 ---
 
-## Code quality reports (`verif/quality/`)
+## Code quality reports (`quality/`)
 
-Static analysis of project source (no rustdoc). Quality scans walk every crate
-`src/**/*.rs` tree (excluding `#[cfg(test)]` modules) and emit CSV inventories plus
-gap-only checklists. They answer: *does the code follow project conventions, preserve
-typed error chains, and stay observable?*
+Static analysis of project source (no rustdoc). Quality scans walk every workspace
+member's `src/**/*.rs` tree (excluding `#[cfg(test)]` modules) and emit CSV inventories
+plus gap-only checklists under `{store}/quality/`.
 
-Syn scan JSON is cached under `verif/cache/quality/` (gitignored). Regenerate with:
+Syn scan JSON is cached under `{store}/cache/quality/`. Regenerate with:
 
 ```sh
-# Default: elicit_doc + all crates under ELICITATION_WORKSPACE (see `.env`)
+# From the target workspace root (or elicit_doc repo when developing the tool)
 just quality-tracing              # #[instrument] gaps
 just quality-tracing-apply        # patch sources from tracing-instrument.checklist.md
 just quality-derives              # manual builders / getters / setters / new()
@@ -176,24 +204,16 @@ just quality-modularity           # large files and functions ranked by line cou
 just quality-all                  # every scanner + unified quality-report.md
 just quality-error-sites          # full error-site pipeline (all phases below)
 
-# Point at a different workspace (same flag as coverage pipeline)
-elicit_doc quality tracing --workspace /path/to/elicitation
-just quality-tracing -- --workspace /path/to/elicitation
+# Different workspace
+elicit_doc --project /path/to/amenable quality all
 
-# Single crate (elicit_doc only — omit for full workspace rollup)
-elicit_doc quality tracing --crate-name elicit_doc
-elicit_doc quality derives --crate-name elicit_doc
-elicit_doc quality panics --crate-name elicit_doc
-elicit_doc quality antipatterns --crate-name elicit_doc
+# Single crate
+elicit_doc quality tracing --crate-name elicit_time
 elicit_doc quality all            # full workspace rollup → quality-report.md
-elicit_doc quality error-sites --crate-name elicit_doc
 ```
 
-`just quality-*` runs against `elicit_doc` plus workspace members under `--workspace` /
-`ELICITATION_WORKSPACE` (set in `.env`; copy from `.env.example`). Global flags such as
-`--workspace` and `--cache-dir` may appear before or after the subcommand.
-Always run workspace-wide `just quality-error-sites` before committing baselines — a
-scoped `--crate-name` run overwrites workspace CSVs with a single-crate subset.
+Global flags such as `--project`, `--store-home`, and `--cache-dir` may appear before
+or after the subcommand. A scoped `--crate-name` run only scans that crate.
 
 ### Scan overview
 
@@ -201,7 +221,7 @@ scoped `--crate-name` run overwrites workspace CSVs with a single-crate subset.
 | --- | --- | --- |
 | Tracing | `tracing-instrument.csv`, `.checklist.md`, `tracing-summary.md` | Public fns/methods missing `#[instrument]` |
 | Derives | `derives.csv`, `.checklist.md`, `derives-summary.md` | Manual patterns that should use derives |
-| Panics | `panics.csv`, `.checklist.md`, `panics-summary.md` | Non-`Result` failure sites in `src/` and `tests/`; documented exceptions in `verif/quality/patches/panics/` |
+| Panics | `panics.csv`, `.checklist.md`, `panics-summary.md` | Non-`Result` failure sites in `src/` and `tests/`; documented exceptions in `{store}/quality/patches/panics/` |
 | Antipatterns | `antipatterns.csv`, `.checklist.md`, `antipatterns-summary.md` | Erased error carriers; `&'static` struct fields; underscore-prefixed fn params |
 | Modularity | `modularity.csv`, `.checklist.md`, `modularity-summary.md` | Large `src/` files and functions ranked by line count |
 | Error sites | `error-sites*.csv/md`, `foreign-error-*.csv/md`, `internal-error-*.csv/md` | Control-flow sites + foreign typing + chain hygiene |
@@ -246,8 +266,8 @@ Panics are tracked separately from the error-site inventory (which covers `Resul
 control flow only).
 
 Documented exceptions (scanner regression fixtures, etc.) live in
-`verif/quality/patches/panics/{crate}.json` — same role as coverage patch sets under
-`verif/patches/`. Each entry suppresses matching findings from the open checklist while
+`{store}/quality/patches/panics/{crate}.json` — same role as coverage patch sets under
+`{store}/patches/`. Each entry suppresses matching findings from the open checklist while
 still listing them under **Documented exceptions** in `panics.checklist.md`:
 
 ```json
@@ -275,7 +295,7 @@ Optional `line` and `kind` narrow the match; omit them to patch a whole file.
 | `ANTIPATTERN-STRUCT-STATIC-REF-001` | Struct field, enum variant tuple payload, or enum variant struct payload typed as `&'static T` (prefer owning `String`, `Arc`, etc.) |
 | `ANTIPATTERN-UNUSED-UNDERSCORE-ARG-001` | Function parameter bound as `_` or `_name` (common in stub trait impls) |
 
-Document accepted sites in `verif/quality/patches/antipatterns/{crate}.json`:
+Document accepted sites in `{store}/quality/patches/antipatterns/{crate}.json`:
 
 ```json
 [
@@ -450,12 +470,12 @@ Output: `internal-error-compliance.csv` (violations only in checklist).
 
 | Question | Start here |
 | --- | --- |
-| Which types lack `ElicitComplete`? | `verif/coverage/gaps-impl.csv` |
-| Which upstream API is unshadowed? | `verif/coverage/gaps-shadow.csv` |
-| Which wrappers are incomplete? | `verif/coverage/trenchcoats.csv` |
-| Which fns lack tracing? | `verif/quality/tracing-instrument.checklist.md` |
-| Which foreign errors are stringified? | `verif/quality/foreign-error-attenuation.checklist.md` |
-| Is error infra complete for a crate? | `verif/quality/internal-error-type-graph.csv` |
+| Which types lack `ElicitComplete`? | `{store}/coverage/gaps-impl.csv` |
+| Which upstream API is unshadowed? | `{store}/coverage/gaps-shadow.csv` |
+| Which wrappers are incomplete? | `{store}/coverage/trenchcoats.csv` |
+| Which fns lack tracing? | `{store}/quality/tracing-instrument.checklist.md` |
+| Which foreign errors are stringified? | `{store}/quality/foreign-error-attenuation.checklist.md` |
+| Is error infra complete for a crate? | `{store}/quality/internal-error-type-graph.csv` |
 
 Coverage is rustdoc-driven and measures *elicitation reachability*. Quality is
 source-driven and measures *implementation hygiene*. A type can show full trait coverage
@@ -470,7 +490,7 @@ Planning docs with implementation notes: `docs/planning/error-sites-inventory.md
 ## Usage
 
 The tool runs as a **segmented pipeline**. Each stage writes inspectable JSON
-artifacts under `verif/cache/`; final CSV reports still land in `verif/coverage/`.
+artifacts under `{store}/cache/`; final CSV reports still land in `{store}/coverage/`.
 
 ```sh
 # Full run — all stages, same output as before
@@ -506,7 +526,7 @@ Progress and status go to the terminal via **indicatif** (stage banners, `build 
 cache hits, spinners while `cargo rustdoc` runs). Structured diagnostics go to a log file
 only — nothing from `tracing` is written to stderr, so spinners stay readable.
 
-Default log path: `verif/cache/elicit_doc.log` (override with `--log-file`). The file
+Default log path: `{store}/cache/elicit_doc.log` (override with `--log-file`). The file
 rotates at 10 MiB; five previous files are kept. Filter with `RUST_LOG` (defaults to
 `info` when unset; use `RUST_LOG=debug` for troubleshooting). On failure the CLI prints
 a miette diagnostic plus the log path hint.
@@ -514,7 +534,7 @@ a miette diagnostic plus the log path hint.
 ### Pipeline cache and snapshots
 
 ```text
-verif/cache/                   # local-only (gitignored)
+{store}/cache/                   # local-only (gitignored)
 ├── manifest.json
 ├── builds/*.build.json
 ├── rustdocs/*.json            # fingerprinted rustdoc JSON (~ hundreds of MB)
@@ -523,7 +543,7 @@ verif/cache/                   # local-only (gitignored)
 ├── extracts/
 └── assessed/
 
-verif/snapshots/               # check in after `just run`
+{store}/snapshots/               # lightweight digests from `just run`
 ├── fingerprints.json          # compact doc fingerprints + skipped shadow pairs
 ├── index.md                   # links to digest markdown
 └── digests/
@@ -538,24 +558,23 @@ Human-readable digests summarize intermediate stages:
 - **Shadow mirror compare** — upstream vs `elicit_*` surface (same-name paradigm)
 - **Trenchcoat overlay** — distinct-name wrappers for orphan-blocked foreign types
 
-`just run` writes bulk artifacts under `verif/cache/` (local dev cache) and lightweight
-snapshots under `verif/snapshots/` for review and version control. Commit
-`verif/snapshots/` and `verif/coverage/` after a run; keep `verif/cache/` local.
-A fresh run reuses the local cache when doc fingerprints still match the elicitation
-workspace lockfile, crate versions/features, and rustdoc SHA-256. Use `--force` to
-rebuild anyway.
+`just run` writes bulk artifacts under `{store}/cache/` and lightweight snapshots
+under `{store}/snapshots/`. Nothing is committed to git — regenerate locally as needed.
+A fresh run reuses the local cache when doc fingerprints still match the workspace
+lockfile, crate versions/features, and rustdoc SHA-256. Use `--force` to rebuild anyway.
 
 ### Configuration
 
-Copy `.env.example` to `.env` and set `ELICITATION_WORKSPACE` to your local
-elicitation checkout. The CLI loads `.env` on startup; without that variable or
-an explicit `--workspace` flag, commands fail fast.
+Run from the target workspace root, or pass `--project`. Optional overrides in
+`.env` (copy from `.env.example`):
 
 | Flag | Env var | Default |
 |---|---|---|
-| `--workspace` | `ELICITATION_WORKSPACE` | **Required** — set in `.env` or pass explicitly (coverage + quality scans) |
-| `--output-dir` | — | `verif/coverage/` for pipeline commands; quality subcommands default to `verif/quality/` |
-| `--cache-dir` | — | `verif/cache/` inside this repo (local-only) |
+| `--project` | `ELICIT_DOC_PROJECT` | Cargo workspace root containing cwd |
+| `--store-home` | `ELICIT_DOC_HOME` | `~/.elicit_doc` |
+| `--slug` | `ELICIT_DOC_SLUG` | Directory basename of the project root |
+| `--output-dir` | — | `{store}/coverage/` for pipeline commands |
+| `--cache-dir` | — | `{store}/cache/` |
 | `--log-file` | — | `{cache_dir}/elicit_doc.log` |
 
 ---

@@ -1,29 +1,27 @@
 //! Orchestrate antipattern quality scans and report output.
 
-use std::path::Path;
-
 use tracing::instrument;
 
 use crate::error::ElicitDocResult;
+use crate::project::ProjectContext;
 use crate::quality::{
     AntipatternScanReport, apply_antipattern_exceptions, build_workspace_antipatterns_summary,
-    list_scan_targets, load_antipattern_exceptions, resolve_antipattern_patches_dir,
-    resolve_quality_cache_dir, scan_crate_antipatterns, write_antipatterns_checklist,
-    write_antipatterns_csv, write_antipatterns_quality_summary, write_antipatterns_scan_cache,
+    list_scan_targets, load_antipattern_exceptions, scan_crate_antipatterns,
+    write_antipatterns_checklist, write_antipatterns_csv, write_antipatterns_quality_summary,
+    write_antipatterns_scan_cache,
 };
 
-/// Scan selected crates and write committed + cache artifacts.
-#[instrument(skip(own_root, elicitation_workspace, output_dir, cache_dir, only_crate))]
+/// Scan selected crates and write report + cache artifacts.
+#[instrument(skip(project, only_crate))]
 pub fn run_quality_antipatterns(
-    own_root: &Path,
-    elicitation_workspace: &Path,
-    output_dir: &Path,
-    cache_dir: &Path,
+    project: &ProjectContext,
     only_crate: Option<&str>,
 ) -> ElicitDocResult<crate::quality::WorkspaceAntipatternsSummary> {
-    let targets = list_scan_targets(own_root, elicitation_workspace, only_crate)?;
-    let quality_cache = resolve_quality_cache_dir(cache_dir);
-    let patches_dir = resolve_antipattern_patches_dir(own_root);
+    project.ensure_dirs()?;
+    let targets = list_scan_targets(project, only_crate)?;
+    let quality_cache = project.quality_cache_dir();
+    let patches_dir = project.antipattern_patches_dir();
+    let output_dir = project.quality_dir();
     let mut reports = Vec::with_capacity(targets.len());
 
     for target in &targets {

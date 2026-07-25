@@ -15,6 +15,7 @@ pub enum ReportKind {
 #[derive(Debug, Clone)]
 pub struct PipelineContext {
     pub workspace: PathBuf,
+    pub workspace_config: crate::pipeline::WorkspacePipelineConfig,
     pub cache: CacheLayout,
     pub snapshots: SnapshotLayout,
     pub output_dir: PathBuf,
@@ -43,6 +44,8 @@ impl PipelineContext {
         snapshots.ensure_dirs()?;
         std::fs::create_dir_all(&output_dir)?;
 
+        let workspace_config = crate::pipeline::WorkspacePipelineConfig::resolve(&workspace)?;
+
         let manifest = if artifact_exists(&cache.manifest()) {
             crate::pipeline::artifacts::read_manifest(&cache.manifest())?
         } else {
@@ -51,6 +54,7 @@ impl PipelineContext {
 
         Ok(Self {
             workspace,
+            workspace_config,
             cache,
             snapshots,
             output_dir,

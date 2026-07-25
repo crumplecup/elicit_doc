@@ -415,7 +415,7 @@ pub fn write_snapshot_index(
     let mut out = String::from("# Pipeline snapshot index\n\n");
     out.push_str("_Human-readable digests and links to committed fingerprint baselines._\n\n");
     out.push_str("Bulk artifacts (rustdoc JSON, inventories, extracts) live in ");
-    out.push_str("`verif/cache/` and are local-only.\n\n");
+    out.push_str("Bulk pipeline artifacts live under the project store cache and are local-only.\n\n");
 
     out.push_str("## Inventories\n\n");
     out.push_str("| Cache key | Crate | Types | Assessable | Digest |\n");

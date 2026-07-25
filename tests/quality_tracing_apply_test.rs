@@ -4,7 +4,8 @@ use std::fs;
 use std::path::Path;
 
 use elicit_doc::{
-    parse_tracing_instrument_checklist_text, run_quality_tracing_apply,
+    parse_tracing_instrument_checklist_text, run_quality_tracing_apply, ProjectOptions,
+    resolve_project,
 };
 
 #[test]
@@ -31,9 +32,7 @@ fn apply_inserts_instrument_from_checklist() -> miette::Result<()> {
         src_root.join("lib.rs"),
     ))?;
 
-    let own_root = temp.path().join("elicit_doc");
-    support::io(fs::create_dir_all(&own_root))?;
-    let checklist = own_root.join("tracing-instrument.checklist.md");
+    let checklist = temp.path().join("tracing-instrument.checklist.md");
     support::io(fs::copy("tests/fixtures/quality/apply_checklist.md", &checklist))?;
 
     support::io(fs::write(
@@ -45,9 +44,16 @@ fn apply_inserts_instrument_from_checklist() -> miette::Result<()> {
         "[workspace]\nmembers = [\"fixture_crate\"]\nresolver = \"2\"\n",
     ))?;
 
+    let store_home = temp.path().join("store");
+    let project = support::library(resolve_project(&ProjectOptions {
+        project: Some(elicitation),
+        store_home: Some(store_home),
+        slug: Some("fixture".to_string()),
+        ..ProjectOptions::default()
+    }))?;
+
     let summary = support::library(run_quality_tracing_apply(
-        &own_root,
-        &elicitation,
+        &project,
         &checklist,
         Some("fixture_crate"),
         false,

@@ -88,7 +88,7 @@ pub fn write_antipatterns_checklist(
          Struct and enum variant fields should own their data instead of storing `&'static` \
          references in the ADT payload. Underscore-prefixed function parameters often indicate \
          trait impls that ignore required inputs. Document accepted exceptions in \
-         `verif/quality/patches/antipatterns/{{crate}}.json`.\n"
+         `~/.elicit_doc/{{project}}/quality/patches/antipatterns/{{crate}}.json`.\n"
     )?;
 
     for report in reports {

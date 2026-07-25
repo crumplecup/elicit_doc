@@ -7,7 +7,6 @@ mod scan;
 pub use exceptions::{
     AntipatternExceptionEntry, AntipatternExceptionSet, AntipatternScanReportWithExceptions,
     DocumentedAntipatternFinding, apply_antipattern_exceptions, load_antipattern_exceptions,
-    resolve_antipattern_patches_dir,
 };
 
 pub use inventory::{

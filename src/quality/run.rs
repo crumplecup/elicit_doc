@@ -1,29 +1,26 @@
 //! Orchestrate tracing instrument quality scans and report output.
 
-use std::path::Path;
-
 use tracing::instrument;
 
 use crate::error::ElicitDocResult;
+use crate::project::ProjectContext;
 use crate::quality::{
-    ScanOptions, assess_scan, build_workspace_summary, list_scan_targets,
-    resolve_quality_cache_dir, scan_crate_sources, write_scan_cache,
-    write_tracing_instrument_checklist, write_tracing_instrument_csv,
+    ScanOptions, assess_scan, build_workspace_summary, list_scan_targets, scan_crate_sources,
+    write_scan_cache, write_tracing_instrument_checklist, write_tracing_instrument_csv,
     write_tracing_quality_summary,
 };
 
-/// Scan selected crates and write committed + cache artifacts.
-#[instrument(skip(own_root, elicitation_workspace, output_dir, cache_dir, only_crate))]
+/// Scan selected crates and write report + cache artifacts.
+#[instrument(skip(project, only_crate))]
 pub fn run_quality_tracing(
-    own_root: &Path,
-    elicitation_workspace: &Path,
-    output_dir: &Path,
-    cache_dir: &Path,
+    project: &ProjectContext,
     only_crate: Option<&str>,
 ) -> ElicitDocResult<crate::quality::WorkspaceTracingSummary> {
-    let targets = list_scan_targets(own_root, elicitation_workspace, only_crate)?;
+    project.ensure_dirs()?;
+    let targets = list_scan_targets(project, only_crate)?;
     let options = ScanOptions::default();
-    let quality_cache = resolve_quality_cache_dir(cache_dir);
+    let quality_cache = project.quality_cache_dir();
+    let output_dir = project.quality_dir();
     let mut reports = Vec::with_capacity(targets.len());
 
     for target in &targets {

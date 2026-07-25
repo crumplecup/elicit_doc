@@ -7,6 +7,7 @@ use cargo_metadata::{Metadata, Package, TargetKind};
 use tracing::instrument;
 
 use crate::error::{ElicitDocError, ElicitDocResult};
+use crate::project::ProjectContext;
 
 /// One crate to scan for tracing coverage.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -16,79 +17,42 @@ pub struct ScanTarget {
     pub binary_entry_files: HashSet<PathBuf>,
 }
 
-/// Default elicitation workspace root relative to the elicitation workspace env or CLI flag.
-///
-/// Requires `ELICITATION_WORKSPACE` (for example from `.env`) or an explicit `--workspace` path.
-#[instrument]
-pub fn resolve_elicitation_workspace(workspace: Option<PathBuf>) -> ElicitDocResult<PathBuf> {
-    workspace.ok_or_else(|| {
-        ElicitDocError::invariant(
-            "elicitation workspace not configured: set ELICITATION_WORKSPACE in .env \
-             or pass --workspace /path/to/elicitation",
-        )
-    })
-}
-
-/// Default committed quality report directory inside the elicit_doc repo.
-#[instrument(skip(own_root))]
-pub fn resolve_quality_output_dir(own_root: &Path) -> PathBuf {
-    own_root.join("verif/quality")
-}
-
-/// Default cache directory for quality scan intermediates.
-#[instrument(skip(cache_dir))]
-pub fn resolve_quality_cache_dir(cache_dir: &Path) -> PathBuf {
-    cache_dir.join("quality")
-}
-
-/// List crates to scan: `elicit_doc` plus workspace members from elicitation.
-#[instrument(skip(own_root, elicitation_workspace, only_crate))]
+/// List workspace members to scan in the current project.
+#[instrument(skip(project, only_crate))]
 pub fn list_scan_targets(
-    own_root: &Path,
-    elicitation_workspace: &Path,
+    project: &ProjectContext,
     only_crate: Option<&str>,
 ) -> ElicitDocResult<Vec<ScanTarget>> {
-    let mut targets = Vec::new();
-
-    if only_crate.is_none_or(|name| name == "elicit_doc") {
-        targets.push(scan_target_for_package(
-            "elicit_doc",
-            own_root,
-            &workspace_metadata(own_root)?,
-        )?);
+    let project_root = project.root();
+    if !is_cargo_workspace(project_root) {
+        return Err(ElicitDocError::invariant(format!(
+            "workspace not found at {}",
+            project_root.display()
+        )));
     }
 
-    if is_cargo_workspace(elicitation_workspace) {
-        let meta = workspace_metadata(elicitation_workspace)?;
-        for package in &meta.workspace_members {
-            let pkg = meta
-                .packages
-                .iter()
-                .find(|candidate| &candidate.id == package)
-                .ok_or_else(|| {
-                    ElicitDocError::invariant(format!("missing package metadata for {package}"))
-                })?;
-            if only_crate.is_some_and(|name| name != pkg.name.as_str()) {
-                continue;
-            }
-            if pkg.name.as_str() == "elicit_doc" {
-                continue;
-            }
-            let root = pkg.manifest_path.parent().ok_or_else(|| {
-                ElicitDocError::invariant(format!("no parent for {}", pkg.manifest_path))
+    let meta = workspace_metadata(project_root)?;
+    let mut targets = Vec::new();
+
+    for package in &meta.workspace_members {
+        let pkg = meta
+            .packages
+            .iter()
+            .find(|candidate| &candidate.id == package)
+            .ok_or_else(|| {
+                ElicitDocError::invariant(format!("missing package metadata for {package}"))
             })?;
-            targets.push(scan_target_for_package(
-                pkg.name.as_str(),
-                Path::new(root.as_str()),
-                &meta,
-            )?);
+        if only_crate.is_some_and(|name| name != pkg.name.as_str()) {
+            continue;
         }
-    } else if only_crate.is_some_and(|name| name != "elicit_doc") {
-        let name = only_crate.expect("checked some");
-        return Err(ElicitDocError::invariant(format!(
-            "workspace not found at {} (needed for crate {name})",
-            elicitation_workspace.display()
-        )));
+        let root = pkg.manifest_path.parent().ok_or_else(|| {
+            ElicitDocError::invariant(format!("no parent for {}", pkg.manifest_path))
+        })?;
+        targets.push(scan_target_for_package(
+            pkg.name.as_str(),
+            Path::new(root.as_str()),
+            &meta,
+        )?);
     }
 
     if let Some(name) = only_crate

@@ -13,7 +13,8 @@ use crate::impl_coverage::ProofHarness;
 use crate::inventory::Inventory;
 use crate::pipeline::ui::PipelineUi;
 use crate::pipeline::{
-    BuildArtifact, CacheKey, artifact_exists, resolve_rustdoc_json_path, write_json,
+    BuildArtifact, CacheKey, WorkspacePipelineConfig, artifact_exists, resolve_rustdoc_json_path,
+    write_json,
 };
 
 #[instrument]
@@ -45,16 +46,19 @@ pub(super) fn extract_member_traits(
     Ok(())
 }
 
-#[instrument(skip(workspace))]
-pub(super) fn load_proof_harness(workspace: &Path) -> ElicitDocResult<ProofHarness> {
-    let harness_non_empty = workspace.join("crates/elicitation/tests/proof_non_empty_test.rs");
-    let harness_composition = workspace.join("crates/elicitation/tests/proof_composition_test.rs");
-
-    let mut harness = collect_proof_harness(&harness_non_empty)?;
-    if harness_composition.exists() {
-        let comp = collect_proof_harness(&harness_composition)?;
-        harness.non_empty_types.extend(comp.non_empty_types);
-        harness.composition_pairs.extend(comp.composition_pairs);
+#[instrument(skip(workspace, config))]
+pub(super) fn load_proof_harness(
+    workspace: &Path,
+    config: &WorkspacePipelineConfig,
+) -> ElicitDocResult<ProofHarness> {
+    let mut harness = ProofHarness::default();
+    for path in config.proof_harness_paths(workspace) {
+        if !path.is_file() {
+            continue;
+        }
+        let part = collect_proof_harness(&path)?;
+        harness.non_empty_types.extend(part.non_empty_types);
+        harness.composition_pairs.extend(part.composition_pairs);
     }
     Ok(harness)
 }
@@ -86,6 +90,7 @@ pub(super) fn resolve_dep_build_config(
 #[instrument]
 pub(super) fn build_type_feature_probes(
     workspace: &Path,
+    hub_member: &str,
     report_crate_name: &str,
     inventory: &Inventory,
     activated_features: &[String],
@@ -107,7 +112,7 @@ pub(super) fn build_type_feature_probes(
 
     let probed_map = match collect_member_dep_inventory_with_json_path(
         workspace,
-        "elicitation",
+        hub_member,
         report_crate_name,
         &probe_refs,
         uses_default_features,

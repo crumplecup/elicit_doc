@@ -29,6 +29,13 @@ check:
 compile:
     {{cargo}} build
 
+# Install release binary to ~/.cargo/bin for use from other repos
+install:
+    {{cargo}} build --release --bin elicit_doc
+    install -Dm755 {{justfile_directory()}}/target/release/elicit_doc {{home_directory()}}/.cargo/bin/elicit_doc
+    rm -rf {{home_directory()}}/.elicit_doc/_seeds
+    cp -a {{justfile_directory()}}/seeds {{home_directory()}}/.elicit_doc/_seeds
+
 fmt:
     {{cargo}} fmt --all
 
@@ -47,7 +54,7 @@ test:
 check-all: lint test
     @echo "all checks passed"
 
-# Full pipeline — all stages, writes CSVs to verif/coverage/
+# Full pipeline — all stages; artifacts land in ~/.elicit_doc/{project}/
 run *ARGS:
     {{cargo}} run -- run {{ARGS}}
 
@@ -59,7 +66,7 @@ run-shadows *ARGS:
 run-impls *ARGS:
     {{cargo}} run -- run --only impls {{ARGS}}
 
-# Pipeline stages (local cache in verif/cache/; snapshots in verif/snapshots/)
+# Pipeline stages (local store under ~/.elicit_doc/{project}/)
 stage-build *ARGS:
     {{cargo}} run -- build {{ARGS}}
 
@@ -77,6 +84,22 @@ report *ARGS:
 
 summarize *ARGS:
     {{cargo}} run -- summarize {{ARGS}}
+
+# View a report from the project store (stdout for piping)
+view PATH:
+    {{cargo}} run -- view {{PATH}}
+
+# List artifact store contents (includes cache and JSON intermediates)
+ls *ARGS:
+    {{cargo}} run -- ls {{ARGS}}
+
+# List actionable checklists and summaries only
+reports *ARGS:
+    {{cargo}} run -- reports {{ARGS}}
+
+# Remove project artifact store (add --all to wipe every project)
+clean *ARGS:
+    {{cargo}} run -- clean {{ARGS}}
 
 # Regenerate tracing instrument quality reports
 quality-tracing *ARGS:
