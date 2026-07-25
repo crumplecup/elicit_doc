@@ -1,0 +1,7 @@
+[
+  {
+    "qualified_name": "error::wrapper::ElicitDocError::new",
+    "rule_id": "new",
+    "reason": "Custom initialization: #[track_caller] captures file/line at the error construction site; derive_new cannot preserve call-site location."
+  }
+]
