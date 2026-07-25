@@ -1,11 +1,12 @@
-//! syn-based scan for antipattern probes (starting with `Box<dyn Error>`).
+//! syn-based scan for antipattern probes (`Box<dyn Error>`, `&'static` struct fields, …).
 
 use std::path::{Path, PathBuf};
 
 use syn::spanned::Spanned;
 use syn::visit::Visit;
 use syn::{
-    ItemFn, ItemImpl, ItemMod, PathArguments, Type, TypeParamBound, TypePath, TypeTraitObject,
+    Fields, FnArg, ItemEnum, ItemFn, ItemImpl, ItemMod, ItemStruct, ItemTrait, Pat, PathArguments,
+    Signature, TraitItem, Type, TypeParamBound, TypePath, TypeTraitObject,
 };
 use tracing::instrument;
 use walkdir::WalkDir;
@@ -77,6 +78,7 @@ pub fn scan_rust_source(
         module_prefix,
         impl_type: None,
         fn_stack: Vec::new(),
+        in_trait_definition: false,
         findings: Vec::new(),
     };
     visitor.visit_file(&syntax);
@@ -118,7 +120,13 @@ struct AntipatternScanVisitor {
     module_prefix: Vec<String>,
     impl_type: Option<String>,
     fn_stack: Vec<String>,
+    in_trait_definition: bool,
     findings: Vec<AntipatternFinding>,
+}
+
+struct UnusedArgBinding {
+    line: u32,
+    snippet: String,
 }
 
 impl AntipatternScanVisitor {
@@ -137,7 +145,7 @@ impl AntipatternScanVisitor {
     }
 
     #[instrument(skip(self, ty))]
-    fn check_type(&mut self, ty: &Type) {
+    fn check_box_dyn_error_type(&mut self, ty: &Type) {
         let Some(trait_obj) = box_dyn_error_trait_object(ty) else {
             return;
         };
@@ -149,6 +157,80 @@ impl AntipatternScanVisitor {
             line: ty.span().start().line as u32,
             snippet: box_dyn_error_snippet(trait_obj),
         });
+    }
+
+    #[instrument(skip(self, owner, field_name, ty))]
+    fn check_adt_field(&mut self, owner: &str, field_name: &str, ty: &Type) {
+        if !type_contains_static_lifetime_ref(ty) {
+            return;
+        }
+        self.findings.push(AntipatternFinding {
+            crate_name: self.crate_name.clone(),
+            rule_id: AntipatternRuleId::StructStaticRef001,
+            context: self.adt_field_context(owner, field_name),
+            file: self.file.clone(),
+            line: ty.span().start().line as u32,
+            snippet: static_ref_snippet(ty),
+        });
+    }
+
+    #[instrument(skip(self, enum_name, variant))]
+    fn check_enum_variant(&mut self, enum_name: &str, variant: &syn::Variant) {
+        let owner = format!("{enum_name}::{}", variant.ident);
+        match &variant.fields {
+            Fields::Named(fields) => self.check_named_fields(&owner, fields),
+            Fields::Unnamed(fields) => self.check_unnamed_fields(&owner, fields),
+            Fields::Unit => {}
+        }
+    }
+
+    #[instrument(skip(self, owner, field_name))]
+    fn adt_field_context(&self, owner: &str, field_name: &str) -> String {
+        let mut parts = self.module_prefix.clone();
+        parts.push(owner.to_string());
+        parts.push(field_name.to_string());
+        parts.join("::")
+    }
+
+    #[instrument(skip(self, owner, fields))]
+    fn check_named_fields(&mut self, owner: &str, fields: &syn::FieldsNamed) {
+        for field in &fields.named {
+            let name = field
+                .ident
+                .as_ref()
+                .map(ToString::to_string)
+                .unwrap_or_else(|| "_".to_string());
+            self.check_adt_field(owner, &name, &field.ty);
+        }
+    }
+
+    #[instrument(skip(self, owner, fields))]
+    fn check_unnamed_fields(&mut self, owner: &str, fields: &syn::FieldsUnnamed) {
+        for (index, field) in fields.unnamed.iter().enumerate() {
+            self.check_adt_field(owner, &format!("_{index}"), &field.ty);
+        }
+    }
+
+    #[instrument(skip(self, sig))]
+    fn check_fn_sig(&mut self, sig: &Signature) {
+        if self.in_trait_definition {
+            return;
+        }
+        for arg in &sig.inputs {
+            let FnArg::Typed(pat_type) = arg else {
+                continue;
+            };
+            for binding in unused_argument_bindings(&pat_type.pat) {
+                self.findings.push(AntipatternFinding {
+                    crate_name: self.crate_name.clone(),
+                    rule_id: AntipatternRuleId::UnusedUnderscoreArg001,
+                    context: self.site_context(),
+                    file: self.file.clone(),
+                    line: binding.line,
+                    snippet: binding.snippet,
+                });
+            }
+        }
     }
 
     #[instrument(skip(self, items, module_prefix))]
@@ -182,10 +264,44 @@ impl<'ast> Visit<'ast> for AntipatternScanVisitor {
     }
 
     #[instrument(skip(self, node))]
+    fn visit_item_struct(&mut self, node: &'ast ItemStruct) {
+        let owner = node.ident.to_string();
+        match &node.fields {
+            Fields::Named(fields) => self.check_named_fields(&owner, fields),
+            Fields::Unnamed(fields) => self.check_unnamed_fields(&owner, fields),
+            Fields::Unit => {}
+        }
+        syn::visit::visit_item_struct(self, node);
+    }
+
+    #[instrument(skip(self, node))]
+    fn visit_item_enum(&mut self, node: &'ast ItemEnum) {
+        let enum_name = node.ident.to_string();
+        for variant in &node.variants {
+            self.check_enum_variant(&enum_name, variant);
+        }
+        syn::visit::visit_item_enum(self, node);
+    }
+
+    #[instrument(skip(self, node))]
     fn visit_item_fn(&mut self, node: &'ast ItemFn) {
         self.fn_stack.push(node.sig.ident.to_string());
+        self.check_fn_sig(&node.sig);
         syn::visit::visit_item_fn(self, node);
         self.fn_stack.pop();
+    }
+
+    #[instrument(skip(self, node))]
+    fn visit_item_trait(&mut self, node: &'ast ItemTrait) {
+        let prev = self.in_trait_definition;
+        self.in_trait_definition = true;
+        for item in &node.items {
+            if matches!(item, TraitItem::Fn(_)) {
+                continue;
+            }
+            syn::visit::visit_trait_item(self, item);
+        }
+        self.in_trait_definition = prev;
     }
 
     #[instrument(skip(self, node))]
@@ -199,15 +315,183 @@ impl<'ast> Visit<'ast> for AntipatternScanVisitor {
     #[instrument(skip(self, node))]
     fn visit_impl_item_fn(&mut self, node: &'ast syn::ImplItemFn) {
         self.fn_stack.push(node.sig.ident.to_string());
+        self.check_fn_sig(&node.sig);
         syn::visit::visit_impl_item_fn(self, node);
         self.fn_stack.pop();
     }
 
+    #[instrument(skip(self))]
+    fn visit_expr_closure(&mut self, _node: &'ast syn::ExprClosure) {}
+
     #[instrument(skip(self, node))]
     fn visit_type(&mut self, node: &'ast Type) {
-        self.check_type(node);
+        self.check_box_dyn_error_type(node);
         syn::visit::visit_type(self, node);
     }
+}
+
+#[instrument(skip(ty))]
+fn type_contains_static_lifetime_ref(ty: &Type) -> bool {
+    match ty {
+        Type::Reference(reference) => {
+            reference
+                .lifetime
+                .as_ref()
+                .is_some_and(|lifetime| lifetime.ident == "static")
+                || type_contains_static_lifetime_ref(&reference.elem)
+        }
+        Type::Path(type_path) => type_path
+            .path
+            .segments
+            .iter()
+            .any(|segment| match &segment.arguments {
+                PathArguments::AngleBracketed(args) => args.args.iter().any(|arg| {
+                    matches!(arg, syn::GenericArgument::Type(inner) if type_contains_static_lifetime_ref(inner))
+                }),
+                PathArguments::Parenthesized(args) => args
+                    .inputs
+                    .iter()
+                    .any(type_contains_static_lifetime_ref),
+                PathArguments::None => false,
+            }),
+        Type::Array(array) => type_contains_static_lifetime_ref(&array.elem),
+        Type::Slice(slice) => type_contains_static_lifetime_ref(&slice.elem),
+        Type::Tuple(tuple) => tuple
+            .elems
+            .iter()
+            .any(type_contains_static_lifetime_ref),
+        Type::Paren(paren) => type_contains_static_lifetime_ref(&paren.elem),
+        Type::Group(group) => type_contains_static_lifetime_ref(&group.elem),
+        Type::Ptr(pointer) => type_contains_static_lifetime_ref(&pointer.elem),
+        Type::TraitObject(trait_obj) => trait_obj
+            .bounds
+            .iter()
+            .any(|bound| match bound {
+                TypeParamBound::Trait(trait_bound) => trait_bound
+                    .path
+                    .segments
+                    .iter()
+                    .any(|segment| match &segment.arguments {
+                        PathArguments::AngleBracketed(args) => args.args.iter().any(|arg| {
+                            matches!(arg, syn::GenericArgument::Type(inner) if type_contains_static_lifetime_ref(inner))
+                        }),
+                        _ => false,
+                    }),
+                _ => false,
+            }),
+        _ => false,
+    }
+}
+
+#[instrument(skip(ty))]
+fn static_ref_snippet(ty: &Type) -> String {
+    truncate_snippet(&type_label_with_lifetime(ty), 96)
+}
+
+#[instrument(skip(ty))]
+fn type_label_with_lifetime(ty: &Type) -> String {
+    match ty {
+        Type::Reference(reference) => {
+            let mut out = String::from("&");
+            if let Some(lifetime) = &reference.lifetime {
+                out.push('\'');
+                out.push_str(&lifetime.ident.to_string());
+            }
+            if reference.mutability.is_some() {
+                out.push_str(" mut");
+            }
+            out.push(' ');
+            out.push_str(&type_label_with_lifetime(&reference.elem));
+            out
+        }
+        Type::Path(type_path) => {
+            let mut segments = Vec::new();
+            for segment in &type_path.path.segments {
+                let mut label = segment.ident.to_string();
+                if let PathArguments::AngleBracketed(args) = &segment.arguments {
+                    let inner: Vec<String> = args
+                        .args
+                        .iter()
+                        .filter_map(|arg| match arg {
+                            syn::GenericArgument::Type(inner) => {
+                                Some(type_label_with_lifetime(inner))
+                            }
+                            syn::GenericArgument::Lifetime(lifetime) => {
+                                Some(format!("'{}", lifetime.ident))
+                            }
+                            _ => None,
+                        })
+                        .collect();
+                    if !inner.is_empty() {
+                        label = format!("{label}<{inner}>", inner = inner.join(", "));
+                    }
+                }
+                segments.push(label);
+            }
+            segments.join("::")
+        }
+        Type::Array(array) => format!("[{}; …]", type_label_with_lifetime(&array.elem)),
+        Type::Slice(slice) => format!("[{}]", type_label_with_lifetime(&slice.elem)),
+        Type::Tuple(tuple) => {
+            let inner = tuple
+                .elems
+                .iter()
+                .map(type_label_with_lifetime)
+                .collect::<Vec<_>>()
+                .join(", ");
+            format!("({inner})")
+        }
+        Type::Paren(paren) => type_label_with_lifetime(&paren.elem),
+        Type::Group(group) => type_label_with_lifetime(&group.elem),
+        _ => type_label(ty),
+    }
+}
+
+#[instrument(skip(pat))]
+fn unused_argument_bindings(pat: &Pat) -> Vec<UnusedArgBinding> {
+    let mut bindings = Vec::new();
+    collect_unused_argument_bindings(pat, &mut bindings);
+    bindings
+}
+
+#[instrument(skip(pat, bindings))]
+fn collect_unused_argument_bindings(pat: &Pat, bindings: &mut Vec<UnusedArgBinding>) {
+    match pat {
+        Pat::Wild(wild) => bindings.push(UnusedArgBinding {
+            line: wild.span().start().line as u32,
+            snippet: "_".to_string(),
+        }),
+        Pat::Ident(ident) if is_unused_argument_ident(&ident.ident) => {
+            bindings.push(UnusedArgBinding {
+                line: ident.span().start().line as u32,
+                snippet: ident.ident.to_string(),
+            });
+        }
+        Pat::Reference(reference) => collect_unused_argument_bindings(&reference.pat, bindings),
+        Pat::Type(pat_type) => collect_unused_argument_bindings(&pat_type.pat, bindings),
+        Pat::Paren(paren) => collect_unused_argument_bindings(&paren.pat, bindings),
+        Pat::Tuple(tuple) => {
+            for element in &tuple.elems {
+                collect_unused_argument_bindings(element, bindings);
+            }
+        }
+        Pat::TupleStruct(tuple_struct) => {
+            for element in &tuple_struct.elems {
+                collect_unused_argument_bindings(element, bindings);
+            }
+        }
+        Pat::Struct(pat_struct) => {
+            for field in &pat_struct.fields {
+                collect_unused_argument_bindings(&field.pat, bindings);
+            }
+        }
+        _ => {}
+    }
+}
+
+#[instrument(skip(ident))]
+fn is_unused_argument_ident(ident: &syn::Ident) -> bool {
+    ident.to_string().starts_with('_')
 }
 
 #[instrument(skip(ty))]

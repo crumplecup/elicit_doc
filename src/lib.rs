@@ -67,7 +67,8 @@ pub use pipeline::{
     tracked_upstream_crates, write_json,
 };
 pub use quality::{
-    AntipatternFinding, AntipatternRuleId, AntipatternScanReport, AllowFinding, AllowRuleId,
+    AntipatternExceptionEntry, AntipatternExceptionSet, AntipatternFinding, AntipatternRuleId,
+    AntipatternScanReport, AllowFinding, AllowRuleId,
     AllowScanReport, DeriveFinding, DeriveRuleId,
     DeriveScanReport, ErrorChainFinding, ErrorChainProbeId, ErrorChainScanReport,
     ErrorHandlingResolutionId, ErrorOriginClass, ErrorSiteFinding, ErrorSiteKind,
@@ -88,7 +89,7 @@ pub use quality::{
     build_workspace_error_site_partition_summary, build_workspace_error_sites_summary,
     build_workspace_foreign_error_attenuation_summary, build_workspace_foreign_error_type_summary,
     build_workspace_internal_error_chain_summary, build_workspace_panics_summary, build_workspace_summary,
-    build_code_quality_report, build_workspace_allows_summary, CodeQualityReportInputs,
+    apply_antipattern_exceptions, build_code_quality_report, build_workspace_allows_summary, CodeQualityReportInputs,
     ErrorHandlingScanSummaries, write_code_quality_report, list_scan_targets,
     partition_error_site_finding, partition_error_site_findings, resolve_quality_cache_dir,
     resolve_quality_output_dir, run_quality_allows, run_quality_antipatterns, run_quality_derives,

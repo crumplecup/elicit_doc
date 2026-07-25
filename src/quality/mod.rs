@@ -21,8 +21,10 @@ pub use allows::{
     write_allows_scan_cache,
 };
 pub use antipatterns::{
-    AntipatternFinding, AntipatternRuleId, AntipatternScanReport, WorkspaceAntipatternsSummary,
-    build_workspace_antipatterns_summary, run_quality_antipatterns, scan_antipatterns_rust_source,
+    AntipatternExceptionEntry, AntipatternExceptionSet, AntipatternFinding, AntipatternRuleId,
+    AntipatternScanReport, AntipatternScanReportWithExceptions, WorkspaceAntipatternsSummary,
+    apply_antipattern_exceptions, build_workspace_antipatterns_summary, load_antipattern_exceptions,
+    resolve_antipattern_patches_dir, run_quality_antipatterns, scan_antipatterns_rust_source,
     scan_crate_antipatterns, write_antipatterns_checklist, write_antipatterns_csv,
     write_antipatterns_quality_summary, write_antipatterns_scan_cache,
 };
