@@ -8,7 +8,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 
 | Cache key | Crate | Types | Assessable | Digest |
 |-----------|-------|------:|-----------:|--------|
-| `member-elicitation` | elicitation | 1125 | 1327 | [view](digests/member-elicitation.inventory.md) |
+| `member-elicitation` | elicitation | 1265 | 1467 | [view](digests/member-elicitation.inventory.md) |
 | `impl-dep-url` | url | 13 | 15 | [view](digests/impl-dep-url.inventory.md) |
 | `impl-dep-geo-types` | geo-types | 16 | 24 | [view](digests/impl-dep-geo-types.inventory.md) |
 | `impl-dep-geo` | geo | 74 | 199 | [view](digests/impl-dep-geo.inventory.md) |
@@ -23,7 +23,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | `impl-dep-accesskit` | accesskit | 35 | 38 | [view](digests/impl-dep-accesskit.inventory.md) |
 | `impl-dep-reqwest` | reqwest | 36 | 50 | [view](digests/impl-dep-reqwest.inventory.md) |
 | `impl-dep-chrono` | chrono | 42 | 62 | [view](digests/impl-dep-chrono.inventory.md) |
-| `impl-dep-time` | time | 60 | 117 | [view](digests/impl-dep-time.inventory.md) |
+| `impl-dep-time` | time | 88 | 146 | [view](digests/impl-dep-time.inventory.md) |
 | `impl-dep-jiff` | jiff | 90 | 136 | [view](digests/impl-dep-jiff.inventory.md) |
 | `impl-dep-uuid` | uuid | 13 | 18 | [view](digests/impl-dep-uuid.inventory.md) |
 | `impl-dep-regex` | regex | 1 | 2 | [view](digests/impl-dep-regex.inventory.md) |
@@ -59,7 +59,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | `member-elicit_chrono` | elicit_chrono | 82 | 84 | [view](digests/member-elicit_chrono.inventory.md) |
 | `shadow-dep-elicit_chrono-chrono` | chrono | 42 | 62 | [view](digests/shadow-dep-elicit_chrono-chrono.inventory.md) |
 | `member-elicit_time` | elicit_time | 24 | 30 | [view](digests/member-elicit_time.inventory.md) |
-| `shadow-dep-elicit_time-time` | time | 60 | 117 | [view](digests/shadow-dep-elicit_time-time.inventory.md) |
+| `shadow-dep-elicit_time-time` | time | 88 | 146 | [view](digests/shadow-dep-elicit_time-time.inventory.md) |
 | `member-elicit_jiff` | elicit_jiff | 28 | 34 | [view](digests/member-elicit_jiff.inventory.md) |
 | `shadow-dep-elicit_jiff-jiff` | jiff | 90 | 136 | [view](digests/shadow-dep-elicit_jiff-jiff.inventory.md) |
 | `member-elicit_uuid` | elicit_uuid | 4 | 4 | [view](digests/member-elicit_uuid.inventory.md) |
@@ -130,7 +130,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | serde | elicit_serde | 1 | 4 | 20.0% | [view](digests/shadow-serde.compare.md) |
 | serde_json | elicit_serde_json | 1 | 43 | 2.3% | [view](digests/shadow-serde_json.compare.md) |
 | sqlx | elicit_sqlx | 5 | 76 | 6.2% | [view](digests/shadow-sqlx.compare.md) |
-| time | elicit_time | 2 | 115 | 1.7% | [view](digests/shadow-time.compare.md) |
+| time | elicit_time | 2 | 144 | 1.4% | [view](digests/shadow-time.compare.md) |
 | tokio | elicit_tokio | 6 | 219 | 2.7% | [view](digests/shadow-tokio.compare.md) |
 | toml | elicit_toml | 0 | 39 | 0.0% | [view](digests/shadow-toml.compare.md) |
 | tower | elicit_tower | 0 | 130 | 0.0% | [view](digests/shadow-tower.compare.md) |
@@ -170,7 +170,7 @@ Bulk artifacts (rustdoc JSON, inventories, extracts) live in `verif/cache/` and 
 | serde_json | elicit_serde_json | 26 | CoreTracked | 3.8% | [view](digests/shadow-serde_json.core-support.md) |
 | sqlx | elicit_sqlx | 36 | CoreTracked | 0.0% | [view](digests/shadow-sqlx.core-support.md) |
 | surrealdb-types | elicit_surrealdb | 0 | Missing | 0.0% | [view](digests/shadow-surrealdb-types.core-support.md) |
-| time | elicit_time | 60 | CoreTracked | 15.0% | [view](digests/shadow-time.core-support.md) |
+| time | elicit_time | 88 | CoreTracked | 58.0% | [view](digests/shadow-time.core-support.md) |
 | tokio | elicit_tokio | 147 | CoreTracked | 0.0% | [view](digests/shadow-tokio.core-support.md) |
 | toml | elicit_toml | 31 | CoreTracked | 0.0% | [view](digests/shadow-toml.core-support.md) |
 | tower | elicit_tower | 108 | CoreTracked | 0.0% | [view](digests/shadow-tower.core-support.md) |
@@ -208,7 +208,7 @@ Roster gaps: [view](digests/shadow-target-roster.md) · Combined report: [view](
 | serde | 0 | 0 | 0 | [view](digests/impl-dep-serde.trenchcoat.md) |
 | serde_json | 4 | 4 | 0 | [view](digests/impl-dep-serde_json.trenchcoat.md) |
 | sqlx | 0 | 0 | 0 | [view](digests/impl-dep-sqlx.trenchcoat.md) |
-| time | 9 | 9 | 0 | [view](digests/impl-dep-time.trenchcoat.md) |
+| time | 54 | 14 | 40 | [view](digests/impl-dep-time.trenchcoat.md) |
 | tokio | 0 | 0 | 0 | [view](digests/impl-dep-tokio.trenchcoat.md) |
 | toml | 1 | 1 | 0 | [view](digests/impl-dep-toml.trenchcoat.md) |
 | tower | 0 | 0 | 0 | [view](digests/impl-dep-tower.trenchcoat.md) |

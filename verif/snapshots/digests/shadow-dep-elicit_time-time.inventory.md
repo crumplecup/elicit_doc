@@ -1,8 +1,8 @@
-# Inventory digest: time 0.3.47
+# Inventory digest: time 0.3.53
 
 - Cache key: `shadow-dep-elicit_time-time`
 - Paradigm: **upstream**
-- Doc fingerprint: `d5f1baa12fa43441bc9f620a5e70d187ebb9fb975b649702df796606528c6762` (rustdoc `27e00ae7942d…`)
+- Doc fingerprint: `71e635a0ee977ef44ec45a5ab8a96bdf830804d8228a95a8b58f37fd4630e241` (rustdoc `a4f3373fea7a…`)
 
 _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core) or shadow mirrors (same names in `elicit_*`)._
 
@@ -10,17 +10,17 @@ _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core
 
 | Kind | Count |
 |------|------:|
-| Struct | 33 |
+| Struct | 61 |
 | Enum | 24 |
 | TypeAlias | 3 |
-| **Types total** | **60** |
+| **Types total** | **88** |
 | Trait | 8 |
 | Function | 42 |
-| Macro | 7 |
+| Macro | 8 |
 | Constant | 0 |
-| Module | 31 |
+| Module | 32 |
 | Other | 0 |
-| **Assessable total** | **117** |
+| **Assessable total** | **146** |
 
 ## Function breakdown
 
@@ -34,7 +34,7 @@ _Upstream API: orphan-blocked types may need trenchcoats (distinct names in core
 
 | Metric | Count |
 |--------|------:|
-| Generic types | 2 |
-| Lifetime-bound types | 1 |
-| Unique bare names (assessable) | 84 |
+| Generic types | 3 |
+| Lifetime-bound types | 2 |
+| Unique bare names (assessable) | 113 |
 | Bare-name kind collisions (within crate) | 2 |

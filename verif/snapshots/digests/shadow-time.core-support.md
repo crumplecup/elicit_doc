@@ -2,8 +2,8 @@
 
 - Status: **CoreTracked**
 - Core impl configured: yes
-- Target types: 60
-- OurTraitsDone: 9 (missing: 51)
+- Target types: 88
+- OurTraitsDone: 51 (missing: 37)
 - Direct ElicitComplete: 0
-- Wrapper-covered (trenchcoat): 0
-- Coverage: 15.0%
+- Wrapper-covered (trenchcoat): 40
+- Coverage: 58.0%

@@ -9,16 +9,16 @@ _Paradigm: shadow mirror — wrappers intentionally reuse upstream bare names._
 
 | Kind | Upstream | Shadow | Δ shadow−upstream |
 |------|--------:|-------:|------------------:|
-| Struct | 33 | 23 | -10 |
+| Struct | 61 | 23 | -38 |
 | Enum | 24 | 0 | -24 |
 | TypeAlias | 3 | 1 | -2 |
 | Trait | 8 | 0 | -8 |
 | Function | 42 | 6 | -36 |
-| Macro | 7 | 0 | -7 |
+| Macro | 8 | 0 | -8 |
 | Constant | 0 | 0 | 0 |
 | Other | 0 | 0 | 0 |
-| **Types total** | 60 | 24 | -36 |
-| **Assessable total** | 117 | 30 | -87 |
+| **Types total** | 88 | 24 | -64 |
+| **Assessable total** | 146 | 30 | -116 |
 
 ## Function breakdown (upstream)
 
@@ -33,10 +33,10 @@ _Paradigm: shadow mirror — wrappers intentionally reuse upstream bare names._
 | Metric | Count |
 |--------|------:|
 | Matched mirror slots | 2 |
-| Upstream not mirrored | 115 |
+| Upstream not mirrored | 144 |
 | Shadow-only (total) | 28 |
 | Shadow-only (infrastructure) | 8 |
 | Shadow-only (possibly stale) | 20 |
 | Same bare name, disjoint kinds | 0 |
 
-_Pre-assess mirror coverage potential: 1.7% (2/117 assessable upstream items have a shadow name match)._
+_Pre-assess mirror coverage potential: 1.4% (2/146 assessable upstream items have a shadow name match)._

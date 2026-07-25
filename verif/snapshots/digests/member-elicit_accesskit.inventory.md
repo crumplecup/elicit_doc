@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_accesskit`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `3b79ae82137362e763085db74003f5ae2cb488346afc87595affd17ef8ef79fe` (rustdoc `9d8ea3be04da…`)
+- Doc fingerprint: `06d030801107a8e414c944af992a4e2c62d47545666bb03af1517b20af995c06` (rustdoc `9d8ea3be04da…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

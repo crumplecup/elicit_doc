@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_toml`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `6e7ee9d2e62dcb6a5d8a7eb72b351a0ddec87b4dc77f5c0ef2ab1cb195aafc70` (rustdoc `45e8279b7e89…`)
+- Doc fingerprint: `f532f2a14870231b1e27add16366a4d801c6d8e53d94ab59e053a343c27ff760` (rustdoc `45e8279b7e89…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

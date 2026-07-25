@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_geojson`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `f730beb6e209ca31a9d2b29af8c273002bf7bafb66b2bdef019cc16e2f33ac73` (rustdoc `8afc17537617…`)
+- Doc fingerprint: `98eb1646406f56dc26eb3d6642378366f2a688dc0fbcd65ec17f95de53da2a6c` (rustdoc `8afc17537617…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_wgpu`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `14436903f2fd5ec4e6065bbb884f966611363c6744f54cc8a071a41ee33c0dfe` (rustdoc `fbe4640a2476…`)
+- Doc fingerprint: `da5e4ffaffebb6ba47220c98f44f99af6c2a8f0c809d2db196763c2f8d4d6e7e` (rustdoc `fbe4640a2476…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

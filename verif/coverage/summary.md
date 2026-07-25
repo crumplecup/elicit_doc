@@ -1,6 +1,6 @@
 # elicitation Coverage Summary
 
-_Generated: 2026-07-05_
+_Generated: 2026-07-08_
 
 ---
 
@@ -14,7 +14,7 @@ _Generated: 2026-07-05_
 | `clap` | 4.6.1 | 4 | 0 | 4 | 0 | 0 | 0 | 0.0% |
 | `csv` | 1.4.0 | 28 | 5 | 23 | 0 | 0 | 0 | 17.9% |
 | `egui` | 0.35.0 | 234 | 25 | 209 | 5 | 0 | 0 | 10.7% |
-| `elicitation` | 0.11.1 | 1125 | 642 | 483 | 476 | 0 | 0 | 57.1% |
+| `elicitation` | 0.11.1 | 1265 | 751 | 514 | 532 | 0 | 0 | 59.4% |
 | `geo` | 0.33.1 | 74 | 0 | 74 | 0 | 0 | 0 | 0.0% |
 | `geo-types` | 0.7.19 | 16 | 12 | 4 | 0 | 0 | 0 | 75.0% |
 | `geojson` | 1.0.0 | 20 | 9 | 11 | 1 | 0 | 7 | 45.0% |
@@ -29,7 +29,7 @@ _Generated: 2026-07-05_
 | `serde` | 1.0.228 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0% |
 | `serde_json` | 1.0.150 | 26 | 1 | 25 | 1 | 0 | 0 | 3.8% |
 | `sqlx` | 0.8.6 | 36 | 0 | 36 | 0 | 0 | 0 | 0.0% |
-| `time` | 0.3.47 | 60 | 9 | 51 | 0 | 0 | 9 | 15.0% |
+| `time` | 0.3.53 | 88 | 55 | 33 | 0 | 0 | 0 | 62.5% |
 | `tokio` | 1.52.3 | 147 | 0 | 147 | 0 | 0 | 0 | 0.0% |
 | `toml` | 1.1.2+spec-1.1.0 | 31 | 3 | 28 | 0 | 0 | 0 | 9.7% |
 | `tower` | 0.5.3 | 108 | 0 | 108 | 0 | 0 | 0 | 0.0% |
@@ -39,7 +39,7 @@ _Generated: 2026-07-05_
 | `winit` | 0.30.13 | 74 | 8 | 66 | 0 | 0 | 0 | 10.8% |
 | `wkb` | 0.9.2 | 17 | 3 | 14 | 0 | 0 | 0 | 17.6% |
 | `wkt` | 0.14.0 | 15 | 11 | 4 | 0 | 0 | 0 | 73.3% |
-| **Total** | | **2646** | **845** | **1801** | **528** | **0** | **36** | **31.9%** |
+| **Total** | | **2814** | **1000** | **1814** | **584** | **0** | **27** | **35.5%** |
 
 `OurTraitsDone` counts effective trait coverage. A trait counts when it is satisfied either directly on the target type or indirectly via a wrapper that deductively covers that target. Lifetime-bound types such as `Pixels<'a, R>` are still not expected to implement `Elicitation` or `ElicitIntrospect` directly because `Elicitation` requires `'static`.
 
@@ -51,10 +51,10 @@ _Generated: 2026-07-05_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| MissingOurTraits | 1801 | Missing one or more elicitation-owned support traits |
+| MissingOurTraits | 1814 | Missing one or more elicitation-owned support traits |
 | ReadyForElicitComplete | 0 | All prerequisites present; only `impl ElicitComplete` is missing |
 | FeatureGatedExternal | 0 | Missing external serde/schemars traits may be unlockable with more features |
-| **Total** | **1801** | |
+| **Total** | **1814** | |
 
 ---
 
@@ -83,7 +83,7 @@ _Generated: 2026-07-05_
 | `serde` | 1.0.228 | `elicit_serde` | 1 | 3 | 5 | 0 | 80.0% |
 | `serde_json` | 1.0.150 | `elicit_serde_json` | 1 | 0 | 44 | 1 | 2.3% |
 | `sqlx` | 0.8.6 | `elicit_sqlx` | 5 | 2 | 81 | 6 | 8.6% |
-| `time` | 0.3.47 | `elicit_time` | 2 | 0 | 117 | 2 | 1.7% |
+| `time` | 0.3.53 | `elicit_time` | 2 | 0 | 146 | 2 | 1.4% |
 | `tokio` | 1.52.3 | `elicit_tokio` | 6 | 2 | 225 | 6 | 3.6% |
 | `toml` | 1.1.2+spec-1.1.0 | `elicit_toml` | 0 | 0 | 39 | 0 | 0.0% |
 | `tower` | 0.5.3 | `elicit_tower` | 0 | 0 | 130 | 0 | 0.0% |
@@ -99,20 +99,20 @@ _Generated: 2026-07-05_
 
 | Kind | Count | Notes |
 |------|------:|-------|
-| Missing | 6236 | Upstream public item not yet shadowed |
+| Missing | 6265 | Upstream public item not yet shadowed |
 | Drifted | 23 | Probable rename or naming drift in the shadow crate |
 | PossiblyStale | 1150 | Shadow item with no matching upstream — needs audit |
 | InfrastructureExtra | 1112 | Shadow-only infrastructure item — expected |
 | ShadowVerificationGap | 227 | Matched shadow type exists but is not yet `ElicitComplete`-ready |
-| **Total** | **8748** | |
+| **Total** | **8777** | |
 
 ### Skipped Shadow Crates
 
 | Upstream | Shadow Crate | Error |
 |----------|--------------|-------|
-| `leptos` | `elicit_leptos` | elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect/dep.rs:642 |
-| `polars` | `elicit_polars` | elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect/cargo.rs:90 |
-| `surrealdb-types` | `elicit_surrealdb` | elicit_doc: cargo metadata error: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:330 |
+| `leptos` | `elicit_leptos` | elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect/dep.rs:649 |
+| `polars` | `elicit_polars` | elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect/cargo.rs:89 |
+| `surrealdb-types` | `elicit_surrealdb` | elicit_doc: cargo metadata error: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:340 |
 
 ## Target Support (core + shadow)
 
@@ -155,7 +155,7 @@ Each row is one upstream crate from `TRACKED_TARGETS`: core impl coverage and th
 | `serde_json` | `elicit_serde_json` | yes | 26 | CoreTracked | 1 | 0 | 3.8% |
 | `sqlx` | `elicit_sqlx` | yes | 36 | CoreTracked | 0 | 0 | 0.0% |
 | `surrealdb-types` | `elicit_surrealdb` | no | 0 | Missing | — | 0 | 0.0% |
-| `time` | `elicit_time` | yes | 60 | CoreTracked | 9 | 0 | 15.0% |
+| `time` | `elicit_time` | yes | 88 | CoreTracked | 51 | 40 | 58.0% |
 | `tokio` | `elicit_tokio` | yes | 147 | CoreTracked | 0 | 0 | 0.0% |
 | `toml` | `elicit_toml` | yes | 31 | CoreTracked | 0 | 0 | 0.0% |
 | `tower` | `elicit_tower` | yes | 108 | CoreTracked | 0 | 0 | 0.0% |

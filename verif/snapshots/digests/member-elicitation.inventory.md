@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicitation`
 - Paradigm: **elicitation core**
-- Doc fingerprint: `95115365f6fbd192bce46732c534d2f8880e3825dbffde54605d1a41ce8679e1` (rustdoc `1cbc1f2159c1…`)
+- Doc fingerprint: `5a5b238a9a37ade4576344e446f59a839580b63650a1fac2e89547aa9d9ecdb7` (rustdoc `6855866636d8…`)
 
 _Elicitation core: trenchcoat wrappers use distinct names; do not expect bare-name matches to foreign types._
 
@@ -10,17 +10,17 @@ _Elicitation core: trenchcoat wrappers use distinct names; do not expect bare-na
 
 | Kind | Count |
 |------|------:|
-| Struct | 738 |
-| Enum | 380 |
-| TypeAlias | 7 |
-| **Types total** | **1125** |
+| Struct | 828 |
+| Enum | 429 |
+| TypeAlias | 8 |
+| **Types total** | **1265** |
 | Trait | 46 |
 | Function | 141 |
 | Macro | 12 |
 | Constant | 3 |
 | Module | 39 |
 | Other | 0 |
-| **Assessable total** | **1327** |
+| **Assessable total** | **1467** |
 
 ## Function breakdown
 
@@ -36,5 +36,5 @@ _Elicitation core: trenchcoat wrappers use distinct names; do not expect bare-na
 |--------|------:|
 | Generic types | 51 |
 | Lifetime-bound types | 0 |
-| Unique bare names (assessable) | 1302 |
+| Unique bare names (assessable) | 1441 |
 | Bare-name kind collisions (within crate) | 2 |

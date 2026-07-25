@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_redb`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `7bdf6a5a382c99fe94e2819ccd5ba06682fdd11a7e354dace6af08a462db4b6f` (rustdoc `96b967f3455f…`)
+- Doc fingerprint: `0e16e7e0615837b76158443700a4c6da7d2330d6f217d85336e60da09b8606b0` (rustdoc `96b967f3455f…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

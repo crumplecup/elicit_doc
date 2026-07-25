@@ -2,7 +2,7 @@
 
 - Cache key: `member-elicit_ratatui`
 - Paradigm: **shadow mirror**
-- Doc fingerprint: `65254d095f4fd5b1328505ce2957e737d22acdbef88705734e7e811ccaedd610` (rustdoc `22a4b48492b3…`)
+- Doc fingerprint: `3e6ca5619bd026c3e5f2cf2588c32b7603319f954f60b88c381d181f4d7d616e` (rustdoc `13905949c3fb…`)
 
 _Shadow mirror: wrapper items reuse upstream bare names in the shadow namespace._
 

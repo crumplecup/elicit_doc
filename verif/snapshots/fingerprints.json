@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated_at": "1782679469",
-  "workspace_identity": "bfeb977847542e7ff8f04d0d84c1efe66d067584634ff25f98431a94a9eec39a",
+  "workspace_identity": "c9dc23d2057723cc47564f24dd3c6739b21234011b46e146b784e6dfb4854e70",
   "builds": [
     {
       "cache_key": "member-elicitation",
@@ -13,8 +13,8 @@
       ],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "95115365f6fbd192bce46732c534d2f8880e3825dbffde54605d1a41ce8679e1",
-        "rustdoc_sha256": "1cbc1f2159c1a8a19565e365b3a2f978e0a3e4348673ce827001cfc2c5e1fcdd",
+        "build_inputs_hash": "5a5b238a9a37ade4576344e446f59a839580b63650a1fac2e89547aa9d9ecdb7",
+        "rustdoc_sha256": "6855866636d8760fbd6a5d65ef75341d4cf5da53d36b4c040e6cdd7d3ec3f1ce",
         "crate_version": "0.11.1"
       }
     },
@@ -238,9 +238,9 @@
       ],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "6e83f1022268b79a9ba5c47bc9c0f6dadd41e16ca36aaa047bd313e9808a8b0c",
-        "rustdoc_sha256": "27e00ae7942d7209e5ac27e970b200e2673e89a9a1632675c5bd0756eba18f13",
-        "crate_version": "0.3.47"
+        "build_inputs_hash": "7784b257c7f4517c0aa399b90626066f82e1bb405c1d3adfb0e97dbaf752f94a",
+        "rustdoc_sha256": "a4f3373fea7a62d9127e361ffa6832ce3781e9a328cf675f45197100fe6716a2",
+        "crate_version": "0.3.53"
       }
     },
     {
@@ -321,7 +321,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "0850df3117db7d2d55deec0aa51fc346fee6e65bf37ac84aebbf54dc0cde3015",
+        "build_inputs_hash": "782fa33cbab860b3572edcd1390a19c4ebbaac563030f12b8628abef87810901",
         "rustdoc_sha256": "14068b526b05bfb24050a6e14aece5d2ed9156aef3213a4f458fcaaa737bba32",
         "crate_version": "0.11.1"
       }
@@ -350,7 +350,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "14436903f2fd5ec4e6065bbb884f966611363c6744f54cc8a071a41ee33c0dfe",
+        "build_inputs_hash": "da5e4ffaffebb6ba47220c98f44f99af6c2a8f0c809d2db196763c2f8d4d6e7e",
         "rustdoc_sha256": "fbe4640a247671c3e703fbb5ca2f9d9361930aa7dcbf101a90cd2d5be8eab5dc",
         "crate_version": "0.11.1"
       }
@@ -379,7 +379,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "f75b2b05b68fda0dd08f9d3287918ba2174af6eaf5fb0e90b1ff2d6e3753d027",
+        "build_inputs_hash": "64f86a09e806c2eef92eaef51eb086b8f4e09ea15c3282a2a6cfa14bfab7897e",
         "rustdoc_sha256": "d0fcf2913b289e07dffd689a3f68b987b9551cecf690baa9235924732419731d",
         "crate_version": "0.11.1"
       }
@@ -407,7 +407,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "78b60199ed12c4d34da7d9475f443417793a5a461f9d063f2df413b8baaf437a",
+        "build_inputs_hash": "1c2e88178909cd840ffb90ec759d522692269c436edc42417ce04f90764c3aca",
         "rustdoc_sha256": "e717c9b2f572d03b60938ea207b664fdec31e03ab6cc1077a0d5d835b81aa0fa",
         "crate_version": "0.11.1"
       }
@@ -435,8 +435,8 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "65254d095f4fd5b1328505ce2957e737d22acdbef88705734e7e811ccaedd610",
-        "rustdoc_sha256": "22a4b48492b3b3f1eba557999c41ea3ea4ad37dd1d88b9d731f8dae75f69f8d2",
+        "build_inputs_hash": "3e6ca5619bd026c3e5f2cf2588c32b7603319f954f60b88c381d181f4d7d616e",
+        "rustdoc_sha256": "13905949c3fb7ed3d10600599ae57786ccde25fce23aba7fa3ca846da67f2e89",
         "crate_version": "0.11.1"
       }
     },
@@ -463,7 +463,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "326aff75dda4628087ca53bcd36fd7a1083d2cfaf6c36ea601200e6ec4ca3422",
+        "build_inputs_hash": "962ba22899f351d29a1cf23233eb53a6fd762ae4e41ad9f970eb20fec0d548a0",
         "rustdoc_sha256": "30f74e8bf696998eac3b796d1b762b4480f4a3817e74f09cefb2c01e2fd6b5ce",
         "crate_version": "0.11.1"
       }
@@ -501,7 +501,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "ecab2145e1ed9f240433e129feebfd3591a719f4a7fb85316e075932783857a3",
+        "build_inputs_hash": "47f02ff4e547820472eacc266b09ff0f85ebf9a0b397c5973333084f92114bcc",
         "rustdoc_sha256": "b379d1cb00e1803e938b99a49a75ceb0ac2ae5888f0d54588dce9ec742db454e",
         "crate_version": "0.11.1"
       }
@@ -514,7 +514,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "a5c39d6cb23e213d8a65e01444400797182e9082dc4265e3fdb7ae2ddbe5207d",
+        "build_inputs_hash": "916445ba5b2115e32a6277d554c3c2fa93c3d78744171df87f3a09c924d13495",
         "rustdoc_sha256": "65216feb77a1fecf0f267b989e5cda050d6c1a6a11b7837cfe96ac75971b022d",
         "crate_version": "0.11.1"
       }
@@ -545,8 +545,8 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "c33af49456fcac60f736d94ad05a5df0c7795df6a0a4eb5a11cc31038316d755",
-        "rustdoc_sha256": "8ca103eb510e20cf52f160f050c37340717c17bb2811019f896ee0082f1fb35b",
+        "build_inputs_hash": "4cfc5a6bf141108b1f6c416ddbbbd5589cff3304f7d8c6157bdc86887b8b823f",
+        "rustdoc_sha256": "3be04faa1015569662d3dbaca506abb09df6972aa0ed50d9cf375f36baf62293",
         "crate_version": "0.11.1"
       }
     },
@@ -580,7 +580,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "287f57b485760c14946361b90405b37bf36cdd006b7e4d5c7cb322916e9dc6ad",
+        "build_inputs_hash": "bb1a665935f815024f7544d81710a63e099e01d52082b18250b504fa43daacfb",
         "rustdoc_sha256": "12294606ed60984e4582d829f767b1f2996adb7adbdc10d029d255f7b9deb184",
         "crate_version": "0.11.1"
       }
@@ -593,7 +593,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "22f93f11ab744e7006308b0ac1fd495a1d6c36f249363eacb778223faef20540",
+        "build_inputs_hash": "be57353c07492bd06524a697322d1fb1efe359181226dae7f0a88dd178cd412f",
         "rustdoc_sha256": "f3b6cfc04fb099aa428eba1602e0d95434c9665c48ed00cdee30b184932ebf3c",
         "crate_version": "0.11.1"
       }
@@ -606,7 +606,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "f5e96555e0e889bd24c8288a1a588ed8e6ea9d49329b60e3db65070ff041412b",
+        "build_inputs_hash": "bb5eea8d9f9df1c9cdaf8d61b6d0d23187dde5ada23eb958c502994fb8eacbc4",
         "rustdoc_sha256": "7b1ab37db7b6b2cc12172017ae53abbba959c7fec3d7fd2bbec3df1b0d4e5eb9",
         "crate_version": "0.11.1"
       }
@@ -634,7 +634,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "dc78e1f4f63a851fd1f8223aa00b366b34eddf2b884eb5c1ae47f4abd2e98c3c",
+        "build_inputs_hash": "54759b58db3decf5d26cb057f5bb72190bb73cd8fae305ce96990a2f483b9a71",
         "rustdoc_sha256": "ed532e822585548d4a36e21d7e5f153a9f215a79c92bcffc6aefd73b99885178",
         "crate_version": "0.11.1"
       }
@@ -660,7 +660,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "6e7ee9d2e62dcb6a5d8a7eb72b351a0ddec87b4dc77f5c0ef2ab1cb195aafc70",
+        "build_inputs_hash": "f532f2a14870231b1e27add16366a4d801c6d8e53d94ab59e053a343c27ff760",
         "rustdoc_sha256": "45e8279b7e895849d1a95ce4c4758c053f5229dbd89e29a6e52ae933f273ec44",
         "crate_version": "0.11.1"
       }
@@ -686,7 +686,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "4166b465357f562da34203ce697bb4e81eb4b5f01cb68cb0a96c86e0581723f0",
+        "build_inputs_hash": "cc3d22b71da484dff4851b02f551e4d6476ba880195953661890d69a0989bd43",
         "rustdoc_sha256": "2667668cb5788204b21608a98939e042b02af0ea0d5f586ce4ba8847d8b514d2",
         "crate_version": "0.11.1"
       }
@@ -712,7 +712,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "ddaa4dedf266f9e5a2fae987a9cc5fd6c3f09b64417d079daed7232de3a9d82c",
+        "build_inputs_hash": "b57710f6448db9ba39b5ce6c0914beaef25a486527aa36b5d6903f3615df63e2",
         "rustdoc_sha256": "342ad33f5497f34d625fee4c5f41b8c3ea9d415f525fa19ddf283cb6d602c87a",
         "crate_version": "0.11.1"
       }
@@ -740,8 +740,8 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "eec32498c955ea497cade11a2940411bfec07a6f303059259dfc0e33c468bea0",
-        "rustdoc_sha256": "54cd746c1e08953d7e3b843d48608069d4be32067ee36d058cef68f888d09b3c",
+        "build_inputs_hash": "0fe1cc1e565c51d9d2454c85795d038df4e296743f8effecec800b0b1116bb69",
+        "rustdoc_sha256": "892e18a7a8575add49a5864d3490eabda754dc7b419ab2840332ebfdb47d8578",
         "crate_version": "0.11.1"
       }
     },
@@ -760,9 +760,9 @@
       ],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "d5f1baa12fa43441bc9f620a5e70d187ebb9fb975b649702df796606528c6762",
-        "rustdoc_sha256": "27e00ae7942d7209e5ac27e970b200e2673e89a9a1632675c5bd0756eba18f13",
-        "crate_version": "0.3.47"
+        "build_inputs_hash": "71e635a0ee977ef44ec45a5ab8a96bdf830804d8228a95a8b58f37fd4630e241",
+        "rustdoc_sha256": "a4f3373fea7a62d9127e361ffa6832ce3781e9a328cf675f45197100fe6716a2",
+        "crate_version": "0.3.53"
       }
     },
     {
@@ -773,7 +773,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "4b72a8342ffe2342582a0e76f029f574bbe2a173ae4d374af8764a97d561661f",
+        "build_inputs_hash": "069fb652388b4edbadddb34aa51c18ecad9930915a9f1df97c102869926cd1cf",
         "rustdoc_sha256": "27b95eaef76877342bd88c8c9f393c16c9c6b3074e1f177818e82d57d3b54ebd",
         "crate_version": "0.11.1"
       }
@@ -801,7 +801,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "4aed62a865a896ff7fdc050262f63ce51aedc33ab088d734e2f1f1afb5da691e",
+        "build_inputs_hash": "e3b89709486a19c843c097e8d4d14f848e46b140eef24d97358dca9c57aa095e",
         "rustdoc_sha256": "121c9b4e8f3ecf7739f3347df76411df04fdf8848cf607b75282471f669baeb5",
         "crate_version": "0.11.1"
       }
@@ -830,7 +830,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "437d9dbd28d21254fe392965b5865e5b9e15fcf04c8ec3ee57acbb6962800980",
+        "build_inputs_hash": "e7c2c48332304c3f7aef6764ed43175a47ca937d92ff6981e8420d8f4d770631",
         "rustdoc_sha256": "c7bab00900c26e8b492ee99767326c3f1c0c97cc9ac8aa493f586991cb738492",
         "crate_version": "0.11.1"
       }
@@ -858,7 +858,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "3c2be1bf7654560ecfd11af1751414a359b761dab098ac027a0600eaf140755c",
+        "build_inputs_hash": "ead66515b11f801086a6943dffcd2028b947f03fa0ac98c55041d23b7a383476",
         "rustdoc_sha256": "9986f72d46950d2c45d41d21e771b2241c3772f2d0554962459ba53769339dc2",
         "crate_version": "0.11.1"
       }
@@ -884,7 +884,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "61b2ade7c1c6962f9d22036b55b28de4f0d62c9a85c6616f85072b4c653453b9",
+        "build_inputs_hash": "0bdb11313ae5fcbfd63ce5f9b0dff733919082f0da34ad9009f914de955b138c",
         "rustdoc_sha256": "0a2981115c862cfe39838848398bc58969a8118968f1be6f6a492a6ae2bc5cda",
         "crate_version": "0.11.1"
       }
@@ -920,7 +920,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "7bdf6a5a382c99fe94e2819ccd5ba06682fdd11a7e354dace6af08a462db4b6f",
+        "build_inputs_hash": "0e16e7e0615837b76158443700a4c6da7d2330d6f217d85336e60da09b8606b0",
         "rustdoc_sha256": "96b967f3455fd4d641c20e899feade521771cb34c4899ec6c1e483eae18446f3",
         "crate_version": "0.11.1"
       }
@@ -946,7 +946,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "2d26b4963c13105d59c7f6e182f150ed6ef9874526414de977005be6b5b6923a",
+        "build_inputs_hash": "8dd47add13089368dc3ad956626df256cca4440187a5b8918b1e971ec4a8aac0",
         "rustdoc_sha256": "2ff4a29f956c5c6fb8ef768cbb74d2d2263ac302e0b85179dfefc238a4034066",
         "crate_version": "0.11.1"
       }
@@ -972,7 +972,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "4248a517f8a92c06650d1e77b350e9f86810c34f53c998fe4d77bb1a7cd3b408",
+        "build_inputs_hash": "10c6e4817dc6d31fee39d6014536837449f7dd87846c392420ede3587d5c35a4",
         "rustdoc_sha256": "a905ab5e84540a035e5a7f7f469591fa8410a69bae667d1318f12f81ebcd6819",
         "crate_version": "0.11.1"
       }
@@ -998,7 +998,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "f730beb6e209ca31a9d2b29af8c273002bf7bafb66b2bdef019cc16e2f33ac73",
+        "build_inputs_hash": "98eb1646406f56dc26eb3d6642378366f2a688dc0fbcd65ec17f95de53da2a6c",
         "rustdoc_sha256": "8afc17537617af042f86930056efa70537f45f8a461c553d212896c6ecdf397d",
         "crate_version": "0.11.1"
       }
@@ -1026,7 +1026,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "90058cec3ee1a66013c64112359690252cce501f017e00da7423980295020273",
+        "build_inputs_hash": "b519743b212822c7e19fe82544a62c4a41869b80a32029d5a25322bb970f5d66",
         "rustdoc_sha256": "4246216e8d1c8e4465bbce38e0d1e6dd0d04e2b49e019d175f5e6bb8fd4bcdf9",
         "crate_version": "0.11.1"
       }
@@ -1052,7 +1052,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "e125f69950f8596f59e082eb173df504cfde1e1d788a2cbeeb03eb3be5c66eb9",
+        "build_inputs_hash": "b140d82bbcf885edf9f9111933a217f3b3c00328f5bbc590f97060e5f2a43881",
         "rustdoc_sha256": "84e7dc14731478af389bc5910dc3438bafdcd545936f7527be8a9f9c35c90a61",
         "crate_version": "0.11.1"
       }
@@ -1080,7 +1080,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "8064ed52e942a2154d997e3ab409bfa648683e9195ec30ae4aa70ff76596909e",
+        "build_inputs_hash": "17e0ce1d0f1362be5df51065d527533640aa2472a9bba41af40c3376301cf80c",
         "rustdoc_sha256": "f40b42057b789105ab11e54d7fdab5a66d322dd25c98a99d7d560ceb6a39a8ef",
         "crate_version": "0.11.1"
       }
@@ -1106,7 +1106,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "44f73040e5d8e0082a90da0568c6552df1d6f65e151665a7a80475328f17f5c1",
+        "build_inputs_hash": "a923cfe1fc5f83f2bd4f90657591c0305243b34fac293bbe699711be8ce60db8",
         "rustdoc_sha256": "18e7df86a5c52e76213fd3dd9ff7b3357ff5d20868c7bba31a9c3bed7511c0f6",
         "crate_version": "0.11.1"
       }
@@ -1135,7 +1135,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "b3d016f024b5f87f8dd79f5dab700ec11ecff76471f3dfdf71332e5a52e8068b",
+        "build_inputs_hash": "f8f1bfb7f27873a99ac8cda7cca811dc4be32920e605047d2af461e56e039ba6",
         "rustdoc_sha256": "da3b069ed3a268b0cfbaf34c277af815a3cad330544066759dfb87af274e808f",
         "crate_version": "0.11.1"
       }
@@ -1161,7 +1161,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "3d5308a6bfa0d038a568fcc37a9cfb58658c2538321c02f1b2861e54f2ccf47e",
+        "build_inputs_hash": "942aea76286416a509735468a4e7291059681a7fc45584a04e1ce780b7bef4c9",
         "rustdoc_sha256": "0afa7816bc2c2582b28def25cba48d59f043634ceae8b7c39882573b42846bc9",
         "crate_version": "0.11.1"
       }
@@ -1191,7 +1191,7 @@
       "features": [],
       "uses_default_features": true,
       "fingerprint": {
-        "build_inputs_hash": "3b79ae82137362e763085db74003f5ae2cb488346afc87595affd17ef8ef79fe",
+        "build_inputs_hash": "06d030801107a8e414c944af992a4e2c62d47545666bb03af1517b20af995c06",
         "rustdoc_sha256": "9d8ea3be04dabe6171b0a41e2be3ab7f753638b70b14c2403b5aa428bb07009e",
         "crate_version": "0.11.1"
       }
@@ -1423,7 +1423,7 @@
       "upstream_crate": "polars",
       "shadow_crate": "elicit_polars",
       "cache_key": "member-elicit_polars",
-      "error": "elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect/cargo.rs:90"
+      "error": "elicit_doc: cargo invocation failed: cargo rustdoc for elicit_polars exited with exit status: 101 at src/collect/cargo.rs:89"
     },
     {
       "upstream_crate": "clap",
@@ -1435,13 +1435,13 @@
       "upstream_crate": "leptos",
       "shadow_crate": "elicit_leptos",
       "cache_key": "shadow-dep-elicit_leptos-leptos",
-      "error": "elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect/dep.rs:642"
+      "error": "elicit_doc: cargo invocation failed: dependency 'leptos' not found in `elicit_leptos` package metadata at src/collect/dep.rs:649"
     },
     {
       "upstream_crate": "surrealdb-types",
       "shadow_crate": "elicit_surrealdb",
       "cache_key": "member-elicit_surrealdb",
-      "error": "elicit_doc: cargo metadata error: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:330"
+      "error": "elicit_doc: cargo metadata error: cargo metadata error: package `elicit_surrealdb` not found in workspace at src/pipeline/fingerprint.rs:340"
     }
   ]
 }
