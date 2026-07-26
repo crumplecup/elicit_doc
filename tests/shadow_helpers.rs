@@ -16,6 +16,7 @@ pub fn item(crate_name: &str, kind: ItemKind, name: &str) -> Item {
         lifetime_params: Vec::new(),
         type_params: Vec::new(),
         alias_target: None,
+        is_unstable: false,
     }
 }
 

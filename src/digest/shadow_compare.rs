@@ -307,6 +307,7 @@ mod tests {
             lifetime_params: Vec::new(),
             type_params: Vec::new(),
             alias_target: None,
+            is_unstable: false,
         }
     }
 

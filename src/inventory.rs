@@ -46,6 +46,9 @@ pub struct Item {
     /// `None` for all non-alias items.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alias_target: Option<String>,
+    /// Whether rustdoc marks this item with `#[unstable]` / feature-gated stability.
+    #[serde(default)]
+    pub is_unstable: bool,
 }
 
 impl Item {

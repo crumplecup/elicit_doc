@@ -272,6 +272,7 @@ mod tests {
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
                 alias_target: None,
+                is_unstable: false,
             }],
         };
         let mut prereqs = HashMap::new();
@@ -303,6 +304,7 @@ mod tests {
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
                 alias_target: None,
+                is_unstable: false,
             }],
         };
         let mut prereqs = HashMap::new();

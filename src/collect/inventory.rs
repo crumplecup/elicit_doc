@@ -347,6 +347,18 @@ fn build_inventory_item_with_path(
         lifetime_params,
         type_params,
         alias_target,
+        is_unstable: index_item.is_some_and(rustdoc_item_is_unstable),
+    })
+}
+
+/// Whether a rustdoc item is nightly/unstable (not usable on stable without a feature gate).
+#[instrument(skip(item))]
+fn rustdoc_item_is_unstable(item: &rustdoc_types::Item) -> bool {
+    item.attrs.iter().any(|attr| {
+        let rustdoc_types::Attribute::Other(text) = attr else {
+            return false;
+        };
+        text.contains("level: Unstable")
     })
 }
 

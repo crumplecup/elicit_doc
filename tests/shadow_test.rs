@@ -57,6 +57,7 @@ fn ignores_modules_in_shadow_coverage() {
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
                 alias_target: None,
+                is_unstable: false,
             },
             Item {
                 path: vec!["upstream".to_string(), "nested".to_string()],
@@ -66,6 +67,7 @@ fn ignores_modules_in_shadow_coverage() {
                 lifetime_params: Vec::new(),
                 type_params: Vec::new(),
                 alias_target: None,
+                is_unstable: false,
             },
             item("upstream", ItemKind::Struct, "Widget"),
         ],
