@@ -161,7 +161,14 @@ pub(crate) fn stage_assess_framework(
         .join("patches");
     let skip = load_skip_map(&patches_dir, patch_set);
 
-    let report = build_framework_trait_report(&merged, trait_name, impl_crate, &impl_paths, &skip);
+    let report = build_framework_trait_report(
+        &merged,
+        trait_name,
+        impl_crate,
+        &impl_paths,
+        &skip,
+        options.include_nightly,
+    );
     write_json(&framework_report_artifact(&ctx.cache), &report)?;
     ui.cached(format!(
         "framework trait coverage ({})",
@@ -186,7 +193,11 @@ pub(crate) fn stage_report_framework(
     if !artifact_exists(&report_path) {
         return Ok(());
     }
-    let report: FrameworkTraitReport = read_json(&report_path)?;
+    let mut report: FrameworkTraitReport = read_json(&report_path)?;
+    if report.include_nightly != options.include_nightly {
+        stage_assess_framework(ctx, options, ui)?;
+        report = read_json(&report_path)?;
+    }
     let patch_set = ctx
         .workspace_config
         .framework_patch_set()

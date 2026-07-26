@@ -246,6 +246,7 @@ pub fn url_only_options() -> StageOptions {
         force: false,
         only_crate: Some("url".to_string()),
         kind: Some(ReportKind::Impls),
+        include_nightly: false,
     }
 }
 
@@ -256,6 +257,7 @@ pub fn full_impl_fixture_options() -> StageOptions {
         force: false,
         only_crate: None,
         kind: Some(ReportKind::Impls),
+        include_nightly: false,
     }
 }
 

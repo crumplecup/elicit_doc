@@ -65,6 +65,9 @@ enum Commands {
         crate_name: Option<String>,
         #[arg(long)]
         force: bool,
+        /// Include `#![feature]` / nightly-only std types in framework std coverage.
+        #[arg(long)]
+        include_nightly: bool,
     },
     /// Stage 1: invoke `cargo rustdoc` and cache build metadata.
     Build {
@@ -74,6 +77,9 @@ enum Commands {
         crate_name: Option<String>,
         #[arg(long)]
         force: bool,
+        /// Include `#![feature]` / nightly-only std types in framework std coverage.
+        #[arg(long)]
+        include_nightly: bool,
     },
     /// Stage 2: parse rustdoc JSON into [`Inventory`] artifacts.
     Inventory {
@@ -83,6 +89,9 @@ enum Commands {
         crate_name: Option<String>,
         #[arg(long)]
         force: bool,
+        /// Include `#![feature]` / nightly-only std types in framework std coverage.
+        #[arg(long)]
+        include_nightly: bool,
     },
     /// Stage 3: extract trait prereqs, trenchcoats, feature probes, etc.
     Extract {
@@ -92,6 +101,9 @@ enum Commands {
         crate_name: Option<String>,
         #[arg(long)]
         force: bool,
+        /// Include `#![feature]` / nightly-only std types in framework std coverage.
+        #[arg(long)]
+        include_nightly: bool,
     },
     /// Stage 4: assess impl/shadow coverage from cached extracts.
     Assess {
@@ -99,6 +111,9 @@ enum Commands {
         only: Option<ReportKindArg>,
         #[arg(long)]
         crate_name: Option<String>,
+        /// Include `#![feature]` / nightly-only std types in framework std coverage.
+        #[arg(long)]
+        include_nightly: bool,
     },
     /// Stage 5: write CSV reports from assessed artifacts.
     Report {
@@ -106,9 +121,16 @@ enum Commands {
         only: Option<ReportKindArg>,
         #[arg(long)]
         crate_name: Option<String>,
+        /// Include `#![feature]` / nightly-only std types in framework std coverage.
+        #[arg(long)]
+        include_nightly: bool,
     },
     /// Stage 6: write executive summary from assessed artifacts.
-    Summarize,
+    Summarize {
+        /// Include `#![feature]` / nightly-only std types in framework std coverage.
+        #[arg(long)]
+        include_nightly: bool,
+    },
     /// Quality heuristics (no rustdoc required).
     ///
     /// Scans every workspace member in the current project. Use `--crate-name` to
@@ -289,16 +311,18 @@ fn quality_output_dir(command: &Commands) -> Option<PathBuf> {
     }
 }
 
-#[instrument(skip(only, crate_name), fields(force))]
+#[instrument(skip(only, crate_name), fields(force, include_nightly))]
 fn stage_options(
     only: Option<ReportKindArg>,
     crate_name: Option<String>,
     force: bool,
+    include_nightly: bool,
 ) -> StageOptions {
     StageOptions {
         force,
         only_crate: crate_name,
         kind: only.map(ReportKind::from),
+        include_nightly,
     }
 }
 
@@ -357,8 +381,14 @@ pub fn run() -> ElicitDocResult<()> {
             only,
             crate_name,
             force,
+            include_nightly,
         } => {
-            let options = stage_options(only.clone(), crate_name.clone(), *force);
+            let options = stage_options(
+                only.clone(),
+                crate_name.clone(),
+                *force,
+                *include_nightly,
+            );
             let mut ctx = pipeline_context(&project)?;
             run_all(&mut ctx, &options, &ui)
         }
@@ -366,8 +396,14 @@ pub fn run() -> ElicitDocResult<()> {
             only,
             crate_name,
             force,
+            include_nightly,
         } => {
-            let options = stage_options(only.clone(), crate_name.clone(), *force);
+            let options = stage_options(
+                only.clone(),
+                crate_name.clone(),
+                *force,
+                *include_nightly,
+            );
             let mut ctx = pipeline_context(&project)?;
             ui.begin_stage("Build");
             stage_build(&mut ctx, &options, &ui)
@@ -376,8 +412,14 @@ pub fn run() -> ElicitDocResult<()> {
             only,
             crate_name,
             force,
+            include_nightly,
         } => {
-            let options = stage_options(only.clone(), crate_name.clone(), *force);
+            let options = stage_options(
+                only.clone(),
+                crate_name.clone(),
+                *force,
+                *include_nightly,
+            );
             let mut ctx = pipeline_context(&project)?;
             ui.begin_stage("Inventory");
             stage_inventory(&mut ctx, &options, &ui)
@@ -386,28 +428,49 @@ pub fn run() -> ElicitDocResult<()> {
             only,
             crate_name,
             force,
+            include_nightly,
         } => {
-            let options = stage_options(only.clone(), crate_name.clone(), *force);
+            let options = stage_options(
+                only.clone(),
+                crate_name.clone(),
+                *force,
+                *include_nightly,
+            );
             let mut ctx = pipeline_context(&project)?;
             ui.begin_stage("Extract");
             stage_extract(&mut ctx, &options, &ui)
         }
-        Commands::Assess { only, crate_name } => {
-            let options = stage_options(only.clone(), crate_name.clone(), false);
+        Commands::Assess {
+            only,
+            crate_name,
+            include_nightly,
+        } => {
+            let options = stage_options(only.clone(), crate_name.clone(), false, *include_nightly);
             let mut ctx = pipeline_context(&project)?;
             ui.begin_stage("Assess");
             stage_assess(&mut ctx, &options, &ui)
         }
-        Commands::Report { only, crate_name } => {
-            let options = stage_options(only.clone(), crate_name.clone(), false);
+        Commands::Report {
+            only,
+            crate_name,
+            include_nightly,
+        } => {
+            let options = stage_options(only.clone(), crate_name.clone(), false, *include_nightly);
             let ctx = pipeline_context(&project)?;
             ui.begin_stage("Report");
             stage_report(&ctx, &options, &ui)
         }
-        Commands::Summarize => {
+        Commands::Summarize { include_nightly } => {
             let ctx = pipeline_context(&project)?;
             ui.begin_stage("Summarize");
-            summarize_from_cache(&ctx, &StageOptions::default(), &ui)
+            summarize_from_cache(
+                &ctx,
+                &StageOptions {
+                    include_nightly: *include_nightly,
+                    ..StageOptions::default()
+                },
+                &ui,
+            )
         }
         Commands::Quality { command } => match command {
             QualityCommands::Tracing {

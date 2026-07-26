@@ -49,9 +49,9 @@ pub use collect::{
 };
 pub use framework_std::{
     FrameworkGapEntry, FrameworkTraitEntry, FrameworkTraitReport, FrameworkTraitStatus,
-    build_framework_gaps, build_framework_trait_report, merge_std_inventories,
-    write_framework_checklist_md, write_framework_coverage_csv, write_framework_gaps_csv,
-    write_framework_summary_md,
+    build_framework_gaps, build_framework_trait_report, framework_std_type_in_scope,
+    merge_std_inventories, write_framework_checklist_md, write_framework_coverage_csv,
+    write_framework_gaps_csv, write_framework_summary_md,
 };
 pub use digest::{
     ShadowCoreSupportDigest, ShadowCoreSupportStatus, ShadowCoreSupportSummary,

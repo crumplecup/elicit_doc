@@ -71,8 +71,13 @@ pub fn write_framework_checklist_md(
     )?;
     writeln!(
         out,
-        "**Impl crate:** `{}`  \n**Accountable types:** {}  \n**Complete:** {} ({:.1}%)  \n**Missing:** {}  \n**Skipped (patched):** {}\n",
+        "**Impl crate:** `{}`  \n**Scope:** {}  \n**Accountable types:** {}  \n**Complete:** {} ({:.1}%)  \n**Missing:** {}  \n**Skipped (patched):** {}\n",
         report.impl_crate,
+        if report.include_nightly {
+            "stable + nightly std types"
+        } else {
+            "stable std types only (pass `--include-nightly` for unstable items)"
+        },
         accountable,
         report.complete_count,
         report.coverage_pct(),
@@ -158,8 +163,9 @@ pub fn write_framework_summary_md(report: &FrameworkTraitReport, path: &Path) ->
     let accountable = report.entries.len().saturating_sub(report.skipped_count);
     let body = format!(
         "# Framework trait coverage summary\n\n\
-         **Profile:** std type list vs `{trait}` in `{impl_crate}`  \n\
-         **Source inventory:** `{source}` (std + core + alloc, concrete types only)  \n\
+        **Profile:** std type list vs `{trait}` in `{impl_crate}`  \n\
+         **Scope:** {scope}  \n\
+         **Source inventory:** `{source}` (std + core + alloc)  \n\
          **Total types:** {total}  \n\
          **Accountable:** {accountable}  \n\
          **Complete:** {complete} ({pct:.1}%)  \n\
@@ -168,6 +174,11 @@ pub fn write_framework_summary_md(report: &FrameworkTraitReport, path: &Path) ->
          Open `std.checklist.md` for the actionable gap list.\n",
         trait = report.trait_name,
         impl_crate = report.impl_crate,
+        scope = if report.include_nightly {
+            "stable + nightly std types"
+        } else {
+            "stable std types only"
+        },
         source = report.source_crate,
         total = report.entries.len(),
         accountable = accountable,

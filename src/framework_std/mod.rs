@@ -53,6 +53,8 @@ pub struct FrameworkTraitReport {
     pub source_crate: String,
     pub trait_name: String,
     pub impl_crate: String,
+    /// When false, nightly/unstable std types were excluded from the denominator.
+    pub include_nightly: bool,
     pub entries: Vec<FrameworkTraitEntry>,
     pub complete_count: usize,
     pub missing_count: usize,
@@ -97,12 +99,14 @@ pub struct FrameworkGapEntry {
 }
 
 /// Merge concrete and generic type items from multiple std-family inventories, deduped by path.
+///
+/// Includes stable and nightly types; apply [`framework_std_type_in_scope`] when assessing.
 #[instrument(skip(inventories))]
 pub fn merge_std_inventories(inventories: &[Inventory]) -> Inventory {
     let mut items: Vec<Item> = Vec::new();
     let mut seen = HashSet::new();
     for inventory in inventories {
-        for item in framework_std_type_items(inventory) {
+        for item in framework_std_type_items(inventory, true) {
             let path = item.path_str();
             if seen.insert(path) {
                 items.push(item.clone());
@@ -121,11 +125,24 @@ pub fn merge_std_inventories(inventories: &[Inventory]) -> Inventory {
 }
 
 /// Std-family inventory rows that count toward framework trait coverage.
-fn framework_std_type_items(inventory: &Inventory) -> impl Iterator<Item = &Item> {
+#[instrument(skip(inventory))]
+pub fn framework_std_type_items(
+    inventory: &Inventory,
+    include_nightly: bool,
+) -> impl Iterator<Item = &Item> {
     inventory
         .items
         .iter()
-        .filter(|item| item.kind.is_type() || is_rustdoc_primitive(item))
+        .filter(move |item| framework_std_type_in_scope(item, include_nightly))
+}
+
+/// Whether a std inventory row belongs in the framework coverage denominator.
+#[instrument(skip(item))]
+pub fn framework_std_type_in_scope(item: &Item, include_nightly: bool) -> bool {
+    if !include_nightly && item.is_unstable {
+        return false;
+    }
+    item.kind.is_type() || is_rustdoc_primitive(item)
 }
 
 /// Rustdoc primitive pages (`std::i32`, `core::f32`, …) stored as [`ItemKind::Other`].
@@ -143,13 +160,14 @@ pub fn build_framework_trait_report(
     impl_crate: &str,
     impl_paths: &HashSet<String>,
     skip_map: &SkipMap,
+    include_nightly: bool,
 ) -> FrameworkTraitReport {
     let mut entries = Vec::new();
     let mut complete_count = 0usize;
     let mut missing_count = 0usize;
     let mut skipped_count = 0usize;
 
-    for item in framework_std_type_items(source) {
+    for item in framework_std_type_items(source, include_nightly) {
         let type_path = item.path_str();
         let (trait_status, skip_reason) = if skip_map.contains_key(&type_path) {
             skipped_count += 1;
@@ -177,6 +195,7 @@ pub fn build_framework_trait_report(
         source_crate: source.crate_name.clone(),
         trait_name: trait_name.to_string(),
         impl_crate: impl_crate.to_string(),
+        include_nightly,
         entries,
         complete_count,
         missing_count,

@@ -28,6 +28,8 @@ pub struct StageOptions {
     pub force: bool,
     pub only_crate: Option<String>,
     pub kind: Option<ReportKind>,
+    /// Include `#![feature]` / nightly-only std types in framework std coverage.
+    pub include_nightly: bool,
 }
 
 impl PipelineContext {

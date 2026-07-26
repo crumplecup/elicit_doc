@@ -11,6 +11,7 @@ fn options_with_crate(name: &str) -> StageOptions {
         force: false,
         only_crate: Some(name.to_string()),
         kind: None,
+        include_nightly: false,
     }
 }
 
